@@ -1,0 +1,48 @@
+<div class="notebook-panel">
+  <div class="notebook-filters">
+    @for (filter of filters; track filter.id) {
+      <button
+        type="button"
+        class="action-pill action-pill-sm"
+        [class.action-pill-primary]="notes.toneFilter() === filter.id"
+        (click)="notes.toneFilter.set(filter.id)"
+      >
+        {{ filter.label }}
+      </button>
+    }
+  </div>
+
+  <div class="notebook-list">
+    @for (ann of notes.notebookItems(); track ann.id) {
+      <div class="note-card" [attr.data-tone]="ann.tone">
+        <div class="note-card-head">
+          <button type="button" class="note-jump-btn" (click)="jump(ann.sectionId, ann.blockId)">
+            Ir ao trecho →
+          </button>
+          <button
+            type="button"
+            class="note-del-btn"
+            (click)="remove(ann.blockId)"
+            title="Remover grifo"
+          >
+            Remover
+          </button>
+        </div>
+        <p class="note-excerpt">“{{ ann.excerpt }}”</p>
+        <textarea
+          class="note-textarea"
+          rows="2"
+          placeholder="Adicionar anotação pessoal..."
+          aria-label="Anotação pessoal"
+          [value]="ann.note"
+          (input)="setNote(ann.blockId, $event)"
+        ></textarea>
+      </div>
+    } @empty {
+      <p class="empty-hint">
+        Passe o mouse ou toque em qualquer parágrafo no Leitor para grifar em Âmbar, Sálvia ou
+        Terracota.
+      </p>
+    }
+  </div>
+</div>

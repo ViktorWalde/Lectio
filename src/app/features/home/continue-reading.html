@@ -1,0 +1,25 @@
+@if (entries().length > 0) {
+  <div class="section-block">
+    <div class="section-head">
+      <h2>Continuar Lendo</h2>
+    </div>
+    <div class="continue-grid">
+      @for (item of entries(); track item.work.id) {
+        <button type="button" class="continue-card" (click)="session.openWork(item.work.id)">
+          <span class="continue-spine" [style.background]="item.work.spineColor"></span>
+          <div class="continue-info">
+            <strong>{{ item.work.title }}</strong>
+            <span>{{ item.work.author }} · {{ item.remainingMin }} min restantes</span>
+            <div class="progress-bar-track">
+              <span
+                class="progress-bar-fill"
+                [style.transform]="'scaleX(' + item.percent / 100 + ')'"
+              ></span>
+            </div>
+          </div>
+          <span class="continue-pct tabular">{{ item.percent }}%</span>
+        </button>
+      }
+    </div>
+  </div>
+}

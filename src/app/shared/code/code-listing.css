@@ -1,0 +1,28 @@
+:host {
+  display: contents;
+}
+
+.code-pre {
+  margin: 0;
+  padding: 12px;
+  overflow-x: auto;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.code-pre.wrap .line-txt {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.code-line {
+  display: flex;
+  gap: 12px;
+}
+.line-no {
+  min-width: 22px;
+  text-align: right;
+  opacity: 0.4;
+  user-select: none;
+}
+.book-pre {
+  font-size: 11.5px;
+}

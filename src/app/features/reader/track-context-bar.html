@@ -1,0 +1,28 @@
+@if (tracks.activeContext(); as ctx) {
+  <div class="track-context-bar">
+    <div class="track-ctx-left">
+      <span class="eyebrow">Trilha Ativa</span>
+      <strong>
+        {{ ctx.track.title }} · Etapa {{ ctx.step.linearOrder }}/{{ ctx.track.steps.length }}
+      </strong>
+    </div>
+    <div class="track-ctx-actions">
+      <button
+        type="button"
+        class="action-pill action-pill-sm"
+        (click)="tracks.toggleDone(ctx.track.id, ctx.step.linearOrder)"
+      >
+        {{ tracks.isDone(ctx.track.id, ctx.step.linearOrder) ? 'Concluída ✓' : 'Marcar concluída' }}
+      </button>
+      @if (ctx.nextStep; as next) {
+        <button
+          type="button"
+          class="action-pill action-pill-sm action-pill-primary"
+          (click)="session.openTrackStep(ctx.track.id, next)"
+        >
+          Próximo Módulo →
+        </button>
+      }
+    </div>
+  </div>
+}

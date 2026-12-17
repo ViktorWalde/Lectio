@@ -1,0 +1,30 @@
+<div class="book-nav-bar">
+  <button type="button" class="action-pill" [disabled]="!book.canPrev()" (click)="book.prev()">
+    ← Anterior
+  </button>
+
+  <div class="book-dots" role="tablist" aria-label="Páginas do livro">
+    @for (sp of book.spreadIndices(); track sp) {
+      <button
+        type="button"
+        class="book-dot"
+        role="tab"
+        [class.active]="sp === book.target()"
+        [attr.aria-selected]="sp === book.target()"
+        (click)="book.goTo(sp)"
+        [attr.aria-label]="'Ir para abertura ' + (sp + 1)"
+      ></button>
+    }
+  </div>
+
+  <span class="book-counter tabular"> {{ book.target() + 1 }} / {{ book.totalSpreads() }} </span>
+
+  <button
+    type="button"
+    class="action-pill action-pill-primary"
+    [disabled]="!book.canNext()"
+    (click)="book.next()"
+  >
+    Próxima →
+  </button>
+</div>

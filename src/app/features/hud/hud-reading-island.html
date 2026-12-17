@@ -1,0 +1,69 @@
+<button
+  type="button"
+  class="spotlight-trigger"
+  (click)="hud.toggle('search', 'center', $event)"
+  title="Pesquisar obras ou buscar no texto (Ctrl+K)"
+>
+  <lectio-icon name="search" [size]="16" [stroke]="2" />
+  <span class="spotlight-label">
+    @if (nav.inReader()) {
+      {{ nav.currentWork().title }}
+    } @else {
+      Buscar obras, temas ou trechos...
+    }
+  </span>
+  <kbd class="kbd-hint">Ctrl K</kbd>
+</button>
+
+@if (nav.inReader()) {
+  <div class="mode-switch" role="group" aria-label="Modo de leitura">
+    <span
+      class="mode-pill"
+      aria-hidden="true"
+      [style.transform]="bookMode() ? 'translate3d(100%,0,0)' : 'translate3d(0,0,0)'"
+    ></span>
+    <button
+      type="button"
+      class="mode-btn"
+      [class.active]="!bookMode()"
+      (click)="session.setReadingMode('documentation')"
+    >
+      Docs
+    </button>
+    <button
+      type="button"
+      class="mode-btn"
+      [class.active]="bookMode()"
+      (click)="session.setReadingMode('book_spread')"
+    >
+      Livro
+    </button>
+  </div>
+
+  <div class="progress-ring-chip" [title]="'Progresso salvo: ' + percent() + '%'">
+    <svg viewBox="0 0 28 28" width="24" height="24" class="ring-svg" aria-hidden="true">
+      <circle cx="14" cy="14" r="11" class="ring-track" />
+      <circle
+        cx="14"
+        cy="14"
+        r="11"
+        class="ring-fill"
+        [attr.stroke-dasharray]="ringLength"
+        [attr.stroke-dashoffset]="ringOffset()"
+      />
+    </svg>
+    <span class="tabular">{{ percent() }}%</span>
+  </div>
+
+  <button
+    type="button"
+    class="timer-chip"
+    [class.running]="timer.running()"
+    [class.active]="hud.bubble() === 'timer'"
+    (click)="hud.toggle('timer', 'right', $event)"
+    title="Regra 20-20-20 de descanso ocular"
+  >
+    <span class="pulse-dot" aria-hidden="true"></span>
+    <span class="tabular">{{ timer.display() }}</span>
+  </button>
+}

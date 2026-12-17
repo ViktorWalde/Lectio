@@ -1,0 +1,56 @@
+:host {
+  display: contents;
+}
+
+.glossary-popup {
+  position: fixed;
+  right: 20px;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  z-index: 70;
+  width: min(360px, calc(100vw - 32px));
+  padding: 16px;
+  border-radius: 18px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--accent);
+  box-shadow: var(--shadow-lg);
+  animation: fadeSlideIn 220ms var(--ease-spring);
+}
+.glossary-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.glossary-cat {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+.glossary-head h4 {
+  margin: 2px 0 0;
+  font-family: var(--font-serif);
+  font-size: 19px;
+}
+.glossary-def {
+  margin: 0 0 8px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.glossary-curiosity {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-secondary);
+  padding-top: 8px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+@media (max-width: 1023px) {
+  .glossary-popup {
+    bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+  }
+}

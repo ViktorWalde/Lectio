@@ -1,0 +1,148 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  ElementRef,
+  inject,
+  signal,
+  viewChild,
+} from '@angular/core';
+
+import { BookStore } from '../../../state/book-store';
+import { BlockSelection } from '../content/block-selection';
+import { BookNav } from './book-nav';
+import { BookPageView } from './book-page';
+import { PageDragTracker } from './page-drag';
+import { PageTurnView, TurnDrag, TurnSettled } from './page-turn';
+
+/** Com mouse, o arraste só começa perto das bordas externas (não atrapalha selecionar texto). */
+const MOUSE_EDGE_FRACTION = 0.22;
+/** Arrastar por esta fração da largura do livro equivale à virada completa. */
+const DRAG_SPAN_FRACTION = 0.8;
+/** Elementos que mantêm o próprio comportamento de ponteiro. */
+const INTERACTIVE = 'button, a, input, textarea, pre, .table-scroll';
+
+interface Gesture {
+  readonly tracker: PageDragTracker;
+  turnId: number | null;
+  readonly dispose: () => void;
+}
+
+/**
+ * Modo Livro Aberto (orquestrador): monta o livro com as páginas fixas, a folha que
+ * vira e a navegação, e traduz o gesto de arrastar em progresso da virada.
+ */
+@Component({
+  selector: 'lectio-book-reader',
+  imports: [BookPageView, PageTurnView, BookNav],
+  providers: [BlockSelection],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  templateUrl: './book-reader.html',
+  styleUrl: './book-reader.css',
+})
+export class BookReader {
+  protected readonly book = inject(BookStore);
+  private readonly stage = viewChild.required<ElementRef<HTMLElement>>('stage');
+
+  protected readonly drag = signal<TurnDrag | null>(null);
+  protected readonly dragging = signal(false);
+  private gesture: Gesture | null = null;
+  private frame: number | null = null;
+  private pending: TurnDrag | null = null;
+
+  constructor() {
+    inject(DestroyRef).onDestroy(() => {
+      this.endGesture();
+      // Saiu do livro no meio de uma virada: conclui para a abertura não ficar pendente.
+      const turn = this.book.turn();
+      if (turn) this.book.settle(turn.id, true);
+    });
+  }
+
+  protected onSettled({ id, completed }: TurnSettled): void {
+    this.book.settle(id, completed);
+    if (this.gesture?.turnId !== id) this.drag.set(null);
+  }
+
+  protected onPointerDown(e: PointerEvent): void {
+    if (!e.isPrimary || this.gesture || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    if (e.target instanceof Element && e.target.closest(INTERACTIVE)) return;
+    const rect = this.stage().nativeElement.getBoundingClientRect();
+    if (e.pointerType === 'mouse' && !nearOuterEdge(e.clientX, rect)) return;
+
+    const pointerId = e.pointerId;
+    const onMove = (ev: PointerEvent) => ev.pointerId === pointerId && this.onMove(ev);
+    const onUp = (ev: PointerEvent) => ev.pointerId === pointerId && this.onRelease(ev);
+    window.addEventListener('pointermove', onMove);
+    window.addEventListener('pointerup', onUp);
+    window.addEventListener('pointercancel', onUp);
+    this.gesture = {
+      tracker: new PageDragTracker(e.clientX, e.clientY, rect.width * DRAG_SPAN_FRACTION),
+      turnId: null,
+      dispose: () => {
+        window.removeEventListener('pointermove', onMove);
+        window.removeEventListener('pointerup', onUp);
+        window.removeEventListener('pointercancel', onUp);
+      },
+    };
+  }
+
+  private onMove(ev: PointerEvent): void {
+    const gesture = this.gesture;
+    const update = gesture?.tracker.move(ev.clientX, ev.clientY, ev.timeStamp);
+    if (!gesture || !update) return;
+    if (update.startedDirection) {
+      const turn = this.book.beginDrag(update.startedDirection);
+      if (!turn) {
+        this.endGesture();
+        return;
+      }
+      gesture.turnId = turn.id;
+      this.dragging.set(true);
+    }
+    if (gesture.turnId !== null) {
+      this.schedule({ progress: update.progress, released: false, complete: false });
+    }
+  }
+
+  private onRelease(ev: PointerEvent): void {
+    const gesture = this.gesture;
+    this.endGesture();
+    if (!gesture || gesture.turnId === null) return;
+    const { progress, complete } = gesture.tracker.release(ev.timeStamp);
+    this.drag.set({ progress, released: true, complete });
+    this.swallowNextClick();
+  }
+
+  /** Atualiza o arraste no máximo uma vez por quadro. */
+  private schedule(next: TurnDrag): void {
+    this.pending = next;
+    this.frame ??= requestAnimationFrame(() => {
+      this.frame = null;
+      if (this.pending) this.drag.set(this.pending);
+      this.pending = null;
+    });
+  }
+
+  private endGesture(): void {
+    this.gesture?.dispose();
+    this.gesture = null;
+    this.dragging.set(false);
+    if (this.frame !== null) cancelAnimationFrame(this.frame);
+    this.frame = null;
+    this.pending = null;
+  }
+
+  /** O toque que terminou um arraste não deve também "clicar" no bloco embaixo. */
+  private swallowNextClick(): void {
+    const stage = this.stage().nativeElement;
+    const swallow = (ev: Event) => ev.stopPropagation();
+    stage.addEventListener('click', swallow, { capture: true, once: true });
+    setTimeout(() => stage.removeEventListener('click', swallow, { capture: true }), 0);
+  }
+}
+
+function nearOuterEdge(x: number, rect: DOMRect): boolean {
+  const edge = rect.width * MOUSE_EDGE_FRACTION;
+  return x - rect.left <= edge || rect.right - x <= edge;
+}

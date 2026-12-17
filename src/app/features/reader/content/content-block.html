@@ -1,0 +1,113 @@
+@let b = block();
+<div
+  [class.doc-block]="docs()"
+  [class.book-block]="!docs()"
+  [attr.id]="docs() ? 'blk-' + b.id : null"
+  [attr.data-block-id]="docs() ? b.id : null"
+  [attr.data-section-id]="docs() ? sectionId() : null"
+  [attr.data-highlight]="annotation()?.tone || null"
+  [class.resume-pulse]="pulse()"
+  [class.touch-active]="selection.active() === b.id"
+  (click)="onTap($event)"
+>
+  @if (highlightable()) {
+    <div class="inline-hl-bar" (click)="$event.stopPropagation()">
+      @for (tone of tones; track tone.id) {
+        <button
+          type="button"
+          class="hl-dot"
+          [class]="tone.id"
+          [title]="tone.label"
+          [attr.aria-label]="tone.label"
+          (click)="highlight(tone.id)"
+        ></button>
+      }
+      @if (annotation()) {
+        <button
+          type="button"
+          class="hl-clear"
+          (click)="clear()"
+          title="Limpar grifo"
+          aria-label="Limpar grifo"
+        >
+          ✕
+        </button>
+      }
+    </div>
+  }
+
+  @switch (b.type) {
+    @case ('paragraph') {
+      <p [class.doc-paragraph]="docs()" [class.book-paragraph]="!docs()">
+        <lectio-inline-text [segments]="b.segments" />
+      </p>
+    }
+
+    @case ('callout') {
+      <aside
+        [class.doc-callout]="docs()"
+        [class.book-callout]="!docs()"
+        [attr.data-kind]="b.calloutKind || 'note'"
+      >
+        <strong>{{ b.calloutTitle }}</strong>
+        <p><lectio-inline-text [segments]="b.segments" [allowMark]="false" /></p>
+      </aside>
+    }
+
+    @case ('code') {
+      <div [class.code-card]="docs()" [class.book-code-card]="!docs()">
+        <lectio-code-toolbar [title]="codeTitle()">
+          <button type="button" class="code-btn" (click)="toggleWrap($event)">
+            @if (docs()) {
+              Quebra: {{ code.wrap() ? 'ON' : 'OFF' }}
+            } @else {
+              {{ code.wrap() ? 'Wrap ON' : 'Wrap OFF' }}
+            }
+          </button>
+          <button type="button" class="code-btn" (click)="copy($event)">
+            {{ code.copiedBlockId() === b.id ? 'Copiado ✓' : 'Copiar' }}
+          </button>
+          @if (!docs()) {
+            <button
+              type="button"
+              class="code-btn"
+              (click)="expand($event)"
+              title="Expandir código em largura total"
+            >
+              Expandir ⤢
+            </button>
+          }
+        </lectio-code-toolbar>
+        <lectio-code-listing
+          [code]="b.codeContent"
+          [wrap]="code.wrap()"
+          [codeId]="b.id"
+          [compact]="!docs()"
+        />
+      </div>
+    }
+
+    @case ('table') {
+      <div class="table-scroll">
+        <table class="doc-table" [class.book-table]="!docs()">
+          <thead>
+            <tr>
+              @for (h of b.tableHeaders || []; track $index) {
+                <th>{{ h }}</th>
+              }
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of b.tableRows || []; track $index) {
+              <tr>
+                @for (cell of row; track $index) {
+                  <td>{{ cell }}</td>
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  }
+</div>

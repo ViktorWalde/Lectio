@@ -1,0 +1,30 @@
+:host {
+  display: contents;
+}
+
+.glossary-term {
+  border: 0;
+  padding: 0 2px;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  hyphens: none;
+}
+.inline-mark {
+  background: var(--mark-bg);
+  color: inherit;
+  padding: 1px 4px;
+  border-radius: 4px;
+}
+.inline-code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}

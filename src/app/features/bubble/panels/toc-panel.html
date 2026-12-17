@@ -1,0 +1,21 @@
+<div class="toc-panel">
+  <div class="toc-actions">
+    <span class="muted-label">Progresso atual: {{ percent() }}%</span>
+    <button type="button" class="action-pill action-pill-sm" (click)="restart()">
+      Voltar ao início
+    </button>
+  </div>
+  <div class="toc-list">
+    @for (sec of nav.currentWork().sections; track sec.id) {
+      <button
+        type="button"
+        class="toc-item"
+        [class.active]="nav.sectionId() === sec.id"
+        (click)="jump(sec.id)"
+      >
+        <span>{{ sec.title }}</span>
+        <span class="muted-label tabular">{{ sec.estimatedMin }} min</span>
+      </button>
+    }
+  </div>
+</div>

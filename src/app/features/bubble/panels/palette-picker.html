@@ -1,0 +1,19 @@
+<div class="palette-grid">
+  @for (p of palettes; track p.id) {
+    <button
+      type="button"
+      class="palette-card"
+      [class.active]="prefs.prefs().palette === p.id"
+      [style.background]="p.bg"
+      [style.color]="p.text"
+      (click)="prefs.set('palette', p.id)"
+    >
+      <div class="palette-preview-bar" [style.background]="p.surface">
+        <span class="palette-dot" [style.background]="p.accent"></span>
+        <span class="palette-aa">Aa</span>
+      </div>
+      <strong>{{ p.name }}</strong>
+      <small>{{ p.desc }}</small>
+    </button>
+  }
+</div>

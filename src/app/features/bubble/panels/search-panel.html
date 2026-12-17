@@ -1,0 +1,78 @@
+<div class="search-panel">
+  <div class="search-mode-bar">
+    <button
+      type="button"
+      class="action-pill action-pill-sm"
+      [class.action-pill-primary]="search.scope() === 'works'"
+      (click)="search.setScope('works')"
+    >
+      Trocar Obra ({{ workCount }})
+    </button>
+    <button
+      type="button"
+      class="action-pill action-pill-sm"
+      [class.action-pill-primary]="search.scope() === 'in_text'"
+      (click)="search.setScope('in_text')"
+    >
+      Buscar neste Texto
+    </button>
+  </div>
+
+  <div class="search-input-wrap">
+    <input
+      #queryInput
+      type="search"
+      class="search-input"
+      [value]="search.query()"
+      (input)="search.setQuery(valueOf($event))"
+      (keydown)="onKeydown($event)"
+      [placeholder]="placeholder()"
+    />
+  </div>
+
+  @if (search.scope() === 'works') {
+    <div class="search-results" role="listbox" aria-label="Obras encontradas">
+      @for (w of search.works(); track w.id; let idx = $index) {
+        <button
+          type="button"
+          class="search-result-item"
+          role="option"
+          [id]="'sr-opt-' + idx"
+          [attr.aria-selected]="idx === search.selected()"
+          [class.selected]="idx === search.selected()"
+          (click)="openWork(w.id)"
+        >
+          <span class="result-swatch" [style.background]="w.spineColor"></span>
+          <div class="result-meta">
+            <strong>{{ w.title }}</strong>
+            <span>{{ w.author }} · {{ w.topics.join(' · ') }}</span>
+          </div>
+          <span class="result-badge tabular">{{ progress.percentOf(w.id) }}%</span>
+        </button>
+      } @empty {
+        <p class="empty-hint">Nenhuma obra corresponde à pesquisa.</p>
+      }
+    </div>
+  } @else {
+    <div class="search-results" role="listbox" aria-label="Trechos encontrados">
+      @for (hit of search.matches(); track hit.blockId; let idx = $index) {
+        <button
+          type="button"
+          class="search-result-item"
+          role="option"
+          [id]="'sr-opt-' + idx"
+          [attr.aria-selected]="idx === search.selected()"
+          [class.selected]="idx === search.selected()"
+          (click)="openMatch(hit.sectionId, hit.blockId)"
+        >
+          <div class="result-meta">
+            <strong>{{ hit.sectionTitle }}</strong>
+            <span>{{ hit.snippet }}</span>
+          </div>
+        </button>
+      } @empty {
+        <p class="empty-hint">Digite ao menos 2 caracteres para localizar trechos nesta obra.</p>
+      }
+    </div>
+  }
+</div>

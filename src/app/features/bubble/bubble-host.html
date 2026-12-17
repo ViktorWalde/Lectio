@@ -1,0 +1,85 @@
+@if (hud.bubble() !== null) {
+  <div class="bubble-backdrop" (click)="hud.close()" aria-hidden="true"></div>
+}
+
+<div
+  class="inir-bubble-shell"
+  [class.open]="hud.bubble() !== null"
+  [attr.data-anchor]="hud.anchor()"
+  [attr.inert]="hud.bubble() === null ? '' : null"
+>
+  <div class="inir-bubble-collapse">
+    <div class="inir-bubble-card" role="region" aria-label="Painel expansível da HUD">
+      @if (hud.bubble(); as tab) {
+        <div class="bubble-header">
+          <div class="bubble-tabs">
+            @switch (tab) {
+              @case ('search') {
+                <span class="bubble-title">Pesquisa & Troca Rápida</span>
+              }
+              @case ('code') {
+                <span class="bubble-title">Visualizador Expandido de Código</span>
+              }
+              @case ('toc') {
+                <span class="bubble-title">Sumário · {{ nav.currentWork().title }}</span>
+              }
+              @case ('pause') {
+                <span class="bubble-title">Pausa Respiratória 20-20-20</span>
+              }
+              @default {
+                @for (item of trayTabs(); track item.id) {
+                  <button
+                    type="button"
+                    class="bubble-tab-btn"
+                    [class.active]="tab === item.id"
+                    (click)="hud.switchTab(item.id)"
+                  >
+                    {{ item.label }}
+                  </button>
+                }
+              }
+            }
+          </div>
+
+          <button
+            type="button"
+            class="bubble-close-btn"
+            (click)="hud.close()"
+            aria-label="Fechar painel"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div class="bubble-body">
+          @switch (tab) {
+            @case ('search') {
+              <lectio-search-panel />
+            }
+            @case ('toc') {
+              <lectio-toc-panel />
+            }
+            @case ('ergonomics') {
+              <lectio-ergonomics-panel />
+            }
+            @case ('notebook') {
+              <lectio-notebook-panel />
+            }
+            @case ('timer') {
+              <lectio-timer-panel />
+            }
+            @case ('pause') {
+              <lectio-pause-panel />
+            }
+            @case ('code') {
+              <lectio-code-panel />
+            }
+            @case ('shortcuts') {
+              <lectio-shortcuts-panel />
+            }
+          }
+        </div>
+      }
+    </div>
+  </div>
+</div>

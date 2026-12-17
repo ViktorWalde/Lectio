@@ -1,0 +1,40 @@
+<button
+  type="button"
+  class="brand-chip"
+  (click)="session.setView('home')"
+  title="Voltar para Minha Estante"
+>
+  <span class="brand-dot" aria-hidden="true"></span>
+  <span class="brand-name">Lectio</span>
+</button>
+
+<nav class="seg-nav" aria-label="Seções">
+  <span
+    class="seg-pill"
+    aria-hidden="true"
+    [style.transform]="'translate3d(' + pillOffset() + '%,0,0)'"
+  ></span>
+  @for (view of views; track view.id) {
+    <button
+      type="button"
+      class="seg-btn"
+      [class.active]="nav.view() === view.id"
+      (click)="session.setView(view.id)"
+    >
+      {{ view.label }}
+    </button>
+  }
+</nav>
+
+@if (nav.inReader()) {
+  <button
+    type="button"
+    class="icon-btn"
+    [class.active]="hud.bubble() === 'toc'"
+    (click)="hud.toggle('toc', 'left', $event)"
+    title="Sumário (t)"
+    aria-label="Abrir sumário"
+  >
+    <lectio-icon name="menu" />
+  </button>
+}

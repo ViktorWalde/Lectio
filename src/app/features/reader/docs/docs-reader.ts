@@ -1,0 +1,149 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  ElementRef,
+  afterRenderEffect,
+  inject,
+  signal,
+  untracked,
+} from '@angular/core';
+
+import { scrollRatio } from '../../../core/reader/progress';
+import { BookStore } from '../../../state/book-store';
+import { HudStore } from '../../../state/hud-store';
+import { NavigationStore, ScrollRequest } from '../../../state/navigation-store';
+import { PreferencesStore } from '../../../state/preferences-store';
+import { ReadingProgressStore } from '../../../state/reading-progress-store';
+import { BlockSelection } from '../content/block-selection';
+import { ContentBlockView } from '../content/content-block';
+import { DocsPosition } from './docs-position';
+
+/** Margem extra abaixo do HUD ao posicionar um trecho no topo. */
+const RESTORE_GAP_PX = 12;
+const JUMP_GAP_PX = 16;
+/** Após restaurar, ignora a rolagem por este tempo (o layout ainda está assentando). */
+const RESTORE_SETTLE_MS = 160;
+const PULSE_MS = 1300;
+
+/**
+ * Modo Documentação: coluna refluível com a medida/tipografia do usuário.
+ * Mede a posição de leitura (no máximo 1×/frame) e atende pedidos de rolagem
+ * (restaurar, ir à seção, ir ao bloco) depois do render — sem timeouts adivinhados.
+ */
+@Component({
+  selector: 'lectio-docs-reader',
+  imports: [ContentBlockView],
+  providers: [BlockSelection],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  templateUrl: './docs-reader.html',
+  styleUrl: './docs-reader.css',
+})
+export class DocsReader {
+  protected readonly nav = inject(NavigationStore);
+  protected readonly prefs = inject(PreferencesStore);
+  private readonly progress = inject(ReadingProgressStore);
+  private readonly hud = inject(HudStore);
+  private readonly book = inject(BookStore);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly position = new DocsPosition(this.host.nativeElement);
+
+  protected readonly pulsing = signal<string | null>(null);
+  private restoring = false;
+  private frame: number | null = null;
+  private readonly timers = new Set<ReturnType<typeof setTimeout>>();
+
+  constructor() {
+    const unregister = this.progress.registerProbe(() => this.record());
+    const onScroll = () => this.onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    afterRenderEffect(() => {
+      const request = this.nav.scrollRequest();
+      if (request) untracked(() => this.apply(request));
+    });
+
+    inject(DestroyRef).onDestroy(() => {
+      unregister();
+      window.removeEventListener('scroll', onScroll);
+      if (this.frame !== null) cancelAnimationFrame(this.frame);
+      for (const t of this.timers) clearTimeout(t);
+    });
+  }
+
+  private onScroll(): void {
+    if (this.restoring || this.frame !== null) return;
+    this.frame = requestAnimationFrame(() => {
+      this.frame = null;
+      if (!this.restoring) this.record();
+    });
+  }
+
+  /** Grava o bloco no topo da janela e a fração rolada da obra. */
+  private record(): void {
+    const work = this.nav.currentWork();
+    const y = window.scrollY;
+    const ratio = scrollRatio(y, document.documentElement.scrollHeight, window.innerHeight);
+    const top = this.position.blockAtTop(this.hud.offsetPx() + 24);
+    const sectionId = top?.sectionId ?? work.sections[0].id;
+    const blockId = top?.blockId ?? work.sections[0].blocks[0].id;
+    this.nav.sectionId.set(sectionId);
+    this.progress.save({
+      workId: work.id,
+      percent: Math.round(ratio * 100),
+      lastSectionId: sectionId,
+      lastBlockId: blockId,
+      scrollY: Math.round(y),
+      scrollRatio: ratio,
+      // Abertura do Livro com o mesmo trecho: alternar de modo não perde o lugar.
+      spreadIndex: this.book.spreadOfBlock(blockId),
+      updatedAt: Date.now(),
+    });
+  }
+
+  private apply(request: ScrollRequest): void {
+    this.nav.scrollRequest.set(null);
+    const offset = this.hud.offsetPx();
+    switch (request.kind) {
+      case 'restore':
+        this.restore(offset);
+        break;
+      case 'section':
+        this.position.scrollTo(`sec-${request.sectionId}`, offset + RESTORE_GAP_PX, 'smooth');
+        break;
+      case 'block':
+        if (this.position.scrollTo(`blk-${request.blockId}`, offset + JUMP_GAP_PX, 'smooth')) {
+          this.pulse(request.blockId);
+        }
+        break;
+    }
+  }
+
+  private restore(offset: number): void {
+    this.restoring = true;
+    const saved = this.progress.get(this.nav.workId());
+    if (!saved?.lastBlockId) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    } else if (
+      this.position.scrollTo(`blk-${saved.lastBlockId}`, offset + RESTORE_GAP_PX, 'instant')
+    ) {
+      this.pulse(saved.lastBlockId);
+    } else if (saved.scrollRatio > 0) {
+      this.position.scrollToRatio(saved.scrollRatio);
+    }
+    this.later(() => (this.restoring = false), RESTORE_SETTLE_MS);
+  }
+
+  private pulse(blockId: string): void {
+    this.pulsing.set(blockId);
+    this.later(() => this.pulsing.set(null), PULSE_MS);
+  }
+
+  private later(fn: () => void, ms: number): void {
+    const id = setTimeout(() => {
+      this.timers.delete(id);
+      fn();
+    }, ms);
+    this.timers.add(id);
+  }
+}

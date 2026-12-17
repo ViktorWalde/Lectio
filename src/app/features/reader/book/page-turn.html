@@ -1,0 +1,28 @@
+@let plan = turn().plan;
+<div
+  class="page-turn-stage"
+  [class.two-page]="twoPage()"
+  [class.single]="!twoPage()"
+  [class.dir-next]="plan.direction === 'next'"
+  [class.dir-prev]="plan.direction === 'prev'"
+  aria-hidden="true"
+  inert
+>
+  <div class="cast reveal" data-part="revealShade"></div>
+  <div class="cast land" data-part="landShade"></div>
+
+  <div class="leaf-space" data-part="fade">
+    <div class="leaf" data-part="leaf">
+      <div class="face front" [attr.data-side]="frontSide()">
+        <lectio-book-page [page]="plan.leafFront" [side]="frontSide()" />
+        <div class="face-shade" data-part="frontShade"></div>
+        <div class="face-gloss" data-part="frontGloss"></div>
+      </div>
+      <div class="face back" [attr.data-side]="backSide()">
+        <lectio-book-page [page]="plan.leafBack" [side]="backSide()" />
+        <div class="face-shade" data-part="backShade"></div>
+        <div class="face-gloss" data-part="backGloss"></div>
+      </div>
+    </div>
+  </div>
+</div>

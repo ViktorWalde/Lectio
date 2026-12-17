@@ -1,0 +1,63 @@
+@let tr = track();
+<article class="track-card" [attr.data-accent]="tr.accent">
+  <div class="track-card-head">
+    <div>
+      <span class="track-level">{{ tr.level }}</span>
+      <h2>{{ tr.title }}</h2>
+      <p>{{ tr.subtitle }}</p>
+    </div>
+    <span class="track-progress-badge tabular"> {{ store.completion(tr) }}% concluído </span>
+  </div>
+
+  @if (mode() === 'linear') {
+    <ol class="linear-steps">
+      @for (st of tr.steps; track st.linearOrder) {
+        @let done = store.isDone(tr.id, st.linearOrder);
+        <li class="linear-step-item" [class.done]="done">
+          <button
+            type="button"
+            class="step-check"
+            (click)="store.toggleDone(tr.id, st.linearOrder)"
+            [attr.aria-label]="'Marcar etapa ' + st.linearOrder + ' como concluída'"
+            [attr.aria-pressed]="done"
+          >
+            {{ done ? '✓' : st.linearOrder }}
+          </button>
+          <div class="step-info">
+            <strong>{{ st.label }}</strong>
+            <span>{{ st.objective }}</span>
+          </div>
+          <button
+            type="button"
+            class="action-pill action-pill-sm"
+            (click)="session.openTrackStep(tr.id, st)"
+          >
+            Estudar →
+          </button>
+        </li>
+      }
+    </ol>
+  } @else {
+    <div class="exp-tiers-grid">
+      @for (tier of tiers; track tier.id) {
+        <div class="exp-tier-col">
+          <div class="exp-tier-head">
+            <strong>{{ tier.id }}</strong>
+            <span>{{ tier.label }}</span>
+          </div>
+          @for (st of stepsByTier(tr, tier.id); track st.linearOrder) {
+            <button
+              type="button"
+              class="exp-node-btn"
+              [class.done]="store.isDone(tr.id, st.linearOrder)"
+              (click)="session.openTrackStep(tr.id, st)"
+            >
+              <strong>{{ st.label }}</strong>
+              <span>{{ st.objective }}</span>
+            </button>
+          }
+        </div>
+      }
+    </div>
+  }
+</article>

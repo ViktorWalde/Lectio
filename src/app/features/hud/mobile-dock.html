@@ -1,0 +1,33 @@
+<nav class="mobile-thumb-dock" aria-label="Navegação inferior móvel">
+  @for (item of views; track item.view) {
+    <button
+      type="button"
+      class="dock-btn"
+      [class.active]="nav.view() === item.view"
+      (click)="session.setView(item.view)"
+    >
+      <lectio-icon [name]="item.icon" [size]="19" />
+      <span>{{ item.label }}</span>
+    </button>
+  }
+
+  <button
+    type="button"
+    class="dock-btn"
+    [class.active]="hud.bubble() === 'search'"
+    (click)="hud.toggle('search', 'center', $event)"
+  >
+    <lectio-icon name="search" [size]="19" />
+    <span>Buscar</span>
+  </button>
+
+  <button
+    type="button"
+    class="dock-btn"
+    [class.active]="hud.bubble() === 'notebook'"
+    (click)="hud.toggle('notebook', 'right', $event)"
+  >
+    <lectio-icon name="bookmark" [size]="19" />
+    <span>Grifos</span>
+  </button>
+</nav>

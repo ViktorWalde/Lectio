@@ -1,0 +1,13 @@
+@for (seg of segments() || []; track $index) {
+  @if (seg.glossaryTerm) {
+    <button type="button" class="glossary-term" (click)="openGlossary(seg.glossaryTerm, $event)">
+      {{ seg.text }}
+    </button>
+  } @else if (seg.mark && allowMark()) {
+    <mark class="inline-mark">{{ seg.text }}</mark>
+  } @else if (seg.code) {
+    <code class="inline-code">{{ seg.text }}</code>
+  } @else {
+    {{ seg.text }}
+  }
+}

@@ -1,0 +1,36 @@
+:host {
+  display: contents;
+}
+
+.book-nav-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+}
+.book-dots {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.book-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--border-strong);
+  cursor: pointer;
+  transition:
+    transform 180ms ease,
+    background-color 180ms ease;
+}
+.book-dot.active {
+  background: var(--accent);
+  transform: scale(1.35);
+}
+.book-counter {
+  font-size: 13px;
+  color: var(--text-secondary);
+  font-weight: 600;
+}

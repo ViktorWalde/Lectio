@@ -1,0 +1,22 @@
+@if (glossary.active(); as gloss) {
+  <aside class="glossary-popup" role="dialog" aria-label="Curiosidade técnica">
+    <div class="glossary-head">
+      <div>
+        <span class="glossary-cat">{{ gloss.category }}</span>
+        <h4>{{ gloss.term }}</h4>
+      </div>
+      <button
+        type="button"
+        class="bubble-close-btn"
+        (click)="glossary.close()"
+        aria-label="Fechar glossário"
+      >
+        ✕
+      </button>
+    </div>
+    <p class="glossary-def">{{ gloss.definition }}</p>
+    @if (gloss.curiosity) {
+      <p class="glossary-curiosity"><strong>Curiosidade:</strong> {{ gloss.curiosity }}</p>
+    }
+  </aside>
+}

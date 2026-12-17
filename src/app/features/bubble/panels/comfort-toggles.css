@@ -1,0 +1,60 @@
+:host {
+  display: contents;
+}
+
+.bento-toggles-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+.bento-toggle {
+  min-height: 56px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+}
+.bento-toggle.on {
+  border-color: var(--accent);
+  background: var(--bg-elevated);
+}
+.switch-track {
+  width: 40px;
+  height: 24px;
+  border-radius: 12px;
+  padding: 3px;
+  background: var(--border-strong);
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  transition: background-color 200ms ease;
+}
+.bento-toggle.on .switch-track {
+  background: var(--accent);
+}
+.switch-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--bg-elevated);
+  transform: translate3d(0, 0, 0);
+  transition: transform 220ms var(--ease-spring);
+}
+.bento-toggle.on .switch-thumb {
+  transform: translate3d(16px, 0, 0);
+}
+
+@media (max-width: 639px) {
+  .bento-toggles-grid {
+    grid-template-columns: 1fr;
+  }
+}

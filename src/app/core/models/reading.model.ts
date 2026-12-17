@@ -43,14 +43,3 @@ export interface BookPage {
 }
 
 export type TurnDirection = 'next' | 'prev';
-
-export interface TurnSnapshot {
-  nonce: number;
-  direction: TurnDirection;
-  fromLeft: BookPage | null;
-  fromRight: BookPage | null;
-  toLeft: BookPage | null;
-  toRight: BookPage | null;
-  leafFront: BookPage | null;
-  leafBack: BookPage | null;
-}
