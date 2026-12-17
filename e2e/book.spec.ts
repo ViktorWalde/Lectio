@@ -115,4 +115,16 @@ test.describe('livro aberto — virada de página', () => {
     await expect(counter).toHaveText(/^\s*2\s*\//);
     await expect(page.locator('.page-turn-stage')).toHaveCount(0);
   });
+
+  test('no celular, a navegação do livro fica inteira acima do dock', async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(!isMobile, 'o dock só existe no celular');
+    await openBook(page);
+    const nav = await page.locator('.book-nav-bar').boundingBox();
+    const dock = await page.locator('.mobile-thumb-dock').boundingBox();
+    expect(nav && dock).toBeTruthy();
+    expect(nav!.y + nav!.height).toBeLessThanOrEqual(dock!.y);
+  });
 });
