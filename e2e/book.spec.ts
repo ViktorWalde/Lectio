@@ -1,7 +1,7 @@
 import { Page, expect, test } from '@playwright/test';
 
 import { trackErrors } from './support/app';
-import { openBook, spreadCount } from './support/book';
+import { freezeTurn, openBook, releaseTurn, spreadCount } from './support/book';
 
 /** Geometria do palco do livro (onde os gestos acontecem). */
 async function stageBox(page: Page) {
@@ -28,13 +28,13 @@ async function drag(page: Page, { fromX, toX, y, holdMs = 200 }: Drag) {
 }
 
 test.describe('livro aberto — virada de página', () => {
-  test('o botão vira com a folha 3D e só confirma a abertura no fim', async ({ page }) => {
+  test('o botão vira a folha dobrando e só confirma a abertura no fim', async ({ page }) => {
     const errors = trackErrors(page);
     const counter = await openBook(page);
     test.skip((await spreadCount(counter)) < 2, 'obra cabe em uma abertura neste viewport');
 
     await page.locator('.book-nav-bar .action-pill-primary').click();
-    await expect(page.locator('.page-turn-stage .leaf')).toBeVisible();
+    await expect(page.locator('.page-turn-stage .flap')).toBeAttached();
     await expect(counter).toHaveText(/^\s*2\s*\//); // o contador mostra o destino na hora
     await expect(page.locator('.page-turn-stage')).toHaveCount(0);
     await expect(page.locator('.book-nav-bar .action-pill').first()).toBeEnabled();
@@ -56,15 +56,15 @@ test.describe('livro aberto — virada de página', () => {
     await expect(page.locator('.page-turn-stage')).toHaveCount(0);
     await expect(counter).toHaveText(/^\s*1\s*\//);
 
-    // Durante o arraste a folha acompanha o ponteiro.
+    // Durante o arraste o canto da folha acompanha o ponteiro: arrastando na horizontal,
+    // a dobra fica vertical e a borda do verso fica onde o canto foi parar.
     await page.mouse.move(edge, y);
     await page.mouse.down();
     await page.mouse.move(edge - box.width * 0.35, y, { steps: 10 });
-    const transform = await page
-      .locator('.page-turn-stage .leaf')
-      .evaluate((el) => (el as HTMLElement).style.transform);
-    expect(transform).toMatch(/rotateY\(-\d+(\.\d+)?deg\)/);
-    expect(transform).not.toContain('rotateY(-0.00deg)');
+    const flap = page.locator('.page-turn-stage .flap');
+    await expect
+      .poll(async () => Math.round((await flap.boundingBox())?.x ?? NaN))
+      .toBeCloseTo(box.x + box.width * 0.65, -1);
 
     // Além de 40%: conclui ao soltar.
     await page.mouse.move(edge - box.width * 0.6, y, { steps: 6 });
@@ -105,6 +105,39 @@ test.describe('livro aberto — virada de página', () => {
     await expect(counter).toHaveText(/^\s*3\s*\//);
     await expect(page.locator('.page-turn-stage')).toHaveCount(0);
     await expect(counter).toHaveText(/^\s*3\s*\//);
+  });
+
+  test('durante a virada nenhuma página fica cortada, o livro não encolhe e a rolagem não cresce', async ({
+    page,
+  }) => {
+    const counter = await openBook(page);
+    test.skip((await spreadCount(counter)) < 2, 'obra cabe em uma abertura neste viewport');
+    const stage = page.locator('.book-stage');
+    const before = (await stage.boundingBox())?.height ?? 0;
+    // Área de rolagem além do livro: a folha girada não pode estendê-la.
+    const extraScroll = () =>
+      stage.evaluate((el) => {
+        const doc = document.documentElement;
+        return {
+          below: doc.scrollHeight - el.getBoundingClientRect().height,
+          sideways: doc.scrollWidth - doc.clientWidth,
+        };
+      });
+    const rest = await extraScroll();
+
+    await page.locator('.book-nav-bar .action-pill-primary').click();
+    await freezeTurn(page, 0.3);
+    expect((await stage.boundingBox())?.height).toBeGreaterThanOrEqual(before);
+    const turning = await extraScroll();
+    expect(Math.abs(turning.below - rest.below)).toBeLessThanOrEqual(1); // arredondamento
+    expect(turning.sideways).toBe(rest.sideways);
+    // Páginas da folha e de baixo: o conteúdo cabe inteiro (rodapé com o número incluído).
+    const overflow = await page
+      .locator('.book-stage .book-page-inner')
+      .evaluateAll((els) => els.map((el) => el.scrollHeight - el.clientHeight));
+    expect(overflow.length).toBeGreaterThan(1);
+    expect(Math.max(...overflow)).toBeLessThanOrEqual(0);
+    await releaseTurn(page);
   });
 
   test('com movimento reduzido a página troca na hora, sem folha', async ({ page }) => {

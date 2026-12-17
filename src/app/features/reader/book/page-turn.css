@@ -8,133 +8,159 @@
   inset: 0;
   z-index: 12;
   pointer-events: none;
-  contain: layout style;
-  --gutter-half: 5px; /* metade da lombada (.book-gutter tem 10px) */
-  --shadow-ink: 20, 12, 6;
+  /* As faces medem a página pelo palco: já têm a largura certa antes do primeiro quadro
+     (o leitor mede a altura delas para travar a do livro durante a virada). */
+  container-type: size;
+  --page-w: calc((100cqw - 10px) / 2);
+  --inset: 5px;
+  /* Folga do recorte: para cima a ponta da folha pode subir; dos lados e embaixo, só sombra. */
+  --room-top: 100cqh;
+  --bleed: 32px;
+}
+/* Página única: a folha sai pela esquerda do livro, como se desse a volta na lombada. */
+.page-turn-stage.single {
+  overflow: hidden;
+  border-radius: 16px;
+  --page-w: 100cqw;
+  --inset: 0px;
 }
 
-/* ---------- Sombras projetadas nas páginas de baixo ---------- */
+/* Relógio da animação (WAAPI): invisível, só dá o tempo. */
+.clock {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+/* Limite da virada. O verso girado e as faixas de luz passam da caixa do livro: sem este
+   limite, estenderiam a área de rolagem da página, que mudaria de tamanho a cada quadro
+   (repintura do documento inteiro e barra de rolagem piscando). Acima do livro há folga
+   para a ponta da folha; à direita, nada (o papel nunca passa da borda externa). */
+.turn-bounds {
+  position: absolute;
+  left: calc(-1 * var(--bleed));
+  right: 0;
+  top: calc(-1 * var(--room-top));
+  bottom: calc(-1 * var(--bleed));
+  overflow: clip;
+}
+.single .turn-bounds {
+  inset: 0;
+}
+
+/* Espaço da virada: origem na lombada, no topo do livro. */
+.turn-space {
+  position: absolute;
+  left: calc(var(--bleed) + 50cqw);
+  top: var(--room-top);
+  width: 0;
+  height: 0;
+}
+.single .turn-space {
+  left: 0;
+  top: 0;
+}
+
+/* Sombra da curva sobre a página que vai aparecendo: a caixa é a página, que recorta
+   a faixa. As faixas de luz têm gradiente fixo; só se movem (transform) e esmaecem
+   (opacity), sem repintar. Paradas em múltiplos do raio da curva (page-fold-shading.ts). */
 .cast {
   position: absolute;
+  left: var(--inset);
   top: 0;
-  bottom: 0;
+  width: var(--page-w);
+  height: 100cqh;
+  overflow: hidden;
+}
+.cast-strip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  will-change: transform, opacity;
   opacity: 0;
-  will-change: opacity;
+  /* 1,8 raios: forte junto à dobra (0), meia sombra em 0,4 r, some em 1,8 r. */
+  background: linear-gradient(
+    to right,
+    rgba(20, 12, 6, 0.45) 0%,
+    rgba(20, 12, 6, 0.2) 22.2%,
+    rgba(20, 12, 6, 0) 100%
+  );
 }
-/* Avançando: revela a página da direita, pousa sobre a esquerda. Voltando: o inverso. */
-.two-page.dir-next .reveal,
-.two-page.dir-prev .land {
-  left: calc(50% + var(--gutter-half));
-  right: 0;
-  border-radius: 0 16px 16px 0;
-  background: linear-gradient(to right, rgba(var(--shadow-ink), 0.55), transparent 55%);
-}
-.two-page.dir-next .land,
-.two-page.dir-prev .reveal {
+
+.face,
+.flap-shadow {
+  position: absolute;
   left: 0;
-  right: calc(50% + var(--gutter-half));
-  border-radius: 16px 0 0 16px;
-  background: linear-gradient(to left, rgba(var(--shadow-ink), 0.55), transparent 55%);
-}
-.single .reveal {
-  inset: 0;
-  border-radius: 16px;
-  background: linear-gradient(to right, rgba(var(--shadow-ink), 0.5), transparent 70%);
-}
-.single .land {
-  display: none;
-}
-
-/* ---------- A folha ---------- */
-/* Contêiner plano: dá a perspectiva e esmaece a folha (página única) sem tocar no 3D. */
-.leaf-space {
-  position: absolute;
-  inset: 0;
-  perspective: 2400px;
-  will-change: opacity;
-}
-.single .leaf-space {
-  perspective: 1500px;
-}
-
-/* Raiz do contexto 3D: nada aqui pode "agrupar" (opacity, overflow, filter…). */
-.leaf {
-  position: absolute;
   top: 0;
-  bottom: 0;
-  transform-style: preserve-3d;
-  will-change: transform;
+  width: var(--page-w);
+  height: 100cqh;
 }
-/* A folha ocupa exatamente a página que sai e gira em torno do centro da lombada. */
-.two-page.dir-next .leaf {
-  left: calc(50% + var(--gutter-half));
-  width: calc(50% - var(--gutter-half));
-  transform-origin: calc(-1 * var(--gutter-half)) 50%;
+/* Cada face mostra só o lado da lombada (clip-path calculado por quadro). A frente não
+   se move nem gira: fica alinhada aos pixels e o texto continua nítido. */
+.face.front {
+  left: var(--inset);
 }
-.two-page.dir-prev .leaf {
-  left: 0;
-  width: calc(50% - var(--gutter-half));
-  transform-origin: calc(100% + var(--gutter-half)) 50%;
-}
-.single .leaf {
-  inset: 0;
-  transform-origin: 0 50%;
-}
-
 .face {
-  position: absolute;
-  inset: 0;
+  overflow: hidden; /* texto além da página não vaza durante a virada */
+  transform-origin: 0 0;
+  will-change: transform;
   /* Mesma trilha das páginas fixas: a folha estica até a altura do livro e o texto
      quebra na largura da página (coluna auto cresceria até o min-content). */
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr);
-  overflow: hidden;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  box-shadow: 0 0 18px rgba(24, 16, 10, 0.16);
-}
-.face.back {
-  transform: rotateY(180deg);
-}
-.face[data-side='left'] {
-  border-radius: 16px 0 0 16px;
-}
-.face[data-side='right'] {
-  border-radius: 0 16px 16px 0;
-}
-.face[data-side='single'] {
-  border-radius: 16px;
 }
 
-/* Sombra própria: mais escura na borda livre, que se afasta da luz primeiro. */
-.face-shade,
-.face-gloss {
+/* Sombra do verso sobre o que está embaixo dele (camada própria: a face recorta). */
+.flap-shadow {
+  transform-origin: 0 0;
+  will-change: transform, opacity;
+  opacity: 0;
+  box-shadow:
+    0 0 26px rgba(20, 12, 6, 0.32),
+    0 2px 6px rgba(20, 12, 6, 0.12);
+}
+
+/* Página única: o verso é papel em branco, com o texto da frente transparecendo. */
+.show-through {
   position: absolute;
   inset: 0;
-  opacity: 0;
-  pointer-events: none;
-  will-change: opacity;
-}
-.face[data-side='right'] .face-shade,
-.single .face.front .face-shade {
-  background: linear-gradient(
-    to right,
-    rgba(var(--shadow-ink), 0.18),
-    rgba(var(--shadow-ink), 0.6)
-  );
-}
-.face[data-side='left'] .face-shade,
-.single .face.back .face-shade {
-  background: linear-gradient(to left, rgba(var(--shadow-ink), 0.18), rgba(var(--shadow-ink), 0.6));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  opacity: 0.07;
+  transform: scaleX(-1);
 }
 
-/* Reflexo junto à lombada: o papel curvado pega luz ao levantar. */
-.face[data-side='right'] .face-gloss,
-.single .face.front .face-gloss {
-  background: linear-gradient(to right, rgba(255, 250, 240, 0.4), transparent 38%);
+/* Curvatura no verso, da dobra (borda direita) para a lombada, em 3,2 raios: vinco
+   escuro, brilho onde o papel curva para o leitor, sombreado leve até achatar. */
+.curl {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  transform-origin: 0 0;
+  will-change: transform, opacity;
+  opacity: 0;
+  background: linear-gradient(
+    to left,
+    rgba(20, 12, 6, 0.34) 0%,
+    rgba(20, 12, 6, 0.1) 6.25%,
+    rgba(255, 249, 238, 0.42) 15.6%,
+    rgba(255, 249, 238, 0) 31.25%,
+    rgba(20, 12, 6, 0.06) 50%,
+    rgba(20, 12, 6, 0) 100%
+  );
 }
-.face[data-side='left'] .face-gloss,
-.single .face.back .face-gloss {
-  background: linear-gradient(to left, rgba(255, 250, 240, 0.4), transparent 38%);
+
+[data-side='left'] {
+  border-radius: 16px 0 0 16px;
+}
+[data-side='right'] {
+  border-radius: 0 16px 16px 0;
+}
+[data-side='single'] {
+  border-radius: 16px;
 }

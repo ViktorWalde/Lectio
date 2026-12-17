@@ -65,7 +65,7 @@ test.describe('Lectio smoke', () => {
     test.skip(total < 2, 'obra cabe em uma única abertura neste viewport');
     await page.locator('.book-nav-bar .action-pill-primary').click();
     await expect(counter).toHaveText(/^\s*2\s*\//);
-    await page.waitForTimeout(800); // fim da virada 3D
+    await expect(page.locator('.page-turn-stage')).toHaveCount(0); // a folha pousou
     await shot(page, '04-book-turned');
     expect(errors).toEqual([]);
   });

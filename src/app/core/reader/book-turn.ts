@@ -27,8 +27,8 @@ export function spreadPages(
 }
 
 /**
- * Duas páginas: a folha gira em torno da lombada levando a página da direita (próxima)
- * ou da esquerda (anterior); por baixo já aparecem as páginas de destino daquele lado.
+ * Duas páginas: a folha dobra e passa para o outro lado da lombada levando a página da
+ * direita (próxima) ou da esquerda (anterior); por baixo já aparecem as páginas de destino.
  * Página única: a folha é a página que sai (próxima) ou a que entra (anterior), com verso em branco.
  */
 export function planTurn(

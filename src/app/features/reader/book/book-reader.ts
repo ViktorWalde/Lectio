@@ -10,20 +10,26 @@ import {
 
 import { BookStore } from '../../../state/book-store';
 import { BlockSelection } from '../content/block-selection';
+import { lockHeightWhileTurning } from './book-height-lock';
 import { BookNav } from './book-nav';
 import { BookPageView } from './book-page';
 import { PageDragTracker } from './page-drag';
+import { FoldCorner } from './page-fold';
 import { PageTurnView, TurnDrag, TurnSettled } from './page-turn';
 
 /** Com mouse, o arraste só começa perto das bordas externas (não atrapalha selecionar texto). */
 const MOUSE_EDGE_FRACTION = 0.22;
-/** Arrastar por esta fração da largura do livro equivale à virada completa. */
-const DRAG_SPAN_FRACTION = 0.8;
+/** Arrastar pela largura inteira do livro equivale à virada completa (decide concluir/voltar). */
+const DRAG_SPAN_FRACTION = 1;
 /** Elementos que mantêm o próprio comportamento de ponteiro. */
 const INTERACTIVE = 'button, a, input, textarea, pre, .table-scroll';
 
 interface Gesture {
   readonly tracker: PageDragTracker;
+  readonly x0: number;
+  readonly y0: number;
+  /** Canto que o gesto puxa: o de cima se começou na metade de cima da página. */
+  readonly corner: FoldCorner;
   turnId: number | null;
   readonly dispose: () => void;
 }
@@ -43,6 +49,7 @@ interface Gesture {
 export class BookReader {
   protected readonly book = inject(BookStore);
   private readonly stage = viewChild.required<ElementRef<HTMLElement>>('stage');
+  private readonly grid = viewChild.required<ElementRef<HTMLElement>>('grid');
 
   protected readonly drag = signal<TurnDrag | null>(null);
   protected readonly dragging = signal(false);
@@ -51,6 +58,11 @@ export class BookReader {
   private pending: TurnDrag | null = null;
 
   constructor() {
+    lockHeightWhileTurning(
+      this.book.turn,
+      () => this.stage().nativeElement,
+      () => this.grid().nativeElement,
+    );
     inject(DestroyRef).onDestroy(() => {
       this.endGesture();
       // Saiu do livro no meio de uma virada: conclui para a abertura não ficar pendente.
@@ -78,6 +90,9 @@ export class BookReader {
     window.addEventListener('pointercancel', onUp);
     this.gesture = {
       tracker: new PageDragTracker(e.clientX, e.clientY, rect.width * DRAG_SPAN_FRACTION),
+      x0: e.clientX,
+      y0: e.clientY,
+      corner: e.clientY - rect.top < rect.height / 2 ? 'top' : 'bottom',
       turnId: null,
       dispose: () => {
         window.removeEventListener('pointermove', onMove);
@@ -98,19 +113,18 @@ export class BookReader {
         return;
       }
       gesture.turnId = turn.id;
+      this.drag.set(null);
       this.dragging.set(true);
     }
-    if (gesture.turnId !== null) {
-      this.schedule({ progress: update.progress, released: false, complete: false });
-    }
+    if (gesture.turnId !== null) this.schedule(dragOf(gesture, ev, false, false));
   }
 
   private onRelease(ev: PointerEvent): void {
     const gesture = this.gesture;
     this.endGesture();
     if (!gesture || gesture.turnId === null) return;
-    const { progress, complete } = gesture.tracker.release(ev.timeStamp);
-    this.drag.set({ progress, released: true, complete });
+    const { complete } = gesture.tracker.release(ev.timeStamp);
+    this.drag.set(dragOf(gesture, ev, true, complete));
     this.swallowNextClick();
   }
 
@@ -140,6 +154,10 @@ export class BookReader {
     stage.addEventListener('click', swallow, { capture: true, once: true });
     setTimeout(() => stage.removeEventListener('click', swallow, { capture: true }), 0);
   }
+}
+
+function dragOf(g: Gesture, ev: PointerEvent, released: boolean, complete: boolean): TurnDrag {
+  return { dx: ev.clientX - g.x0, dy: ev.clientY - g.y0, corner: g.corner, released, complete };
 }
 
 function nearOuterEdge(x: number, rect: DOMRect): boolean {

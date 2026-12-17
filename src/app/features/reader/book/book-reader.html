@@ -6,7 +6,7 @@
     [class.dragging]="dragging()"
     (pointerdown)="onPointerDown($event)"
   >
-    <div class="book-base-grid">
+    <div #grid class="book-base-grid">
       @if (book.twoPage()) {
         <lectio-book-page side="left" [page]="book.displayed().left">
           @if (book.canPrev()) {

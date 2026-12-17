@@ -11,23 +11,25 @@ import {
   untracked,
 } from '@angular/core';
 
+import { Point } from '../../../core/geometry/affine';
 import { PageTurn } from '../../../state/book-store';
-import { BookPageView, PageSide } from './book-page';
+import { BookPageView } from './book-page';
+import { FoldCorner, constrainCorner, foldAt, foldFaces } from './page-fold';
+import { FoldLayers, measureFoldDims } from './page-fold-layers';
 import {
-  TURN_PARTS,
-  TurnFrame,
-  TurnGeometry,
-  TurnPart,
+  TurnContext,
   TurnSegment,
   autoTurn,
-  sampleKeyframes,
+  dragCorner,
   settleTurn,
-  turnFrame,
+  turnEnds,
 } from './page-turn-motion';
 
-/** Estado do arraste repassado pelo leitor (null = virada automática). */
+/** Arraste repassado pelo leitor: deslocamento do ponteiro desde o início do gesto. */
 export interface TurnDrag {
-  readonly progress: number;
+  readonly dx: number;
+  readonly dy: number;
+  readonly corner: FoldCorner;
   readonly released: boolean;
   readonly complete: boolean;
 }
@@ -38,10 +40,10 @@ export interface TurnSettled {
 }
 
 /**
- * A folha que vira: duas faces (frente/verso) girando em torno da lombada, com sombra
- * própria, reflexo e sombra projetada nas páginas de baixo. Virada automática toca
- * keyframes pela Web Animations API; no arraste, cada quadro vem do dedo e, ao soltar,
- * a animação continua do ponto exato em que parou. Emite `settled` ao terminar.
+ * Página sendo virada como papel: o canto é puxado, a folha dobra e o verso aparece por
+ * cima, com a curva marcada por luz e sombra (geometria em page-fold.ts). Virada
+ * automática segue uma trajetória no tempo; no arraste, o canto segue o ponteiro e, ao
+ * soltar, continua de onde parou. Emite `settled` quando a folha pousa ou volta.
  */
 @Component({
   selector: 'lectio-page-turn',
@@ -56,24 +58,16 @@ export class PageTurnView {
   readonly drag = input<TurnDrag | null>(null);
   readonly settled = output<TurnSettled>();
 
+  protected readonly faces = computed(() => foldFaces(this.turn().plan, this.twoPage()));
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
-  private readonly geometry = computed<TurnGeometry>(() => ({
-    direction: this.turn().plan.direction,
-    twoPage: this.twoPage(),
-  }));
-  protected readonly frontSide = computed<PageSide>(() => {
-    if (!this.twoPage()) return 'single';
-    return this.turn().plan.direction === 'next' ? 'right' : 'left';
-  });
-  protected readonly backSide = computed<PageSide>(() => {
-    if (!this.twoPage()) return 'single';
-    return this.turn().plan.direction === 'next' ? 'left' : 'right';
-  });
 
   private currentId: number | null = null;
-  private progress = 0;
+  private ctx: TurnContext | null = null;
+  private layers: FoldLayers | null = null;
+  private corner: Point = { x: 0, y: 0 };
   private releasing = false;
-  private animations: Animation[] = [];
+  private clock: Animation | null = null;
+  private frame: number | null = null;
 
   constructor() {
     afterRenderEffect(() => {
@@ -86,66 +80,76 @@ export class PageTurnView {
 
   private sync(turn: PageTurn, drag: TurnDrag | null): void {
     if (turn.id !== this.currentId) this.begin(turn);
-    if (!turn.interactive || this.releasing || !drag) return;
+    const ctx = this.ctx;
+    if (!ctx || !turn.interactive || this.releasing || !drag) return;
     if (drag.released) {
       this.releasing = true;
-      this.play(settleTurn(this.twoPage(), this.progress, drag.complete));
+      this.play(settleTurn(ctx, this.corner, drag.complete));
       return;
     }
-    this.progress = drag.progress;
-    this.applyFrame(turnFrame(drag.progress, this.geometry()));
+    if (drag.corner !== ctx.corner) this.ctx = { ...ctx, corner: drag.corner };
+    this.moveTo(dragCorner(this.ctx ?? ctx, drag.dx, drag.dy));
   }
 
   private begin(turn: PageTurn): void {
     this.stop();
     this.currentId = turn.id;
-    this.progress = 0;
     this.releasing = false;
-    this.applyFrame(turnFrame(0, this.geometry()));
-    if (!turn.interactive) {
-      this.play(autoTurn(this.twoPage()));
-    }
+    this.layers = FoldLayers.find(this.host.nativeElement);
+    const dims = measureFoldDims(this.layers.el.stage, this.twoPage());
+    this.layers.layout(dims);
+    this.ctx = {
+      dims,
+      corner: 'bottom',
+      direction: turn.plan.direction,
+      twoPage: this.twoPage(),
+    };
+    this.moveTo(turnEnds(this.ctx).start);
+    if (!turn.interactive) this.play(autoTurn(this.ctx));
   }
 
+  /** O relógio é uma animação WAAPI num elemento invisível: dá easing, pausa e `finished`. */
   private play(segment: TurnSegment): void {
     const id = this.currentId ?? 0;
     const completed = segment.completes;
-    const parts = this.parts();
-    if (typeof parts.leaf.animate !== 'function') {
+    const clockEl = this.layers?.el.clock;
+    this.stop();
+    if (!clockEl || typeof clockEl.animate !== 'function') {
       this.settled.emit({ id, completed }); // ambiente sem Web Animations API (ex.: testes)
       return;
     }
-    const keyframes = sampleKeyframes(segment.from, segment.to, this.geometry());
-    const timing: KeyframeAnimationOptions = {
+    const clock = clockEl.animate([{ opacity: 0 }, { opacity: 1 }], {
       duration: segment.duration,
       easing: segment.easing,
       fill: 'forwards',
+    });
+    this.clock = clock;
+    const tick = () => {
+      this.moveTo(segment.path(Number(clock.effect?.getComputedTiming().progress ?? 0)));
+      this.frame = requestAnimationFrame(tick);
     };
-    this.animations = TURN_PARTS.map((part) => parts[part].animate(keyframes[part], timing));
-    this.animations[0].finished.then(
-      () => this.settled.emit({ id, completed }),
+    tick();
+    clock.finished.then(
+      () => {
+        this.stop();
+        this.moveTo(segment.path(1));
+        this.settled.emit({ id, completed });
+      },
       () => undefined, // cancelada por uma nova virada ou pela destruição do componente
     );
   }
 
-  private applyFrame(frame: TurnFrame): void {
-    const parts = this.parts();
-    for (const part of TURN_PARTS) {
-      const { opacity, transform } = frame[part];
-      if (opacity !== undefined) parts[part].style.opacity = String(opacity);
-      if (transform !== undefined) parts[part].style.transform = transform;
-    }
+  private moveTo(p: Point): void {
+    const { ctx, layers } = this;
+    if (!ctx || !layers) return;
+    this.corner = constrainCorner(p, ctx.dims, ctx.corner);
+    layers.render(foldAt(this.corner, ctx.dims, ctx.corner), ctx.dims);
   }
 
   private stop(): void {
-    for (const a of this.animations) a.cancel();
-    this.animations = [];
-  }
-
-  private parts(): Record<TurnPart, HTMLElement> {
-    const root = this.host.nativeElement;
-    return Object.fromEntries(
-      TURN_PARTS.map((part) => [part, root.querySelector<HTMLElement>(`[data-part="${part}"]`)]),
-    ) as Record<TurnPart, HTMLElement>;
+    this.clock?.cancel();
+    this.clock = null;
+    if (this.frame !== null) cancelAnimationFrame(this.frame);
+    this.frame = null;
   }
 }

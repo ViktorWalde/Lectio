@@ -1,27 +1,30 @@
-@let plan = turn().plan;
+@let f = faces();
 <div
   class="page-turn-stage"
+  data-part="stage"
   [class.two-page]="twoPage()"
   [class.single]="!twoPage()"
-  [class.dir-next]="plan.direction === 'next'"
-  [class.dir-prev]="plan.direction === 'prev'"
   aria-hidden="true"
   inert
 >
-  <div class="cast reveal" data-part="revealShade"></div>
-  <div class="cast land" data-part="landShade"></div>
-
-  <div class="leaf-space" data-part="fade">
-    <div class="leaf" data-part="leaf">
-      <div class="face front" [attr.data-side]="frontSide()">
-        <lectio-book-page [page]="plan.leafFront" [side]="frontSide()" />
-        <div class="face-shade" data-part="frontShade"></div>
-        <div class="face-gloss" data-part="frontGloss"></div>
+  <div class="clock" data-part="clock"></div>
+  <div class="turn-bounds">
+    <div class="turn-space">
+      <div class="cast" [attr.data-side]="f.frontSide">
+        <div class="cast-strip" data-part="cast"></div>
       </div>
-      <div class="face back" [attr.data-side]="backSide()">
-        <lectio-book-page [page]="plan.leafBack" [side]="backSide()" />
-        <div class="face-shade" data-part="backShade"></div>
-        <div class="face-gloss" data-part="backGloss"></div>
+      <div class="face front" data-part="front" [attr.data-side]="f.frontSide">
+        <lectio-book-page [page]="f.front" [side]="f.frontSide" />
+      </div>
+      <div class="flap-shadow" data-part="flapShadow" [attr.data-side]="f.backSide"></div>
+      <div class="face flap" data-part="flap" [attr.data-side]="f.backSide">
+        <lectio-book-page [page]="f.back" [side]="f.backSide" />
+        @if (f.showThrough) {
+          <div class="show-through">
+            <lectio-book-page [page]="f.front" [side]="f.frontSide" />
+          </div>
+        }
+        <div class="curl" data-part="curl"></div>
       </div>
     </div>
   </div>
