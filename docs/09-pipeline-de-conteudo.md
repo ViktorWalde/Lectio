@@ -1,0 +1,88 @@
+# 09 — Pipeline de Conteúdo (documentação oficial)
+
+**Foco atual do produto:** o Lectio exibe **documentação técnica oficial** com conforto de leitura. Não há conteúdo autoral ainda: as trilhas próprias (por onde começar na área, arquitetura e engenharia de software, cibersegurança…) vêm depois, montadas **sobre** a documentação indexada.
+
+> Licenciamento e atribuição ficam fora do escopo nesta fase, por decisão do produto (dez/2026). O modelo já tem os campos (`licenseCode`, `sourceUrl`, `attribution`), que o pipeline preenche com a origem e a versão da fonte. A política vem depois.
+
+## 1. O contrato que já existe
+
+A interface toda passa por um único ponto: `ContentSource` (`core/content/content-source.ts`), servido pelo token `CONTENT_SOURCE` (`state/library-store.ts`). Hoje o provider é o acervo de demonstração (`DEMO_CONTENT`). Trocar a origem é trocar o provider: **nenhum componente muda**.
+
+```mermaid
+flowchart LR
+    subgraph hoje["Hoje"]
+        Demo["core/data — DEMO_CONTENT<br/>(no bundle)"]
+    end
+    subgraph depois["Com a ingestão"]
+        Http["OfficialDocsSource<br/>manifesto + obras sob demanda"]
+    end
+    Demo -.-> Token(("CONTENT_SOURCE"))
+    Http --> Token
+    Token --> Library["LibraryStore"] --> UI["Estante · Busca · Leitor · Trilhas"]
+```
+
+O que a interface entrega é o modelo de `core/models/catalog.model.ts`:
+
+```mermaid
+classDiagram
+    class Work {
+        id, slug, title, subtitle
+        author, format, versionLabel
+        topics[]
+        licenseCode, sourceUrl, attribution
+    }
+    class Section {
+        id, order, title, estimatedMin
+    }
+    class ContentBlock {
+        id
+        type: paragraph | callout | code | table
+        segments[] / codeContent / tableRows
+    }
+    class TextSegment {
+        text
+        glossaryTerm? mark? code?
+    }
+    Work "1" *-- "n" Section
+    Section "1" *-- "n" ContentBlock
+    ContentBlock "1" *-- "n" TextSegment
+```
+
+O `id` estável de cada bloco é o que ancora progresso, grifos e etapas de trilha. Ele precisa sobreviver a uma reindexação da mesma versão da fonte.
+
+## 2. Pipeline proposto
+
+Roda fora do app (um script Node em `tools/ingest/`, a criar), reaproveitando as funções puras de `core/`:
+
+```mermaid
+flowchart LR
+    Src[["Fonte oficial<br/>repositório git ou site da doc,<br/>numa versão fixa"]] --> Fetch["1. Coleta<br/>clona/baixa a versão,<br/>registra commit/tag"]
+    Fetch --> Parse["2. Normalização<br/>Markdown/HTML → Work/Section/ContentBlock<br/>ids estáveis por caminho + âncora"]
+    Parse --> Enrich["3. Enriquecimento<br/>glossário, temas, tempo de leitura"]
+    Enrich --> Check{"4. Validação<br/>esquema, ids únicos,<br/>referências do glossário,<br/>blocos vazios"}
+    Check -->|falha| Report[["relatório e<br/>pipeline para"]]
+    Check -->|ok| Out["5. Saída<br/>manifest.json + uma obra por arquivo"]
+    Out --> App["App: OfficialDocsSource"]
+    Out --> DB[("PostgreSQL<br/>works / sections")]
+```
+
+| Etapa | Decisão | Por quê |
+| :--- | :--- | :--- |
+| Coleta | Versão fixa (tag/commit) por fonte, registrada em `versionLabel` | reprodutível; a reindexação da mesma versão gera os mesmos ids |
+| Normalização | Converter para os 4 tipos de bloco que o leitor já renderiza; o que não couber vira `callout` ou é registrado como lacuna | o leitor não precisa saber de onde veio o conteúdo |
+| ids | `<obra>/<caminho-do-arquivo>#<âncora>/<índice>` | grifos e progresso sobrevivem a reindexações |
+| Validação | Reaproveita os testes de integridade de `core/data/catalog.spec.ts` | a mesma garantia do acervo de demonstração |
+| Saída | Manifesto pequeno (lista de obras, temas) + uma obra por arquivo, carregada sob demanda | o bundle não cresce com o acervo |
+
+## 3. O que muda no app
+
+1. **Carregamento assíncrono.** `ContentSource` hoje é síncrono (o acervo está no bundle). Com o manifesto, a estante carrega a lista na partida e cada obra ao abrir (`resource()` do Angular), com estado de carregamento no leitor.
+2. **Busca.** A busca no texto (`core/reader/search.ts`) varre a obra aberta; a busca no acervo inteiro passa a usar um índice gerado pelo pipeline (ou o full-text do PostgreSQL, ver [03](03-banco-de-dados.md)).
+3. **Trilhas.** Continuam apontando para `workId` + `sectionId`, agora de obras oficiais. As trilhas autorais entram como mais uma fonte de `LearningTrack`, sem tocar no leitor.
+
+## 4. Ordem sugerida
+
+1. Escolher **uma** documentação oficial pequena e bem estruturada em Markdown como piloto.
+2. Escrever coleta + normalização para ela, com testes de normalização em `core/`.
+3. `OfficialDocsSource` síncrona lendo um JSON gerado (sem mudar a interface).
+4. Só então manifesto e carregamento sob demanda, quando houver mais de uma fonte.

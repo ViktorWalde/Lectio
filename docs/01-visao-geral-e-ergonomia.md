@@ -8,6 +8,8 @@ O **Lectio** ataca três problemas de plataformas de leitura técnica (PDFs ríg
 2. **Conteúdo refluível + metáfora de livro físico:** alternância entre leitura contínua (*Documentação*) e paginação editorial (*Livro Aberto*), retomando o bloco onde o leitor parou.
 3. **Estruturação pedagógica:** **Estante** por temas e **Trilhas** guiadas (Linear e Exponencial `1x → 2x → 4x`).
 
+**Foco atual (dez/2026):** exibir **documentação técnica oficial** com esse conforto de leitura. O conteúdo autoral (trilhas próprias) vem depois, sobre a documentação indexada. Ver [09 — Pipeline de conteúdo](09-pipeline-de-conteudo.md).
+
 ## 2. Paletas
 
 Cada paleta define camadas de superfície e tokens próprios para o papel do Livro Aberto (`--book-paper`, `--book-paper-shade`, `--book-desk`).
@@ -23,7 +25,7 @@ Cada paleta define camadas de superfície e tokens próprios para o papel do Liv
 
 ### Transição e movimento
 - Troca de paleta: transição de `450ms` em fundo e texto.
-- **Movimento reduzido** é ativado pelo ajuste do app **ou** pela preferência do sistema (`prefers-reduced-motion: reduce`). Com ele, animações e transições caem para ~0 ms e a virada de página 3D é substituída por troca direta.
+- **Movimento reduzido** é ativado pelo ajuste do app **ou** pela preferência do sistema (`prefers-reduced-motion: reduce`). Com ele, animações e transições caem para ~0 ms e a virada de página 3D é substituída por troca direta (também sem arraste).
 
 ## 3. Tipografia e Índice de Ergonomia
 
@@ -44,8 +46,10 @@ O **Índice de Ergonomia Tipográfica** parte de 100, aplica os descontos e tem 
 
 ## 4. Licenciamento e conformidade
 
+> **Fora do escopo nesta fase** (decisão do produto, dez/2026). O modelo abaixo continua no banco e nos tipos; a política de atribuição para a documentação oficial será definida depois.
+
 - Toda obra referencia uma licença SPDX cadastrada (`CC-BY-SA-4.0`, `CC-BY-4.0`, `CC0-1.0`, `MIT`); `works.license_id` é `NOT NULL` com `ON DELETE RESTRICT`.
 - Campos obrigatórios de origem: `author_name`, `original_source_url`, `attribution_notice`.
 - `visibility = 'private'` isola acervos pessoais do catálogo público.
 
-> **Pendente:** as obras de demonstração em `core/data/catalog.ts` são textos originais do projeto, mas trazem autores e atribuições fictícios (ex.: "Acervo Comunitário C++", citando cppreference). Ver diagnóstico, item D-10.
+> As obras de demonstração em `core/data/catalog.ts` trazem autores e atribuições fictícios (diagnóstico, item D-10). Saem quando a documentação oficial for indexada.

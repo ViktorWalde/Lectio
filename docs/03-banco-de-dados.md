@@ -24,6 +24,64 @@ Versão mínima **PostgreSQL 15** (usa `UNIQUE … NULLS NOT DISTINCT`). `npm ru
 | `reading_progress` | Ponto exato de leitura por usuário × obra |
 | `annotations` | Grifos, favoritos e notas ancorados em bloco + offsets textuais |
 
+### Relacionamentos
+
+```mermaid
+erDiagram
+    licenses ||--o{ works : "licencia"
+    works ||--o{ work_topics : ""
+    topics ||--o{ work_topics : ""
+    works ||--o{ sections : "contém"
+    sections |o--o{ sections : "subseção de"
+    works |o--o{ glossary_terms : "termos da obra (NULL = global)"
+    learning_tracks ||--o{ track_steps : "etapas"
+    works ||--o{ track_steps : "aponta para"
+    sections |o--o{ track_steps : "começa em"
+    users ||--o| user_visual_preferences : "preferências"
+    users ||--o{ reading_progress : "lê"
+    works ||--o{ reading_progress : ""
+    sections |o--o{ reading_progress : "última seção"
+    users ||--o{ annotations : "grifa"
+    works ||--o{ annotations : ""
+    sections ||--o{ annotations : "ancorada em"
+
+    works {
+        uuid id PK
+        varchar slug UK
+        varchar title
+        varchar format "documentation | book"
+        smallint license_id FK
+        text original_source_url
+        varchar visibility "public | private | draft"
+    }
+    sections {
+        uuid id PK
+        uuid work_id FK
+        uuid parent_section_id FK
+        int order_index
+        text content_markdown
+        tsvector search_vector "gerado"
+    }
+    reading_progress {
+        uuid user_id PK, FK
+        uuid work_id PK, FK
+        varchar last_block_id
+        numeric progress_percent
+        int last_spread_index
+    }
+    annotations {
+        uuid id PK
+        uuid user_id FK
+        uuid section_id FK
+        varchar annotation_type "highlight | bookmark | note"
+        varchar block_id
+        int start_offset
+        int end_offset
+    }
+```
+
+Os ids de bloco (`last_block_id`, `annotations.block_id`) são os mesmos `ContentBlock.id` do frontend. Por isso o pipeline de conteúdo precisa gerá-los estáveis ([09](09-pipeline-de-conteudo.md)).
+
 ## 3. Decisões
 
 - **Idempotência:** `01-schema.sql` e `02-seed.sql` podem ser reaplicados. O glossário tem índice único `(work_id, lower(term)) NULLS NOT DISTINCT`; sem ele o `ON CONFLICT DO NOTHING` do seed não tinha conflito a detectar e cada execução duplicava os termos.
