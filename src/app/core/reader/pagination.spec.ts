@@ -26,7 +26,7 @@ describe('buildBookPages', () => {
       const placed = pages.flatMap((p) => p.items.map((i) => i.block.id));
       expect(placed).toEqual(blockIds(work));
       expect(pages.map((p) => p.pageNumber)).toEqual(pages.map((_, i) => i + 1));
-    }
+    },
   );
 
   it('flags only the first block of each section as a section start', () => {

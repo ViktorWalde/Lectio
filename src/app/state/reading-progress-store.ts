@@ -1,0 +1,94 @@
+import { DestroyRef, Injectable, computed, effect, inject, signal } from '@angular/core';
+
+import { ReadingProgressRecord, Work } from '../core/models';
+import { continueReadingEntries, startOfWork } from '../core/reader/progress';
+import {
+  STORAGE_KEYS,
+  readJson,
+  sanitizeProgressMap,
+  writeJson,
+} from '../core/storage/local-store';
+import { LibraryStore } from './library-store';
+import { NavigationStore } from './navigation-store';
+
+/** O progresso muda a cada frame de rolagem: grava após este intervalo sem novas mudanças. */
+const PERSIST_DEBOUNCE_MS = 400;
+
+/** Mede a posição atual de leitura (registrada pelo leitor montado). */
+export type ProgressProbe = () => void;
+
+/**
+ * Ponto exato de leitura por obra.
+ * Persistência com debounce, forçada quando a aba some (pagehide/visibilitychange):
+ * antes de gravar, pede aos leitores montados uma última medição (checkpoint).
+ */
+@Injectable({ providedIn: 'root' })
+export class ReadingProgressStore {
+  private readonly library = inject(LibraryStore);
+  private readonly nav = inject(NavigationStore);
+
+  readonly records = signal<Record<string, ReadingProgressRecord>>(
+    readJson(STORAGE_KEYS.progress, sanitizeProgressMap),
+  );
+  readonly continueReading = computed(() =>
+    continueReadingEntries(this.records(), this.library.works),
+  );
+  readonly currentPercent = computed(() => this.percentOf(this.nav.workId()));
+
+  private readonly probes = new Set<ProgressProbe>();
+  private persistTimeout: ReturnType<typeof setTimeout> | undefined;
+
+  constructor() {
+    effect(() => {
+      this.records();
+      clearTimeout(this.persistTimeout);
+      this.persistTimeout = setTimeout(() => this.flush(), PERSIST_DEBOUNCE_MS);
+    });
+
+    const onHide = () => {
+      this.checkpoint();
+      this.flush();
+    };
+    const onVisibility = () => document.visibilityState === 'hidden' && onHide();
+    window.addEventListener('pagehide', onHide);
+    document.addEventListener('visibilitychange', onVisibility);
+    inject(DestroyRef).onDestroy(() => {
+      this.flush();
+      window.removeEventListener('pagehide', onHide);
+      document.removeEventListener('visibilitychange', onVisibility);
+    });
+  }
+
+  get(workId: string): ReadingProgressRecord | undefined {
+    return this.records()[workId];
+  }
+
+  percentOf(workId: string): number {
+    return Math.round(this.records()[workId]?.percent ?? 0);
+  }
+
+  save(record: ReadingProgressRecord): void {
+    this.records.update((m) => ({ ...m, [record.workId]: record }));
+  }
+
+  restart(work: Work): void {
+    this.save(startOfWork(work, Date.now()));
+  }
+
+  /** Registra quem sabe medir a posição atual; devolve a função de cancelamento. */
+  registerProbe(probe: ProgressProbe): () => void {
+    this.probes.add(probe);
+    return () => this.probes.delete(probe);
+  }
+
+  /** Pede uma medição final antes de trocar de tela, obra ou modo. */
+  checkpoint(): void {
+    for (const probe of this.probes) probe();
+  }
+
+  flush(): void {
+    clearTimeout(this.persistTimeout);
+    this.persistTimeout = undefined;
+    writeJson(STORAGE_KEYS.progress, this.records());
+  }
+}

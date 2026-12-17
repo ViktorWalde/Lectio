@@ -87,7 +87,11 @@ export function firstPageOfSpread(spreadIndex: number, twoPage: boolean): number
 }
 
 /** Spread que contém o bloco; 0 se o bloco não existir. */
-export function spreadForBlock(pages: readonly BookPage[], blockId: string, twoPage: boolean): number {
+export function spreadForBlock(
+  pages: readonly BookPage[],
+  blockId: string,
+  twoPage: boolean,
+): number {
   const pageIdx = pages.findIndex((p) => p.items.some((i) => i.block.id === blockId));
   if (pageIdx < 0) return 0;
   return twoPage ? Math.floor(pageIdx / 2) : pageIdx;

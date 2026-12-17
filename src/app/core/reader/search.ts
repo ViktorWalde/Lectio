@@ -40,7 +40,7 @@ export function searchWorks(catalog: readonly Work[], query: string): readonly W
     (w) =>
       w.title.toLowerCase().includes(q) ||
       w.author.toLowerCase().includes(q) ||
-      w.topics.some((t) => t.toLowerCase().includes(q))
+      w.topics.some((t) => t.toLowerCase().includes(q)),
   );
 }
 

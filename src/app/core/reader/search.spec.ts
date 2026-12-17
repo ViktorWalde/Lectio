@@ -16,7 +16,7 @@ describe('filterCatalog', () => {
 
   it('matches the query case-insensitively against title, author, summary and topics', () => {
     expect(filterCatalog(CATALOG, { ...all, query: '  KOTLIN ' }).map((w) => w.id)).toContain(
-      'kotlin-desktop-concorrencia'
+      'kotlin-desktop-concorrencia',
     );
   });
 });

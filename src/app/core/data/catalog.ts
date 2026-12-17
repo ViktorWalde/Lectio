@@ -124,7 +124,12 @@ auto calibrate(TelemetrySample s) -> std::expected<float, ParseErr> {
           {
             id: 'cpp-b6',
             type: 'table',
-            tableHeaders: ['Mecanismo', 'Custo em Erro', 'Compatível -fno-exceptions', 'Legibilidade'],
+            tableHeaders: [
+              'Mecanismo',
+              'Custo em Erro',
+              'Compatível -fno-exceptions',
+              'Legibilidade',
+            ],
             tableRows: [
               ['Exceções C++', 'Alto (stack unwind)', 'Não', 'Alta no caminho feliz'],
               ['Códigos int', 'Mínimo', 'Sim', 'Baixa (fácil ignorar)'],

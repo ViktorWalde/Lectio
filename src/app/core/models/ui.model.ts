@@ -7,12 +7,4 @@ export type SearchScope = 'works' | 'in_text';
 export type PanelAnchor = 'left' | 'center' | 'right';
 
 export type BubbleTab =
-  | 'search'
-  | 'toc'
-  | 'ergonomics'
-  | 'notebook'
-  | 'timer'
-  | 'shortcuts'
-  | 'code'
-  | 'pause'
-  | null;
+  'search' | 'toc' | 'ergonomics' | 'notebook' | 'timer' | 'shortcuts' | 'code' | 'pause' | null;
