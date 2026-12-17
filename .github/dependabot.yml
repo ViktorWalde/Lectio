@@ -1,0 +1,29 @@
+# Atualizações agrupadas por ecossistema: um PR por família, não um por pacote.
+# Toda atualização passa pela CI inteira, inclusive a regressão visual.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    groups:
+      angular:
+        patterns: ['@angular/*', '@angular-devkit/*', '@schematics/angular', 'angular-eslint']
+      playwright:
+        # Muda a imagem Docker e pode mudar pixels: revise o relatório visual.
+        patterns: ['@playwright/*', 'playwright', 'playwright-core']
+      lint-e-formato:
+        patterns: ['eslint', '@eslint/*', 'typescript-eslint', 'prettier']
+      fontes:
+        patterns: ['@fontsource-variable/*']
+    ignore:
+      # TypeScript acompanha o Angular; sobe junto com ele.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major', 'version-update:semver-minor']
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
