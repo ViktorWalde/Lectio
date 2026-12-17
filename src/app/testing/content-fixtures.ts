@@ -1,8 +1,10 @@
-import { Provider } from '@angular/core';
+import { ApplicationRef, Provider } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
 
-import { ContentSource } from '../core/content/content-source';
-import { ContentBlock, Section, Work } from '../core/models';
+import { staticContentSource } from '../core/content/static-source';
+import { ContentBlock, LearningTrack, Section, Work } from '../core/models';
 import { CONTENT_SOURCE } from '../state/library-store';
+import { NavigationStore } from '../state/navigation-store';
 
 /**
  * Conteúdo sintético para testes, independente do acervo de demonstração (que é pequeno
@@ -56,8 +58,19 @@ function buildParagraph(id: string, s: number, b: number): ContentBlock {
   return { id, type: 'paragraph', segments: [{ text: FILLER.repeat(repeat) }] };
 }
 
-/** Provider do token CONTENT_SOURCE com as obras dadas (sem trilhas nem glossário). */
-export function provideContent(...works: Work[]): Provider {
-  const source: ContentSource = { works, glossary: {}, tracks: [] };
+/** Provider do token CONTENT_SOURCE com as obras dadas (sem glossário). */
+export function provideContent(works: Work[], tracks: LearningTrack[] = []): Provider {
+  const source = staticContentSource(() => ({ works, glossary: {}, tracks }));
   return { provide: CONTENT_SOURCE, useValue: source };
+}
+
+/** Espera o app assentar: conteúdo carregado, efeitos rodados e navegações concluídas. */
+export function settle(): Promise<void> {
+  return TestBed.inject(ApplicationRef).whenStable();
+}
+
+/** Abre a obra direto na NavigationStore, sem passar pela rota, e espera o texto chegar. */
+export async function loadWork(workId: string): Promise<void> {
+  TestBed.inject(NavigationStore).workId.set(workId);
+  await settle();
 }

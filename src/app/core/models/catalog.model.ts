@@ -40,7 +40,8 @@ export interface Section {
   blocks: ContentBlock[];
 }
 
-export interface Work {
+/** Identificação e apresentação de uma obra: o que a ficha e a obra completa têm em comum. */
+export interface WorkMeta {
   id: string;
   slug: string;
   title: string;
@@ -56,5 +57,15 @@ export interface Work {
   licenseCode: string;
   sourceUrl: string;
   attribution: string;
+}
+
+/** Ficha da obra no manifesto do acervo: estante, busca e "Continuar Lendo" não precisam do texto. */
+export interface WorkSummary extends WorkMeta {
+  /** Tempo total de leitura estimado, em minutos (soma das seções). */
+  estimatedMin: number;
+}
+
+/** Obra completa, carregada quando é aberta. */
+export interface Work extends WorkMeta {
   sections: Section[];
 }

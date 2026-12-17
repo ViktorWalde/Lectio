@@ -6,12 +6,12 @@
 
 ## 1. O contrato que já existe
 
-A interface toda passa por um único ponto: `ContentSource` (`core/content/content-source.ts`), servido pelo token `CONTENT_SOURCE` (`state/library-store.ts`). Hoje o provider é o acervo de demonstração (`DEMO_CONTENT`). Trocar a origem é trocar o provider: **nenhum componente muda**.
+A interface toda passa por um único ponto: `ContentSource` (`core/content/content-source.ts`), servido pelo token `CONTENT_SOURCE` (`state/library-store.ts`). Ele é assíncrono: `loadCatalog()` entrega o manifesto (fichas das obras sem o texto, trilhas e glossário) e `loadWork(id)` entrega uma obra quando ela é aberta, ou rejeita com `WorkNotFoundError`. Hoje o provider é o acervo de demonstração (`DEMO_CONTENT`), num chunk carregado sob demanda. Trocar a origem é trocar o provider: **nenhum componente muda**.
 
 ```mermaid
 flowchart LR
     subgraph hoje["Hoje"]
-        Demo["core/data — DEMO_CONTENT<br/>(no bundle)"]
+        Demo["core/data — DEMO_CONTENT<br/>(chunk sob demanda)"]
     end
     subgraph depois["Com a ingestão"]
         Http["OfficialDocsSource<br/>manifesto + obras sob demanda"]
@@ -21,7 +21,7 @@ flowchart LR
     Token --> Library["LibraryStore"] --> UI["Estante · Busca · Leitor · Trilhas"]
 ```
 
-O que a interface entrega é o modelo de `core/models/catalog.model.ts`:
+O que a interface entrega é o modelo de `core/models/catalog.model.ts`. O manifesto traz `WorkSummary` (a obra sem `sections`, mais `estimatedMin`); `loadWork` traz a `Work` completa:
 
 ```mermaid
 classDiagram
@@ -76,7 +76,7 @@ flowchart LR
 
 ## 3. O que muda no app
 
-1. **Carregamento assíncrono.** `ContentSource` hoje é síncrono (o acervo está no bundle). Com o manifesto, a estante carrega a lista na partida e cada obra ao abrir (`resource()` do Angular), com estado de carregamento no leitor.
+1. **Carregamento assíncrono — feito** ([10, A-3](10-diagnostico-arquitetura.md#a-3--conteúdo-síncrono-por-toda-parte-)). A estante carrega o manifesto na partida e cada obra ao abrir (`resource()` do Angular). O leitor mostra carregando, "obra não encontrada" e erro com "tentar de novo".
 2. **Busca.** A busca no texto (`core/reader/search.ts`) varre a obra aberta; a busca no acervo inteiro passa a usar um índice gerado pelo pipeline (ou o full-text do PostgreSQL, ver [03](03-banco-de-dados.md)).
 3. **Trilhas.** Continuam apontando para `workId` + `sectionId`, agora de obras oficiais. As trilhas autorais entram como mais uma fonte de `LearningTrack`, sem tocar no leitor.
 
@@ -84,5 +84,5 @@ flowchart LR
 
 1. Escolher **uma** documentação oficial pequena e bem estruturada em Markdown como piloto.
 2. Escrever coleta + normalização para ela, com testes de normalização em `core/`.
-3. `OfficialDocsSource` síncrona lendo um JSON gerado (sem mudar a interface).
-4. Só então manifesto e carregamento sob demanda, quando houver mais de uma fonte.
+3. `OfficialDocsSource` lendo um JSON gerado: `staticContentSource(() => fetch(...))` já resolve o caso de um arquivo só.
+4. Manifesto + um arquivo por obra quando o acervo crescer; a interface não muda.

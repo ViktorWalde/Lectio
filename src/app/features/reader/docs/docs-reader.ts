@@ -80,6 +80,7 @@ export class DocsReader {
   /** Grava o bloco no topo da janela e a fração rolada da obra. */
   private record(): void {
     const work = this.nav.currentWork();
+    if (!work) return;
     const y = window.scrollY;
     const ratio = scrollRatio(y, document.documentElement.scrollHeight, window.innerHeight);
     const top = this.position.blockAtTop(this.hud.offsetPx() + 24);
@@ -105,10 +106,16 @@ export class DocsReader {
         this.restore(offset);
         break;
       case 'section':
-        this.position.scrollTo(`sec-${request.sectionId}`, offset + RESTORE_GAP_PX, 'smooth');
+        this.position.scrollTo(
+          `sec-${request.sectionId}`,
+          offset + RESTORE_GAP_PX,
+          motion(request),
+        );
         break;
       case 'block':
-        if (this.position.scrollTo(`blk-${request.blockId}`, offset + JUMP_GAP_PX, 'smooth')) {
+        if (
+          this.position.scrollTo(`blk-${request.blockId}`, offset + JUMP_GAP_PX, motion(request))
+        ) {
           this.pulse(request.blockId);
         }
         break;
@@ -117,7 +124,8 @@ export class DocsReader {
 
   private restore(offset: number): void {
     this.restoring = true;
-    const saved = this.progress.get(this.nav.workId());
+    const workId = this.nav.workId();
+    const saved = workId ? this.progress.get(workId) : undefined;
     if (!saved?.lastBlockId) {
       window.scrollTo({ top: 0, behavior: 'instant' });
     } else if (
@@ -143,3 +151,7 @@ export class DocsReader {
     this.timers.add(id);
   }
 }
+
+/** Salto dentro da obra rola com suavidade; chegar de outra tela posiciona na hora. */
+const motion = (request: { readonly smooth: boolean }): ScrollBehavior =>
+  request.smooth ? 'smooth' : 'instant';

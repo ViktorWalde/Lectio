@@ -1,7 +1,7 @@
-import { BookPageItem, ReadingProgressRecord, Work } from '../models';
+import { BookPageItem, ReadingProgressRecord, Work, WorkSummary } from '../models';
 
 export interface ContinueReadingEntry {
-  readonly work: Work;
+  readonly work: WorkSummary;
   readonly percent: number;
   readonly remainingMin: number;
 }
@@ -9,7 +9,7 @@ export interface ContinueReadingEntry {
 /** Obras iniciadas e não concluídas, da leitura mais recente para a mais antiga. */
 export function continueReadingEntries(
   records: Readonly<Record<string, ReadingProgressRecord>>,
-  works: readonly Work[],
+  works: readonly WorkSummary[],
 ): ContinueReadingEntry[] {
   const byId = new Map(works.map((w) => [w.id, w]));
   return Object.values(records)
@@ -18,10 +18,18 @@ export function continueReadingEntries(
     .flatMap((rec) => {
       const work = byId.get(rec.workId);
       if (!work) return [];
-      const totalMin = work.sections.reduce((acc, s) => acc + s.estimatedMin, 0);
-      const remainingMin = Math.max(1, Math.round(totalMin * (1 - rec.percent / 100)));
+      const remainingMin = Math.max(1, Math.round(work.estimatedMin * (1 - rec.percent / 100)));
       return [{ work, percent: Math.round(rec.percent), remainingMin }];
     });
+}
+
+/** Obra lida por último (concluída ou não); undefined se nada foi lido. */
+export function lastReadWorkId(
+  records: Readonly<Record<string, ReadingProgressRecord>>,
+): string | undefined {
+  let last: ReadingProgressRecord | undefined;
+  for (const r of Object.values(records)) if (!last || r.updatedAt > last.updatedAt) last = r;
+  return last?.workId;
 }
 
 /** Registro apontando para o primeiro bloco da obra (leitura reiniciada). */
@@ -44,12 +52,12 @@ export function bookPercent(spreadIndex: number, totalSpreads: number): number {
 }
 
 /**
- * Registro do Livro Aberto. A posição salva é o primeiro bloco da abertura exibida, nunca o
- * número da abertura: esse número muda com fonte, entrelinha e largura da tela.
+ * Registro do Livro Aberto. A posição salva é o bloco do ponto de leitura, nunca o número da
+ * abertura: esse número muda com fonte, entrelinha e largura da tela.
  */
 export function bookProgressRecord(
   work: Work,
-  first: Pick<BookPageItem, 'sectionId' | 'block'> | undefined,
+  at: Pick<BookPageItem, 'sectionId' | 'block'> | undefined,
   spread: { readonly index: number; readonly total: number },
   now: number,
 ): ReadingProgressRecord {
@@ -57,8 +65,8 @@ export function bookProgressRecord(
   return {
     workId: work.id,
     percent,
-    lastSectionId: first?.sectionId ?? work.sections[0].id,
-    lastBlockId: first?.block.id ?? work.sections[0].blocks[0].id,
+    lastSectionId: at?.sectionId ?? work.sections[0].id,
+    lastBlockId: at?.block.id ?? work.sections[0].blocks[0].id,
     scrollY: 0,
     scrollRatio: percent / 100,
     updatedAt: now,

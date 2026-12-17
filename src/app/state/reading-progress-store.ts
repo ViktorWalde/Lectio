@@ -1,7 +1,7 @@
 import { DestroyRef, Injectable, computed, effect, inject, signal } from '@angular/core';
 
 import { ReadingProgressRecord, Work } from '../core/models';
-import { continueReadingEntries, startOfWork } from '../core/reader/progress';
+import { continueReadingEntries, lastReadWorkId, startOfWork } from '../core/reader/progress';
 import {
   STORAGE_KEYS,
   readJson,
@@ -31,9 +31,21 @@ export class ReadingProgressStore {
     readJson(STORAGE_KEYS.progress, sanitizeProgressMap),
   );
   readonly continueReading = computed(() =>
-    continueReadingEntries(this.records(), this.library.works),
+    continueReadingEntries(this.records(), this.library.works()),
   );
-  readonly currentPercent = computed(() => this.percentOf(this.nav.workId()));
+  readonly lastReadWorkId = computed(() => lastReadWorkId(this.records()));
+  /**
+   * Obra que o botão "Leitor" e o "Continuar" abrem: a aberta nesta visita, senão a última
+   * lida; sem histórico, a primeira da estante.
+   */
+  readonly resumeWork = computed(() => {
+    const id = this.nav.workId() ?? this.lastReadWorkId();
+    return (id ? this.library.findWork(id) : undefined) ?? this.library.works()[0];
+  });
+  readonly currentPercent = computed(() => {
+    const workId = this.nav.workId();
+    return workId ? this.percentOf(workId) : 0;
+  });
 
   private readonly probes = new Set<ProgressProbe>();
   private persistTimeout: ReturnType<typeof setTimeout> | undefined;

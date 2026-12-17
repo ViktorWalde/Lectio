@@ -2,24 +2,13 @@ import { Injectable, computed, inject, signal } from '@angular/core';
 
 import { BookPageItem } from '../core/models';
 import { clamp } from '../core/preferences/preferences';
-import { SpreadPages, TurnPlan, planTurn, spreadPages } from '../core/reader/book-turn';
+import { PageTurn, SpreadPages, planTurn, spreadPages } from '../core/reader/book-turn';
 import { buildBookPages, spreadForBlock, totalSpreads } from '../core/reader/pagination';
 import { bookProgressRecord } from '../core/reader/progress';
 import { NavigationStore } from './navigation-store';
 import { PreferencesStore } from './preferences-store';
 import { ReadingProgressStore } from './reading-progress-store';
 import { ViewportStore } from './viewport-store';
-
-/** Uma virada de página em curso. `interactive`: o dedo/ponteiro controla o progresso. */
-export interface PageTurn {
-  readonly id: number;
-  readonly from: number;
-  readonly to: number;
-  /** Primeiro bloco da abertura de destino: vira o ponto de leitura quando a virada termina. */
-  readonly toBlockId: string | null;
-  readonly plan: TurnPlan;
-  readonly interactive: boolean;
-}
 
 /** Ponto de leitura no livro: um bloco da obra, não um número de abertura. */
 interface BookAnchor {
@@ -44,8 +33,10 @@ export class BookStore {
 
   readonly twoPage = this.viewport.isTwoPageSpread;
   readonly pages = computed(() => {
+    const work = this.nav.currentWork();
+    if (!work) return [];
     const p = this.prefs.prefs();
-    return buildBookPages(this.nav.currentWork(), {
+    return buildBookPages(work, {
       fontSizePx: p.fontSizePx,
       lineHeight: p.lineHeight,
       viewportWidth: this.viewport.width(),
@@ -60,7 +51,7 @@ export class BookStore {
   /** Abertura confirmada: a que contém o ponto de leitura na paginação atual. */
   readonly spread = computed(() => {
     const anchor = this.anchor();
-    if (!anchor || anchor.workId !== this.nav.currentWork().id) return 0;
+    if (!anchor || anchor.workId !== this.nav.currentWork()?.id) return 0;
     return spreadForBlock(this.pages(), anchor.blockId, this.twoPage());
   });
   readonly turn = signal<PageTurn | null>(null);
@@ -93,9 +84,10 @@ export class BookStore {
     if (to !== this.target()) this.turnTo(to, false);
   }
 
-  /** Vira até a abertura que contém o bloco (salto pelo sumário, busca ou caderno). */
+  /** Vira até a abertura que contém o bloco, que vira o ponto de leitura (sumário, busca, caderno). */
   goToBlock(blockId: string): void {
-    this.goTo(spreadForBlock(this.pages(), blockId, this.twoPage()));
+    const to = spreadForBlock(this.pages(), blockId, this.twoPage());
+    if (to !== this.target()) this.turnTo(to, false, blockId);
   }
 
   /** Abre direto no bloco, sem virar a página, e registra o progresso (etapa de trilha). */
@@ -120,23 +112,31 @@ export class BookStore {
 
   /** Vai direto ao bloco, sem animação nem registro (restauração de posição); null = início. */
   show(blockId: string | null): void {
+    const workId = this.nav.currentWork()?.id;
     this.turn.set(null);
-    this.anchor.set(blockId ? { workId: this.nav.currentWork().id, blockId } : null);
+    this.anchor.set(blockId && workId ? { workId, blockId } : null);
+  }
+
+  /** O item do ponto de leitura (bloco e seção); sem ponto marcado, o início da abertura. */
+  private anchorItem(): BookPageItem | undefined {
+    const blockId = this.anchor()?.blockId;
+    const items = this.pages().flatMap((page) => page.items);
+    return items.find((item) => item.block.id === blockId) ?? this.firstItemOf(this.spread());
   }
 
   private firstItemOf(spreadIndex: number): BookPageItem | undefined {
     return spreadPages(this.pages(), spreadIndex, this.twoPage()).left?.items[0];
   }
 
-  private firstBlockOf(spreadIndex: number): string | null {
-    return this.firstItemOf(spreadIndex)?.block.id ?? null;
-  }
-
-  private turnTo(to: number, interactive: boolean): PageTurn | null {
+  private turnTo(
+    to: number,
+    interactive: boolean,
+    toBlockId = this.firstItemOf(to)?.block.id ?? null,
+  ): PageTurn | null {
     const inFlight = this.turn();
     if (inFlight) this.settle(inFlight.id, true);
     if (this.prefs.motionReduced()) {
-      this.commit(this.firstBlockOf(to));
+      this.commit(toBlockId);
       return null;
     }
     const from = this.spread();
@@ -144,7 +144,7 @@ export class BookStore {
       id: ++this.turnSeq,
       from,
       to,
-      toBlockId: this.firstBlockOf(to),
+      toBlockId,
       plan: planTurn(this.pages(), from, to, this.twoPage()),
       interactive,
     };
@@ -158,10 +158,11 @@ export class BookStore {
   }
 
   private recordProgress(): void {
-    const index = this.spread();
-    const first = this.firstItemOf(index);
-    if (first) this.nav.sectionId.set(first.sectionId);
-    const spread = { index, total: this.totalSpreads() };
-    this.progress.save(bookProgressRecord(this.nav.currentWork(), first, spread, Date.now()));
+    const work = this.nav.currentWork();
+    if (!work) return;
+    const at = this.anchorItem();
+    if (at) this.nav.sectionId.set(at.sectionId);
+    const spread = { index: this.spread(), total: this.totalSpreads() };
+    this.progress.save(bookProgressRecord(work, at, spread, Date.now()));
   }
 }

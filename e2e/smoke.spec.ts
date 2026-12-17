@@ -35,7 +35,11 @@ test.describe('Lectio smoke', () => {
     expect(percent).toBeGreaterThan(0);
     expect(percent).toBeLessThan(100);
 
+    // Recarregar continua no leitor, na obra; a estante lista a leitura em andamento.
     await page.reload();
+    await expect(page).toHaveURL(/\/ler\/cpp23-moderno\/cpp-s\d$/);
+    await expect(page.locator('.doc-section-title').first()).toHaveText(/Zero-Overhead/);
+    await page.goto('/');
     await expect(page.locator('.continue-card', { hasText: 'C++23' })).toBeVisible();
     expect(errors).toEqual([]);
   });

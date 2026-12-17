@@ -2,17 +2,17 @@
 
 Biblioteca digital para **leitura técnica longa com conforto visual**: paletas em tons âmbar sem branco ou preto puros, alternância entre leitura contínua (**Documentação**) e paginação editorial (**Livro Aberto**), grifos e notas, glossário interativo e trilhas de estudo guiadas.
 
-> **Estado:** frontend funcional (v0.1). O foco agora é indexar **documentação técnica oficial** ([pipeline](docs/09-pipeline-de-conteudo.md)); até lá, o acervo é de demonstração e vive no bundle. O banco PostgreSQL está modelado e validado, ainda sem API ligando os dois. Ver [roadmap](docs/05-roadmap.md).
+> **Estado:** frontend funcional (v0.1). O foco agora é indexar **documentação técnica oficial** ([pipeline](docs/09-pipeline-de-conteudo.md)); até lá, o acervo é de demonstração, carregado sob demanda pela mesma interface assíncrona que a fonte real vai usar. O banco PostgreSQL está modelado e validado, ainda sem API ligando os dois. Ver [roadmap](docs/05-roadmap.md).
 
 ## Stack
 
 | Camada | Tecnologia |
 | :--- | :--- |
-| Frontend | Angular 22 (standalone, **zoneless**, Signals, OnPush), TypeScript 6 estrito |
+| Frontend | Angular 22 (standalone, **zoneless**, Signals, OnPush, Router com telas sob demanda), TypeScript 6 estrito |
 | Testes | Vitest (unidade) · Playwright (E2E desktop + celular, regressão visual em Docker) |
 | Qualidade | ESLint (angular-eslint + typescript-eslint, fronteiras de camada) · orçamento de arquivos · Prettier · GitHub Actions |
 | Banco | PostgreSQL 15+ (`pg_trgm`, full-text `tsvector`), Docker Compose para desenvolvimento |
-| Persistência atual | `localStorage` versionado (`lectio.v1.*`) com validação de formato |
+| Persistência atual | `localStorage` versionado (`lectio.v1.*`, `lectio.v2.progress`) com validação de formato e migração |
 
 ## Como executar
 
@@ -48,15 +48,16 @@ npm run db:down
 ```text
 src/
 ├── app/
-│   ├── app.ts / .html / .css   # Shell: compõe HUD, telas e overlays (sem regra)
+│   ├── app.ts / .html / .css   # Shell: compõe HUD, a tela da rota e overlays (sem regra)
+│   ├── app.routes.ts           # Telas por URL: /, /trilhas, /ler/:obra/:secao#bloco
 │   ├── core/                   # TypeScript puro (sem Angular): modelos, regras, dados de demonstração
-│   │   ├── models/ content/ data/ preferences/ reader/ tracks/ ergonomics/ storage/ platform/
-│   ├── state/                  # Stores com signals (um por assunto) + ReaderSession (orquestrador)
+│   │   ├── models/ content/ navigation/ data/ preferences/ reader/ tracks/ ergonomics/ storage/ platform/
+│   ├── state/                  # Stores com signals (um por assunto) + orquestradores da leitura
 │   ├── features/               # Componentes por área
 │   │   ├── shell/ hud/ bubble/ home/ tracks/ overlays/
 │   │   └── reader/             # docs/ (contínuo) · book/ (Livro Aberto, virada) · content/ (blocos)
-│   ├── shared/                 # Apresentacionais: ícone, listagem de código, eventos de input
-│   └── testing/                # Só para testes: obras sintéticas de qualquer tamanho
+│   ├── shared/                 # Apresentacionais: ícone, listagem de código, aviso de situação, eventos de input
+│   └── testing/                # Só para testes: obras sintéticas, roteador com histórico simulado
 └── styles/                     # Globais: fontes, tokens de paleta, base, primitivos, movimento
 e2e/                            # Playwright: funcional, visual (+ __screenshots__) e apoio
 scripts/                        # Playwright em Docker, orçamento de arquivos

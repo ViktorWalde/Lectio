@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 
-import { buildWork, provideContent } from '../testing/content-fixtures';
+import { buildWork, loadWork, provideContent } from '../testing/content-fixtures';
 import { BookStore } from './book-store';
 import { NavigationStore } from './navigation-store';
 import { PreferencesStore } from './preferences-store';
@@ -10,12 +10,13 @@ import { ViewportStore } from './viewport-store';
 describe('BookStore', () => {
   let book: BookStore;
 
-  beforeEach(() => {
+  beforeEach(async () => {
     localStorage.clear();
-    TestBed.configureTestingModule({});
+    TestBed.configureTestingModule({ providers: [provideContent([buildWork()])] });
     // Celular: página única, então a obra rende várias aberturas.
     TestBed.inject(ViewportStore).width.set(400);
     book = TestBed.inject(BookStore);
+    await loadWork('obra');
     expect(book.totalSpreads()).toBeGreaterThan(2); // pré-condição dos cenários abaixo
   });
 
@@ -34,7 +35,7 @@ describe('BookStore', () => {
   it('records the first block of the committed spread as the reading position', () => {
     book.next();
     book.settle(book.turn()!.id, true);
-    const workId = TestBed.inject(NavigationStore).workId();
+    const workId = TestBed.inject(NavigationStore).workId()!;
     const firstBlock = book.displayed().left?.items[0].block.id;
     expect(TestBed.inject(ReadingProgressStore).get(workId)?.lastBlockId).toBe(firstBlock);
   });
@@ -93,13 +94,14 @@ describe('BookStore: o leitor não perde o trecho', () => {
       (page) => page?.items.map((i) => i.block.id) ?? [],
     );
 
-  beforeEach(() => {
+  beforeEach(async () => {
     localStorage.clear();
-    TestBed.configureTestingModule({ providers: [provideContent(work)] });
+    TestBed.configureTestingModule({ providers: [provideContent([work])] });
     viewport = TestBed.inject(ViewportStore);
     viewport.width.set(1280);
     viewport.height.set(900);
     book = TestBed.inject(BookStore);
+    await loadWork(work.id);
     book.goTo(10);
     book.settle(book.turn()!.id, true);
   });
@@ -121,7 +123,7 @@ describe('BookStore: o leitor não perde o trecho', () => {
   it('ao reabrir a obra numa tela de outra largura', () => {
     const saved = TestBed.inject(ReadingProgressStore).get(work.id)!;
     viewport.width.set(400);
-    book.show(saved.lastBlockId); // o que ReaderSession faz ao restaurar
+    book.show(saved.lastBlockId); // o que ReaderPlacement faz ao restaurar
     expect(shown()).toContain(saved.lastBlockId);
   });
 

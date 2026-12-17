@@ -6,7 +6,7 @@
       [class.action-pill-primary]="search.scope() === 'works'"
       (click)="search.setScope('works')"
     >
-      Trocar Obra ({{ workCount }})
+      Trocar Obra ({{ workCount() }})
     </button>
     <button
       type="button"

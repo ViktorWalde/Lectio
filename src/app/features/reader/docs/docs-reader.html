@@ -1,40 +1,41 @@
-@let work = nav.currentWork();
 @let p = prefs.prefs();
-<article
-  class="docs-article"
-  [style.max-width]="p.measureCh + 'ch'"
-  [style.font-family]="prefs.fontStack()"
-  [style.font-size.px]="p.fontSizePx"
-  [style.line-height]="p.lineHeight"
->
-  <header class="work-doc-header">
-    <div class="doc-meta-row">
-      <span class="doc-format-pill">{{ work.versionLabel }}</span>
-      <span class="muted-label">{{ work.topics.join(' · ') }}</span>
-    </div>
-    <h1>{{ work.title }}</h1>
-    <p class="work-subtitle">{{ work.subtitle }}</p>
-    <div class="work-attribution">
-      <span>Por {{ work.author }}</span>
-      <span>Licença {{ work.licenseCode }}</span>
-    </div>
-  </header>
+@if (nav.currentWork(); as work) {
+  <article
+    class="docs-article"
+    [style.max-width]="p.measureCh + 'ch'"
+    [style.font-family]="prefs.fontStack()"
+    [style.font-size.px]="p.fontSizePx"
+    [style.line-height]="p.lineHeight"
+  >
+    <header class="work-doc-header">
+      <div class="doc-meta-row">
+        <span class="doc-format-pill">{{ work.versionLabel }}</span>
+        <span class="muted-label">{{ work.topics.join(' · ') }}</span>
+      </div>
+      <h1>{{ work.title }}</h1>
+      <p class="work-subtitle">{{ work.subtitle }}</p>
+      <div class="work-attribution">
+        <span>Por {{ work.author }}</span>
+        <span>Licença {{ work.licenseCode }}</span>
+      </div>
+    </header>
 
-  @for (sec of work.sections; track sec.id) {
-    <section class="doc-section" [id]="'sec-' + sec.id">
-      <h2 class="doc-section-title">{{ sec.title }}</h2>
-      @for (block of sec.blocks; track block.id) {
-        <lectio-content-block
-          [block]="block"
-          [sectionId]="sec.id"
-          variant="docs"
-          [pulse]="pulsing() === block.id"
-        />
-      }
-    </section>
-  }
+    @for (sec of work.sections; track sec.id) {
+      <section class="doc-section" [id]="'sec-' + sec.id">
+        <h2 class="doc-section-title">{{ sec.title }}</h2>
+        @for (block of sec.blocks; track block.id) {
+          <lectio-content-block
+            [block]="block"
+            [sectionId]="sec.id"
+            variant="docs"
+            [pulse]="pulsing() === block.id"
+          />
+        }
+      </section>
+    }
 
-  <footer class="doc-license-footer">
-    <p>{{ work.attribution }}</p>
-  </footer>
-</article>
+    <footer class="doc-license-footer">
+      <p>{{ work.attribution }}</p>
+    </footer>
+  </article>
+}

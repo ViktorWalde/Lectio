@@ -10,9 +10,9 @@ flowchart TB
         direction LR
         shellF["shell"] --- hud["hud"] --- bubble["bubble"] --- home["home"] --- tracks["tracks"] --- reader["reader"] --- overlays["overlays"]
     end
-    app["app.ts — shell (só composição)"] --> features
-    features --> state["state/ — 15 stores + ReaderSession"]
-    features --> shared["shared/ — ícone, código, eventos de input"]
+    app["app.ts — shell (só composição)<br/>app.routes.ts — telas por URL"] --> features
+    features --> state["state/ — 15 stores + 3 orquestradores da leitura"]
+    features --> shared["shared/ — ícone, código, aviso de situação, eventos de input"]
     state --> core["core/ — modelos, regras puras, dados"]
     features --> core
 ```
@@ -20,17 +20,18 @@ flowchart TB
 | Pasta | Responsabilidade | Testes |
 | :--- | :--- | :--- |
 | `core/models` | Tipos por domínio, espelhando as tabelas do banco | — |
-| `core/content` | `ContentSource`: contrato de onde vem o conteúdo | — |
+| `core/content` | `ContentSource` assíncrono (manifesto + obra sob demanda) e `staticContentSource` | ✔ |
+| `core/navigation` | Endereços do app: `/`, `/trilhas`, `/ler/:obra/:secao#bloco` | ✔ |
 | `core/data` | Acervo, glossário, paletas e trilhas **de demonstração** | integridade referencial |
 | `core/preferences` | `PREF_LIMITS`, padrões, sanitização, Índice de Ergonomia | ✔ |
 | `core/reader` | Paginação, plano da virada, progresso, anotações, busca | ✔ |
 | `core/geometry` | Transformações afins 2D e recorte de polígonos (base da dobra da página) | ✔ |
 | `core/tracks`, `core/ergonomics` | Progresso de trilhas; relógio da pausa 20-20-20 | ✔ |
 | `core/storage`, `core/platform` | `localStorage` tolerante a falha, com migração entre versões; área de transferência | ✔ |
-| `state/` | Estado da aplicação em signals, um store por assunto | stores de livro e sessão |
+| `state/` | Estado da aplicação em signals, um store por assunto; a ponte URL ↔ leitura | livro, sessão e rotas |
 | `features/` | Componentes por área | unidade (shell, texto, geometria, luz, movimento e gesto da virada) + e2e + visual |
 | `shared/` | Componentes apresentacionais sem estado do app | e2e + visual |
-| `testing/` | Conteúdo sintético para testes (`buildWork`, `provideContent`); fora do build do app | — |
+| `testing/` | Conteúdo sintético (`buildWork`, `provideContent`) e roteador com histórico simulado (`provideTestRouting`, `visit`, `goBack`); fora do build do app | — |
 
 ## 2. Árvore de componentes
 
@@ -42,9 +43,10 @@ flowchart LR
     App --> Bubble["bubble-host"]
     Bubble --> Search["search-panel"] & Toc["toc-panel"] & Notebook["notebook-panel"] & Timer["timer-panel"] & Pause["pause-panel"] & Code["code-panel"] & Keys["shortcuts-panel"] & Ergo["ergonomics-panel"]
     Ergo --> Pal["palette-picker"] & Typo["typography-controls"] & Comfort["comfort-toggles"]
-    App --> Home["home-view"] --> Hero["hero"] & Cont["continue-reading"] & ShelfC["shelf-controls"] & Shelf["bookshelf"] & Grid["catalog-grid"]
-    App --> TracksV["tracks-view"] --> Card["track-card"]
-    App --> Reader["reader-view"] --> Ctx["track-context-bar"] & Docs["docs-reader"] & Book["book-reader"]
+    App --> Outlet{{"router-outlet"}}
+    Outlet -.->|"/"| Home["home-view"] --> Hero["hero"] & Cont["continue-reading"] & ShelfC["shelf-controls"] & Shelf["bookshelf"] & Grid["catalog-grid"]
+    Outlet -.->|"/trilhas"| TracksV["tracks-view"] --> Card["track-card"]
+    Outlet -.->|"/ler/…"| Reader["reader-view"] --> Ctx["track-context-bar"] & Docs["docs-reader"] & Book["book-reader"]
     Docs --> Block["content-block"]
     Book --> Page["book-page"] & Turn["page-turn"] & BNav["book-nav"]
     Turn --> Page
@@ -52,6 +54,8 @@ flowchart LR
     Block --> Inline["inline-text"] & Listing["code-listing"] & Toolbar["code-toolbar"]
     App --> Gloss["glossary-popup"] & Toast["toast"]
 ```
+
+As três telas (linhas tracejadas) são carregadas só quando a rota é aberta. Enquanto o conteúdo não chega, cada uma mostra `status-note` (carregando, não encontrado, falhou).
 
 `KeyboardShortcuts` (serviço em `features/shell`) recebe o `keydown` da janela pelo `host` do `App` e traduz teclas em ações dos stores.
 
@@ -61,7 +65,9 @@ Cada store é `@Injectable({ providedIn: 'root' })`, expõe `signal`/`computed` 
 
 ```mermaid
 flowchart LR
-    Session(["ReaderSession<br/>orquestrador"]) --> Book & Nav & Prefs & Progress & Hud & Toast & Tracks
+    Session(["ReaderSession<br/>ações"]) --> Router[["Router"]] & Nav & Prefs & Progress & Placement & Tracks
+    Routing(["ReaderRouting<br/>URL ↔ leitura"]) --> Router & Nav & Progress & Placement & Hud
+    Placement(["ReaderPlacement<br/>posiciona o leitor"]) --> Book & Nav & Prefs & Progress & Toast
 
     Book["BookStore"] --> Nav & Prefs & Progress & Viewport
     Progress["ReadingProgressStore"] --> Library & Nav
@@ -80,7 +86,37 @@ flowchart LR
     Toast["ToastStore"]
 ```
 
-O grafo não tem ciclos. `ReaderSession` existe porque abrir uma obra, trocar de tela ou de modo de leitura e seguir uma etapa de trilha seguem o mesmo roteiro: medir a posição atual antes de mudar (`checkpoint`), mudar a navegação e restaurar o ponto salvo do jeito do modo atual (rolagem ou abertura do livro). Nenhum store isolado deveria conhecer os outros seis.
+O grafo não tem ciclos. Abrir uma obra, trocar de tela, seguir uma etapa de trilha ou voltar com o navegador seguem o mesmo roteiro: medir a posição atual antes de mudar (`checkpoint`), mudar a navegação e posicionar o leitor do jeito do modo atual (rolagem ou abertura do livro). Três orquestradores dividem esse roteiro, e nenhum store isolado conhece os outros:
+
+| Orquestrador | Papel |
+| :--- | :--- |
+| `ReaderSession` | **Ações** chamadas pelas telas: trocar de tela, abrir obra, saltar para seção ou bloco, etapa de trilha, modo de leitura. Toda navegação vira uma URL |
+| `ReaderRouting` | **Ponte URL ↔ leitura**: mede a posição antes de cada navegação, atualiza a tela quando ela termina e manda o leitor ao destino; quando o leitor muda de seção, substitui a URL |
+| `ReaderPlacement` | **Posiciona** o leitor no destino (bloco, seção ou posição salva) assim que o texto da obra chega |
+
+### Rotas e URL
+
+A URL é a fonte da tela, da obra e da seção. Dá para compartilhar o link de uma seção, voltar com o botão do navegador e recarregar sem sair do trecho.
+
+| Endereço | Tela |
+| :--- | :--- |
+| `/` | Estante |
+| `/trilhas` | Trilhas guiadas |
+| `/ler/:obra` | Leitor, na posição salva da obra |
+| `/ler/:obra/:secao` | Leitor, na seção; se for a seção da posição salva, no bloco exato |
+| `/ler/:obra/:secao#bloco` | Leitor, no bloco |
+| qualquer outro | volta para `/` |
+
+As duas formas do leitor são uma rota só (`readerMatcher`): trocar de seção ou de obra reaproveita o leitor montado.
+
+- **Leitura → URL.** Quando o leitor passa para outra seção (rolando ou virando a página), `ReaderRouting` substitui a URL (`replaceUrl`), sem criar entrada no histórico. Essa navegação leva uma marca (`info`) para não voltar ao leitor como pedido de salto.
+- **Chegar de fora × saltar dentro.** Um destino na obra que já está aberta vira a página ou rola com suavidade (`jump`). Vindo de outra tela ou obra, o leitor é posicionado direto, sem animação (`place`).
+- **Rolagem é do app.** O roteador não rola a página (sem `withInMemoryScrolling`), porque o leitor desconta a altura do HUD e restaura a posição salva. O `app.config` também desliga a restauração de rolagem do navegador (`history.scrollRestoration = 'manual'`). Com ela ligada, o Voltar rolava a página antes da medição final, e o ponto de leitura virava o topo da obra.
+- **Obra atual fora do leitor.** A obra aberta continua sendo a atual na estante (caderno de grifos, busca no texto, botão Leitor). Antes de abrir alguma nesta visita, a atual é a última lida.
+
+### Conteúdo assíncrono
+
+`ContentSource` entrega o manifesto (`loadCatalog`: fichas das obras, sem o texto; trilhas; glossário) e cada obra quando ela é aberta (`loadWork`). `LibraryStore` carrega o manifesto com `resource()` na partida, e `NavigationStore.currentWork` é um `resource()` do `workId`. Não há obra padrão: enquanto o texto não chega, `currentWork` é `undefined`, e `workStatus` diz se está carregando, se a obra não existe (`missing`) ou se falhou (`error`). O acervo de demonstração fica num chunk à parte (`import()` preguiçoso), pelo mesmo caminho assíncrono que a fonte real terá.
 
 ### Abrir uma obra
 
@@ -89,22 +125,33 @@ sequenceDiagram
     actor L as Leitor
     participant UI as bookshelf / busca / trilha
     participant S as ReaderSession
-    participant P as ReadingProgressStore
+    participant R as Router
+    participant RR as ReaderRouting
+    participant RP as ReaderPlacement
     participant N as NavigationStore
     participant B as BookStore
     participant D as DocsReader
 
     L->>UI: escolhe a obra
     UI->>S: openWork(id)
-    S->>P: checkpoint() — mede a posição atual (probe do leitor)
-    S->>N: workId.set(id), view.set('reader')
+    S->>R: navigate /ler/:obra
+    R->>RR: NavigationStart
+    RR->>RR: checkpoint() — mede a posição atual (probe do leitor)
+    R->>RR: NavigationEnd
+    RR->>N: showView('reader')
+    RR->>RP: open({ obra }, 'place')
+    RP->>N: workId.set(id)
+    N-->>N: resource carrega o texto
+    N-->>RP: currentWork pronto (effect)
     alt Modo Livro Aberto
-        S->>B: show(bloco salvo) — a abertura é calculada dele
+        RP->>B: show(bloco salvo) — a abertura é calculada dele
     else Modo Documentação
-        S->>N: scrollRequest = restore
+        RP->>N: scrollRequest = restore
         N-->>D: afterRenderEffect consome o pedido
         D->>D: rola até o bloco salvo (ou proporção)
     end
+    N-->>RR: sectionId mudou (effect)
+    RR->>R: navigate /ler/:obra/:secao (replaceUrl)
 ```
 
 ## 4. Livro Aberto
@@ -122,11 +169,12 @@ flowchart LR
     A["anchor<br/>{ obra, bloco }"] --> S["spread = computed<br/>abertura que contém o bloco"]
     P["pages = computed<br/>fonte · entrelinha · tela"] --> S
     S --> D["displayed<br/>páginas na tela"]
-    T["virada concluída"] -->|"primeiro bloco da<br/>abertura de destino"| A
+    T["virada concluída"] -->|"bloco de destino"| A
     R["restaurar / etapa de trilha"] -->|"lastBlockId / início da seção"| A
 ```
 
-- Virar a página grava como ponto de leitura o primeiro bloco da abertura de destino, guardado quando a virada começa (`PageTurn.toBlockId`). Se a tela mudar no meio da virada, o leitor ainda chega ao trecho que viu chegar.
+- Virar a página grava como ponto de leitura o primeiro bloco da abertura de destino; saltar a um trecho (sumário, busca, caderno, Voltar) grava o próprio bloco pedido. O destino é guardado quando a virada começa (`PageTurn.toBlockId`): se a tela mudar no meio da virada, o leitor ainda chega ao trecho que viu chegar.
+- A seção atual (e a da URL) é a do bloco do ponto de leitura, não a do primeiro item da abertura, que pode ser o fim da seção anterior.
 - O progresso salvo (`ReadingProgressRecord.lastBlockId`) vale nos dois modos: a Documentação rola até o bloco, e o Livro abre na abertura que o contém.
 - Mudar a fonte e voltar ao tamanho anterior devolve exatamente a mesma abertura.
 
@@ -244,7 +292,7 @@ sequenceDiagram
 - **Persistência com debounce:** o progresso é gravado 400 ms após a última mudança e forçado em `pagehide`/`visibilitychange` (mais confiáveis que `beforeunload` no celular).
 - **Anotações:** índice bloco → grifo (`Map`) reconstruído em O(n) quando a lista muda e consultado em O(1) no render.
 - **Timers:** cada store e componente cancela os seus no `DestroyRef`.
-- **Bundle:** 312 kB (80 kB transferidos). Orçamento: 400 kB aviso / 500 kB erro; CSS por componente 4 kB / 8 kB.
+- **Bundle:** 331 kB iniciais (86 kB transferidos), com o roteador. Telas e acervo de demonstração ficam em chunks carregados sob demanda: leitor 44 kB, estante 20 kB, acervo 18 kB, trilhas 9 kB. Orçamento: 400 kB aviso / 500 kB erro; CSS por componente 4 kB / 8 kB.
 
 ## 7. Persistência local
 

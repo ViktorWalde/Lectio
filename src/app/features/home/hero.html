@@ -7,13 +7,15 @@
       âmbar, grifos persistentes e trilhas guiadas.
     </p>
     <div class="hero-cta-row">
-      <button
-        type="button"
-        class="action-pill action-pill-primary"
-        (click)="session.setView('reader')"
-      >
-        Continuar: {{ nav.currentWork().title }} →
-      </button>
+      @if (resumeWork(); as work) {
+        <button
+          type="button"
+          class="action-pill action-pill-primary"
+          (click)="session.openWork(work.id)"
+        >
+          Continuar: {{ work.title }} →
+        </button>
+      }
       <button type="button" class="action-pill" (click)="session.setView('tracks')">
         Explorar Trilhas Guiadas
       </button>
@@ -23,7 +25,7 @@
   <div class="telemetry-row">
     <div class="tele-card">
       <span class="tele-label">Acervo</span>
-      <strong class="tabular">{{ workCount }} obras</strong>
+      <strong class="tabular">{{ workCount() }} obras</strong>
     </div>
     <div class="tele-card">
       <span class="tele-label">Em andamento</span>

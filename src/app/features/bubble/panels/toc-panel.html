@@ -6,7 +6,7 @@
     </button>
   </div>
   <div class="toc-list">
-    @for (sec of nav.currentWork().sections; track sec.id) {
+    @for (sec of nav.currentWork()?.sections ?? []; track sec.id) {
       <button
         type="button"
         class="toc-item"

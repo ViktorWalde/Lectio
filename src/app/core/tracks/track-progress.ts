@@ -37,11 +37,11 @@ export function stepsByTier(track: LearningTrack, tier: TrackTier): TrackStep[] 
 export function trackContext(
   tracks: readonly LearningTrack[],
   trackId: string | null,
-  workId: string,
-  sectionId: string,
+  workId: string | null,
+  sectionId: string | null,
 ): TrackContext | null {
   const track = trackId ? tracks.find((t) => t.id === trackId) : undefined;
-  if (!track) return null;
+  if (!track || !workId) return null;
   const exact = track.steps.findIndex((s) => s.workId === workId && s.sectionId === sectionId);
   const idx = exact >= 0 ? exact : track.steps.findIndex((s) => s.workId === workId);
   if (idx < 0) return null;

@@ -1,19 +1,27 @@
 import { TestBed } from '@angular/core/testing';
+import { provideLocationMocks } from '@angular/common/testing';
+import { Router } from '@angular/router';
 
 import { App } from './app';
+import { appConfig } from './app.config';
 import { CATALOG } from './core/data/catalog';
 import { NavigationStore } from './state/navigation-store';
 import { PreferencesStore } from './state/preferences-store';
 import { ReaderSession } from './state/reader-session';
 
+/** O shell com a configuração real: rotas, telas carregadas sob demanda e acervo assíncrono. */
 describe('App (shell)', () => {
   beforeEach(async () => {
     localStorage.clear();
-    await TestBed.configureTestingModule({ imports: [App] }).compileComponents();
+    await TestBed.configureTestingModule({
+      imports: [App],
+      providers: [...appConfig.providers, provideLocationMocks()],
+    }).compileComponents();
   });
 
-  async function render() {
+  async function render(url = '/') {
     const fixture = TestBed.createComponent(App);
+    await TestBed.inject(Router).navigateByUrl(url);
     await fixture.whenStable();
     return { fixture, el: fixture.nativeElement as HTMLElement };
   }
@@ -37,16 +45,28 @@ describe('App (shell)', () => {
     await fixture.whenStable();
     const nav = TestBed.inject(NavigationStore);
     expect(nav.view()).toBe('reader');
-    expect(nav.currentWork().id).toBe(work.id);
+    expect(nav.currentWork()?.id).toBe(work.id);
     expect(el.querySelector('.docs-article')?.textContent).toContain(work.sections[0].title);
+    expect(document.title).toBe(`${work.title} · Lectio`);
+  });
+
+  it('opens a shared section link directly', async () => {
+    const work = CATALOG[2];
+    const section = work.sections.at(-1)!;
+    const { el } = await render(`/ler/${work.id}/${section.id}`);
+    expect(TestBed.inject(NavigationStore).sectionId()).toBe(section.id);
+    expect(el.querySelector(`#sec-${section.id}`)).not.toBeNull();
+  });
+
+  it('tells the reader when the work does not exist', async () => {
+    const { el } = await render('/ler/obra-que-nao-existe');
+    expect(el.textContent).toContain('Obra não encontrada');
+    expect(el.querySelector('.docs-article')).toBeNull();
   });
 
   it('renders the open book when the reading mode is book_spread', async () => {
-    const { fixture, el } = await render();
-    const session = TestBed.inject(ReaderSession);
-    session.openWork(CATALOG[0].id);
-    session.setReadingMode('book_spread');
-    await fixture.whenStable();
+    TestBed.inject(PreferencesStore).set('readingMode', 'book_spread');
+    const { el } = await render(`/ler/${CATALOG[0].id}`);
     expect(el.querySelector('.book-stage')).not.toBeNull();
     expect(el.querySelector('.book-counter')?.textContent).toMatch(/1\s*\/\s*\d+/);
   });

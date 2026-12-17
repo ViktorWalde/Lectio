@@ -1,4 +1,4 @@
-import { FormatFilter, Work } from '../models';
+import { FormatFilter, Work, WorkMeta } from '../models';
 import { extractBlockText } from './block-text';
 
 export interface CatalogFilter {
@@ -17,7 +17,7 @@ export interface InTextMatch {
 const norm = (s: string) => s.trim().toLowerCase();
 
 /** Filtro da Estante: formato, tema e texto livre em título/autor/resumo/temas. */
-export function filterCatalog(catalog: readonly Work[], f: CatalogFilter): Work[] {
+export function filterCatalog<W extends WorkMeta>(catalog: readonly W[], f: CatalogFilter): W[] {
   const q = norm(f.query);
   return catalog.filter((w) => {
     if (f.format !== 'all' && w.format !== f.format) return false;
@@ -33,7 +33,10 @@ export function filterCatalog(catalog: readonly Work[], f: CatalogFilter): Work[
 }
 
 /** Busca rápida da bolha Spotlight (título, autor, temas). */
-export function searchWorks(catalog: readonly Work[], query: string): readonly Work[] {
+export function searchWorks<W extends WorkMeta>(
+  catalog: readonly W[],
+  query: string,
+): readonly W[] {
   const q = norm(query);
   if (!q) return catalog;
   return catalog.filter(
@@ -63,7 +66,7 @@ export function searchInWork(work: Work, query: string, limit = 20): InTextMatch
   return hits;
 }
 
-export function countTopics(catalog: readonly Work[]): { name: string; count: number }[] {
+export function countTopics(catalog: readonly WorkMeta[]): { name: string; count: number }[] {
   const counts = new Map<string, number>();
   for (const w of catalog) {
     for (const t of w.topics) counts.set(t, (counts.get(t) ?? 0) + 1);

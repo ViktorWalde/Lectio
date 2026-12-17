@@ -11,9 +11,9 @@ Há dois tipos de peça:
 | Tipo | Faz | Exemplos |
 | :--- | :--- | :--- |
 | **Especializada** | Uma coisa só: uma regra pura, um pedaço de estado, um elemento de tela | `core/reader/progress.ts`, `ToastStore`, `BookNav`, `PageDragTracker` |
-| **Orquestradora** | Coordena especializadas num fluxo coeso. Não tem regra própria: delega | `ReaderSession` (abrir obra, trocar modo, saltar), `BookReader` (livro + gesto + virada), `HomeView` |
+| **Orquestradora** | Coordena especializadas num fluxo coeso. Não tem regra própria: delega | `ReaderSession` (ações de leitura), `ReaderRouting` (URL ↔ leitura), `ReaderPlacement` (posicionar o leitor), `BookReader` (livro + gesto + virada), `HomeView` |
 
-Um orquestrador pode coordenar 2, 3… N peças, desde que todas sirvam ao **mesmo fluxo**. `ReaderSession` coordena sete stores porque "abrir uma obra" mexe em todos eles; se ele começar a cuidar de algo fora da sessão de leitura (por exemplo, exportar grifos), isso vira outro orquestrador.
+Um orquestrador pode coordenar 2, 3… N peças, desde que todas sirvam ao **mesmo fluxo**. A sessão de leitura já foi um orquestrador só; quando ganhou rotas, o script de orçamento acusou 9 `inject()` em `ReaderSession` e ela foi dividida em três, uma por etapa do mesmo roteiro: a ação vira URL, a URL vira destino, o destino vira posição. Se um deles começar a cuidar de algo fora da leitura (por exemplo, exportar grifos), isso vira outro orquestrador.
 
 Sinais de que um arquivo juntou responsabilidades demais:
 

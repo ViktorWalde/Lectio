@@ -9,8 +9,8 @@ Segundo diagnóstico, feito depois da reorganização registrada em [06](06-diag
 | # | Problema | Princípio não aplicado | Gravidade | Situação |
 | :--- | :--- | :--- | :--- | :--- |
 | A-1 | Posição no Livro guardada como número da abertura, não como trecho | Fonte única da verdade; não persistir dado derivado | Alta · defeito confirmado | ✅ Corrigido |
-| A-2 | Não há rotas nem URL: tela, obra e seção vivem só na memória | Endereçabilidade; não reinventar o roteador | Alta | Aberto |
-| A-3 | O estado assume conteúdo síncrono e que "sempre há obra" | Projetar para a mudança já planejada; falhar cedo | Alta · bloqueia a Fase 3 | Aberto |
+| A-2 | Não há rotas nem URL: tela, obra e seção vivem só na memória | Endereçabilidade; não reinventar o roteador | Alta | ✅ Corrigido |
+| A-3 | O estado assume conteúdo síncrono e que "sempre há obra" | Projetar para a mudança já planejada; falhar cedo | Alta · bloqueia a Fase 3 | ✅ Corrigido |
 | A-4 | Os stores deixam qualquer tela gravar seus signals | Encapsulamento | Média | Aberto |
 | A-5 | `core/` e `state/` usam DOM e `localStorage` diretamente | Inversão de dependência | Média | Aberto |
 | A-6 | Os tipos de conteúdo aceitam combinações inválidas | Estados inválidos irrepresentáveis | Média | Aberto |
@@ -19,7 +19,7 @@ Segundo diagnóstico, feito depois da reorganização registrada em [06](06-diag
 | A-9 | Testes presos ao acervo de demonstração; stores sem teste | Testes independentes dos dados reais | Baixa | Parcial |
 | A-10 | O mesmo padrão repetido em vários arquivos | DRY | Baixa | Aberto |
 | A-11 | Painéis, glossário e toast sem o comportamento acessível esperado | Acessibilidade por construção | Baixa | Aberto |
-| A-12 | Tudo no bundle inicial; sem CSP | Carregar sob demanda; defesa em profundidade | Baixa | Aberto |
+| A-12 | Tudo no bundle inicial; sem CSP | Carregar sob demanda; defesa em profundidade | Baixa | Parcial |
 | A-13 | A paginação usa uma fonte e a página desenha com outra | Uma medida só para calcular e desenhar | Média · defeito confirmado | Aberto |
 
 ## Alta
@@ -57,32 +57,52 @@ Segundo diagnóstico, feito depois da reorganização registrada em [06](06-diag
 
 Os cenários falham no código anterior e passam no novo. O CI verifica o banco com `db:check`.
 
-### A-2 · Sem roteador
+### A-2 · Sem roteador ✅
 
-**Problema.** `NavigationStore.view` e o mecanismo `ScrollRequest` fazem à mão o papel de um roteador, só que sem URL.
+**Problema.** `NavigationStore.view` e o mecanismo `ScrollRequest` faziam à mão o papel de um roteador, só que sem URL. Para um leitor de documentação oficial, isso quer dizer que não dava para compartilhar o link de uma seção, que o botão Voltar do navegador saía do app e que recarregar a página voltava para a estante.
 
-**Consequência.** Para um leitor de documentação oficial:
+**Correção.**
 
-- não dá para compartilhar o link de uma seção;
-- o botão Voltar do navegador sai do app;
-- recarregar a página volta para a estante.
+- `@angular/router` com `/`, `/trilhas`, `/ler/:obra`, `/ler/:obra/:secao` e `/ler/:obra/:secao#bloco`; endereço desconhecido volta para `/`. As duas formas do leitor são uma rota só (`readerMatcher`), então trocar de seção reaproveita o leitor montado.
+- Toda ação de navegação (`ReaderSession`) vira uma URL. `ReaderRouting` reage à rota: mede a posição antes de sair e, ao chegar, atualiza a tela e manda `ReaderPlacement` posicionar o leitor. Links, Voltar e recarregar fazem o mesmo caminho que um clique.
+- A URL acompanha a leitura: ao passar para outra seção, ela é substituída sem criar entrada no histórico.
+- Recarregar na seção da posição salva volta ao bloco exato, não ao início da seção.
+- Cada tela é carregada só quando aberta (ver A-12), e o título da aba é o da obra aberta.
 
-**Correção.** `@angular/router` com rotas como `/`, `/trilhas` e `/ler/:obra/:secao#bloco`, `withComponentInputBinding` e `withInMemoryScrolling` (rolagem até âncoras). `ReaderSession` passa a reagir à rota em vez de guardar a tela. De quebra, cada tela é carregada só quando aberta (A-12).
+**Diferenças do plano.** O plano citava `withComponentInputBinding` e `withInMemoryScrolling`. Nenhum dos dois entrou:
 
-### A-3 · Conteúdo síncrono por toda parte
+- A reação à rota precisa saber *por que* a URL mudou (salto pedido × acompanhamento da leitura), e isso não chega por input de componente.
+- O leitor já faz a rolagem descontando a altura do HUD. A rolagem do roteador iria ao topo a cada troca de seção da URL.
 
-**Problema.** O [09](09-pipeline-de-conteudo.md) prevê carregar as obras sob demanda, mas o estado supõe que o acervo inteiro já está na memória:
+**Defeito encontrado no caminho.** O teste ponta a ponta do Voltar mostrou que o navegador restaura sozinho a rolagem da entrada de destino antes de o app medir a posição. Sair do leitor pelo Voltar gravava o topo da obra como ponto de leitura (`cpp-b5` virava `cpp-b1`). O `app.config` agora desliga essa restauração (`history.scrollRestoration = 'manual'`), porque a rolagem é do app. O teste falha sem a correção e passa com ela.
 
-- `NavigationStore` começa com `works[0].id`: com o acervo vazio, o app quebra ao iniciar;
-- `currentWork` volta em silêncio para `works[0]` quando o id não existe, o que esconde erro de dado;
-- `LibraryStore.topicCounts`, `TracksStore.tracks` e `SearchPanel.workCount` são calculados uma vez só e ficariam desatualizados quando o conteúdo chegasse depois.
+**Proteção.**
 
-**Correção** (antes da Fase 3):
+- `reader-routing.spec.ts`: link de seção e de bloco, recarregar na seção salva, a URL acompanhando a leitura sem criar entradas no histórico, Voltar dentro da obra, obra e seção inexistentes, endereço desconhecido, medição antes de sair (e não a cada passo da URL), obra atual fora do leitor;
+- `reader-session.spec.ts`: cada ação vira a URL certa e posiciona o leitor;
+- `e2e/routing.spec.ts`, no desktop e no celular: link de seção e de bloco no navegador, a URL seguindo a rolagem, Voltar e Avançar preservando o trecho, obra inexistente;
+- `e2e/smoke.spec.ts`: recarregar continua no leitor.
 
-- `ContentSource` entrega um manifesto e um `loadWork(id)`;
-- `LibraryStore` usa `resource()`;
-- `currentWork` passa a ser `Work | undefined`, e o leitor ganha estados de carregamento e de erro;
-- os valores padrão `works[0]` saem.
+### A-3 · Conteúdo síncrono por toda parte ✅
+
+**Problema.** O [09](09-pipeline-de-conteudo.md) prevê carregar as obras sob demanda, mas o estado supunha que o acervo inteiro estava na memória:
+
+- `NavigationStore` começava com `works[0].id`: com o acervo vazio, o app quebrava ao iniciar;
+- `currentWork` voltava em silêncio para `works[0]` quando o id não existia, o que escondia erro de dado;
+- `LibraryStore.topicCounts`, `TracksStore.tracks` e `SearchPanel.workCount` eram calculados uma vez só e ficariam desatualizados quando o conteúdo chegasse depois.
+
+**Correção.**
+
+- `ContentSource` entrega o manifesto (`loadCatalog`: `WorkSummary`, sem o texto, mais trilhas e glossário) e `loadWork(id)`, que rejeita com `WorkNotFoundError`. `staticContentSource` adapta um conteúdo completo: o acervo de demonstração, os testes ou um JSON gerado pelo pipeline.
+- `LibraryStore` carrega o manifesto com `resource()`. Obras, temas, trilhas e contagens são `computed`, então acompanham o conteúdo quando ele chega.
+- `NavigationStore.currentWork` é um `resource()` do `workId`, do tipo `Work | undefined`. `workStatus` distingue carregando, pronto, não encontrada e erro. O leitor mostra cada caso, com "tentar de novo" e "ir para a estante"; a estante e as trilhas têm o mesmo tratamento para o manifesto. Esperas curtas não piscam: o aviso só surge depois de 300 ms.
+- Saíram os padrões `works[0]`. Fora do leitor, sem obra aberta nesta visita, a obra atual é a última lida (caderno de grifos, busca no texto, botão Leitor). Sem histórico, o "Continuar" e o botão Leitor sugerem a primeira obra da estante: é escolha da interface (`ReadingProgressStore.resumeWork`), não um valor escondido no estado.
+- O acervo de demonstração saiu do bundle inicial para um chunk carregado por `import()`, pelo mesmo caminho assíncrono que a fonte real terá.
+
+**Proteção.**
+
+- `static-source.spec.ts`: o manifesto não leva o texto, a obra vem sob demanda, uma obra inexistente é rejeitada e o carregamento é preguiçoso, único e repetido depois de uma falha;
+- `app.spec.ts`: o shell com a configuração real (rotas, telas sob demanda, acervo assíncrono), incluindo "obra não encontrada".
 
 ## Média
 
@@ -90,7 +110,7 @@ Os cenários falham no código anterior e passam no novo. O CI verifica o banco 
 
 A [02 §3](02-arquitetura-frontend.md#3-estado-stores-e-orquestrador) diz que os stores expõem signals somente leitura, mas todos ficam graváveis por fora. Há 9 escritas diretas vindas das telas: `docs-reader.ts` grava `nav.sectionId` e `nav.scrollRequest`, `keyboard-shortcuts.ts` grava `hud.focusMode`, e `shelf-controls` e `tracks-view` gravam filtros direto.
 
-**Correção.** O signal fica privado, o store expõe `asReadonly()` e métodos de ação. O script de orçamento pode acusar `readonly x = signal(` público em `state/`.
+**Correção.** O signal fica privado, o store expõe `asReadonly()` e métodos de ação. O script de orçamento pode acusar `readonly x = signal(` público em `state/`. `NavigationStore.view` já segue esse formato desde A-2: só `ReaderRouting` muda a tela, por `showView()`.
 
 ### A-5 · Plataforma acessada diretamente
 
@@ -98,7 +118,7 @@ A [07 §2](07-regras-de-engenharia.md#2-camadas-e-fronteiras) proíbe DOM em `co
 
 - `core/platform/clipboard.ts` usa `document` e `navigator`;
 - `core/storage/local-store.ts` usa `localStorage`;
-- na camada de estado, `ReaderSession` chama `window.scrollTo`, `CodeViewStore` procura um seletor do template (`pre[data-code-id]`) e `HudStore` guarda um `HTMLElement` para devolver o foco.
+- na camada de estado, `ReaderRouting` e `ReaderPlacement` chamam `window.scrollTo` (antes era `ReaderSession`), `CodeViewStore` procura um seletor do template (`pre[data-code-id]`) e `HudStore` guarda um `HTMLElement` para devolver o foco.
 
 **Consequência.** O pipeline não vai conseguir reaproveitar `core/` no Node, como o [09](09-pipeline-de-conteudo.md) planeja, e os stores só podem ser testados com jsdom e o `localStorage` real.
 
@@ -149,6 +169,7 @@ Os modelos dizem "espelhar" o banco, mas divergem:
 
 - **A-9 · Testes.** Dos 15 stores, só o `BookStore` tem teste próprio (além do orquestrador `ReaderSession`). Ficam sem teste, por exemplo, a gravação com debounce do progresso, os temporizadores da pausa e os grifos, e a cobertura não é medida no CI. Os testes usam o acervo de demonstração, cujas obras são pequenas: no desktop, a maior tem 2 aberturas, e por isso A-1 nunca apareceu. Os testes ponta a ponta e visuais também dependem desse acervo, que sai na Fase 3.
   - **Feito em A-1:** `src/app/testing/content-fixtures.ts` (`buildWork`, `provideContent`) monta obras de qualquer tamanho.
+  - **Feito em A-2:** `src/app/testing/routing-fixtures.ts` (`provideTestRouting`, `visit`, `goBack`) roda as rotas reais com histórico simulado, sem montar componentes. Os testes de `BookStore`, `ReaderSession` e das rotas não dependem mais do acervo de demonstração.
   - **Falta:** testes dos stores e meta de cobertura para `core/` e `state/`.
 - **A-10 · Duplicação.**
   - 4 stores gravam no `localStorage` do mesmo jeito, e as preferências gravam a cada passo do controle deslizante;
@@ -164,12 +185,14 @@ Os modelos dizem "espelhar" o banco, mas divergem:
 
   Resolvem: o módulo de acessibilidade do Angular CDK ou os elementos nativos `<dialog>`/popover, mais o axe no CI (já está no [roadmap](05-roadmap.md)).
 
-- **A-12 · Carregamento e segurança.** Os 312 kB iniciais carregam as 3 telas, os 8 painéis e o acervo de demonstração; `@defer` ou rotas preguiçosas (A-2) resolvem. Também não há CSP, e o app vai passar a exibir conteúdo de terceiros. Hoje tudo é renderizado por interpolação, o que é seguro; a CSP é defesa em profundidade.
+- **A-12 · Carregamento e segurança.** Os 312 kB iniciais carregavam as 3 telas, os 8 painéis e o acervo de demonstração. Também não há CSP, e o app vai passar a exibir conteúdo de terceiros. Hoje tudo é renderizado por interpolação, o que é seguro; a CSP é defesa em profundidade.
+  - **Feito em A-2 e A-3:** telas e acervo em chunks sob demanda (leitor 44 kB, estante 20 kB, acervo 18 kB, trilhas 9 kB). O bundle inicial foi a 331 kB (86 kB transferidos), porque agora inclui o roteador.
+  - **Falta:** `@defer` nos 8 painéis da bolha e a CSP.
 
 ## Ordem sugerida
 
 1. ~~A-1, com a migração do `localStorage`~~ ✅
-2. A-2 e A-3 juntos, antes do pipeline: rotas e carregamento assíncrono mexem nos mesmos lugares.
+2. ~~A-2 e A-3 juntos, antes do pipeline~~ ✅
 3. A-13: correção de uma linha, com teste.
 4. A-4, A-5 e A-7: mecânicos e verificáveis por lint.
 5. A-6 antes de escrever o normalizador do pipeline. O restante entra quando a área for mexida.

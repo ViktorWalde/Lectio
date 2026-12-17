@@ -7,7 +7,7 @@
   <lectio-icon name="search" [size]="16" [stroke]="2" />
   <span class="spotlight-label">
     @if (nav.inReader()) {
-      {{ nav.currentWork().title }}
+      {{ nav.workTitle() }}
     } @else {
       Buscar obras, temas ou trechos...
     }

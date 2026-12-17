@@ -1,89 +1,104 @@
 import { TestBed } from '@angular/core/testing';
+import { Router } from '@angular/router';
 
-import { CATALOG } from '../core/data/catalog';
 import { TrackStep } from '../core/models';
-import { buildWork, provideContent } from '../testing/content-fixtures';
+import { buildWork, provideContent, settle } from '../testing/content-fixtures';
+import { provideTestRouting, visit } from '../testing/routing-fixtures';
 import { BookStore } from './book-store';
-import { HudStore } from './hud-store';
 import { NavigationStore } from './navigation-store';
 import { PreferencesStore } from './preferences-store';
 import { ReaderSession } from './reader-session';
 import { ReadingProgressStore } from './reading-progress-store';
+import { TracksStore } from './tracks-store';
 import { ViewportStore } from './viewport-store';
 
+const docA = buildWork({ id: 'a' });
+const docB = buildWork({ id: 'b' });
+
+function setup(): void {
+  localStorage.clear();
+  TestBed.configureTestingModule({
+    providers: [provideContent([docA, docB]), provideTestRouting()],
+  });
+  TestBed.inject(ViewportStore).width.set(1280);
+  TestBed.inject(ViewportStore).height.set(900);
+}
+
+const session = () => TestBed.inject(ReaderSession);
+const nav = () => TestBed.inject(NavigationStore);
+const url = () => TestBed.inject(Router).url;
+
 describe('ReaderSession', () => {
-  let session: ReaderSession;
-  let nav: NavigationStore;
-  let progress: ReadingProgressStore;
+  beforeEach(setup);
 
-  beforeEach(() => {
-    localStorage.clear();
-    TestBed.configureTestingModule({});
-    session = TestBed.inject(ReaderSession);
-    nav = TestBed.inject(NavigationStore);
-    progress = TestBed.inject(ReadingProgressStore);
+  it('abre a obra pela URL e pede ao leitor de documentação a posição salva', async () => {
+    session().openWork('a');
+    await settle();
+    expect(url()).toBe('/ler/a/a-s0');
+    expect(nav().currentWork()?.id).toBe('a');
+    expect(nav().scrollRequest()).toEqual({ kind: 'restore' });
   });
 
-  it('measures the current position before changing work (checkpoint)', () => {
+  it('mede a posição atual antes de trocar de obra (checkpoint)', async () => {
+    await visit('/ler/a');
     const probe = vi.fn();
-    progress.registerProbe(probe);
-    session.openWork(CATALOG[2].id);
+    TestBed.inject(ReadingProgressStore).registerProbe(probe);
+    session().openWork('b');
+    await settle();
     expect(probe).toHaveBeenCalledTimes(1);
-    expect(nav.workId()).toBe(CATALOG[2].id);
-    expect(nav.view()).toBe('reader');
+    expect(nav().workId()).toBe('b');
   });
 
-  it('asks the docs reader to restore the saved position', () => {
-    session.openWork(CATALOG[1].id);
-    expect(nav.scrollRequest()).toEqual({ kind: 'restore' });
-  });
-
-  it('restores the saved block when opening in book mode', () => {
-    const work = CATALOG[0];
-    const lastSection = work.sections.at(-1)!;
+  it('no Livro, reabre no bloco salvo', async () => {
     TestBed.inject(PreferencesStore).set('readingMode', 'book_spread');
-    progress.save(savedAt(work.id, lastSection.id, lastSection.blocks.at(-1)!.id));
-    session.openWork(work.id);
+    const last = docA.sections.at(-1)!;
+    TestBed.inject(ReadingProgressStore).save({
+      workId: 'a',
+      percent: 90,
+      lastSectionId: last.id,
+      lastBlockId: last.blocks.at(-1)!.id,
+      scrollY: 0,
+      scrollRatio: 0.9,
+      updatedAt: 1,
+    });
+    session().openWork('a');
+    await settle();
     const book = TestBed.inject(BookStore);
     expect(book.spread()).toBe(book.totalSpreads() - 1);
-    expect(book.spread()).toBeGreaterThan(0);
-    expect(nav.scrollRequest()).toBeNull();
+    expect(nav().scrollRequest()).toBeNull();
   });
 
-  it('jumps to a section by scrolling in docs and by turning in book mode', () => {
-    TestBed.inject(ViewportStore).width.set(400);
-    const work = nav.currentWork();
-    const target = work.sections.at(-1)!;
-    session.jumpToSection(target.id);
-    expect(nav.scrollRequest()).toEqual({ kind: 'section', sectionId: target.id });
+  it('salta para a seção: rola na documentação, vira a página no livro', async () => {
+    await visit('/ler/a');
+    session().jumpToSection('a-s6');
+    await settle();
+    expect(url()).toBe('/ler/a/a-s6');
+    expect(nav().scrollRequest()).toEqual({ kind: 'section', sectionId: 'a-s6', smooth: true });
 
     TestBed.inject(PreferencesStore).set('readingMode', 'book_spread');
-    session.jumpToSection(target.id);
-    expect(TestBed.inject(BookStore).target()).toBeGreaterThan(0);
+    session().jumpToSection('a-s7');
+    await settle();
+    expect(TestBed.inject(BookStore).turn()).toMatchObject({ toBlockId: 'a-s7-b0' });
   });
 
-  it('closes the bubble when switching views', () => {
-    const hud = TestBed.inject(HudStore);
-    hud.open('ergonomics', 'right');
-    session.setView('tracks');
-    expect(hud.bubble()).toBeNull();
+  it('clicar de novo na seção em que a URL já está ainda leva ao início dela', async () => {
+    await visit('/ler/a/a-s3');
+    nav().scrollRequest.set(null); // o leitor atendeu o pedido
+    session().jumpToSection('a-s3');
+    await settle();
+    expect(nav().scrollRequest()).toEqual({ kind: 'section', sectionId: 'a-s3', smooth: true });
+  });
+
+  it('salta para um bloco (busca, caderno) com o bloco no fragmento da URL', async () => {
+    await visit('/ler/a');
+    session().jumpToBlock('a-s4', 'a-s4-b9');
+    await settle();
+    expect(url()).toBe('/ler/a/a-s4#a-s4-b9');
+    expect(nav().scrollRequest()).toEqual({ kind: 'block', blockId: 'a-s4-b9', smooth: true });
   });
 });
 
-function savedAt(workId: string, lastSectionId: string, lastBlockId: string) {
-  return {
-    workId,
-    percent: 50,
-    lastSectionId,
-    lastBlockId,
-    scrollY: 0,
-    scrollRatio: 0.5,
-    updatedAt: 1,
-  };
-}
-
 describe('ReaderSession: etapa de trilha no Livro Aberto', () => {
-  const [docA, docB] = [buildWork({ id: 'a' }), buildWork({ id: 'b' })];
   const step = (workId: string, sectionId: string): TrackStep => ({
     workId,
     sectionId,
@@ -94,35 +109,34 @@ describe('ReaderSession: etapa de trilha no Livro Aberto', () => {
   });
 
   beforeEach(() => {
-    localStorage.clear();
-    TestBed.configureTestingModule({ providers: [provideContent(docA, docB)] });
-    TestBed.inject(ViewportStore).width.set(1280);
+    setup();
     TestBed.inject(PreferencesStore).set('readingMode', 'book_spread');
   });
 
-  it('de outra obra, abre direto na seção, sem virar a partir da página da obra anterior', () => {
-    const session = TestBed.inject(ReaderSession);
+  it('de outra obra, abre direto na seção, sem virar a partir da página da obra anterior', async () => {
     const book = TestBed.inject(BookStore);
-    session.openWork(docA.id);
+    await visit('/ler/a');
     book.goTo(12);
     book.settle(book.turn()!.id, true);
 
     const target = docB.sections[3];
-    session.openTrackStep('t', step(docB.id, target.id));
+    session().openTrackStep('t', step('b', target.id));
+    await settle();
 
     expect(book.turn()).toBeNull();
     const shown = [book.displayed().left, book.displayed().right].flatMap(
       (page) => page?.items.map((i) => i.block.id) ?? [],
     );
     expect(shown).toContain(target.blocks[0].id);
-    expect(TestBed.inject(NavigationStore).sectionId()).toBe(target.id);
-    expect(TestBed.inject(ReadingProgressStore).get(docB.id)).toBeDefined();
+    expect(nav().sectionId()).toBe(target.id);
+    expect(TestBed.inject(ReadingProgressStore).get('b')).toBeDefined();
+    expect(TestBed.inject(TracksStore).activeTrackId()).toBe('t');
   });
 
-  it('na mesma obra, vira a página até a seção', () => {
-    const session = TestBed.inject(ReaderSession);
-    session.openWork(docA.id);
-    session.openTrackStep('t', step(docA.id, docA.sections[3].id));
-    expect(TestBed.inject(BookStore).turn()).toMatchObject({ from: 0 });
+  it('na mesma obra, vira a página até a seção', async () => {
+    await visit('/ler/a');
+    session().openTrackStep('t', step('a', 'a-s3'));
+    await settle();
+    expect(TestBed.inject(BookStore).turn()).toMatchObject({ from: 0, toBlockId: 'a-s3-b0' });
   });
 });

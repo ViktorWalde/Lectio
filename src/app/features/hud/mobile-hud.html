@@ -21,7 +21,7 @@
       <span class="mobile-title-text">
         @switch (nav.view()) {
           @case ('reader') {
-            {{ nav.currentWork().title }}
+            {{ nav.workTitle() }}
           }
           @case ('tracks') {
             Trilhas & Cursos

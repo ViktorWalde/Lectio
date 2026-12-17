@@ -17,6 +17,17 @@ export interface TurnPlan {
   readonly leafBack: BookPage | null;
 }
 
+/** Uma virada de página em curso. `interactive`: o dedo/ponteiro controla o progresso. */
+export interface PageTurn {
+  readonly id: number;
+  readonly from: number;
+  readonly to: number;
+  /** Bloco de destino (o pedido, ou o primeiro da abertura): o ponto de leitura ao terminar. */
+  readonly toBlockId: string | null;
+  readonly plan: TurnPlan;
+  readonly interactive: boolean;
+}
+
 export function spreadPages(
   pages: readonly BookPage[],
   spreadIndex: number,

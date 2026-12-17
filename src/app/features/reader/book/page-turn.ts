@@ -12,7 +12,7 @@ import {
 } from '@angular/core';
 
 import { Point } from '../../../core/geometry/affine';
-import { PageTurn } from '../../../state/book-store';
+import { PageTurn } from '../../../core/reader/book-turn';
 import { BookPageView } from './book-page';
 import { FoldCorner, constrainCorner, foldAt, foldFaces } from './page-fold';
 import { FoldLayers, measureFoldDims } from './page-fold-layers';

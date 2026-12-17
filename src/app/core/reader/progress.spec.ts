@@ -1,12 +1,16 @@
+import { summarizeWork } from '../content/static-source';
 import { CATALOG } from '../data/catalog';
 import { ReadingProgressRecord } from '../models';
 import {
   bookPercent,
   bookProgressRecord,
   continueReadingEntries,
+  lastReadWorkId,
   scrollRatio,
   startOfWork,
 } from './progress';
+
+const SUMMARIES = CATALOG.map(summarizeWork);
 
 const [first, second] = CATALOG;
 const rec = (workId: string, percent: number, updatedAt: number): ReadingProgressRecord => ({
@@ -26,7 +30,7 @@ describe('continueReadingEntries', () => {
         [CATALOG[2].id]: rec(CATALOG[2].id, 100, 3),
         [CATALOG[3].id]: rec(CATALOG[3].id, 0, 4),
       },
-      CATALOG,
+      SUMMARIES,
     );
     expect(entries.map((e) => e.work.id)).toEqual([second.id, first.id]);
   });
@@ -34,11 +38,19 @@ describe('continueReadingEntries', () => {
   it('estimates at least one remaining minute and ignores unknown works', () => {
     const entries = continueReadingEntries(
       { [first.id]: rec(first.id, 99.6, 1), ghost: { ...rec(first.id, 50, 2), workId: 'ghost' } },
-      CATALOG,
+      SUMMARIES,
     );
     expect(entries).toHaveLength(1);
     expect(entries[0].remainingMin).toBe(1);
     expect(entries[0].percent).toBe(100);
+  });
+});
+
+describe('lastReadWorkId', () => {
+  it('is the most recently updated work, finished or not', () => {
+    const records = { [first.id]: rec(first.id, 40, 1), [second.id]: rec(second.id, 100, 2) };
+    expect(lastReadWorkId(records)).toBe(second.id);
+    expect(lastReadWorkId({})).toBeUndefined();
   });
 });
 

@@ -24,8 +24,18 @@
   </div>
 
   <div class="tracks-list">
-    @for (track of tracks.tracks; track track.id) {
+    @for (track of tracks.tracks(); track track.id) {
       <lectio-track-card [track]="track" [mode]="tracks.mode()" />
+    } @empty {
+      @if (library.status() === 'error') {
+        <lectio-status-note title="Não foi possível carregar as trilhas">
+          <button type="button" class="action-pill action-pill-primary" (click)="library.reload()">
+            Tentar de novo
+          </button>
+        </lectio-status-note>
+      } @else if (library.status() === 'loading') {
+        <lectio-status-note title="Carregando as trilhas…" waiting />
+      }
     }
   </div>
 </section>

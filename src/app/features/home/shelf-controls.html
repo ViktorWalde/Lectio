@@ -50,9 +50,9 @@
       [class.active]="shelf.topic() === null"
       (click)="shelf.topic.set(null)"
     >
-      Todos os Temas <span class="tabular">{{ workCount }}</span>
+      Todos os Temas <span class="tabular">{{ workCount() }}</span>
     </button>
-    @for (t of topics; track t.name) {
+    @for (t of topics(); track t.name) {
       <button
         type="button"
         class="topic-chip"

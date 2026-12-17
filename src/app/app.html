@@ -26,17 +26,7 @@
   <lectio-bubble-host />
 
   <main class="main-stage">
-    @switch (nav.view()) {
-      @case ('home') {
-        <lectio-home-view />
-      }
-      @case ('tracks') {
-        <lectio-tracks-view />
-      }
-      @case ('reader') {
-        <lectio-reader-view />
-      }
-    }
+    <router-outlet />
   </main>
 
   @if (!hud.focusMode()) {

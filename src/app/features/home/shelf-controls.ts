@@ -28,7 +28,7 @@ const LAYOUTS: readonly { id: ShelfLayout; label: string }[] = [
 export class ShelfControls {
   protected readonly shelf = inject(ShelfStore);
   private readonly library = inject(LibraryStore);
-  protected readonly workCount = this.library.works.length;
+  protected readonly workCount = computed(() => this.library.works().length);
   protected readonly topics = this.library.topicCounts;
   protected readonly formats = FORMATS;
   protected readonly layouts = LAYOUTS;

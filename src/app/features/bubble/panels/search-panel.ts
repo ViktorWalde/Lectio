@@ -27,7 +27,8 @@ export class SearchPanel {
   protected readonly search = inject(SearchStore);
   protected readonly nav = inject(NavigationStore);
   protected readonly progress = inject(ReadingProgressStore);
-  protected readonly workCount = inject(LibraryStore).works.length;
+  protected readonly workCount = computed(() => this.library.works().length);
+  private readonly library = inject(LibraryStore);
   private readonly hud = inject(HudStore);
   private readonly session = inject(ReaderSession);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
@@ -37,7 +38,9 @@ export class SearchPanel {
   protected readonly placeholder = computed(() =>
     this.search.scope() === 'works'
       ? 'Filtrar por título, autor ou tema...'
-      : 'Localizar termo ou código em ' + this.nav.currentWork().title + '...',
+      : this.nav.currentWork()
+        ? 'Localizar termo ou código em ' + this.nav.workTitle() + '...'
+        : 'Abra uma obra para buscar no texto',
   );
 
   constructor() {

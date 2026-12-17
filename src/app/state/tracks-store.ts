@@ -31,7 +31,7 @@ export class TracksStore {
 
   /** Etapa da trilha ativa que corresponde ao trecho aberto no leitor. */
   readonly activeContext = computed(() =>
-    trackContext(this.tracks, this.activeTrackId(), this.nav.workId(), this.nav.sectionId()),
+    trackContext(this.tracks(), this.activeTrackId(), this.nav.workId(), this.nav.sectionId()),
   );
 
   constructor() {

@@ -15,8 +15,11 @@ export class SearchStore {
   readonly scope = signal<SearchScope>('works');
   readonly selected = signal(0);
 
-  readonly works = computed(() => searchWorks(this.library.works, this.query()));
-  readonly matches = computed(() => searchInWork(this.nav.currentWork(), this.query()));
+  readonly works = computed(() => searchWorks(this.library.works(), this.query()));
+  readonly matches = computed(() => {
+    const work = this.nav.currentWork();
+    return work ? searchInWork(work, this.query()) : [];
+  });
   readonly resultCount = computed(() =>
     this.scope() === 'works' ? this.works().length : this.matches().length,
   );
