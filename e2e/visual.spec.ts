@@ -1,6 +1,7 @@
 import { Locator, Page, expect, test } from '@playwright/test';
 
 import { fontsReady, openHome, openWork } from './support/app';
+import { freezeTurn, openBook, releaseTurn } from './support/book';
 
 const ISOLATE_OVERLAYS = 'e2e/support/isolate-overlays.css';
 
@@ -11,13 +12,22 @@ const ISOLATE_OVERLAYS = 'e2e/support/isolate-overlays.css';
  * Mudança visual intencional: npm run e2e:visual:update e revise as imagens no diff.
  */
 
-async function snap(page: Page, name: string, fullPage = false): Promise<void> {
+interface SnapOptions {
+  readonly fullPage?: boolean;
+  /** Animações já congeladas pelo teste (ex.: virada no meio): não adiantar até o fim. */
+  readonly frozen?: boolean;
+}
+
+async function snap(page: Page, name: string, opts: SnapOptions = {}): Promise<void> {
   await fontsReady(page);
   await page.mouse.move(0, 0); // nenhum hover acidental no screenshot
   // Sempre do topo: a posição de rolagem depende de cliques anteriores, e na página inteira
   // a janela rolada desloca os elementos fixos (HUD, dock) entre capturas.
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
-  await expect(page).toHaveScreenshot(`${name}.png`, { fullPage });
+  await expect(page).toHaveScreenshot(`${name}.png`, {
+    fullPage: opts.fullPage ?? false,
+    ...(opts.frozen ? { animations: 'allow' as const } : {}),
+  });
 }
 
 /** Botão visível entre as variantes desktop (ilha) e mobile (dock). */
@@ -28,13 +38,13 @@ function navButton(page: Page, label: string): Locator {
 test.describe('estante', () => {
   test('prateleira', async ({ page }) => {
     await openHome(page);
-    await snap(page, 'home-shelf', true);
+    await snap(page, 'home-shelf', { fullPage: true });
   });
 
   test('grade', async ({ page }) => {
     await openHome(page);
     await page.locator('.layout-toggle .action-pill', { hasText: 'Grade' }).click();
-    await snap(page, 'home-grid', true);
+    await snap(page, 'home-grid', { fullPage: true });
   });
 });
 
@@ -43,10 +53,10 @@ test.describe('trilhas', () => {
     await openHome(page);
     await navButton(page, 'Trilhas').click();
     await expect(page.locator('.track-card').first()).toBeVisible();
-    await snap(page, 'tracks-linear', true);
+    await snap(page, 'tracks-linear', { fullPage: true });
     await page.locator('.track-mode-toggle .action-pill').last().click();
     await expect(page.locator('.exp-tiers-grid').first()).toBeVisible();
-    await snap(page, 'tracks-exponential', true);
+    await snap(page, 'tracks-exponential', { fullPage: true });
   });
 });
 
@@ -57,7 +67,7 @@ test.describe('leitor — documentação', () => {
   });
 
   test('obra inteira', async ({ page }) => {
-    await snap(page, 'docs-full', true);
+    await snap(page, 'docs-full', { fullPage: true });
   });
 
   test('modo foco', async ({ page }) => {
@@ -141,5 +151,23 @@ test.describe('leitor — livro aberto', () => {
     await expect(counter).toHaveText(/^\s*2\s*\//);
     await expect(page.locator('.page-turn-stage')).toHaveCount(0); // virada terminou
     await snap(page, 'book-spread-2');
+  });
+});
+
+test.describe('leitor — virada congelada no meio', () => {
+  // Pega o que o estado parado não mostra: verso espelhado, folha fora da lombada,
+  // sombras erradas. As frações são do tempo; a curva de easing define o ângulo.
+  test('avançando e voltando', async ({ page }) => {
+    await openBook(page);
+    await fontsReady(page);
+    await page.locator('.book-nav-bar .action-pill-primary').click();
+    await freezeTurn(page, 0.4);
+    await snap(page, 'book-turn-next-mid', { frozen: true });
+    await releaseTurn(page);
+
+    await page.locator('.book-nav-bar .action-pill').first().click();
+    await freezeTurn(page, 0.6);
+    await snap(page, 'book-turn-prev-mid', { frozen: true });
+    await releaseTurn(page);
   });
 });

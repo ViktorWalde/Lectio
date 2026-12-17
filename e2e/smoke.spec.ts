@@ -25,11 +25,12 @@ test.describe('Lectio smoke', () => {
 
     // Rola até ~metade: no fim da obra o progresso vira 100% e ela sai de "Continuar Lendo".
     await page.evaluate(() =>
-      window.scrollTo(0, (document.documentElement.scrollHeight - window.innerHeight) / 2)
+      window.scrollTo(0, (document.documentElement.scrollHeight - window.innerHeight) / 2),
     );
     await page.waitForTimeout(800); // > debounce de persistência (400ms)
     const percent = await page.evaluate(
-      () => JSON.parse(localStorage.getItem('lectio.v1.progress') ?? '{}')['cpp23-moderno']?.percent
+      () =>
+        JSON.parse(localStorage.getItem('lectio.v1.progress') ?? '{}')['cpp23-moderno']?.percent,
     );
     expect(percent).toBeGreaterThan(0);
     expect(percent).toBeLessThan(100);
@@ -55,7 +56,7 @@ test.describe('Lectio smoke', () => {
     const overflow = await page.evaluate(() => {
       const stage = document.querySelector('.book-stage')!.getBoundingClientRect();
       return Array.from(document.querySelectorAll('.book-sheet')).map(
-        (el) => el.getBoundingClientRect().right - stage.right
+        (el) => el.getBoundingClientRect().right - stage.right,
       );
     });
     expect(Math.max(...overflow)).toBeLessThanOrEqual(1);
