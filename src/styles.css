@@ -1,3 +1,5 @@
+@import "./styles/fonts.css";
+
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -12,7 +14,7 @@ html, body {
   padding: 0;
   min-height: 100%;
   min-height: 100dvh;
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  font-family: var(--font-sans);
   background-color: #F4EDE1;
   color: #2E2419;
 }

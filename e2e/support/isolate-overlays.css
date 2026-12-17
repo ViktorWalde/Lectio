@@ -1,0 +1,4 @@
+/* Injetado só durante capturas de overlays: o conteúdo atrás deles não entra no recorte. */
+.main-stage {
+  visibility: hidden !important;
+}

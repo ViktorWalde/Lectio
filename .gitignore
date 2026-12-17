@@ -14,7 +14,7 @@ npm-debug.log
 /playwright-report
 /blob-report
 /playwright/.cache
-__screenshots__/
+# Referências visuais versionadas: e2e/__screenshots__ (não ignorar)
 
 # IDE (configurações pessoais)
 .idea/

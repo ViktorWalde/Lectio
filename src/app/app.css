@@ -305,7 +305,7 @@
   text-align: left;
 }
 .kbd-hint {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 11px;
   padding: 2px 6px;
   border-radius: 6px;
@@ -768,7 +768,7 @@
   border-radius: 50%;
 }
 .palette-aa {
-  font-family: 'Newsreader', serif;
+  font-family: var(--font-serif);
   font-weight: 600;
   font-size: 14px;
 }
@@ -973,7 +973,7 @@
   font-size: 12px;
 }
 .shortcut-row kbd {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   padding: 2px 6px;
   border-radius: 6px;
   background: var(--bg-elevated);
@@ -1027,7 +1027,7 @@
 }
 .hero-copy h1 {
   margin: 0 0 10px;
-  font-family: 'Newsreader', serif;
+  font-family: var(--font-serif);
   font-size: clamp(28px, 4vw, 42px);
   line-height: 1.12;
 }
@@ -1313,7 +1313,7 @@
 }
 .volume-cover h3 {
   margin: 8px 0 6px;
-  font-family: 'Newsreader', serif;
+  font-family: var(--font-serif);
   font-size: 20px;
   line-height: 1.2;
 }
@@ -1388,7 +1388,7 @@
 }
 .grid-work-card h3 {
   margin: 0;
-  font-family: 'Newsreader', serif;
+  font-family: var(--font-serif);
   font-size: 20px;
 }
 .grid-summary {
@@ -1424,7 +1424,7 @@
 }
 .tracks-header h1 {
   margin: 0 0 8px;
-  font-family: 'Newsreader', serif;
+  font-family: var(--font-serif);
   font-size: clamp(26px, 3.5vw, 36px);
 }
 .tracks-header p {
@@ -1465,7 +1465,7 @@
 }
 .track-card-head h2 {
   margin: 4px 0;
-  font-family: 'Newsreader', serif;
+  font-family: var(--font-serif);
 }
 .track-card-head p {
   margin: 0;
@@ -1636,7 +1636,7 @@
 }
 .work-doc-header h1 {
   margin: 0 0 8px;
-  font-family: 'Newsreader', serif;
+  font-family: var(--font-serif);
   font-size: 1.9em;
   line-height: 1.18;
 }
@@ -1657,7 +1657,7 @@
   margin-bottom: 32px;
 }
 .doc-section-title {
-  font-family: 'Newsreader', serif;
+  font-family: var(--font-serif);
   font-size: 1.35em;
   margin: 0 0 14px;
 }
@@ -1752,7 +1752,7 @@
   border-radius: 4px;
 }
 .inline-code {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 0.86em;
   padding: 2px 6px;
   border-radius: 6px;
@@ -1795,7 +1795,7 @@
   background: var(--code-bg);
   color: var(--code-text);
   border: 1px solid var(--border-subtle);
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
 }
 .code-toolbar {
   display: flex;
@@ -1950,7 +1950,7 @@
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-sans);
   font-size: 11px;
   color: var(--text-muted);
   border-bottom: 1px solid var(--border-subtle);
@@ -1967,7 +1967,7 @@
   flex: 1;
 }
 .book-chapter-title {
-  font-family: 'Newsreader', serif;
+  font-family: var(--font-serif);
   font-size: 1.25em;
   margin: 0 0 12px;
 }
@@ -1983,7 +1983,7 @@
   margin-top: auto;
   padding-top: 12px;
   text-align: center;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-sans);
   font-size: 12px;
   color: var(--text-muted);
 }
@@ -2204,7 +2204,7 @@
 }
 .glossary-head h4 {
   margin: 2px 0 0;
-  font-family: 'Newsreader', serif;
+  font-family: var(--font-serif);
   font-size: 19px;
 }
 .glossary-def {

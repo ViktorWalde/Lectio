@@ -1,24 +1,6 @@
-import { ConsoleMessage, Page, expect, test } from '@playwright/test';
+import { Page, expect, test } from '@playwright/test';
 
-const WORK_COUNT = 6;
-
-/** Falha o teste se a aplicação emitir erro no console ou exceção não tratada. */
-function trackErrors(page: Page): string[] {
-  const errors: string[] = [];
-  page.on('pageerror', (err) => errors.push(`pageerror: ${err.message}`));
-  page.on('console', (msg: ConsoleMessage) => {
-    // Fontes do Google podem falhar offline; isso não é erro da aplicação.
-    if (msg.type() === 'error' && !msg.text().includes('fonts.g')) errors.push(msg.text());
-  });
-  return errors;
-}
-
-async function openHome(page: Page) {
-  await page.goto('/');
-  await expect(page.locator('.lectio-shell')).toBeVisible();
-  // Estante com animação de entrada escalonada: espera todos os volumes.
-  await expect(page.locator('.book-volume')).toHaveCount(WORK_COUNT);
-}
+import { openHome, trackErrors } from './support/app';
 
 const shot = (page: Page, name: string) =>
   page.screenshot({ path: `test-results/screens/${test.info().project.name}-${name}.png` });

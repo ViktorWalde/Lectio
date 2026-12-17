@@ -41,9 +41,9 @@ export const DEFAULT_PREFS: Readonly<VisualPreferences> = {
 };
 
 export const FONT_STACKS: Readonly<Record<FontFamilyId, string>> = {
-  serif_ergonomic: `'Newsreader', Georgia, serif`,
-  sans_clean: `'Plus Jakarta Sans', system-ui, sans-serif`,
-  mono_tech: `'JetBrains Mono', monospace`,
+  serif_ergonomic: 'var(--font-serif)',
+  sans_clean: 'var(--font-sans)',
+  mono_tech: 'var(--font-mono)',
 };
 
 const PALETTE_IDS: readonly PaletteId[] = ['amber_paper', 'papyrus', 'deep_amber', 'night_sepia'];
