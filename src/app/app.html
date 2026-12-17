@@ -1,0 +1,1763 @@
+<div
+  class="lectio-shell"
+  lang="pt-BR"
+  [attr.data-palette]="prefs().palette"
+  [class.reduced-motion]="motionReduced()"
+  [class.focus-mode]="focusMode()"
+  [class.show-grid]="prefs().gridInspectorEnabled"
+  [style.--turn-ms.ms]="turnDurationMs()"
+  [style.--hud-offset.px]="hudScrollOffset()"
+>
+  <!-- ================================================================ -->
+  <!-- CAMADA ATMOSFÉRICA & DESENHO EDITORIAL DE FUNDO                  -->
+  <!-- ================================================================ -->
+  @if (prefs().atmosphereEnabled) {
+    <div class="atmosphere-layer" [class.subtle]="activeView() === 'reader'" aria-hidden="true">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <svg class="astrolabe-svg" viewBox="0 0 1200 800" fill="none">
+        <circle cx="960" cy="180" r="240" stroke="currentColor" stroke-width="0.8" stroke-dasharray="4 8" />
+        <circle cx="960" cy="180" r="165" stroke="currentColor" stroke-width="0.6" />
+        <path d="M-80 620 Q 320 480 680 610 T 1320 520" stroke="currentColor" stroke-width="0.8" />
+        <path d="M-40 675 Q 360 540 720 660 T 1340 580" stroke="currentColor" stroke-width="0.6" stroke-dasharray="3 6" />
+      </svg>
+      <div class="paper-grain"></div>
+    </div>
+  }
+
+  <!-- RÉGUA DE FOCO ACOPLADA AO CURSOR (GPU translate3d) -->
+  @if (prefs().focusRulerEnabled && activeView() === 'reader') {
+    <div
+      class="focus-ruler"
+      aria-hidden="true"
+      [style.transform]="'translate3d(0,' + rulerY() + 'px,0)'"
+    ></div>
+  }
+
+  <!-- ================================================================ -->
+  <!-- HUD MODULAR ESTILO iNiR (DESKTOP >= 1024px)                      -->
+  <!-- ================================================================ -->
+  @if (!focusMode()) {
+    <header class="inir-hud-desktop" aria-label="Barra de navegação principal">
+      <!-- ILHA ESQUERDA: Marca + Navegação Segmentada + Sumário -->
+      <div class="hud-island island-left" [class.island-active]="isLeftIslandActive()">
+        <button
+          type="button"
+          class="brand-chip"
+          (click)="setView('home')"
+          title="Voltar para Minha Estante"
+        >
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="brand-name">Lectio</span>
+        </button>
+
+        <nav class="seg-nav" aria-label="Seções">
+          <span
+            class="seg-pill"
+            aria-hidden="true"
+            [style.transform]="'translate3d(' + navPillOffset() + '%,0,0)'"
+          ></span>
+          <button
+            type="button"
+            class="seg-btn"
+            [class.active]="activeView() === 'home'"
+            (click)="setView('home')"
+          >
+            Estante
+          </button>
+          <button
+            type="button"
+            class="seg-btn"
+            [class.active]="activeView() === 'tracks'"
+            (click)="setView('tracks')"
+          >
+            Trilhas
+          </button>
+          <button
+            type="button"
+            class="seg-btn"
+            [class.active]="activeView() === 'reader'"
+            (click)="setView('reader')"
+          >
+            Leitor
+          </button>
+        </nav>
+
+        @if (activeView() === 'reader') {
+          <button
+            type="button"
+            class="icon-btn"
+            [class.active]="activeBubble() === 'toc'"
+            (click)="toggleBubble('toc', 'left', $event)"
+            title="Sumário (t)"
+            aria-label="Abrir sumário"
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M4 6h16M4 12h11M4 18h14" stroke-linecap="round" />
+            </svg>
+          </button>
+        }
+      </div>
+
+      <!-- ILHA CENTRAL: Spotlight / Trocar Obra + Modo Docs/Livro + Progresso + 20-20-20 -->
+      <div class="hud-island island-center" [class.island-active]="isCenterIslandActive()">
+        <button
+          type="button"
+          class="spotlight-trigger"
+          (click)="toggleBubble('search', 'center', $event)"
+          title="Pesquisar obras ou buscar no texto (Ctrl+K)"
+        >
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" stroke-linecap="round" />
+          </svg>
+          <span class="spotlight-label">
+            @if (activeView() === 'reader') {
+              {{ currentWork().title }}
+            } @else {
+              Buscar obras, temas ou trechos...
+            }
+          </span>
+          <kbd class="kbd-hint">Ctrl K</kbd>
+        </button>
+
+        @if (activeView() === 'reader') {
+          <div class="mode-switch" role="group" aria-label="Modo de leitura">
+            <span
+              class="mode-pill"
+              aria-hidden="true"
+              [style.transform]="prefs().readingMode === 'book_spread' ? 'translate3d(100%,0,0)' : 'translate3d(0,0,0)'"
+            ></span>
+            <button
+              type="button"
+              class="mode-btn"
+              [class.active]="prefs().readingMode === 'documentation'"
+              (click)="setReadingMode('documentation')"
+            >
+              Docs
+            </button>
+            <button
+              type="button"
+              class="mode-btn"
+              [class.active]="prefs().readingMode === 'book_spread'"
+              (click)="setReadingMode('book_spread')"
+            >
+              Livro
+            </button>
+          </div>
+
+          <div class="progress-ring-chip" [title]="'Progresso salvo: ' + currentProgressPercent() + '%'">
+            <svg viewBox="0 0 28 28" width="24" height="24" class="ring-svg" aria-hidden="true">
+              <circle cx="14" cy="14" r="11" class="ring-track" />
+              <circle
+                cx="14"
+                cy="14"
+                r="11"
+                class="ring-fill"
+                [attr.stroke-dasharray]="69.11"
+                [attr.stroke-dashoffset]="69.11 - (69.11 * currentProgressPercent()) / 100"
+              />
+            </svg>
+            <span class="tabular">{{ currentProgressPercent() }}%</span>
+          </div>
+
+          <button
+            type="button"
+            class="timer-chip"
+            [class.running]="timerRunning()"
+            [class.active]="activeBubble() === 'timer'"
+            (click)="toggleBubble('timer', 'right', $event)"
+            title="Regra 20-20-20 de descanso ocular"
+          >
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span class="tabular">{{ formattedTimer() }}</span>
+          </button>
+        }
+      </div>
+
+      <!-- ILHA DIREITA: Bandeja de Sistema -->
+      <div class="hud-island island-right" [class.island-active]="isRightIslandActive()">
+        <button
+          type="button"
+          class="icon-btn badge-host"
+          [class.active]="activeBubble() === 'notebook'"
+          (click)="toggleBubble('notebook', 'right', $event)"
+          title="Caderno de Grifos & Notas (g)"
+          aria-label="Caderno de grifos"
+        >
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M5 4h14v17l-7-4-7 4V4z" stroke-linejoin="round" />
+          </svg>
+          @if (currentWorkAnnotationsCount() > 0) {
+            <span class="mini-badge tabular">{{ currentWorkAnnotationsCount() }}</span>
+          }
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn"
+          [class.active]="activeBubble() === 'ergonomics'"
+          (click)="toggleBubble('ergonomics', 'right', $event)"
+          title="Centro de Controle & Ergonomia (e)"
+          aria-label="Configurações ergonômicas"
+        >
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1" stroke-linecap="round" />
+          </svg>
+        </button>
+
+        @if (activeView() === 'reader') {
+          <button
+            type="button"
+            class="icon-btn"
+            (click)="toggleFocusMode()"
+            title="Modo Foco (f)"
+            aria-label="Ativar modo foco"
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M4 9V5h4M20 9V5h-4M4 15v4h4M20 15v4h-4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        }
+
+        <button
+          type="button"
+          class="icon-btn"
+          [class.active]="activeBubble() === 'shortcuts'"
+          (click)="toggleBubble('shortcuts', 'right', $event)"
+          title="Atalhos de teclado (?)"
+          aria-label="Atalhos de teclado"
+        >
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M9.5 9.5a2.5 2.5 0 0 1 5 .5c0 1.7-2.5 2-2.5 3.5M12 17h.01" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ================================================================ -->
+    <!-- PÍLULA SUPERIOR ADAPTATIVA (TABLET & SMARTPHONE < 1024px)        -->
+    <!-- ================================================================ -->
+    <header class="inir-hud-mobile" aria-label="Barra superior móvel">
+      <div class="mobile-top-pill">
+        <button
+          type="button"
+          class="mobile-brand-btn"
+          (click)="activeView() === 'reader' ? toggleBubble('toc', 'left', $event) : setView('home')"
+          [attr.aria-label]="activeView() === 'reader' ? 'Abrir sumário' : 'Início Lectio'"
+        >
+          @if (activeView() === 'reader') {
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9">
+              <path d="M4 6h16M4 12h11M4 18h14" stroke-linecap="round" />
+            </svg>
+          } @else {
+            <span class="brand-dot"></span>
+          }
+        </button>
+
+        <button
+          type="button"
+          class="mobile-title-trigger"
+          (click)="toggleBubble('search', 'center', $event)"
+        >
+          <span class="mobile-title-text">
+            @if (activeView() === 'reader') {
+              {{ currentWork().title }}
+            } @else if (activeView() === 'tracks') {
+              Trilhas & Cursos
+            } @else {
+              Lectio · Estante
+            }
+          </span>
+          @if (activeView() === 'reader') {
+            <span class="mobile-pct tabular">{{ currentProgressPercent() }}%</span>
+          }
+        </button>
+
+        @if (activeView() === 'reader') {
+          <button
+            type="button"
+            class="mobile-mode-chip"
+            (click)="toggleReadingMode()"
+            title="Alternar Docs / Livro"
+          >
+            {{ prefs().readingMode === 'book_spread' ? 'Livro' : 'Docs' }}
+          </button>
+        }
+
+        <button
+          type="button"
+          class="mobile-icon-btn tablet-only"
+          [class.active]="activeBubble() === 'notebook'"
+          (click)="toggleBubble('notebook', 'right', $event)"
+          aria-label="Grifos"
+        >
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M5 4h14v17l-7-4-7 4V4z" stroke-linejoin="round" />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="mobile-icon-btn"
+          [class.active]="activeBubble() === 'ergonomics'"
+          (click)="toggleBubble('ergonomics', 'right', $event)"
+          aria-label="Ergonomia"
+        >
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </header>
+  } @else {
+    <!-- Pílula discreta para sair do Modo Foco -->
+    <button type="button" class="exit-focus-pill" (click)="toggleFocusMode()">
+      Sair do Modo Foco (Esc)
+    </button>
+  }
+
+  <!-- ================================================================ -->
+  <!-- BACKDROP TOCÁVEL & BOLHA EXPANSÍVEL ANCORADA (PADRÃO iNiR)       -->
+  <!-- ================================================================ -->
+  @if (activeBubble() !== null) {
+    <div class="bubble-backdrop" (click)="closeBubble()" aria-hidden="true"></div>
+  }
+
+  <div
+    class="inir-bubble-shell"
+    [class.open]="activeBubble() !== null"
+    [attr.data-anchor]="panelAnchor()"
+    [attr.inert]="activeBubble() === null ? '' : null"
+  >
+    <div class="inir-bubble-collapse">
+      <div class="inir-bubble-card" role="region" aria-label="Painel expansível da HUD">
+        @if (activeBubble(); as tab) {
+          <div class="bubble-header">
+            <div class="bubble-tabs">
+              @if (tab === 'search' || tab === 'code') {
+                <span class="bubble-title">
+                  {{ tab === 'search' ? 'Pesquisa & Troca Rápida' : 'Visualizador Expandido de Código' }}
+                </span>
+              } @else if (tab === 'toc') {
+                <span class="bubble-title">Sumário · {{ currentWork().title }}</span>
+              } @else if (tab === 'pause') {
+                <span class="bubble-title">Pausa Respiratória 20-20-20</span>
+              } @else {
+                <button
+                  type="button"
+                  class="bubble-tab-btn"
+                  [class.active]="tab === 'ergonomics'"
+                  (click)="activeBubble.set('ergonomics')"
+                >
+                  Ergonomia
+                </button>
+                <button
+                  type="button"
+                  class="bubble-tab-btn"
+                  [class.active]="tab === 'notebook'"
+                  (click)="activeBubble.set('notebook')"
+                >
+                  Grifos ({{ currentWorkAnnotationsCount() }})
+                </button>
+                <button
+                  type="button"
+                  class="bubble-tab-btn"
+                  [class.active]="tab === 'timer'"
+                  (click)="activeBubble.set('timer')"
+                >
+                  20-20-20
+                </button>
+                <button
+                  type="button"
+                  class="bubble-tab-btn"
+                  [class.active]="tab === 'shortcuts'"
+                  (click)="activeBubble.set('shortcuts')"
+                >
+                  Atalhos
+                </button>
+              }
+            </div>
+
+            <button
+              type="button"
+              class="bubble-close-btn"
+              (click)="closeBubble()"
+              aria-label="Fechar painel"
+            >
+              ✕
+            </button>
+          </div>
+
+          <div class="bubble-body">
+            <!-- ABA 1: PESQUISA & BUSCA NESTE TEXTO -->
+            @if (tab === 'search') {
+              <div class="search-panel">
+                <div class="search-mode-bar">
+                  <button
+                    type="button"
+                    class="action-pill action-pill-sm"
+                    [class.action-pill-primary]="searchScope() === 'works'"
+                    (click)="setSearchScope('works')"
+                  >
+                    Trocar Obra ({{ catalog.length }})
+                  </button>
+                  <button
+                    type="button"
+                    class="action-pill action-pill-sm"
+                    [class.action-pill-primary]="searchScope() === 'in_text'"
+                    (click)="setSearchScope('in_text')"
+                  >
+                    Buscar neste Texto
+                  </button>
+                </div>
+
+                <div class="search-input-wrap">
+                  <input
+                    #bubbleSearchInput
+                    type="search"
+                    class="search-input"
+                    [ngModel]="bubbleSearchQuery()"
+                    (ngModelChange)="onBubbleSearchChange($event)"
+                    (keydown)="onSearchKeydown($event)"
+                    [placeholder]="
+                      searchScope() === 'works'
+                        ? 'Filtrar por título, autor ou tema...'
+                        : 'Localizar termo ou código em ' + currentWork().title + '...'
+                    "
+                  />
+                </div>
+
+                @if (searchScope() === 'works') {
+                  <div class="search-results" role="listbox" aria-label="Obras encontradas">
+                    @for (w of bubbleFilteredWorks(); track w.id; let idx = $index) {
+                      <button
+                        type="button"
+                        class="search-result-item"
+                        role="option"
+                        [id]="'sr-opt-' + idx"
+                        [attr.aria-selected]="idx === searchSelectedIndex()"
+                        [class.selected]="idx === searchSelectedIndex()"
+                        (click)="openWork(w.id); closeBubble()"
+                      >
+                        <span class="result-swatch" [style.background]="w.spineColor"></span>
+                        <div class="result-meta">
+                          <strong>{{ w.title }}</strong>
+                          <span>{{ w.author }} · {{ w.topics.join(' · ') }}</span>
+                        </div>
+                        <span class="result-badge tabular">{{ getWorkProgressPercent(w.id) }}%</span>
+                      </button>
+                    } @empty {
+                      <p class="empty-hint">Nenhuma obra corresponde à pesquisa.</p>
+                    }
+                  </div>
+                } @else {
+                  <div class="search-results" role="listbox" aria-label="Trechos encontrados">
+                    @for (hit of inTextMatches(); track hit.blockId; let idx = $index) {
+                      <button
+                        type="button"
+                        class="search-result-item"
+                        role="option"
+                        [id]="'sr-opt-' + idx"
+                        [attr.aria-selected]="idx === searchSelectedIndex()"
+                        [class.selected]="idx === searchSelectedIndex()"
+                        (click)="jumpToBlock(hit.sectionId, hit.blockId); closeBubble()"
+                      >
+                        <div class="result-meta">
+                          <strong>{{ hit.sectionTitle }}</strong>
+                          <span>{{ hit.snippet }}</span>
+                        </div>
+                      </button>
+                    } @empty {
+                      <p class="empty-hint">
+                        Digite ao menos 2 caracteres para localizar trechos nesta obra.
+                      </p>
+                    }
+                  </div>
+                }
+              </div>
+            }
+
+            <!-- ABA 2: SUMÁRIO -->
+            @if (tab === 'toc') {
+              <div class="toc-panel">
+                <div class="toc-actions">
+                  <span class="muted-label">Progresso atual: {{ currentProgressPercent() }}%</span>
+                  <button
+                    type="button"
+                    class="action-pill action-pill-sm"
+                    (click)="restartWorkReading(); closeBubble()"
+                  >
+                    Voltar ao início
+                  </button>
+                </div>
+                <div class="toc-list">
+                  @for (sec of currentWork().sections; track sec.id) {
+                    <button
+                      type="button"
+                      class="toc-item"
+                      [class.active]="activeSectionId() === sec.id"
+                      (click)="jumpToSection(sec.id); closeBubble()"
+                    >
+                      <span>{{ sec.title }}</span>
+                      <span class="muted-label tabular">{{ sec.estimatedMin }} min</span>
+                    </button>
+                  }
+                </div>
+              </div>
+            }
+
+            <!-- ABA 3: CENTRO DE CONTROLE & ERGONOMIA BENTO -->
+            @if (tab === 'ergonomics') {
+              <div class="ergo-bento">
+                <div class="ergo-section-head">
+                  <span>Paletas Âmbar (Transição Pupilar 450ms)</span>
+                  <span class="ergo-score-pill tabular">
+                    Índice Tipográfico: {{ typographyScore() }}%
+                  </span>
+                </div>
+
+                <div class="palette-grid">
+                  @for (p of palettes; track p.id) {
+                    <button
+                      type="button"
+                      class="palette-card"
+                      [class.active]="prefs().palette === p.id"
+                      [style.background]="p.bg"
+                      [style.color]="p.text"
+                      (click)="updatePref('palette', p.id)"
+                    >
+                      <div class="palette-preview-bar" [style.background]="p.surface">
+                        <span class="palette-dot" [style.background]="p.accent"></span>
+                        <span class="palette-aa">Aa</span>
+                      </div>
+                      <strong>{{ p.name }}</strong>
+                      <small>{{ p.desc }}</small>
+                    </button>
+                  }
+                </div>
+
+                <div class="typo-controls">
+                  <div class="typo-family-row">
+                    <button
+                      type="button"
+                      class="action-pill action-pill-sm"
+                      [class.action-pill-primary]="prefs().fontFamily === 'serif_ergonomic'"
+                      (click)="updatePref('fontFamily', 'serif_ergonomic')"
+                    >
+                      Newsreader
+                    </button>
+                    <button
+                      type="button"
+                      class="action-pill action-pill-sm"
+                      [class.action-pill-primary]="prefs().fontFamily === 'sans_clean'"
+                      (click)="updatePref('fontFamily', 'sans_clean')"
+                    >
+                      Jakarta Sans
+                    </button>
+                    <button
+                      type="button"
+                      class="action-pill action-pill-sm"
+                      [class.action-pill-primary]="prefs().fontFamily === 'mono_tech'"
+                      (click)="updatePref('fontFamily', 'mono_tech')"
+                    >
+                      JetBrains
+                    </button>
+                    <button
+                      type="button"
+                      class="action-pill action-pill-sm"
+                      (click)="autoBalanceTypography()"
+                      title="Aplicar proporção áurea de leitura"
+                    >
+                      Auto-Equilibrar
+                    </button>
+                  </div>
+
+                  <div class="sliders-3col">
+                    <label class="slider-card">
+                      <span>Fonte <strong class="tabular">{{ prefs().fontSizePx }}px</strong></span>
+                      <input
+                        type="range"
+                        [min]="limits.fontSizePx.min"
+                        [max]="limits.fontSizePx.max"
+                        [step]="limits.fontSizePx.step"
+                        [ngModel]="prefs().fontSizePx"
+                        (ngModelChange)="updatePref('fontSizePx', +$event)"
+                      />
+                    </label>
+
+                    <label class="slider-card">
+                      <span>Entrelinha <strong class="tabular">{{ prefs().lineHeight.toFixed(2) }}</strong></span>
+                      <input
+                        type="range"
+                        [min]="limits.lineHeight.min"
+                        [max]="limits.lineHeight.max"
+                        [step]="limits.lineHeight.step"
+                        [ngModel]="prefs().lineHeight"
+                        (ngModelChange)="updatePref('lineHeight', +$event)"
+                      />
+                    </label>
+
+                    <label class="slider-card">
+                      <span>Largura <strong class="tabular">{{ prefs().measureCh }}ch</strong></span>
+                      <input
+                        type="range"
+                        [min]="limits.measureCh.min"
+                        [max]="limits.measureCh.max"
+                        [step]="limits.measureCh.step"
+                        [ngModel]="prefs().measureCh"
+                        (ngModelChange)="updatePref('measureCh', +$event)"
+                      />
+                    </label>
+                  </div>
+                </div>
+
+                <div class="bento-toggles-grid">
+                  <button
+                    type="button"
+                    class="bento-toggle"
+                    [class.on]="prefs().atmosphereEnabled"
+                    (click)="updatePref('atmosphereEnabled', !prefs().atmosphereEnabled)"
+                  >
+                    <span>Atmosfera & Profundidade</span>
+                    <span class="switch-track"><span class="switch-thumb"></span></span>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="bento-toggle"
+                    [class.on]="prefs().focusRulerEnabled"
+                    (click)="updatePref('focusRulerEnabled', !prefs().focusRulerEnabled)"
+                  >
+                    <span>Régua de Foco</span>
+                    <span class="switch-track"><span class="switch-thumb"></span></span>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="bento-toggle"
+                    [class.on]="prefs().reducedMotion"
+                    (click)="updatePref('reducedMotion', !prefs().reducedMotion)"
+                  >
+                    <span>Movimento Reduzido</span>
+                    <span class="switch-track"><span class="switch-thumb"></span></span>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="bento-toggle"
+                    [class.on]="prefs().gridInspectorEnabled"
+                    (click)="updatePref('gridInspectorEnabled', !prefs().gridInspectorEnabled)"
+                  >
+                    <span>Inspetor Grade 8px</span>
+                    <span class="switch-track"><span class="switch-thumb"></span></span>
+                  </button>
+                </div>
+              </div>
+            }
+
+            <!-- ABA 4: CADERNO DE GRIFOS & NOTAS -->
+            @if (tab === 'notebook') {
+              <div class="notebook-panel">
+                <div class="notebook-filters">
+                  <button
+                    type="button"
+                    class="action-pill action-pill-sm"
+                    [class.action-pill-primary]="notebookToneFilter() === 'all'"
+                    (click)="notebookToneFilter.set('all')"
+                  >
+                    Todos
+                  </button>
+                  <button
+                    type="button"
+                    class="action-pill action-pill-sm"
+                    [class.action-pill-primary]="notebookToneFilter() === 'amber'"
+                    (click)="notebookToneFilter.set('amber')"
+                  >
+                    Âmbar
+                  </button>
+                  <button
+                    type="button"
+                    class="action-pill action-pill-sm"
+                    [class.action-pill-primary]="notebookToneFilter() === 'sage'"
+                    (click)="notebookToneFilter.set('sage')"
+                  >
+                    Sálvia
+                  </button>
+                  <button
+                    type="button"
+                    class="action-pill action-pill-sm"
+                    [class.action-pill-primary]="notebookToneFilter() === 'terracotta'"
+                    (click)="notebookToneFilter.set('terracotta')"
+                  >
+                    Terracota
+                  </button>
+                </div>
+
+                <div class="notebook-list">
+                  @for (ann of filteredNotebookItems(); track ann.id) {
+                    <div class="note-card" [attr.data-tone]="ann.tone">
+                      <div class="note-card-head">
+                        <button
+                          type="button"
+                          class="note-jump-btn"
+                          (click)="jumpToBlock(ann.sectionId, ann.blockId); closeBubble()"
+                        >
+                          Ir ao trecho →
+                        </button>
+                        <button
+                          type="button"
+                          class="note-del-btn"
+                          (click)="clearAnnotation(ann.blockId)"
+                          title="Remover grifo"
+                        >
+                          Remover
+                        </button>
+                      </div>
+                      <p class="note-excerpt">“{{ ann.excerpt }}”</p>
+                      <textarea
+                        class="note-textarea"
+                        rows="2"
+                        placeholder="Adicionar anotação pessoal..."
+                        [ngModel]="ann.note"
+                        (ngModelChange)="updateAnnotationNote(ann.blockId, $event)"
+                      ></textarea>
+                    </div>
+                  } @empty {
+                    <p class="empty-hint">
+                      Passe o mouse ou toque em qualquer parágrafo no Leitor para grifar em Âmbar, Sálvia ou Terracota.
+                    </p>
+                  }
+                </div>
+              </div>
+            }
+
+            <!-- ABA 5: TIMER 20-20-20 -->
+            @if (tab === 'timer') {
+              <div class="timer-panel">
+                <div class="timer-display tabular">{{ formattedTimer() }}</div>
+                <p class="muted-label">
+                  A cada 20 minutos, olhe para um ponto a 6 metros de distância por 20 segundos para relaxar o músculo ciliar.
+                </p>
+                <div class="timer-actions">
+                  <button
+                    type="button"
+                    class="action-pill action-pill-primary"
+                    (click)="toggleTimer()"
+                  >
+                    {{ timerRunning() ? 'Pausar Timer' : 'Iniciar 20-20-20' }}
+                  </button>
+                  <button type="button" class="action-pill" (click)="resetTimer()">
+                    Reiniciar
+                  </button>
+                  <button type="button" class="action-pill" (click)="startBreathingPause()">
+                    Pausa de 20s Agora
+                  </button>
+                </div>
+              </div>
+            }
+
+            <!-- ABA 6: PAUSA RESPIRATÓRIA -->
+            @if (tab === 'pause') {
+              <div class="pause-panel">
+                <div class="breath-circle">
+                  <span class="tabular">{{ pauseSecondsLeft() }}s</span>
+                </div>
+                <p>Afaste o olhar da tela, pisque devagar e respire profundamente.</p>
+                <button type="button" class="action-pill" (click)="closeBubble()">
+                  Encerrar pausa
+                </button>
+              </div>
+            }
+
+            <!-- ABA 7: VISUALIZADOR EXPANDIDO DE CÓDIGO -->
+            @if (tab === 'code' && expandedCodeBlock(); as cb) {
+              <div class="expanded-code-panel">
+                <div class="code-toolbar">
+                  <span class="code-title">{{ cb.codeTitle || cb.language }}</span>
+                  <div class="code-btns">
+                    <button
+                      type="button"
+                      class="action-pill action-pill-sm"
+                      (click)="codeWrap.set(!codeWrap())"
+                    >
+                      Quebra: {{ codeWrap() ? 'ON' : 'OFF' }}
+                    </button>
+                    <button
+                      type="button"
+                      class="action-pill action-pill-sm action-pill-primary"
+                      (click)="copyCode(cb.codeContent || '', cb.id)"
+                    >
+                      {{ copiedBlockId() === cb.id ? 'Copiado ✓' : 'Copiar' }}
+                    </button>
+                  </div>
+                </div>
+                <pre class="code-pre" [class.wrap]="codeWrap()"><code>@for (line of splitLines(cb.codeContent); track $index) {<span class="code-line"><span class="line-no tabular">{{ $index + 1 }}</span><span class="line-txt">{{ line }}</span></span>}</code></pre>
+              </div>
+            }
+
+            <!-- ABA 8: ATALHOS -->
+            @if (tab === 'shortcuts') {
+              <div class="shortcuts-grid">
+                <div class="shortcut-row"><kbd>Ctrl K</kbd><span>Pesquisar obras / neste texto</span></div>
+                <div class="shortcut-row"><kbd>← / →</kbd><span>Virar página no Livro Aberto</span></div>
+                <div class="shortcut-row"><kbd>m</kbd><span>Alternar Docs / Livro Aberto</span></div>
+                <div class="shortcut-row"><kbd>e</kbd><span>Abrir Centro de Ergonomia</span></div>
+                <div class="shortcut-row"><kbd>g</kbd><span>Abrir Caderno de Grifos</span></div>
+                <div class="shortcut-row"><kbd>t</kbd><span>Abrir Sumário da obra</span></div>
+                <div class="shortcut-row"><kbd>f</kbd><span>Alternar Modo Foco</span></div>
+                <div class="shortcut-row"><kbd>Esc</kbd><span>Fechar painel / glossário</span></div>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================ -->
+  <!-- CONTEÚDO PRINCIPAL (HOME | TRILHAS | LEITOR)                     -->
+  <!-- ================================================================ -->
+  <main class="main-stage">
+    <!-- ======================== TELA 1: HOME & ESTANTE ================ -->
+    @if (activeView() === 'home') {
+      <section class="home-view view-enter">
+        <div class="hero-editorial">
+          <div class="hero-copy">
+            <span class="eyebrow">Biblioteca Digital Ergonômica</span>
+            <h1>Leitura técnica longa sem fadiga visual.</h1>
+            <p>
+              Alternância fluida entre documentação refluível e livro aberto a 120FPS,
+              com paletas em tons âmbar, grifos persistentes e trilhas guiadas.
+            </p>
+            <div class="hero-cta-row">
+              <button
+                type="button"
+                class="action-pill action-pill-primary"
+                (click)="setView('reader')"
+              >
+                Continuar: {{ currentWork().title }} →
+              </button>
+              <button type="button" class="action-pill" (click)="setView('tracks')">
+                Explorar Trilhas Guiadas
+              </button>
+            </div>
+          </div>
+
+          <div class="telemetry-row">
+            <div class="tele-card">
+              <span class="tele-label">Acervo</span>
+              <strong class="tabular">{{ catalog.length }} obras</strong>
+            </div>
+            <div class="tele-card">
+              <span class="tele-label">Em andamento</span>
+              <strong class="tabular">{{ continueReadingList().length }}</strong>
+            </div>
+            <div class="tele-card">
+              <span class="tele-label">Grifos salvos</span>
+              <strong class="tabular">{{ totalAnnotationsCount() }}</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAIXA CONTINUAR LENDO -->
+        @if (continueReadingList().length > 0) {
+          <div class="section-block">
+            <div class="section-head">
+              <h2>Continuar Lendo</h2>
+            </div>
+            <div class="continue-grid">
+              @for (item of continueReadingList(); track item.work.id) {
+                <button
+                  type="button"
+                  class="continue-card"
+                  (click)="openWork(item.work.id)"
+                >
+                  <span class="continue-spine" [style.background]="item.work.spineColor"></span>
+                  <div class="continue-info">
+                    <strong>{{ item.work.title }}</strong>
+                    <span>{{ item.work.author }} · {{ item.remainingMin }} min restantes</span>
+                    <div class="progress-bar-track">
+                      <span
+                        class="progress-bar-fill"
+                        [style.transform]="'scaleX(' + item.percent / 100 + ')'"
+                      ></span>
+                    </div>
+                  </div>
+                  <span class="continue-pct tabular">{{ item.percent }}%</span>
+                </button>
+              }
+            </div>
+          </div>
+        }
+
+        <!-- DOCK DE PESQUISA & FILTROS DA ESTANTE -->
+        <div class="shelf-controls-dock">
+          <div class="shelf-search-row">
+            <div class="shelf-search-box">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" stroke-linecap="round" />
+              </svg>
+              <input
+                type="search"
+                placeholder="Buscar na estante por título, autor ou assunto..."
+                [ngModel]="homeSearch()"
+                (ngModelChange)="homeSearch.set($event)"
+              />
+              <span class="count-chip tabular">{{ filteredCatalog().length }}</span>
+            </div>
+
+            <div class="format-seg-3" role="group" aria-label="Filtrar por formato">
+              <span
+                class="seg3-pill"
+                aria-hidden="true"
+                [style.transform]="'translate3d(' + formatPillOffset() + '%,0,0)'"
+              ></span>
+              <button
+                type="button"
+                [class.active]="formatFilter() === 'all'"
+                (click)="formatFilter.set('all')"
+              >
+                Todos
+              </button>
+              <button
+                type="button"
+                [class.active]="formatFilter() === 'documentation'"
+                (click)="formatFilter.set('documentation')"
+              >
+                Docs
+              </button>
+              <button
+                type="button"
+                [class.active]="formatFilter() === 'book'"
+                (click)="formatFilter.set('book')"
+              >
+                Livros
+              </button>
+            </div>
+
+            <div class="layout-toggle">
+              <button
+                type="button"
+                class="action-pill action-pill-sm"
+                [class.action-pill-primary]="shelfLayout() === 'shelf'"
+                (click)="shelfLayout.set('shelf')"
+              >
+                Prateleira
+              </button>
+              <button
+                type="button"
+                class="action-pill action-pill-sm"
+                [class.action-pill-primary]="shelfLayout() === 'grid'"
+                (click)="shelfLayout.set('grid')"
+              >
+                Grade
+              </button>
+            </div>
+          </div>
+
+          <div class="topics-scroll">
+            <button
+              type="button"
+              class="topic-chip"
+              [class.active]="selectedTopic() === null"
+              (click)="selectedTopic.set(null)"
+            >
+              Todos os Temas <span class="tabular">{{ catalog.length }}</span>
+            </button>
+            @for (t of topicCounts; track t.name) {
+              <button
+                type="button"
+                class="topic-chip"
+                [class.active]="selectedTopic() === t.name"
+                (click)="selectedTopic.set(selectedTopic() === t.name ? null : t.name)"
+              >
+                {{ t.name }} <span class="tabular">{{ t.count }}</span>
+              </button>
+            }
+          </div>
+        </div>
+
+        <!-- MINHA ESTANTE (PRATELEIRA 3D OU GRADE) -->
+        @if (shelfLayout() === 'shelf') {
+          <div class="bookshelf-wrapper">
+            @for (row of shelfRows(); track $index) {
+              <div class="shelf-row">
+                <div class="shelf-books" [style.--shelf-cols]="shelfColumns()">
+                  @for (w of row; track w.id; let bi = $index) {
+                    <article
+                      class="book-volume"
+                      [style.--delay.ms]="bi * 45"
+                      (click)="openWork(w.id)"
+                      tabindex="0"
+                      (keydown.enter)="openWork(w.id)"
+                    >
+                      <div class="volume-cover" [style.background]="w.spineColor">
+                        <div class="volume-groove"></div>
+                        <div class="volume-pages-edge"></div>
+                        <div class="volume-cover-content">
+                          <span class="volume-format">
+                            {{ w.format === 'book' ? 'Livro' : 'Docs' }} · {{ w.versionLabel }}
+                          </span>
+                          <h3>{{ w.title }}</h3>
+                          <p class="volume-author">{{ w.author }}</p>
+                          <div class="volume-topics">
+                            @for (tp of w.topics.slice(0, 2); track tp) {
+                              <span>{{ tp }}</span>
+                            }
+                          </div>
+                          <div class="volume-footer">
+                            <span class="volume-license">{{ w.licenseCode }}</span>
+                            <span class="volume-pct tabular">{{ getWorkProgressPercent(w.id) }}%</span>
+                          </div>
+                        </div>
+                      </div>
+                    </article>
+                  }
+                </div>
+                <div class="shelf-plank" aria-hidden="true"></div>
+              </div>
+            } @empty {
+              <p class="empty-hint">Nenhuma obra encontrada para os filtros atuais.</p>
+            }
+          </div>
+        } @else {
+          <div class="catalog-grid">
+            @for (w of filteredCatalog(); track w.id) {
+              <article class="grid-work-card" (click)="openWork(w.id)" tabindex="0" (keydown.enter)="openWork(w.id)">
+                <div class="grid-card-top">
+                  <span class="grid-badge" [style.background]="w.spineColor">
+                    {{ w.format === 'book' ? 'Livro' : 'Documentação' }}
+                  </span>
+                  <span class="muted-label tabular">{{ getWorkProgressPercent(w.id) }}%</span>
+                </div>
+                <h3>{{ w.title }}</h3>
+                <p class="grid-summary">{{ w.summary }}</p>
+                <div class="grid-tags">
+                  @for (tp of w.topics; track tp) {
+                    <span>{{ tp }}</span>
+                  }
+                </div>
+                <div class="grid-foot">
+                  <span>{{ w.author }}</span>
+                  <span>{{ w.licenseCode }}</span>
+                </div>
+              </article>
+            } @empty {
+              <p class="empty-hint">Nenhuma obra encontrada para os filtros atuais.</p>
+            }
+          </div>
+        }
+      </section>
+    }
+
+    <!-- ======================== TELA 2: TRILHAS & CURSOS ============== -->
+    @if (activeView() === 'tracks') {
+      <section class="tracks-view view-enter">
+        <div class="tracks-header">
+          <div>
+            <span class="eyebrow">Aprendizado Estruturado</span>
+            <h1>Trilhas & Cursos Guiados</h1>
+            <p>
+              Escolha a visão <strong>Linear</strong> para seguir etapa por etapa sem se perder,
+              ou <strong>Exponencial</strong> para visualizar níveis de multiplicação (1x Base → 2x Conexão → 4x Maestria).
+            </p>
+          </div>
+          <div class="track-mode-toggle">
+            <button
+              type="button"
+              class="action-pill"
+              [class.action-pill-primary]="trackMode() === 'linear'"
+              (click)="trackMode.set('linear')"
+            >
+              Modo Linear
+            </button>
+            <button
+              type="button"
+              class="action-pill"
+              [class.action-pill-primary]="trackMode() === 'exponential'"
+              (click)="trackMode.set('exponential')"
+            >
+              Modo Exponencial
+            </button>
+          </div>
+        </div>
+
+        <div class="tracks-list">
+          @for (tr of tracks; track tr.id) {
+            <article class="track-card" [attr.data-accent]="tr.accent">
+              <div class="track-card-head">
+                <div>
+                  <span class="track-level">{{ tr.level }}</span>
+                  <h2>{{ tr.title }}</h2>
+                  <p>{{ tr.subtitle }}</p>
+                </div>
+                <span class="track-progress-badge tabular">
+                  {{ getTrackCompletionPercent(tr) }}% concluído
+                </span>
+              </div>
+
+              @if (trackMode() === 'linear') {
+                <ol class="linear-steps">
+                  @for (st of tr.steps; track st.linearOrder) {
+                    <li
+                      class="linear-step-item"
+                      [class.done]="isTrackStepDone(tr.id, st.linearOrder)"
+                    >
+                      <button
+                        type="button"
+                        class="step-check"
+                        (click)="toggleTrackStepDone(tr.id, st.linearOrder)"
+                        [attr.aria-label]="'Marcar etapa ' + st.linearOrder + ' como concluída'"
+                      >
+                        {{ isTrackStepDone(tr.id, st.linearOrder) ? '✓' : st.linearOrder }}
+                      </button>
+                      <div class="step-info">
+                        <strong>{{ st.label }}</strong>
+                        <span>{{ st.objective }}</span>
+                      </div>
+                      <button
+                        type="button"
+                        class="action-pill action-pill-sm"
+                        (click)="openTrackStep(tr.id, st)"
+                      >
+                        Estudar →
+                      </button>
+                    </li>
+                  }
+                </ol>
+              } @else {
+                <div class="exp-tiers-grid">
+                  @for (tier of ['1x', '2x', '4x']; track tier) {
+                    <div class="exp-tier-col">
+                      <div class="exp-tier-head">
+                        <strong>{{ tier }}</strong>
+                        <span>
+                          {{ tier === '1x' ? 'Base' : tier === '2x' ? 'Conexão' : 'Maestria' }}
+                        </span>
+                      </div>
+                      @for (st of getStepsByTier(tr, tier); track st.linearOrder) {
+                        <button
+                          type="button"
+                          class="exp-node-btn"
+                          [class.done]="isTrackStepDone(tr.id, st.linearOrder)"
+                          (click)="openTrackStep(tr.id, st)"
+                        >
+                          <strong>{{ st.label }}</strong>
+                          <span>{{ st.objective }}</span>
+                        </button>
+                      }
+                    </div>
+                  }
+                </div>
+              }
+            </article>
+          }
+        </div>
+      </section>
+    }
+
+    <!-- ======================== TELA 3: LEITOR ======================== -->
+    @if (activeView() === 'reader') {
+      <section class="reader-view view-enter">
+        <!-- BARRA CONTEXTUAL DA TRILHA ATIVA -->
+        @if (activeTrackContext(); as ctx) {
+          <div class="track-context-bar">
+            <div class="track-ctx-left">
+              <span class="eyebrow">Trilha Ativa</span>
+              <strong>{{ ctx.track.title }} · Etapa {{ ctx.step.linearOrder }}/{{ ctx.track.steps.length }}</strong>
+            </div>
+            <div class="track-ctx-actions">
+              <button
+                type="button"
+                class="action-pill action-pill-sm"
+                (click)="toggleTrackStepDone(ctx.track.id, ctx.step.linearOrder)"
+              >
+                {{ isTrackStepDone(ctx.track.id, ctx.step.linearOrder) ? 'Concluída ✓' : 'Marcar concluída' }}
+              </button>
+              @if (ctx.nextStep; as ns) {
+                <button
+                  type="button"
+                  class="action-pill action-pill-sm action-pill-primary"
+                  (click)="openTrackStep(ctx.track.id, ns)"
+                >
+                  Próximo Módulo →
+                </button>
+              }
+            </div>
+          </div>
+        }
+
+        <!-- ==================== MODO DOCUMENTAÇÃO ==================== -->
+        @if (prefs().readingMode === 'documentation') {
+          <article
+            class="docs-article"
+            [style.max-width]="prefs().measureCh + 'ch'"
+            [style.font-family]="activeFontStack()"
+            [style.font-size.px]="prefs().fontSizePx"
+            [style.line-height]="prefs().lineHeight"
+          >
+            <header class="work-doc-header">
+              <div class="doc-meta-row">
+                <span class="doc-format-pill">{{ currentWork().versionLabel }}</span>
+                <span class="muted-label">{{ currentWork().topics.join(' · ') }}</span>
+              </div>
+              <h1>{{ currentWork().title }}</h1>
+              <p class="work-subtitle">{{ currentWork().subtitle }}</p>
+              <div class="work-attribution">
+                <span>Por {{ currentWork().author }}</span>
+                <span>Licença {{ currentWork().licenseCode }}</span>
+              </div>
+            </header>
+
+            @for (sec of currentWork().sections; track sec.id) {
+              <section class="doc-section" [id]="'sec-' + sec.id">
+                <h2 class="doc-section-title">{{ sec.title }}</h2>
+
+                @for (block of sec.blocks; track block.id) {
+                  <div
+                    class="doc-block"
+                    [id]="'blk-' + block.id"
+                    [attr.data-block-id]="block.id"
+                    [attr.data-section-id]="sec.id"
+                    [attr.data-highlight]="getAnnotation(block.id)?.tone || null"
+                    [class.resume-pulse]="pulsingBlockId() === block.id"
+                    [class.touch-active]="activeTouchBlockId() === block.id"
+                    (click)="onBlockTap(block.id, $event)"
+                  >
+                    <!-- Barra rápida de grifos / favorito -->
+                    @if (block.type === 'paragraph' || block.type === 'callout') {
+                      <div class="inline-hl-bar" (click)="$event.stopPropagation()">
+                        <button
+                          type="button"
+                          class="hl-dot amber"
+                          (click)="applyHighlight(sec.id, block, 'amber')"
+                          title="Grifar em Âmbar"
+                        ></button>
+                        <button
+                          type="button"
+                          class="hl-dot sage"
+                          (click)="applyHighlight(sec.id, block, 'sage')"
+                          title="Grifar em Sálvia"
+                        ></button>
+                        <button
+                          type="button"
+                          class="hl-dot terracotta"
+                          (click)="applyHighlight(sec.id, block, 'terracotta')"
+                          title="Grifar em Terracota"
+                        ></button>
+                        @if (getAnnotation(block.id)) {
+                          <button
+                            type="button"
+                            class="hl-clear"
+                            (click)="clearAnnotation(block.id)"
+                            title="Limpar grifo"
+                          >
+                            ✕
+                          </button>
+                        }
+                      </div>
+                    }
+
+                    @switch (block.type) {
+                      @case ('paragraph') {
+                        <p class="doc-paragraph">
+                          @for (seg of block.segments || []; track $index) {
+                            @if (seg.glossaryTerm) {
+                              <button
+                                type="button"
+                                class="glossary-term"
+                                (click)="openGlossary(seg.glossaryTerm, $event)"
+                              >
+                                {{ seg.text }}
+                              </button>
+                            } @else if (seg.mark) {
+                              <mark class="inline-mark">{{ seg.text }}</mark>
+                            } @else if (seg.code) {
+                              <code class="inline-code">{{ seg.text }}</code>
+                            } @else {
+                              {{ seg.text }}
+                            }
+                          }
+                        </p>
+                      }
+
+                      @case ('callout') {
+                        <aside class="doc-callout" [attr.data-kind]="block.calloutKind || 'note'">
+                          <strong>{{ block.calloutTitle }}</strong>
+                          <p>
+                            @for (seg of block.segments || []; track $index) {
+                              @if (seg.glossaryTerm) {
+                                <button
+                                  type="button"
+                                  class="glossary-term"
+                                  (click)="openGlossary(seg.glossaryTerm, $event)"
+                                >
+                                  {{ seg.text }}
+                                </button>
+                              } @else if (seg.code) {
+                                <code class="inline-code">{{ seg.text }}</code>
+                              } @else {
+                                {{ seg.text }}
+                              }
+                            }
+                          </p>
+                        </aside>
+                      }
+
+                      @case ('code') {
+                        <div class="code-card">
+                          <div class="code-toolbar">
+                            <span class="code-title">{{ block.codeTitle || block.language }}</span>
+                            <div class="code-btns">
+                              <button
+                                type="button"
+                                class="code-btn"
+                                (click)="codeWrap.set(!codeWrap()); $event.stopPropagation()"
+                              >
+                                Quebra: {{ codeWrap() ? 'ON' : 'OFF' }}
+                              </button>
+                              <button
+                                type="button"
+                                class="code-btn"
+                                (click)="copyCode(block.codeContent || '', block.id, $event)"
+                              >
+                                {{ copiedBlockId() === block.id ? 'Copiado ✓' : 'Copiar' }}
+                              </button>
+                            </div>
+                          </div>
+                          <pre class="code-pre" [class.wrap]="codeWrap()" [attr.data-code-id]="block.id"><code>@for (line of splitLines(block.codeContent); track $index) {<span class="code-line"><span class="line-no tabular">{{ $index + 1 }}</span><span class="line-txt">{{ line }}</span></span>}</code></pre>
+                        </div>
+                      }
+
+                      @case ('table') {
+                        <div class="table-scroll">
+                          <table class="doc-table">
+                            <thead>
+                              <tr>
+                                @for (h of block.tableHeaders || []; track $index) {
+                                  <th>{{ h }}</th>
+                                }
+                              </tr>
+                            </thead>
+                            <tbody>
+                              @for (row of block.tableRows || []; track $index) {
+                                <tr>
+                                  @for (cell of row; track $index) {
+                                    <td>{{ cell }}</td>
+                                  }
+                                </tr>
+                              }
+                            </tbody>
+                          </table>
+                        </div>
+                      }
+                    }
+                  </div>
+                }
+              </section>
+            }
+
+            <footer class="doc-license-footer">
+              <p>{{ currentWork().attribution }}</p>
+            </footer>
+          </article>
+        }
+
+        <!-- ==================== MODO LIVRO ABERTO 120FPS ============== -->
+        @if (prefs().readingMode === 'book_spread') {
+          <section
+            class="book-desk"
+            (touchstart)="onBookTouchStart($event)"
+            (touchend)="onBookTouchEnd($event)"
+          >
+            <!-- Template reutilizável de página real (base + frente/verso 3D) -->
+            <ng-template #bookPageContent let-page="page">
+              @if (page) {
+                <div
+                  class="book-page-inner"
+                  [style.font-family]="activeFontStack()"
+                  [style.font-size.px]="bookFontSizePx()"
+                  [style.line-height]="prefs().lineHeight"
+                >
+                  <header class="book-running-head">
+                    <span>{{ currentWork().title }}</span>
+                    <span>{{ page.sectionTitle }}</span>
+                  </header>
+
+                  <div class="book-page-flow">
+                    @for (item of page.items; track item.block.id) {
+                      @if (item.isSectionStart) {
+                        <h3 class="book-chapter-title">{{ item.sectionTitle }}</h3>
+                      }
+
+                      <div
+                        class="book-block"
+                        [attr.data-highlight]="getAnnotation(item.block.id)?.tone || null"
+                        [class.touch-active]="activeTouchBlockId() === item.block.id"
+                        (click)="onBlockTap(item.block.id, $event)"
+                      >
+                        @if (item.block.type === 'paragraph' || item.block.type === 'callout') {
+                          <div class="inline-hl-bar compact" (click)="$event.stopPropagation()">
+                            <button type="button" class="hl-dot amber" (click)="applyHighlight(item.sectionId, item.block, 'amber')"></button>
+                            <button type="button" class="hl-dot sage" (click)="applyHighlight(item.sectionId, item.block, 'sage')"></button>
+                            <button type="button" class="hl-dot terracotta" (click)="applyHighlight(item.sectionId, item.block, 'terracotta')"></button>
+                            @if (getAnnotation(item.block.id)) {
+                              <button type="button" class="hl-clear" (click)="clearAnnotation(item.block.id)">✕</button>
+                            }
+                          </div>
+                        }
+
+                        @switch (item.block.type) {
+                          @case ('paragraph') {
+                            <p class="book-paragraph">
+                              @for (seg of item.block.segments || []; track $index) {
+                                @if (seg.glossaryTerm) {
+                                  <button
+                                    type="button"
+                                    class="glossary-term"
+                                    (click)="openGlossary(seg.glossaryTerm, $event)"
+                                  >
+                                    {{ seg.text }}
+                                  </button>
+                                } @else if (seg.mark) {
+                                  <mark class="inline-mark">{{ seg.text }}</mark>
+                                } @else if (seg.code) {
+                                  <code class="inline-code">{{ seg.text }}</code>
+                                } @else {
+                                  {{ seg.text }}
+                                }
+                              }
+                            </p>
+                          }
+
+                          @case ('callout') {
+                            <aside class="book-callout" [attr.data-kind]="item.block.calloutKind || 'note'">
+                              <strong>{{ item.block.calloutTitle }}</strong>
+                              <p>
+                                @for (seg of item.block.segments || []; track $index) {
+                                  @if (seg.glossaryTerm) {
+                                    <button
+                                      type="button"
+                                      class="glossary-term"
+                                      (click)="openGlossary(seg.glossaryTerm, $event)"
+                                    >
+                                      {{ seg.text }}
+                                    </button>
+                                  } @else if (seg.code) {
+                                    <code class="inline-code">{{ seg.text }}</code>
+                                  } @else {
+                                    {{ seg.text }}
+                                  }
+                                }
+                              </p>
+                            </aside>
+                          }
+
+                          @case ('code') {
+                            <div class="book-code-card">
+                              <div class="code-toolbar">
+                                <span class="code-title">{{ item.block.language || 'code' }}</span>
+                                <div class="code-btns">
+                                  <button
+                                    type="button"
+                                    class="code-btn"
+                                    (click)="codeWrap.set(!codeWrap()); $event.stopPropagation()"
+                                  >
+                                    {{ codeWrap() ? 'Wrap ON' : 'Wrap OFF' }}
+                                  </button>
+                                  <button
+                                    type="button"
+                                    class="code-btn"
+                                    (click)="copyCode(item.block.codeContent || '', item.block.id, $event)"
+                                  >
+                                    {{ copiedBlockId() === item.block.id ? 'Copiado ✓' : 'Copiar' }}
+                                  </button>
+                                  <button
+                                    type="button"
+                                    class="code-btn"
+                                    (click)="expandCodeBlock(item.block, $event)"
+                                    title="Expandir código em largura total"
+                                  >
+                                    Expandir ⤢
+                                  </button>
+                                </div>
+                              </div>
+                              <pre class="code-pre book-pre" [class.wrap]="codeWrap()" [attr.data-code-id]="item.block.id"><code>@for (line of splitLines(item.block.codeContent); track $index) {<span class="code-line"><span class="line-no tabular">{{ $index + 1 }}</span><span class="line-txt">{{ line }}</span></span>}</code></pre>
+                            </div>
+                          }
+
+                          @case ('table') {
+                            <div class="table-scroll">
+                              <table class="doc-table book-table">
+                                <thead>
+                                  <tr>
+                                    @for (h of item.block.tableHeaders || []; track $index) {
+                                      <th>{{ h }}</th>
+                                    }
+                                  </tr>
+                                </thead>
+                                <tbody>
+                                  @for (row of item.block.tableRows || []; track $index) {
+                                    <tr>
+                                      @for (cell of row; track $index) {
+                                        <td>{{ cell }}</td>
+                                      }
+                                    </tr>
+                                  }
+                                </tbody>
+                              </table>
+                            </div>
+                          }
+                        }
+                      </div>
+                    }
+                  </div>
+
+                  <footer class="book-folio tabular">
+                    <span>{{ page.pageNumber }}</span>
+                  </footer>
+                </div>
+              }
+            </ng-template>
+
+            <!-- PALCO DO LIVRO ABERTO + FOLHA ARTICULADA 3 SEGMENTOS 3D -->
+            <div class="book-stage" [class.single-page]="!isTwoPageSpread()">
+              <div class="book-base-grid">
+                @if (isTwoPageSpread()) {
+                  <div class="book-sheet sheet-left">
+                    <ng-container
+                      *ngTemplateOutlet="bookPageContent; context: { page: displayedLeftPage() }"
+                    ></ng-container>
+                    @if (canPrevSpread()) {
+                      <button
+                        type="button"
+                        class="page-curl-corner corner-left"
+                        (click)="prevSpread()"
+                        aria-label="Página anterior"
+                      ></button>
+                    }
+                  </div>
+
+                  <div class="book-gutter" aria-hidden="true"></div>
+
+                  <div class="book-sheet sheet-right">
+                    <ng-container
+                      *ngTemplateOutlet="bookPageContent; context: { page: displayedRightPage() }"
+                    ></ng-container>
+                    @if (canNextSpread()) {
+                      <button
+                        type="button"
+                        class="page-curl-corner corner-right"
+                        (click)="nextSpread()"
+                        aria-label="Próxima página"
+                      ></button>
+                    }
+                  </div>
+                } @else {
+                  <div class="book-sheet sheet-single">
+                    <ng-container
+                      *ngTemplateOutlet="bookPageContent; context: { page: displayedLeftPage() }"
+                    ></ng-container>
+                  </div>
+                }
+              </div>
+
+              <!-- FOLHA ARTICULADA 3D (120FPS GPU) -->
+              @if (turnSnapshot(); as snap) {
+                @for (turnId of [snap.nonce]; track turnId) {
+                  <div
+                    class="page-turn-stage"
+                    [class.dir-next]="snap.direction === 'next'"
+                    [class.dir-prev]="snap.direction === 'prev'"
+                    [class.mobile-turn]="!isTwoPageSpread()"
+                    aria-hidden="true"
+                  >
+                    <div class="cast-shadow-phase"></div>
+                    <div
+                      class="leaf-seg leaf-seg-1"
+                      (animationend)="onTurnAnimationEnd($event, snap.nonce)"
+                    >
+                      <div class="leaf-face face-front seg-clip-1">
+                        <ng-container *ngTemplateOutlet="bookPageContent; context: { page: snap.leafFront }"></ng-container>
+                        <div class="cyl-light"></div>
+                      </div>
+                      <div class="leaf-face face-back seg-clip-1">
+                        <ng-container *ngTemplateOutlet="bookPageContent; context: { page: snap.leafBack }"></ng-container>
+                        <div class="cyl-light"></div>
+                      </div>
+
+                      <div class="leaf-seg leaf-seg-2">
+                        <div class="leaf-face face-front seg-clip-2">
+                          <ng-container *ngTemplateOutlet="bookPageContent; context: { page: snap.leafFront }"></ng-container>
+                          <div class="cyl-light"></div>
+                        </div>
+                        <div class="leaf-face face-back seg-clip-2">
+                          <ng-container *ngTemplateOutlet="bookPageContent; context: { page: snap.leafBack }"></ng-container>
+                          <div class="cyl-light"></div>
+                        </div>
+
+                        <div class="leaf-seg leaf-seg-3">
+                          <div class="leaf-face face-front seg-clip-3">
+                            <ng-container *ngTemplateOutlet="bookPageContent; context: { page: snap.leafFront }"></ng-container>
+                            <div class="cyl-light"></div>
+                          </div>
+                          <div class="leaf-face face-back seg-clip-3">
+                            <ng-container *ngTemplateOutlet="bookPageContent; context: { page: snap.leafBack }"></ng-container>
+                            <div class="cyl-light"></div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                }
+              }
+            </div>
+
+            <!-- CONTROLES INFERIORES DE PAGINAÇÃO -->
+            <div class="book-nav-bar">
+              <button
+                type="button"
+                class="action-pill"
+                [disabled]="!canPrevSpread()"
+                (click)="prevSpread()"
+              >
+                ← Anterior
+              </button>
+
+              <div class="book-dots" role="tablist" aria-label="Páginas do livro">
+                @for (sp of spreadIndices(); track sp) {
+                  <button
+                    type="button"
+                    class="book-dot"
+                    [class.active]="sp === currentSpreadIndex()"
+                    (click)="goToSpread(sp)"
+                    [attr.aria-label]="'Ir para abertura ' + (sp + 1)"
+                  ></button>
+                }
+              </div>
+
+              <span class="book-counter tabular">
+                {{ currentSpreadIndex() + 1 }} / {{ totalSpreads() }}
+              </span>
+
+              <button
+                type="button"
+                class="action-pill action-pill-primary"
+                [disabled]="!canNextSpread()"
+                (click)="nextSpread()"
+              >
+                Próxima →
+              </button>
+            </div>
+          </section>
+        }
+      </section>
+    }
+  </main>
+
+  <!-- ================================================================ -->
+  <!-- DOCK INFERIOR DE POLEGAR (TABLET & SMARTPHONE < 1024px)          -->
+  <!-- ================================================================ -->
+  @if (!focusMode()) {
+    <nav class="mobile-thumb-dock" aria-label="Navegação inferior móvel">
+      <button
+        type="button"
+        class="dock-btn"
+        [class.active]="activeView() === 'home'"
+        (click)="setView('home')"
+      >
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M4 19.5V5a1 1 0 0 1 1-1h4v16H5a1 1 0 0 1-1-.5zM9 4h6v16H9zM15 5l4 1v14l-4-1z" stroke-linejoin="round" />
+        </svg>
+        <span>Estante</span>
+      </button>
+
+      <button
+        type="button"
+        class="dock-btn"
+        [class.active]="activeView() === 'tracks'"
+        (click)="setView('tracks')"
+      >
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="6" cy="18" r="2.5" />
+          <circle cx="18" cy="6" r="2.5" />
+          <path d="M8.5 18H13a3 3 0 0 0 3-3V8.5" stroke-linecap="round" />
+        </svg>
+        <span>Trilhas</span>
+      </button>
+
+      <button
+        type="button"
+        class="dock-btn"
+        [class.active]="activeView() === 'reader'"
+        (click)="setView('reader')"
+      >
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H12v18H5.5A2.5 2.5 0 0 1 3 18.5v-13zM21 5.5A2.5 2.5 0 0 0 18.5 3H12v18h6.5a2.5 2.5 0 0 0 2.5-2.5v-13z" />
+        </svg>
+        <span>Leitor</span>
+      </button>
+
+      <button
+        type="button"
+        class="dock-btn"
+        [class.active]="activeBubble() === 'search'"
+        (click)="toggleBubble('search', 'center', $event)"
+      >
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" stroke-linecap="round" />
+        </svg>
+        <span>Buscar</span>
+      </button>
+
+      <button
+        type="button"
+        class="dock-btn"
+        [class.active]="activeBubble() === 'notebook'"
+        (click)="toggleBubble('notebook', 'right', $event)"
+      >
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M5 4h14v17l-7-4-7 4V4z" stroke-linejoin="round" />
+        </svg>
+        <span>Grifos</span>
+      </button>
+    </nav>
+  }
+
+  <!-- ================================================================ -->
+  <!-- ÚNICO POP-UP: CURIOSIDADES & DEFINIÇÕES DO GLOSSÁRIO TÉCNICO     -->
+  <!-- ================================================================ -->
+  @if (activeGlossary(); as gloss) {
+    <aside class="glossary-popup" role="dialog" aria-label="Curiosidade técnica">
+      <div class="glossary-head">
+        <div>
+          <span class="glossary-cat">{{ gloss.category }}</span>
+          <h4>{{ gloss.term }}</h4>
+        </div>
+        <button
+          type="button"
+          class="bubble-close-btn"
+          (click)="activeGlossary.set(null)"
+          aria-label="Fechar glossário"
+        >
+          ✕
+        </button>
+      </div>
+      <p class="glossary-def">{{ gloss.definition }}</p>
+      @if (gloss.curiosity) {
+        <p class="glossary-curiosity"><strong>Curiosidade:</strong> {{ gloss.curiosity }}</p>
+      }
+    </aside>
+  }
+
+  <!-- TOAST DE FEEDBACK TÁTIL -->
+  @if (toastMessage(); as msg) {
+    <div class="lectio-toast" role="status" aria-live="polite">{{ msg }}</div>
+  }
+</div>

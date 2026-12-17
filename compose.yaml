@@ -1,0 +1,22 @@
+# Banco local de desenvolvimento: npm run db:up / npm run db:down
+# Na primeira subida o Postgres aplica schema + seed automaticamente.
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: ${LECTIO_DB_NAME:-lectio}
+      POSTGRES_USER: ${LECTIO_DB_USER:-lectio}
+      POSTGRES_PASSWORD: ${LECTIO_DB_PASSWORD:-lectio_dev}
+    ports:
+      - '127.0.0.1:${LECTIO_DB_PORT:-5432}:5432'
+    volumes:
+      - lectio-pgdata:/var/lib/postgresql
+      - ./database/01-schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./database/02-seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -h 127.0.0.1 -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 2s
+      retries: 30
+
+volumes:
+  lectio-pgdata:

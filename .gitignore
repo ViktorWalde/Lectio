@@ -1,0 +1,31 @@
+# Build
+/dist
+/tmp
+/out-tsc
+/.angular/cache
+
+# Dependências
+/node_modules
+npm-debug.log
+
+# Testes
+/coverage
+/test-results
+/playwright-report
+/blob-report
+/playwright/.cache
+__screenshots__/
+
+# IDE (configurações pessoais)
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Ambiente local
+.env
+.env.*
+!.env.example
+
+# Sistema
+.DS_Store
+Thumbs.db
