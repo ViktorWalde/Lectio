@@ -10,28 +10,19 @@
   box-shadow: var(--shadow-md);
 }
 
+/* Largura e altura da página: book-frame.css (o molde que mede a página usa o mesmo). */
 .book-stage {
   position: relative;
-  max-width: 1120px;
-  margin: 0 auto 18px;
   perspective: 2200px;
   overflow: visible;
 }
 
 .book-base-grid {
-  display: grid;
-  /* minmax(0, 1fr): sem isso a coluna cresce até o min-content (cabeçalho nowrap, código) e a página vaza. */
-  grid-template-columns: minmax(0, 1fr) 10px minmax(0, 1fr);
   border-radius: 16px;
   background: var(--book-paper);
   box-shadow:
     0 18px 42px rgba(24, 16, 10, 0.22),
     0 0 0 1px var(--border-subtle);
-  min-height: 580px;
-}
-.book-stage.single-page .book-base-grid {
-  grid-template-columns: minmax(0, 1fr);
-  min-height: 500px;
 }
 
 .book-gutter {

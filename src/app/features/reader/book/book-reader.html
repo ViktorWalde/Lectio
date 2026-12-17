@@ -1,7 +1,7 @@
 <section class="book-desk">
   <div
     #stage
-    class="book-stage"
+    class="book-stage book-frame"
     [class.single-page]="!book.twoPage()"
     [class.dragging]="dragging()"
     (pointerdown)="onPointerDown($event)"
@@ -47,4 +47,5 @@
   </div>
 
   <lectio-book-nav />
+  <lectio-book-measure />
 </section>

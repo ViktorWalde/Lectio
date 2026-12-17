@@ -3,8 +3,9 @@ import { Injectable, computed, inject, signal } from '@angular/core';
 import { BookPageItem } from '../core/models';
 import { clamp } from '../core/preferences/preferences';
 import { PageTurn, SpreadPages, planTurn, spreadPages } from '../core/reader/book-turn';
-import { buildBookPages, spreadForBlock, totalSpreads } from '../core/reader/pagination';
+import { spreadForBlock, totalSpreads } from '../core/reader/pagination';
 import { bookProgressRecord } from '../core/reader/progress';
+import { BookPagination } from './book-pagination';
 import { NavigationStore } from './navigation-store';
 import { PreferencesStore } from './preferences-store';
 import { ReadingProgressStore } from './reading-progress-store';
@@ -17,9 +18,10 @@ interface BookAnchor {
 }
 
 /**
- * Modo Livro Aberto: paginação da obra aberta, abertura atual e viradas.
+ * Modo Livro Aberto: abertura atual e viradas sobre as páginas de BookPagination.
  * A posição é o bloco (`anchor`); a abertura é derivada dele na paginação atual, então
- * mudar fonte, entrelinha ou largura repagina sem tirar o leitor do trecho.
+ * mudar fonte, entrelinha ou largura (ou chegar a medida real da página) repagina sem
+ * tirar o leitor do trecho.
  * A abertura só é confirmada quando a virada termina (settle) — uma virada arrastada
  * pode ser desfeita. Pedir outra virada no meio conclui a atual na hora: cliques
  * rápidos avançam várias páginas sem esperar a animação.
@@ -32,17 +34,7 @@ export class BookStore {
   private readonly progress = inject(ReadingProgressStore);
 
   readonly twoPage = this.viewport.isTwoPageSpread;
-  readonly pages = computed(() => {
-    const work = this.nav.currentWork();
-    if (!work) return [];
-    const p = this.prefs.prefs();
-    return buildBookPages(work, {
-      fontSizePx: p.fontSizePx,
-      lineHeight: p.lineHeight,
-      viewportWidth: this.viewport.width(),
-      viewportHeight: this.viewport.height(),
-    });
-  });
+  readonly pages = inject(BookPagination).pages;
   readonly totalSpreads = computed(() => totalSpreads(this.pages().length, this.twoPage()));
   readonly spreadIndices = computed(() => Array.from({ length: this.totalSpreads() }, (_, i) => i));
 
@@ -63,10 +55,6 @@ export class BookStore {
   /** Páginas fixas no livro (durante a virada, as que ficam sob a folha). */
   readonly displayed = computed<SpreadPages>(
     () => this.turn()?.plan.under ?? spreadPages(this.pages(), this.spread(), this.twoPage()),
-  );
-  /** Página de livro é mais estreita que a coluna de documentação: limita a fonte. */
-  readonly fontSizePx = computed(() =>
-    Math.min(this.prefs.prefs().fontSizePx, this.viewport.isPhone() ? 17 : 19),
   );
 
   private turnSeq = 0;

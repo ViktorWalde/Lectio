@@ -20,7 +20,7 @@ Segundo diagnóstico, feito depois da reorganização registrada em [06](06-diag
 | A-10 | O mesmo padrão repetido em vários arquivos | DRY | Baixa | Aberto |
 | A-11 | Painéis, glossário e toast sem o comportamento acessível esperado | Acessibilidade por construção | Baixa | Aberto |
 | A-12 | Tudo no bundle inicial; sem CSP | Carregar sob demanda; defesa em profundidade | Baixa | Parcial |
-| A-13 | A paginação usa uma fonte e a página desenha com outra | Uma medida só para calcular e desenhar | Média · defeito confirmado | Aberto |
+| A-13 | A paginação estima o espaço da página em vez de medir, e com outra fonte | Uma medida só para calcular e desenhar | Média · defeito confirmado | ✅ Corrigido |
 
 ## Alta
 
@@ -157,19 +157,56 @@ Os modelos dizem "espelhar" o banco, mas divergem:
 
 **Falta.** Migrações numeradas do banco ao iniciar a Fase 4, e um contrato único (esquema ou tipos gerados) entre o pipeline, o app e o banco.
 
-### A-13 · Paginação e página com fontes diferentes
+### A-13 · Paginação e página com fontes diferentes ✅
 
-`BookStore.pages` pagina com a fonte das preferências, mas `BookStore.fontSizePx` desenha a página com a fonte limitada a 17 px (celular) ou 19 px. Com o texto desenhado sempre em 19 px, "Sistemas Embarcados" tem 3 páginas com a preferência em 19 px e 4 com 26 px.
+**Problema.** `BookStore.pages` paginava com a fonte das preferências, mas a página desenha com a fonte limitada a 17 px (celular) ou 19 px. No desktop 1440×900, as obras de demonstração somavam 12 páginas com a preferência em 19 px e 15 com 26 px, com o texto desenhado em 19 px nos dois casos.
 
-**Consequência.** Acima do limite, cabe menos texto em cada página do que o espaço comporta: até ~27% a menos no desktop (19/26) e ~35% no celular (17/26).
+**O que a medição mostrou.** A correção prevista, paginar com a fonte desenhada, não bastava. Medido no navegador, o erro maior era da própria estimativa: na preferência padrão, o texto ocupava de 86% a 114% do espaço da página, conforme a tela. Acima de 100%, a página passa da moldura e o livro cresce. No celular, a fonte limitada escondia parte desse erro, e corrigir só a fonte faria celular, tablet e telas grandes transbordarem mais.
 
-**Correção.** Paginar com `fontSizePx()` do próprio `BookStore`.
+| Tela, preferência padrão (18 px) | Antes: texto ÷ espaço, em média | Antes: páginas além da moldura | Depois: páginas além da moldura |
+| :--- | ---: | ---: | ---: |
+| 1366×768 | 86% | 3 de 13 | 1 de 14 |
+| 1440×900 | 93% | 4 de 12 | 1 de 14 |
+| 1920×1080 | 102% | 4 de 11 | 1 de 14 |
+| iPad mini | 114% | 6 de 11 | 3 de 15 |
+| Pixel 7 (17 px desenhados) | 113% | 9 de 15 | 3 de 21 |
+| iPhone SE (17 px desenhados) | 110% | 8 de 20 | 7 de 21 |
+
+Totais das 6 obras de demonstração. Depois da correção, toda página além da moldura tem um bloco só, maior que a página (bloco não se parte). No desktop, a paginação é a mesma nas três larguras, e a partir de 19 px a preferência não muda mais as páginas.
+
+**Correção.**
+
+- **A paginação mede.** `BookMeasure` (`features/reader/book/book-measure.ts`) é um molde invisível dentro do leitor. Ele desenha uma página vazia, que dá a altura útil do texto, e a obra inteira numa coluna corrida, que dá a altura de cada bloco. Usa as mesmas peças (`BookPageView`) e a mesma geometria (`book-frame.css`) das páginas reais.
+- **Montagem pela altura.** `packPages` (`core/reader/pagination.ts`) monta as páginas com essas alturas: blocos inteiros, na ordem, e a página fecha quando o próximo não cabe.
+- **Quando mede de novo.** Quando a obra ou a tipografia mudam (`afterRenderEffect`), e quando o tamanho muda sem aviso (`ResizeObserver`: largura, fonte da web que termina de carregar, quebra de linha do código). Medida igual à anterior não repagina. O leitor fica no trecho porque a posição é o bloco (A-1).
+- **Store próprio.** A paginação saiu do `BookStore` para o `BookPagination` (`state/book-pagination.ts`). A estimativa pelo tamanho do texto fica como reserva até a primeira medida e nos testes sem layout, agora com a fonte desenhada.
+
+**Achados no caminho.**
+
+- **Trava de altura da virada.** `book-height-lock.ts` media as páginas com `offsetHeight` e `scrollHeight`, que arredondam. Quando um bloco grande esticava o livro a 593,14 px, a virada o encolhia para 593 px. Agora mede com fração e arredonda a trava para cima.
+- **Bolinhas da barra.** Com páginas do tamanho certo, as obras ganharam aberturas no celular, e as bolinhas (uma por abertura) quebravam a barra de navegação em duas linhas. No iPhone SE, já quebravam antes, com 4. No celular fica só o contador; nas telas maiores, as bolinhas aparecem até 15 aberturas.
+
+**Proteção.**
+
+- `book-pagination.spec.ts`:
+  - a estimativa usa a fonte desenhada (falha no código anterior: 42 páginas contra 26);
+  - a medida real substitui a estimativa, e a de outra obra é ignorada;
+  - uma medida nova repagina sem tirar o leitor do trecho.
+- `page-measure.spec.ts` e `pagination.spec.ts`: montagem pela altura, bloco maior que a página e ruído de subpixel.
+- `e2e/book-pagination.spec.ts`, no desktop e no celular, com fontes de 14, 18 e 26 px: percorre todas as aberturas e verifica que nenhuma página com mais de um bloco passa da moldura e que nenhuma fecha enquanto o primeiro item da seguinte caberia. Com a paginação antiga, falha nos 6 casos.
+- As 8 imagens de referência do Livro foram atualizadas e revisadas. As outras 21 não mudaram.
+
+**Falta.**
+
+- Partir parágrafos longos entre páginas, como num livro impresso. Hoje um bloco que não cabe no fim da página deixa espaço em branco, e um bloco maior que a página estica o livro.
+- Medir por seção nas obras muito grandes (Fase 3): hoje cada mudança mede a obra inteira, o que custa um layout dela.
 
 ## Baixa
 
 - **A-9 · Testes.** Dos 15 stores, só o `BookStore` tem teste próprio (além do orquestrador `ReaderSession`). Ficam sem teste, por exemplo, a gravação com debounce do progresso, os temporizadores da pausa e os grifos, e a cobertura não é medida no CI. Os testes usam o acervo de demonstração, cujas obras são pequenas: no desktop, a maior tem 2 aberturas, e por isso A-1 nunca apareceu. Os testes ponta a ponta e visuais também dependem desse acervo, que sai na Fase 3.
   - **Feito em A-1:** `src/app/testing/content-fixtures.ts` (`buildWork`, `provideContent`) monta obras de qualquer tamanho.
   - **Feito em A-2:** `src/app/testing/routing-fixtures.ts` (`provideTestRouting`, `visit`, `goBack`) roda as rotas reais com histórico simulado, sem montar componentes. Os testes de `BookStore`, `ReaderSession` e das rotas não dependem mais do acervo de demonstração.
+  - **Feito em A-13:** obras sintéticas de parágrafos curtos (`buildWork({ paragraphs: 'short' })`) e um teste ponta a ponta que confere a paginação no navegador.
   - **Falta:** testes dos stores e meta de cobertura para `core/` e `state/`.
 - **A-10 · Duplicação.**
   - 4 stores gravam no `localStorage` do mesmo jeito, e as preferências gravam a cada passo do controle deslizante;
@@ -193,6 +230,6 @@ Os modelos dizem "espelhar" o banco, mas divergem:
 
 1. ~~A-1, com a migração do `localStorage`~~ ✅
 2. ~~A-2 e A-3 juntos, antes do pipeline~~ ✅
-3. A-13: correção de uma linha, com teste.
+3. ~~A-13~~ ✅ (virou paginação pela medida real)
 4. A-4, A-5 e A-7: mecânicos e verificáveis por lint.
 5. A-6 antes de escrever o normalizador do pipeline. O restante entra quando a área for mexida.

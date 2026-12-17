@@ -37,6 +37,7 @@ Antes do pipeline, os pré-requisitos do [diagnóstico de arquitetura](10-diagno
 - [x] A-1 — posição de leitura pelo bloco, com migração do progresso salvo.
 - [x] A-2 — rotas com URL por obra, seção e bloco.
 - [x] A-3 — `ContentSource` assíncrono (manifesto + obra sob demanda), sem "sempre há obra".
+- [x] A-13 — Livro paginado pela medida real da página: nada transborda, em qualquer tela.
 - [ ] A-6 — tipos de conteúdo que não aceitam blocos inválidos (o normalizador vai depender deles).
 
 - [ ] Escolher a documentação piloto (pequena, em Markdown, versão fixa).
@@ -45,6 +46,7 @@ Antes do pipeline, os pré-requisitos do [diagnóstico de arquitetura](10-diagno
 - [x] Carregamento sob demanda por obra (a interface já é assíncrona; ver A-3).
 - [ ] Busca no acervo inteiro com índice gerado pelo pipeline.
 - [ ] Medir a virada de página num celular intermediário (painel Performance) com páginas reais.
+- [ ] Medir a paginação por seção nas obras grandes (hoje o molde mede a obra inteira) e partir parágrafos longos entre páginas.
 
 Fora do escopo agora, por decisão do produto: licenciamento e política de atribuição (os campos já existem no modelo).
 

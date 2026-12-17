@@ -14,6 +14,8 @@ export interface WorkShape {
   readonly id?: string;
   readonly sections?: number;
   readonly blocksPerSection?: number;
+  /** Parágrafos curtos (1–4 linhas) cabem vários por página; os longos, quase um por página. */
+  readonly paragraphs?: 'long' | 'short';
 }
 
 const FILLER = 'texto de documentação técnica para ocupar a página ';
@@ -23,6 +25,7 @@ export function buildWork({
   id = 'obra',
   sections = 8,
   blocksPerSection = 15,
+  paragraphs = 'long',
 }: WorkShape = {}): Work {
   return {
     id,
@@ -39,22 +42,28 @@ export function buildWork({
     licenseCode: '',
     sourceUrl: '',
     attribution: '',
-    sections: Array.from({ length: sections }, (_, s) => buildSection(id, s, blocksPerSection)),
+    sections: Array.from({ length: sections }, (_, s) =>
+      buildSection(id, s, blocksPerSection, paragraphs === 'short'),
+    ),
   };
 }
 
-function buildSection(workId: string, s: number, blocks: number): Section {
+function buildSection(workId: string, s: number, blocks: number, short: boolean): Section {
   return {
     id: `${workId}-s${s}`,
     order: s,
     title: `Seção ${s}`,
     estimatedMin: 5,
-    blocks: Array.from({ length: blocks }, (_, b) => buildParagraph(`${workId}-s${s}-b${b}`, s, b)),
+    blocks: Array.from({ length: blocks }, (_, b) =>
+      buildParagraph(
+        `${workId}-s${s}-b${b}`,
+        short ? 1 + ((s + b) % 4) : 6 + ((s * 7 + b * 3) % 13),
+      ),
+    ),
   };
 }
 
-function buildParagraph(id: string, s: number, b: number): ContentBlock {
-  const repeat = 6 + ((s * 7 + b * 3) % 13);
+function buildParagraph(id: string, repeat: number): ContentBlock {
   return { id, type: 'paragraph', segments: [{ text: FILLER.repeat(repeat) }] };
 }
 

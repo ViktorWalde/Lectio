@@ -48,7 +48,8 @@ flowchart LR
     Outlet -.->|"/trilhas"| TracksV["tracks-view"] --> Card["track-card"]
     Outlet -.->|"/ler/…"| Reader["reader-view"] --> Ctx["track-context-bar"] & Docs["docs-reader"] & Book["book-reader"]
     Docs --> Block["content-block"]
-    Book --> Page["book-page"] & Turn["page-turn"] & BNav["book-nav"]
+    Book --> Page["book-page"] & Turn["page-turn"] & BNav["book-nav"] & Measure["book-measure"]
+    Measure --> Page
     Turn --> Page
     Page --> Block
     Block --> Inline["inline-text"] & Listing["code-listing"] & Toolbar["code-toolbar"]
@@ -69,7 +70,8 @@ flowchart LR
     Routing(["ReaderRouting<br/>URL ↔ leitura"]) --> Router & Nav & Progress & Placement & Hud
     Placement(["ReaderPlacement<br/>posiciona o leitor"]) --> Book & Nav & Prefs & Progress & Toast
 
-    Book["BookStore"] --> Nav & Prefs & Progress & Viewport
+    Book["BookStore"] --> Pagination & Nav & Prefs & Progress & Viewport
+    Pagination["BookPagination"] --> Nav & Prefs & Viewport
     Progress["ReadingProgressStore"] --> Library & Nav
     Annot["AnnotationsStore"] --> Nav
     Tracks["TracksStore"] --> Library & Nav
@@ -158,7 +160,25 @@ sequenceDiagram
 
 ### Paginação
 
-`buildBookPages` (`core/reader/pagination.ts`) distribui blocos inteiros em páginas por um **peso estimado** (tamanho do texto, tipo do bloco, abertura de seção) contra uma capacidade derivada de fonte, entrelinha e viewport. É determinístico e barato, sem medir o DOM, mas é heurística: página pode sobrar ou faltar. Duas páginas por abertura a partir de 960 px; uma abaixo disso.
+As páginas saem da **medida real**. Dentro do leitor, um molde invisível (`BookMeasure`) desenha a obra inteira numa coluna corrida, com as mesmas peças (`BookPageView`), a mesma fonte e a mesma largura das páginas reais, e mede a altura de cada bloco. Ao lado, desenha uma página vazia, que dá a altura útil do texto. Com essas medidas, `packPages` (`core/reader/pagination.ts`) monta as páginas no `BookPagination`.
+
+```mermaid
+flowchart LR
+    W["obra aberta"] --> G["galley<br/>coluna corrida"]
+    G --> M["BookMeasure<br/>molde invisível"]
+    M -->|"altura útil e<br/>altura de cada bloco"| P["pages<br/>packPages"]
+    E["estimativa pelo texto<br/>até a 1ª medida"] -.-> P
+    P --> B["BookStore<br/>abertura e viradas"]
+```
+
+- **Regras da montagem.** Blocos inteiros, na ordem; a página fecha quando o próximo bloco não cabe. Um bloco maior que a página (código longo no celular) fica sozinho e estica o livro: bloco não se parte.
+- **Uma geometria só.** A largura e a altura da página vêm de `book-frame.css`, usado pelo livro e pelo molde. Se divergirem, a paginação erra.
+- **Quando mede de novo.** Quando a obra ou a tipografia mudam (`afterRenderEffect`) e quando o tamanho muda sem aviso (`ResizeObserver`: largura da tela, fonte da web que termina de carregar, quebra de linha do código). Medida igual à anterior não repagina.
+- **Estimativa de reserva.** Antes da primeira medida, e nos testes sem layout (jsdom), vale `buildBookPages`, que estima pelo tamanho do texto com a fonte desenhada na página.
+- **Fonte da página.** O livro desenha no máximo 19 px (17 px no celular), porque a página é mais estreita que a coluna da Documentação.
+- Duas páginas por abertura a partir de 960 px; uma abaixo disso. No celular, a barra mostra só o contador; nas telas maiores, também uma bolinha por abertura, até 15.
+
+Histórico e medições em [10 — Diagnóstico de arquitetura, A-13](10-diagnostico-arquitetura.md#a-13--paginação-e-página-com-fontes-diferentes-).
 
 ### Ponto de leitura
 
@@ -167,7 +187,7 @@ A posição no livro é um **bloco**, não um número de abertura. O número mud
 ```mermaid
 flowchart LR
     A["anchor<br/>{ obra, bloco }"] --> S["spread = computed<br/>abertura que contém o bloco"]
-    P["pages = computed<br/>fonte · entrelinha · tela"] --> S
+    P["pages = computed<br/>medida real da página"] --> S
     S --> D["displayed<br/>páginas na tela"]
     T["virada concluída"] -->|"bloco de destino"| A
     R["restaurar / etapa de trilha"] -->|"lastBlockId / início da seção"| A
@@ -195,7 +215,7 @@ Peças, uma responsabilidade cada:
 | `features/reader/book/page-turn-motion.ts` | **Movimento**: trajetória do canto no tempo (virada automática, assentar depois do arraste) e durações |
 | `features/reader/book/page-fold-layers.ts` | **DOM**: acha as camadas e escreve, por quadro, só `transform`, `opacity` e `clip-path` |
 | `features/reader/book/page-turn.ts` | **Orquestrador**: ciclo de vida da virada, relógio da animação e arraste; avisa quando a folha pousa |
-| `features/reader/book/book-height-lock.ts` | **Altura**: trava a altura do livro na maior das quatro páginas enquanto a folha vira |
+| `features/reader/book/book-height-lock.ts` | **Altura**: trava a altura do livro na maior das quatro páginas enquanto a folha vira (com fração, arredondada para cima: a trava nunca encolhe o livro) |
 
 Plano da virada (duas páginas):
 

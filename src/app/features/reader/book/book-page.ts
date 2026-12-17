@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
 
 import { BookPage } from '../../../core/models';
-import { BookStore } from '../../../state/book-store';
+import { BookPagination } from '../../../state/book-pagination';
 import { NavigationStore } from '../../../state/navigation-store';
 import { PreferencesStore } from '../../../state/preferences-store';
 import { ContentBlockView } from '../content/content-block';
@@ -26,5 +26,5 @@ export class BookPageView {
 
   protected readonly nav = inject(NavigationStore);
   protected readonly prefs = inject(PreferencesStore);
-  protected readonly book = inject(BookStore);
+  protected readonly pagination = inject(BookPagination);
 }

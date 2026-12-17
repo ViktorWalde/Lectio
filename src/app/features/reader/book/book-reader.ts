@@ -11,6 +11,7 @@ import {
 import { BookStore } from '../../../state/book-store';
 import { BlockSelection } from '../content/block-selection';
 import { lockHeightWhileTurning } from './book-height-lock';
+import { BookMeasure } from './book-measure';
 import { BookNav } from './book-nav';
 import { BookPageView } from './book-page';
 import { PageDragTracker } from './page-drag';
@@ -36,15 +37,16 @@ interface Gesture {
 
 /**
  * Modo Livro Aberto (orquestrador): monta o livro com as páginas fixas, a folha que
- * vira e a navegação, e traduz o gesto de arrastar em progresso da virada.
+ * vira, a navegação e o molde que mede a página, e traduz o gesto de arrastar em
+ * progresso da virada.
  */
 @Component({
   selector: 'lectio-book-reader',
-  imports: [BookPageView, PageTurnView, BookNav],
+  imports: [BookPageView, PageTurnView, BookNav, BookMeasure],
   providers: [BlockSelection],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './book-reader.html',
-  styleUrl: './book-reader.css',
+  styleUrls: ['./book-frame.css', './book-reader.css'],
 })
 export class BookReader {
   protected readonly book = inject(BookStore);

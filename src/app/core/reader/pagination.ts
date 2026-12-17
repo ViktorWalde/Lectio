@@ -16,8 +16,8 @@ const BASE_PAGE_CAPACITY = 760;
 const SECTION_HEADING_WEIGHT = 110;
 
 /**
- * Peso estimado de um bloco em "unidades de página".
- * Heurística: não mede o DOM, então é estável entre renders e barata (O(n) por obra).
+ * Peso estimado de um bloco em "unidades de página". Heurística sem DOM: só vale até
+ * a página real ser medida (page-measure.ts), e erra conforme a tela.
  */
 export function blockWeight(item: Pick<BookPageItem, 'block' | 'isSectionStart'>): number {
   const { block, isSectionStart } = item;
@@ -38,43 +38,55 @@ export function pageCapacity(m: PaginationMetrics): number {
   return Math.round(BASE_PAGE_CAPACITY * scaleFactor * heightFactor * widthFactor);
 }
 
+/** A obra na ordem de leitura, sem paginar: cada bloco com a seção dele. */
+export function bookItems(work: Work): BookPageItem[] {
+  return work.sections.flatMap((sec) =>
+    sec.blocks.map((block, idx) => ({
+      sectionId: sec.id,
+      sectionTitle: sec.title,
+      isSectionStart: idx === 0,
+      block,
+    })),
+  );
+}
+
 /**
- * Distribui os blocos da obra em páginas. Um bloco nunca é partido: se não cabe
- * na página corrente, abre a próxima. Sempre devolve ao menos uma página.
+ * Distribui os itens em páginas, na ordem. Um bloco nunca é partido: se não cabe na
+ * página corrente, abre a próxima (maior que a página, fica sozinho nela). `sizeOf` e
+ * `capacity` na mesma unidade. Sempre devolve ao menos uma página.
  */
-export function buildBookPages(work: Work, metrics: PaginationMetrics): BookPage[] {
-  const capacity = pageCapacity(metrics);
+export function packPages(
+  items: readonly BookPageItem[],
+  capacity: number,
+  sizeOf: (item: BookPageItem) => number,
+  emptyTitle: string,
+): BookPage[] {
   const pages: BookPage[] = [];
-  let items: BookPageItem[] = [];
-  let weight = 0;
-  let sectionTitle = work.sections[0]?.title ?? work.title;
+  let page: BookPageItem[] = [];
+  let used = 0;
 
   const flush = () => {
-    if (items.length === 0) return;
-    pages.push({ pageNumber: pages.length + 1, sectionTitle, items });
-    items = [];
-    weight = 0;
+    if (page.length === 0) return;
+    const sectionTitle = page[page.length - 1].sectionTitle;
+    pages.push({ pageNumber: pages.length + 1, sectionTitle, items: page });
+    page = [];
+    used = 0;
   };
 
-  for (const sec of work.sections) {
-    sec.blocks.forEach((block, idx) => {
-      const item: BookPageItem = {
-        sectionId: sec.id,
-        sectionTitle: sec.title,
-        isSectionStart: idx === 0,
-        block,
-      };
-      const w = blockWeight(item);
-      if (items.length > 0 && weight + w > capacity) flush();
-      sectionTitle = sec.title;
-      items.push(item);
-      weight += w;
-    });
+  for (const item of items) {
+    const size = sizeOf(item);
+    if (page.length > 0 && used + size > capacity) flush();
+    page.push(item);
+    used += size;
   }
   flush();
 
-  if (pages.length === 0) pages.push({ pageNumber: 1, sectionTitle: work.title, items: [] });
-  return pages;
+  return pages.length > 0 ? pages : [{ pageNumber: 1, sectionTitle: emptyTitle, items: [] }];
+}
+
+/** Estimativa sem layout (até a página ser medida, e nos testes): peso do texto contra a capacidade. */
+export function buildBookPages(work: Work, metrics: PaginationMetrics): BookPage[] {
+  return packPages(bookItems(work), pageCapacity(metrics), blockWeight, work.title);
 }
 
 export function totalSpreads(pageCount: number, twoPage: boolean): number {
