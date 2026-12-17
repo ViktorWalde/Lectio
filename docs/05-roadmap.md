@@ -23,7 +23,7 @@ O componente raiz (1.124 linhas de estado) virou 15 stores com signals e o orque
 ## Fase 2 — Componentes e qualidade ✅ (dez/2026)
 
 - Template (1.763 linhas) e CSS (2.444) divididos em 43 componentes standalone, cada um com o próprio CSS. A regressão visual comprovou zero pixel de diferença na divisão.
-- **Virada de página do Livro Aberto reescrita**: folha com frente e verso, luz e sombra, Web Animations API, arrastar com o dedo ou o mouse ([02 §4](02-arquitetura-frontend.md#4-livro-aberto)).
+- **Virada de página do Livro Aberto reescrita**: a folha dobra como papel (o canto levanta, a dobra corre na diagonal e o verso desliza por cima), com luz e sombra na curva. O canto segue o dedo ou o mouse, e a altura do livro fica estável durante a virada ([02 §4](02-arquitetura-frontend.md#4-livro-aberto)).
 - Regras de engenharia verificadas por máquina: ESLint com fronteiras de camada, orçamento de arquivos por papel ([07](07-regras-de-engenharia.md)).
 - CI no GitHub Actions: formato, lint, orçamentos, unidade, build, e2e, regressão visual e SQL; Dependabot ([08](08-qualidade-e-ci.md)).
 - Orçamento de CSS por componente de volta a 4/8 kB (estava em 56/64 kB).

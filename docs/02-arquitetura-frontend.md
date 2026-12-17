@@ -24,10 +24,11 @@ flowchart TB
 | `core/data` | Acervo, glossário, paletas e trilhas **de demonstração** | integridade referencial |
 | `core/preferences` | `PREF_LIMITS`, padrões, sanitização, Índice de Ergonomia | ✔ |
 | `core/reader` | Paginação, plano da virada, progresso, anotações, busca | ✔ |
+| `core/geometry` | Transformações afins 2D e recorte de polígonos (base da dobra da página) | ✔ |
 | `core/tracks`, `core/ergonomics` | Progresso de trilhas; relógio da pausa 20-20-20 | ✔ |
 | `core/storage`, `core/platform` | `localStorage` tolerante a falha; área de transferência | ✔ |
 | `state/` | Estado da aplicação em signals, um store por assunto | stores de livro e sessão |
-| `features/` | Componentes por área | unidade (shell, texto, movimento e gesto da virada) + e2e + visual |
+| `features/` | Componentes por área | unidade (shell, texto, geometria, luz, movimento e gesto da virada) + e2e + visual |
 | `shared/` | Componentes apresentacionais sem estado do app | e2e + visual |
 
 ## 2. Árvore de componentes
@@ -113,13 +114,20 @@ sequenceDiagram
 
 ### Virada de página
 
-Três peças com uma responsabilidade cada:
+A folha **dobra como papel**, em vez de girar rígida em torno da lombada. O canto livre é puxado até um ponto P. A dobra é a mediatriz entre a posição original do canto e P. Tudo além da dobra é refletido por cima e mostra o verso. É o mesmo princípio de dobrar uma folha de verdade, e dá a diagonal do canto levantando, a página revelada aparecendo aos poucos e o verso deslizando sobre a página ao lado.
+
+Peças, uma responsabilidade cada:
 
 | Peça | Responsabilidade |
 | :--- | :--- |
 | `core/reader/book-turn.ts` | **Plano**: quais páginas ficam por baixo e o que vai na frente e no verso da folha |
-| `features/reader/book/page-turn-motion.ts` | **Movimento**: função pura `turnFrame(p)` → transformações e opacidades para o progresso `p ∈ [0, 1]` |
-| `features/reader/book/page-turn.ts` | **Execução**: toca o movimento com a Web Animations API ou segue o dedo; avisa quando a folha pousa |
+| `core/geometry/affine.ts`, `polygon.ts` | **Álgebra**: transformações afins 2D (compor, inverter, refletir, `matrix()` do CSS); recorte de polígono por semiplano (`polygon()` do CSS) |
+| `features/reader/book/page-fold.ts` | **Geometria da dobra**: canto P → reta da dobra, movimento do verso, polígono visível de cada face; o papel não estica |
+| `features/reader/book/page-fold-shading.ts` | **Luz**: posição e intensidade das faixas de vinco, brilho e sombreado no verso e da sombra projetada na página revelada |
+| `features/reader/book/page-turn-motion.ts` | **Movimento**: trajetória do canto no tempo (virada automática, assentar depois do arraste) e durações |
+| `features/reader/book/page-fold-layers.ts` | **DOM**: acha as camadas e escreve, por quadro, só `transform`, `opacity` e `clip-path` |
+| `features/reader/book/page-turn.ts` | **Orquestrador**: ciclo de vida da virada, relógio da animação e arraste; avisa quando a folha pousa |
+| `features/reader/book/book-height-lock.ts` | **Altura**: trava a altura do livro na maior das quatro páginas enquanto a folha vira |
 
 Plano da virada (duas páginas):
 
@@ -128,9 +136,33 @@ Plano da virada (duas páginas):
 | Avançar | atual.esq / próxima.dir | atual.dir | próxima.esq |
 | Voltar | anterior.esq / atual.dir | atual.esq | anterior.dir |
 
-O movimento usa só `transform` e `opacity` (compositor da GPU): a folha gira em torno da lombada e sobe até 14 px em direção ao leitor no meio do giro. A frente escurece ao ficar de perfil para a luz e o verso clareia ao deitar. Um reflexo junto à lombada sugere a curvatura do papel, e a folha projeta sombra na página revelada e na página onde vai pousar. Na página única (celular), a folha gira pela borda esquerda e esmaece ao sair. O esmaecimento fica num contêiner plano, porque `opacity` na folha 3D achataria o `preserve-3d` (ver [07 §6](07-regras-de-engenharia.md#6-css)).
+Toda virada acontece num único **espaço da virada**: origem na lombada, folha deitada à direita, pousando à esquerda. Voltar é avançar com o tempo invertido, e por isso frente e verso trocam de papel (`foldFaces`). Na página única (celular), o "verso" é papel em branco com o texto da frente transparecendo espelhado, e a folha some pela borda esquerda como se desse a volta na lombada.
 
-Uma virada automática (botão, teclado, canto) dura 900 ms com duas páginas e 650 ms com uma, em `cubic-bezier(0.45, 0.05, 0.25, 1)`. Depois de um arraste, o trecho restante dura proporcionalmente à distância que falta, em ease-out.
+```mermaid
+flowchart LR
+    P["canto P<br/>(ponteiro ou trajetória)"] --> C["constrainCorner<br/>papel não estica"]
+    C --> F["foldAt<br/>dobra = mediatriz(canto, P)"]
+    F --> front["frente<br/>parada; clip-path até a dobra"]
+    F --> flap["verso<br/>refletido pela dobra; clip-path"]
+    F --> luz["luz<br/>faixas fixas movidas até a dobra"]
+```
+
+Camadas no DOM, de baixo para cima: sombra projetada → frente → sombra do verso → verso com a curvatura. Cada face recebe por quadro um `clip-path: polygon(...)` com o lado da lombada (a página cortada pela dobra). A frente não se move nem gira, então fica alinhada aos pixels e o texto continua nítido. Os gradientes de luz são fixos no CSS: por quadro, as faixas só se movem (`transform`) e esmaecem (`opacity`).
+
+Quatro armadilhas encontradas ao medir, registradas na [regra de CSS](07-regras-de-engenharia.md#6-css). A regressão visual da virada congelada pega o borrão e o fio claro, e o e2e da virada pega a área de rolagem:
+
+- **Contêiner girado de recorte** (`overflow: hidden` num `div` girado, com a frente girada de volta dentro): o navegador reamostra a camada, e o texto da página fica borrado e as bordas pontilhadas durante a virada. Por isso o recorte é por `clip-path` em cada face.
+- **Gradientes recalculados a cada quadro** forçavam repintura. Agora são faixas fixas, movidas pelo compositor.
+- **Elementos girados além do livro** estendiam a área de rolagem, que mudava a cada quadro: o documento inteiro era repintado e a barra de rolagem piscava. O `.turn-bounds` (`overflow: clip`) limita a virada, com folga acima do livro para a ponta da folha.
+- **Fio claro na dobra:** duas bordas suavizadas exatamente na mesma reta deixam o fundo aparecer. As faixas de luz passam 2 px da dobra, por baixo do recorte.
+
+Resultado medido (Chrome, CPU 4× mais lenta, duas viradas): no desktop, 2 quadros acima de 25 ms em ~190 (o mesmo da folha rígida anterior); no celular, 1.
+
+**Movimento.** A virada automática (botão, teclado, canto) leva o canto de baixo em arco: ele sobe logo no começo (o canto "descola" e a dobra fica diagonal) e baixa até pousar, com a dobra já quase vertical. Um arco alto no meio faria a ponta da folha passar muito acima do livro. A virada dura 950 ms com duas páginas e 700 ms com uma, em `cubic-bezier(0.45, 0.05, 0.25, 1)`. O relógio é uma animação WAAPI num elemento invisível, que dá easing, pausa (os testes congelam o meio da virada) e o evento `finished`. A cada quadro, a posição do canto é lida e a dobra é recalculada. Depois de um arraste, o canto segue de onde o dedo o deixou, com duração proporcional ao que falta, em ease-out.
+
+**Arraste.** O canto acompanha o ponteiro: arrastar na horizontal dá uma dobra vertical, e subir ou descer a mão inclina a dobra. Começar na metade de cima da página puxa o canto de cima. O papel não estica: o canto fica a no máximo uma largura de página da lombada e não passa para fora da própria borda.
+
+**Altura.** As páginas têm alturas diferentes. Sem trava, o livro mudaria de tamanho no primeiro quadro, quando as páginas de baixo trocam. Durante a virada, a altura fica na da maior das quatro páginas. A medida soma o transbordo do conteúdo, porque o `scrollHeight` da folha não conta o que transborda só até o padding.
 
 ```mermaid
 stateDiagram-v2
@@ -146,7 +178,7 @@ stateDiagram-v2
 ```
 
 - A abertura só muda (e o progresso só é gravado) quando a folha **pousa**. Enquanto isso, `BookStore.target` já mostra o destino no contador e nos pontos.
-- O arraste conclui se passar de 40% da virada ou se o dedo "arremessar" a folha (≥ 1,2 viradas/s nos últimos 90 ms). Com mouse, só começa nas bordas externas (22% de cada lado), para não atrapalhar a seleção de texto. `touch-action: pan-y` mantém a rolagem vertical nativa.
+- O arraste conclui se passar de 40% da largura do livro ou se o dedo "arremessar" a folha (≥ 1,2 larguras/s nos últimos 90 ms). Com mouse, só começa nas bordas externas (22% de cada lado), para não atrapalhar a seleção de texto. `touch-action: pan-y` mantém a rolagem vertical nativa.
 - No celular e no tablet, a barra Anterior/Próxima gruda logo acima do dock.
 
 ```mermaid
@@ -157,21 +189,21 @@ sequenceDiagram
     participant B as BookStore
     participant P as PageTurn
 
-    L->>R: pointerdown na borda
+    L->>R: pointerdown na borda (metade de baixo)
     L->>R: pointermove
     R->>T: move(x, y, t)
-    T-->>R: direção 'next', progresso 0,08
+    T-->>R: direção 'next'
     R->>B: beginDrag('next')
     B-->>P: turn (interativo)
     loop cada quadro (rAF)
-        R->>P: drag { progresso }
-        P->>P: aplica turnFrame(progresso)
+        R->>P: drag { dx, dy, canto de baixo }
+        P->>P: canto = início + (dx, dy) → foldAt → camadas
     end
     L->>R: pointerup
     R->>T: release(t)
-    T-->>R: { progresso 0,55, conclui: sim }
+    T-->>R: { conclui: sim }
     R->>P: drag { solto, conclui }
-    P->>P: anima de 0,55 até 1
+    P->>P: canto segue de onde parou até pousar
     P-->>R: settled { completed: true }
     R->>B: settle(id, true) → confirma abertura e grava progresso
 ```
@@ -192,7 +224,7 @@ sequenceDiagram
 - **Persistência com debounce:** o progresso é gravado 400 ms após a última mudança e forçado em `pagehide`/`visibilitychange` (mais confiáveis que `beforeunload` no celular).
 - **Anotações:** índice bloco → grifo (`Map`) reconstruído em O(n) quando a lista muda e consultado em O(1) no render.
 - **Timers:** cada store e componente cancela os seus no `DestroyRef`.
-- **Bundle:** 308 kB (78 kB transferidos). Orçamento: 400 kB aviso / 500 kB erro; CSS por componente 4 kB / 8 kB.
+- **Bundle:** 312 kB (80 kB transferidos). Orçamento: 400 kB aviso / 500 kB erro; CSS por componente 4 kB / 8 kB.
 
 ## 7. Persistência local
 

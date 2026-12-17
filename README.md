@@ -96,4 +96,4 @@ Atalhos de tecla única são ignorados quando há Ctrl/Alt/Meta pressionado ou o
 | `?` | Guia de atalhos |
 | `Esc` | Fecha bolha, glossário ou sai do Modo Foco |
 
-No Livro Aberto também dá para **arrastar a página**: com o dedo, em qualquer ponto; com o mouse, a partir das bordas externas. Passou de 40% da virada (ou soltou com impulso), a página vira; senão, volta.
+No Livro Aberto também dá para **arrastar a página**: com o dedo, em qualquer ponto; com o mouse, a partir das bordas externas. O canto da folha segue o ponteiro e o papel dobra (começar na metade de cima puxa o canto de cima). Passou de 40% da largura do livro (ou soltou com impulso), a página vira; senão, volta.

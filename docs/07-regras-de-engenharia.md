@@ -98,6 +98,10 @@ Para não perder o rumo: o componente que existia antes desta regra tinha 1.124 
 - Global só o que é global de verdade: tokens de paleta (`tokens.css`), reset (`base.css`), primitivos reutilizados em várias áreas (`primitives.css`) e movimento reduzido (`motion.css`).
 - `@keyframes` usado por mais de um componente fica no global; o de um componente só, no CSS dele.
 - Animação: só `transform` e `opacity`. **Nunca** anime `opacity` num elemento com `transform-style: preserve-3d`: o navegador achata o 3D (foi o defeito do verso espelhado na virada).
+- Texto que precisa ficar nítido não pode passar por um contêiner girado (nem girado e "desgirado" dentro dele): a camada é reamostrada e o texto borra. Recorte com `clip-path` na própria camada.
+- Gradiente que muda a cada quadro repinta: deixe o gradiente fixo no CSS e mova/esmaeça a camada.
+- Elementos animados que passam da própria caixa estendem a área de rolagem da página a cada quadro. Limite-os com um contêiner `overflow: clip`.
+- Duas bordas suavizadas (antialiasing) na mesma reta deixam um fio do fundo aparecer: sobreponha uma camada à outra por 1–2 px.
 - Texto inline em template: nada de quebra de linha em volta de `{{ }}` que encosta em pontuação; o Angular colapsa a quebra num espaço.
 
 ## 7. Testes por camada
