@@ -10,7 +10,6 @@ import {
 } from '@angular/core';
 
 import { scrollRatio } from '../../../core/reader/progress';
-import { BookStore } from '../../../state/book-store';
 import { HudStore } from '../../../state/hud-store';
 import { NavigationStore, ScrollRequest } from '../../../state/navigation-store';
 import { PreferencesStore } from '../../../state/preferences-store';
@@ -44,7 +43,6 @@ export class DocsReader {
   protected readonly prefs = inject(PreferencesStore);
   private readonly progress = inject(ReadingProgressStore);
   private readonly hud = inject(HudStore);
-  private readonly book = inject(BookStore);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly position = new DocsPosition(this.host.nativeElement);
 
@@ -95,8 +93,6 @@ export class DocsReader {
       lastBlockId: blockId,
       scrollY: Math.round(y),
       scrollRatio: ratio,
-      // Abertura do Livro com o mesmo trecho: alternar de modo não perde o lugar.
-      spreadIndex: this.book.spreadOfBlock(blockId),
       updatedAt: Date.now(),
     });
   }

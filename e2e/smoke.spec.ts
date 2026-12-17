@@ -30,7 +30,7 @@ test.describe('Lectio smoke', () => {
     await page.waitForTimeout(800); // > debounce de persistência (400ms)
     const percent = await page.evaluate(
       () =>
-        JSON.parse(localStorage.getItem('lectio.v1.progress') ?? '{}')['cpp23-moderno']?.percent,
+        JSON.parse(localStorage.getItem('lectio.v2.progress') ?? '{}')['cpp23-moderno']?.percent,
     );
     expect(percent).toBeGreaterThan(0);
     expect(percent).toBeLessThan(100);

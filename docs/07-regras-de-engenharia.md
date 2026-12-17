@@ -116,6 +116,7 @@ flowchart BT
 
 - Regra pura nova → teste em `core/` junto (`arquivo.spec.ts` ao lado).
 - Defeito corrigido → teste que falha sem a correção (confira antes de commitar).
+- Conteúdo de teste vem de `src/app/testing/content-fixtures.ts` (`buildWork`, `provideContent`), não do acervo de demonstração: as obras de demonstração são pequenas demais para revelar defeitos de escala e vão sair com a ingestão oficial. A pasta `testing/` só entra na compilação dos testes.
 - Mudança visual intencional → `npm run e2e:visual:update` e **revise as imagens no diff** do PR.
 
 ## 8. Commits e PRs

@@ -32,6 +32,13 @@ O componente raiz (1.124 linhas de estado) virou 15 stores com signals e o orque
 
 Indexar documentação técnica oficial e exibi-la no leitor. Plano em [09 — Pipeline de conteúdo](09-pipeline-de-conteudo.md).
 
+Antes do pipeline, os pré-requisitos do [diagnóstico de arquitetura](10-diagnostico-arquitetura.md):
+
+- [x] A-1 — posição de leitura pelo bloco, com migração do progresso salvo.
+- [ ] A-2 — rotas com URL por obra, seção e bloco.
+- [ ] A-3 — `ContentSource` assíncrono (manifesto + obra sob demanda), sem "sempre há obra".
+- [ ] A-6 — tipos de conteúdo que não aceitam blocos inválidos (o normalizador vai depender deles).
+
 - [ ] Escolher a documentação piloto (pequena, em Markdown, versão fixa).
 - [ ] Coleta e normalização para `Work`/`Section`/`ContentBlock`, com ids de bloco estáveis.
 - [ ] `OfficialDocsSource` no token `CONTENT_SOURCE` (sem mudar componentes).

@@ -1,6 +1,12 @@
 import { CATALOG } from '../data/catalog';
 import { ReadingProgressRecord } from '../models';
-import { bookPercent, continueReadingEntries, scrollRatio, startOfWork } from './progress';
+import {
+  bookPercent,
+  bookProgressRecord,
+  continueReadingEntries,
+  scrollRatio,
+  startOfWork,
+} from './progress';
 
 const [first, second] = CATALOG;
 const rec = (workId: string, percent: number, updatedAt: number): ReadingProgressRecord => ({
@@ -39,7 +45,33 @@ describe('continueReadingEntries', () => {
 describe('startOfWork', () => {
   it('points at the first block of the first section', () => {
     const r = startOfWork(first, 42);
-    expect(r).toMatchObject({ percent: 0, spreadIndex: 0, scrollRatio: 0, updatedAt: 42 });
+    expect(r).toMatchObject({ percent: 0, scrollRatio: 0, updatedAt: 42 });
+    expect(r.lastBlockId).toBe(first.sections[0].blocks[0].id);
+  });
+});
+
+describe('bookProgressRecord', () => {
+  it('salva o bloco da abertura (não o número dela) e o percentual lido', () => {
+    const block = first.sections[1].blocks[0];
+    const r = bookProgressRecord(
+      first,
+      { sectionId: first.sections[1].id, block },
+      { index: 1, total: 4 },
+      7,
+    );
+    expect(r).toEqual({
+      workId: first.id,
+      percent: 50,
+      lastSectionId: first.sections[1].id,
+      lastBlockId: block.id,
+      scrollY: 0,
+      scrollRatio: 0.5,
+      updatedAt: 7,
+    });
+  });
+
+  it('sem bloco na abertura, aponta para o início da obra', () => {
+    const r = bookProgressRecord(first, undefined, { index: 0, total: 1 }, 7);
     expect(r.lastBlockId).toBe(first.sections[0].blocks[0].id);
   });
 });

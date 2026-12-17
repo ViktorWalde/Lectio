@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 
+import { buildWork, provideContent } from '../testing/content-fixtures';
 import { BookStore } from './book-store';
 import { NavigationStore } from './navigation-store';
 import { PreferencesStore } from './preferences-store';
@@ -30,11 +31,12 @@ describe('BookStore', () => {
     expect(book.spread()).toBe(1);
   });
 
-  it('records reading progress for the committed spread', () => {
+  it('records the first block of the committed spread as the reading position', () => {
     book.next();
     book.settle(book.turn()!.id, true);
     const workId = TestBed.inject(NavigationStore).workId();
-    expect(TestBed.inject(ReadingProgressStore).get(workId)?.spreadIndex).toBe(1);
+    const firstBlock = book.displayed().left?.items[0].block.id;
+    expect(TestBed.inject(ReadingProgressStore).get(workId)?.lastBlockId).toBe(firstBlock);
   });
 
   it('a cancelled drag keeps the current spread', () => {
@@ -70,8 +72,64 @@ describe('BookStore', () => {
   it('cannot go before the first spread and clamps jumps', () => {
     expect(book.canPrev()).toBe(false);
     expect(book.beginDrag('prev')).toBeNull();
-    book.show(999);
+    book.goTo(999);
+    book.settle(book.turn()!.id, true);
     expect(book.spread()).toBe(book.totalSpreads() - 1);
     expect(book.canNext()).toBe(false);
+  });
+});
+
+/**
+ * A posição é o trecho, não o número da abertura. Obra do tamanho de uma documentação real:
+ * com o acervo de demonstração (obras pequenas) estes defeitos não apareciam.
+ */
+describe('BookStore: o leitor não perde o trecho', () => {
+  const work = buildWork({ id: 'doc' });
+  let book: BookStore;
+  let viewport: ViewportStore;
+
+  const shown = () =>
+    [book.displayed().left, book.displayed().right].flatMap(
+      (page) => page?.items.map((i) => i.block.id) ?? [],
+    );
+
+  beforeEach(() => {
+    localStorage.clear();
+    TestBed.configureTestingModule({ providers: [provideContent(work)] });
+    viewport = TestBed.inject(ViewportStore);
+    viewport.width.set(1280);
+    viewport.height.set(900);
+    book = TestBed.inject(BookStore);
+    book.goTo(10);
+    book.settle(book.turn()!.id, true);
+  });
+
+  it('ao mudar o tamanho da fonte', () => {
+    const reading = shown()[0];
+    TestBed.inject(PreferencesStore).set('fontSizePx', 22);
+    expect(shown()).toContain(reading);
+    TestBed.inject(PreferencesStore).set('fontSizePx', 18);
+    expect(shown()[0]).toBe(reading); // e volta exatamente à mesma abertura
+  });
+
+  it('ao girar o aparelho (duas páginas → uma)', () => {
+    const reading = shown()[0];
+    viewport.width.set(800);
+    expect(shown()).toContain(reading);
+  });
+
+  it('ao reabrir a obra numa tela de outra largura', () => {
+    const saved = TestBed.inject(ReadingProgressStore).get(work.id)!;
+    viewport.width.set(400);
+    book.show(saved.lastBlockId); // o que ReaderSession faz ao restaurar
+    expect(shown()).toContain(saved.lastBlockId);
+  });
+
+  it('a virada confirma o trecho que o leitor viu chegar, mesmo se a tela mudar no meio', () => {
+    book.next();
+    const arriving = book.turn()!.toBlockId;
+    viewport.width.set(800);
+    book.settle(book.turn()!.id, true);
+    expect(shown()).toContain(arriving);
   });
 });

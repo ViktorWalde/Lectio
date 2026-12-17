@@ -2,6 +2,8 @@
 
 Diagnóstico do pacote original `ambarlib-projeto-completo.zip` e das correções aplicadas na reorganização para **Lectio**. Cada item foi **reproduzido** (build, navegador, banco) antes de ser corrigido; os testes que protegem cada correção estão indicados.
 
+> O diagnóstico seguinte, de arquitetura e princípios de engenharia, está em [10](10-diagnostico-arquitetura.md).
+
 > Substitui o antigo `avaliacao-tecnica-frontend-ambarlib.md`, que dava notas de 7.14 → 9.28/10 a critérios "determinísticos" sem nenhuma medição registrada — e o projeto, como entregue, não compilava. Este documento só registra o que foi verificado.
 
 ## Resumo

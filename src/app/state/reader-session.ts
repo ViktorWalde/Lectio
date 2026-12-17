@@ -55,41 +55,59 @@ export class ReaderSession {
   }
 
   jumpToSection(sectionId: string): void {
-    const section = this.nav.currentWork().sections.find((s) => s.id === sectionId);
+    const section = this.findSection(sectionId);
     if (!section) return;
     this.nav.sectionId.set(sectionId);
-    if (this.isBookMode()) this.book.goTo(this.book.spreadOfBlock(section.blocks[0].id));
+    if (this.isBookMode()) this.book.goToBlock(section.blocks[0].id);
     else this.nav.scrollRequest.set({ kind: 'section', sectionId });
   }
 
   jumpToBlock(sectionId: string, blockId: string): void {
     this.nav.sectionId.set(sectionId);
     this.nav.view.set('reader');
-    if (this.isBookMode()) this.book.goTo(this.book.spreadOfBlock(blockId));
+    if (this.isBookMode()) this.book.goToBlock(blockId);
     else this.nav.scrollRequest.set({ kind: 'block', blockId });
   }
 
+  /**
+   * Abre a etapa. No Livro, só vira a página se o leitor já está nesta obra; vindo de outra
+   * obra ou tela, abre direto na seção (não há de onde virar).
+   */
   openTrackStep(trackId: string, step: TrackStep): void {
+    const sameBook = this.nav.inReader() && this.nav.workId() === step.workId;
     this.progress.checkpoint();
     this.tracks.activeTrackId.set(trackId);
     this.nav.workId.set(step.workId);
     this.nav.view.set('reader');
-    this.jumpToSection(step.sectionId);
+    if (this.isBookMode() && !sameBook) this.openSectionInBook(step.sectionId);
+    else this.jumpToSection(step.sectionId);
   }
 
   restartWork(): void {
     this.progress.restart(this.nav.currentWork());
-    this.book.show(0);
+    this.book.show(null);
     window.scrollTo({ top: 0, behavior: 'smooth' });
     this.toast.show('Leitura reiniciada para o início da obra');
   }
 
   private restorePosition(): void {
     if (this.isBookMode()) {
-      this.book.show(this.progress.get(this.nav.workId())?.spreadIndex ?? 0);
+      this.book.show(this.progress.get(this.nav.workId())?.lastBlockId ?? null);
       return;
     }
     this.nav.scrollRequest.set({ kind: 'restore' });
+  }
+
+  private openSectionInBook(sectionId: string): void {
+    const section = this.findSection(sectionId);
+    if (!section) return;
+    this.book.openAt(section.blocks[0].id);
+    // A abertura pode começar no fim da seção anterior: a etapa ativa é a desta seção.
+    this.nav.sectionId.set(sectionId);
+  }
+
+  private findSection(sectionId: string) {
+    return this.nav.currentWork().sections.find((s) => s.id === sectionId);
   }
 
   private isBookMode(): boolean {

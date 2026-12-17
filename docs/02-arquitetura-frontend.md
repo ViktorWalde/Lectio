@@ -26,10 +26,11 @@ flowchart TB
 | `core/reader` | Paginação, plano da virada, progresso, anotações, busca | ✔ |
 | `core/geometry` | Transformações afins 2D e recorte de polígonos (base da dobra da página) | ✔ |
 | `core/tracks`, `core/ergonomics` | Progresso de trilhas; relógio da pausa 20-20-20 | ✔ |
-| `core/storage`, `core/platform` | `localStorage` tolerante a falha; área de transferência | ✔ |
+| `core/storage`, `core/platform` | `localStorage` tolerante a falha, com migração entre versões; área de transferência | ✔ |
 | `state/` | Estado da aplicação em signals, um store por assunto | stores de livro e sessão |
 | `features/` | Componentes por área | unidade (shell, texto, geometria, luz, movimento e gesto da virada) + e2e + visual |
 | `shared/` | Componentes apresentacionais sem estado do app | e2e + visual |
+| `testing/` | Conteúdo sintético para testes (`buildWork`, `provideContent`); fora do build do app | — |
 
 ## 2. Árvore de componentes
 
@@ -98,7 +99,7 @@ sequenceDiagram
     S->>P: checkpoint() — mede a posição atual (probe do leitor)
     S->>N: workId.set(id), view.set('reader')
     alt Modo Livro Aberto
-        S->>B: show(spreadIndex salvo)
+        S->>B: show(bloco salvo) — a abertura é calculada dele
     else Modo Documentação
         S->>N: scrollRequest = restore
         N-->>D: afterRenderEffect consome o pedido
@@ -111,6 +112,25 @@ sequenceDiagram
 ### Paginação
 
 `buildBookPages` (`core/reader/pagination.ts`) distribui blocos inteiros em páginas por um **peso estimado** (tamanho do texto, tipo do bloco, abertura de seção) contra uma capacidade derivada de fonte, entrelinha e viewport. É determinístico e barato, sem medir o DOM, mas é heurística: página pode sobrar ou faltar. Duas páginas por abertura a partir de 960 px; uma abaixo disso.
+
+### Ponto de leitura
+
+A posição no livro é um **bloco**, não um número de abertura. O número muda sempre que a paginação muda (fonte, entrelinha, largura, girar o aparelho); o bloco não. Por isso o `BookStore` guarda o bloco (`anchor`) e deriva a abertura dele com um `computed`:
+
+```mermaid
+flowchart LR
+    A["anchor<br/>{ obra, bloco }"] --> S["spread = computed<br/>abertura que contém o bloco"]
+    P["pages = computed<br/>fonte · entrelinha · tela"] --> S
+    S --> D["displayed<br/>páginas na tela"]
+    T["virada concluída"] -->|"primeiro bloco da<br/>abertura de destino"| A
+    R["restaurar / etapa de trilha"] -->|"lastBlockId / início da seção"| A
+```
+
+- Virar a página grava como ponto de leitura o primeiro bloco da abertura de destino, guardado quando a virada começa (`PageTurn.toBlockId`). Se a tela mudar no meio da virada, o leitor ainda chega ao trecho que viu chegar.
+- O progresso salvo (`ReadingProgressRecord.lastBlockId`) vale nos dois modos: a Documentação rola até o bloco, e o Livro abre na abertura que o contém.
+- Mudar a fonte e voltar ao tamanho anterior devolve exatamente a mesma abertura.
+
+Histórico e testes em [10 — Diagnóstico de arquitetura, A-1](10-diagnostico-arquitetura.md#a-1--posição-de-leitura-presa-a-um-índice-).
 
 ### Virada de página
 
@@ -233,11 +253,11 @@ Chaves versionadas em `core/storage/local-store.ts`:
 | Chave | Conteúdo |
 | :--- | :--- |
 | `lectio.v1.prefs` | `VisualPreferences` (enums desconhecidos → padrão, números limitados a `PREF_LIMITS`) |
-| `lectio.v1.progress` | `Record<workId, ReadingProgressRecord>` (registros malformados descartados, `percent` 0–100) |
+| `lectio.v2.progress` | `Record<workId, ReadingProgressRecord>` (registros malformados descartados, campos extras removidos, `percent` 0–100). Migrada de `v1`, que ainda guardava `spreadIndex` |
 | `lectio.v1.annotations` | `AnnotationRecord[]` (só registros completos com tom conhecido) |
 | `lectio.v1.trackSteps` | `Record<"trackId:ordem", true>` |
 
-Ao mudar o formato persistido, incremente o sufixo (`v2`) e escreva a migração.
+Ao mudar o formato persistido, crie a chave da versão seguinte e registre a migração em `core/storage/storage-migrations.ts`. Ao não encontrar a chave atual, `readJson` lê a versão anterior (as migrações se encadeiam), converte, valida, grava a chave nova e só então apaga a antiga. Assim, os dados do leitor não se perdem quando o formato muda.
 
 ## 8. Cópia de código
 

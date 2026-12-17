@@ -55,7 +55,8 @@ src/
 │   ├── features/               # Componentes por área
 │   │   ├── shell/ hud/ bubble/ home/ tracks/ overlays/
 │   │   └── reader/             # docs/ (contínuo) · book/ (Livro Aberto, virada) · content/ (blocos)
-│   └── shared/                 # Apresentacionais: ícone, listagem de código, eventos de input
+│   ├── shared/                 # Apresentacionais: ícone, listagem de código, eventos de input
+│   └── testing/                # Só para testes: obras sintéticas de qualquer tamanho
 └── styles/                     # Globais: fontes, tokens de paleta, base, primitivos, movimento
 e2e/                            # Playwright: funcional, visual (+ __screenshots__) e apoio
 scripts/                        # Playwright em Docker, orçamento de arquivos
@@ -77,6 +78,7 @@ Fronteiras: `core ← state ← features`, `shared` sem estado. O lint garante (
 7. [Regras de engenharia](docs/07-regras-de-engenharia.md)
 8. [Qualidade e CI](docs/08-qualidade-e-ci.md)
 9. [Pipeline de conteúdo (documentação oficial)](docs/09-pipeline-de-conteudo.md)
+10. [Diagnóstico de arquitetura (dez/2026)](docs/10-diagnostico-arquitetura.md)
 
 ## Atalhos de teclado
 

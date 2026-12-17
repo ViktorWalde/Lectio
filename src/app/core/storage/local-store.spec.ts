@@ -15,7 +15,6 @@ const progress: ReadingProgressRecord = {
   lastBlockId: 'cpp-b5',
   scrollY: 900,
   scrollRatio: 0.4,
-  spreadIndex: 1,
   updatedAt: 1,
 };
 
@@ -47,7 +46,38 @@ describe('readJson / writeJson', () => {
   });
 
   it('uses versioned lectio.* keys', () => {
-    expect(Object.values(STORAGE_KEYS).every((k) => k.startsWith('lectio.v1.'))).toBe(true);
+    expect(Object.values(STORAGE_KEYS).every((k) => /^lectio\.v\d+\./.test(k))).toBe(true);
+  });
+});
+
+describe('migração do progresso v1 → v2', () => {
+  const V1 = 'lectio.v1.progress';
+  const v1Record = { ...progress, spreadIndex: 3 };
+
+  beforeEach(() => localStorage.clear());
+
+  it('traz o progresso salvo em v1, sem spreadIndex, e apaga a chave antiga', () => {
+    localStorage.setItem(V1, JSON.stringify({ [progress.workId]: v1Record }));
+    expect(readJson(STORAGE_KEYS.progress, sanitizeProgressMap)).toEqual({
+      [progress.workId]: progress,
+    });
+    expect(JSON.parse(localStorage.getItem(STORAGE_KEYS.progress)!)).toEqual({
+      [progress.workId]: progress,
+    });
+    expect(localStorage.getItem(V1)).toBeNull();
+  });
+
+  it('a chave atual vence a antiga', () => {
+    const current = { ...progress, lastBlockId: 'cpp-b9' };
+    localStorage.setItem(V1, JSON.stringify({ [progress.workId]: v1Record }));
+    writeJson(STORAGE_KEYS.progress, { [progress.workId]: current });
+    expect(readJson(STORAGE_KEYS.progress, sanitizeProgressMap)[progress.workId]).toEqual(current);
+  });
+
+  it('v1 corrompido não derruba a leitura nem é apagado', () => {
+    localStorage.setItem(V1, '{not json');
+    expect(readJson(STORAGE_KEYS.progress, sanitizeProgressMap)).toEqual({});
+    expect(localStorage.getItem(V1)).toBe('{not json');
   });
 });
 
@@ -59,6 +89,11 @@ describe('sanitizers', () => {
       broken: { workId: 'broken', percent: 'x' },
     });
     expect(Object.keys(out)).toEqual([progress.workId]);
+  });
+
+  it('drops fields that are not part of the current progress format', () => {
+    const out = sanitizeProgressMap({ [progress.workId]: { ...progress, spreadIndex: 4, x: 1 } });
+    expect(out[progress.workId]).toEqual(progress);
   });
 
   it('clamps progress percent to 0–100', () => {

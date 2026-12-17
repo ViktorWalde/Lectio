@@ -160,7 +160,6 @@ CREATE TABLE IF NOT EXISTS reading_progress (
     progress_percent     NUMERIC(5,2) NOT NULL DEFAULT 0.00
                          CHECK (progress_percent BETWEEN 0 AND 100),
     last_scroll_offset   INTEGER      NOT NULL DEFAULT 0,
-    last_spread_index    INTEGER      NOT NULL DEFAULT 0,
     last_read_at         TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
     PRIMARY KEY (user_id, work_id)
 );

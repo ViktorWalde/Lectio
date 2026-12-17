@@ -1,0 +1,63 @@
+import { Provider } from '@angular/core';
+
+import { ContentSource } from '../core/content/content-source';
+import { ContentBlock, Section, Work } from '../core/models';
+import { CONTENT_SOURCE } from '../state/library-store';
+
+/**
+ * Conteúdo sintético para testes, independente do acervo de demonstração (que é pequeno
+ * e vai sair com a ingestão da documentação oficial). Só entra na compilação dos testes.
+ */
+export interface WorkShape {
+  readonly id?: string;
+  readonly sections?: number;
+  readonly blocksPerSection?: number;
+}
+
+const FILLER = 'texto de documentação técnica para ocupar a página ';
+
+/** Obra do tamanho de uma documentação real; o tamanho dos parágrafos varia para as páginas não ficarem iguais. */
+export function buildWork({
+  id = 'obra',
+  sections = 8,
+  blocksPerSection = 15,
+}: WorkShape = {}): Work {
+  return {
+    id,
+    slug: id,
+    title: `Obra ${id}`,
+    subtitle: '',
+    author: 'Teste',
+    format: 'documentation',
+    versionLabel: '1.0',
+    spineColor: '#000',
+    spineAccent: '#fff',
+    topics: [],
+    summary: '',
+    licenseCode: '',
+    sourceUrl: '',
+    attribution: '',
+    sections: Array.from({ length: sections }, (_, s) => buildSection(id, s, blocksPerSection)),
+  };
+}
+
+function buildSection(workId: string, s: number, blocks: number): Section {
+  return {
+    id: `${workId}-s${s}`,
+    order: s,
+    title: `Seção ${s}`,
+    estimatedMin: 5,
+    blocks: Array.from({ length: blocks }, (_, b) => buildParagraph(`${workId}-s${s}-b${b}`, s, b)),
+  };
+}
+
+function buildParagraph(id: string, s: number, b: number): ContentBlock {
+  const repeat = 6 + ((s * 7 + b * 3) % 13);
+  return { id, type: 'paragraph', segments: [{ text: FILLER.repeat(repeat) }] };
+}
+
+/** Provider do token CONTENT_SOURCE com as obras dadas (sem trilhas nem glossário). */
+export function provideContent(...works: Work[]): Provider {
+  const source: ContentSource = { works, glossary: {}, tracks: [] };
+  return { provide: CONTENT_SOURCE, useValue: source };
+}

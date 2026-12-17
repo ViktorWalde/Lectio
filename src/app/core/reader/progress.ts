@@ -1,4 +1,4 @@
-import { ReadingProgressRecord, Work } from '../models';
+import { BookPageItem, ReadingProgressRecord, Work } from '../models';
 
 export interface ContinueReadingEntry {
   readonly work: Work;
@@ -34,7 +34,6 @@ export function startOfWork(work: Work, now: number): ReadingProgressRecord {
     lastBlockId: first.blocks[0].id,
     scrollY: 0,
     scrollRatio: 0,
-    spreadIndex: 0,
     updatedAt: now,
   };
 }
@@ -42,6 +41,28 @@ export function startOfWork(work: Work, now: number): ReadingProgressRecord {
 /** Percentual no Livro Aberto: a abertura exibida conta como lida. */
 export function bookPercent(spreadIndex: number, totalSpreads: number): number {
   return totalSpreads <= 1 ? 100 : Math.round(((spreadIndex + 1) / totalSpreads) * 100);
+}
+
+/**
+ * Registro do Livro Aberto. A posição salva é o primeiro bloco da abertura exibida, nunca o
+ * número da abertura: esse número muda com fonte, entrelinha e largura da tela.
+ */
+export function bookProgressRecord(
+  work: Work,
+  first: Pick<BookPageItem, 'sectionId' | 'block'> | undefined,
+  spread: { readonly index: number; readonly total: number },
+  now: number,
+): ReadingProgressRecord {
+  const percent = bookPercent(spread.index, spread.total);
+  return {
+    workId: work.id,
+    percent,
+    lastSectionId: first?.sectionId ?? work.sections[0].id,
+    lastBlockId: first?.block.id ?? work.sections[0].blocks[0].id,
+    scrollY: 0,
+    scrollRatio: percent / 100,
+    updatedAt: now,
+  };
 }
 
 /** Fração rolada do documento, sempre em [0, 1]. */

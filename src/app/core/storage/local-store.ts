@@ -1,9 +1,13 @@
 import { AnnotationRecord, HighlightTone, ReadingProgressRecord } from '../models';
+import { STORAGE_MIGRATIONS } from './storage-migrations';
 
-/** Chaves versionadas: incrementar o sufixo ao mudar o formato persistido. */
+/**
+ * Chaves versionadas. Ao mudar um formato persistido, incremente a versão da chave e
+ * registre a migração da anterior em storage-migrations.ts.
+ */
 export const STORAGE_KEYS = {
   prefs: 'lectio.v1.prefs',
-  progress: 'lectio.v1.progress',
+  progress: 'lectio.v2.progress',
   annotations: 'lectio.v1.annotations',
   completedSteps: 'lectio.v1.trackSteps',
 } as const;
@@ -11,24 +15,42 @@ export const STORAGE_KEYS = {
 export type StorageKey = (typeof STORAGE_KEYS)[keyof typeof STORAGE_KEYS];
 
 /**
- * Lê e valida um valor JSON. Qualquer falha (storage bloqueado, JSON corrompido,
- * formato inesperado) cai no `sanitize(undefined)`, nunca em exceção.
+ * Lê e valida um valor JSON. Sem a chave atual, migra a versão anterior (grava a nova e só
+ * então apaga a antiga). Qualquer falha (storage bloqueado, JSON corrompido, formato
+ * inesperado) cai no `sanitize(undefined)`, nunca em exceção.
  */
 export function readJson<T>(key: StorageKey, sanitize: (raw: unknown) => T): T {
   try {
     const raw = globalThis.localStorage?.getItem(key);
-    return sanitize(raw ? JSON.parse(raw) : undefined);
+    if (raw) return sanitize(JSON.parse(raw));
+    const legacy = readLegacy(key);
+    if (!legacy) return sanitize(undefined);
+    const value = sanitize(legacy.value);
+    if (writeJson(key, value)) legacy.keys.forEach((k) => globalThis.localStorage?.removeItem(k));
+    return value;
   } catch {
     return sanitize(undefined);
   }
 }
 
-/** Grava sem propagar erros (cota excedida, modo privado, iframe sandbox). */
-export function writeJson(key: StorageKey, value: unknown): void {
+/** Valor da versão anterior mais recente que existir, já migrado até `key`. */
+function readLegacy(key: string): { value: unknown; keys: string[] } | null {
+  const step = STORAGE_MIGRATIONS[key];
+  if (!step) return null;
+  const raw = globalThis.localStorage?.getItem(step.from);
+  const older = raw ? { value: JSON.parse(raw), keys: [] } : readLegacy(step.from);
+  if (!older) return null;
+  return { value: step.migrate(older.value), keys: [...older.keys, step.from] };
+}
+
+/** Grava sem propagar erros (cota excedida, modo privado, iframe sandbox). Devolve se gravou. */
+export function writeJson(key: StorageKey, value: unknown): boolean {
   try {
     globalThis.localStorage?.setItem(key, JSON.stringify(value));
+    return globalThis.localStorage !== undefined;
   } catch {
     /* storage indisponível: a sessão segue apenas em memória */
+    return false;
   }
 }
 
@@ -49,7 +71,6 @@ function isProgressRecord(v: unknown): v is ReadingProgressRecord {
     isStr(v['lastBlockId']) &&
     isNum(v['scrollY']) &&
     isNum(v['scrollRatio']) &&
-    isNum(v['spreadIndex']) &&
     isNum(v['updatedAt'])
   );
 }
@@ -69,14 +90,21 @@ function isAnnotation(v: unknown): v is AnnotationRecord {
   );
 }
 
-/** Mantém apenas registros válidos cuja chave coincide com o `workId`. */
+/** Mantém apenas registros válidos cuja chave coincide com o `workId`; campos extras saem. */
 export function sanitizeProgressMap(raw: unknown): Record<string, ReadingProgressRecord> {
   if (!isObj(raw)) return {};
   const out: Record<string, ReadingProgressRecord> = {};
   for (const [key, rec] of Object.entries(raw)) {
-    if (isProgressRecord(rec) && rec.workId === key) {
-      out[key] = { ...rec, percent: Math.min(100, Math.max(0, rec.percent)) };
-    }
+    if (!isProgressRecord(rec) || rec.workId !== key) continue;
+    out[key] = {
+      workId: rec.workId,
+      percent: Math.min(100, Math.max(0, rec.percent)),
+      lastSectionId: rec.lastSectionId,
+      lastBlockId: rec.lastBlockId,
+      scrollY: rec.scrollY,
+      scrollRatio: rec.scrollRatio,
+      updatedAt: rec.updatedAt,
+    };
   }
   return out;
 }

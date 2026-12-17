@@ -1,6 +1,8 @@
 import { TestBed } from '@angular/core/testing';
 
 import { CATALOG } from '../core/data/catalog';
+import { TrackStep } from '../core/models';
+import { buildWork, provideContent } from '../testing/content-fixtures';
 import { BookStore } from './book-store';
 import { HudStore } from './hud-store';
 import { NavigationStore } from './navigation-store';
@@ -36,12 +38,15 @@ describe('ReaderSession', () => {
     expect(nav.scrollRequest()).toEqual({ kind: 'restore' });
   });
 
-  it('restores the saved spread when opening in book mode', () => {
+  it('restores the saved block when opening in book mode', () => {
     const work = CATALOG[0];
+    const lastSection = work.sections.at(-1)!;
     TestBed.inject(PreferencesStore).set('readingMode', 'book_spread');
-    progress.save({ ...progress.get(work.id), ...savedAt(work.id, 1) });
+    progress.save(savedAt(work.id, lastSection.id, lastSection.blocks.at(-1)!.id));
     session.openWork(work.id);
-    expect(TestBed.inject(BookStore).spread()).toBe(1);
+    const book = TestBed.inject(BookStore);
+    expect(book.spread()).toBe(book.totalSpreads() - 1);
+    expect(book.spread()).toBeGreaterThan(0);
     expect(nav.scrollRequest()).toBeNull();
   });
 
@@ -65,16 +70,59 @@ describe('ReaderSession', () => {
   });
 });
 
-function savedAt(workId: string, spreadIndex: number) {
-  const work = CATALOG.find((w) => w.id === workId)!;
+function savedAt(workId: string, lastSectionId: string, lastBlockId: string) {
   return {
     workId,
     percent: 50,
-    lastSectionId: work.sections[0].id,
-    lastBlockId: work.sections[0].blocks[0].id,
+    lastSectionId,
+    lastBlockId,
     scrollY: 0,
     scrollRatio: 0.5,
-    spreadIndex,
     updatedAt: 1,
   };
 }
+
+describe('ReaderSession: etapa de trilha no Livro Aberto', () => {
+  const [docA, docB] = [buildWork({ id: 'a' }), buildWork({ id: 'b' })];
+  const step = (workId: string, sectionId: string): TrackStep => ({
+    workId,
+    sectionId,
+    linearOrder: 1,
+    tier: '1x',
+    label: '',
+    objective: '',
+  });
+
+  beforeEach(() => {
+    localStorage.clear();
+    TestBed.configureTestingModule({ providers: [provideContent(docA, docB)] });
+    TestBed.inject(ViewportStore).width.set(1280);
+    TestBed.inject(PreferencesStore).set('readingMode', 'book_spread');
+  });
+
+  it('de outra obra, abre direto na seção, sem virar a partir da página da obra anterior', () => {
+    const session = TestBed.inject(ReaderSession);
+    const book = TestBed.inject(BookStore);
+    session.openWork(docA.id);
+    book.goTo(12);
+    book.settle(book.turn()!.id, true);
+
+    const target = docB.sections[3];
+    session.openTrackStep('t', step(docB.id, target.id));
+
+    expect(book.turn()).toBeNull();
+    const shown = [book.displayed().left, book.displayed().right].flatMap(
+      (page) => page?.items.map((i) => i.block.id) ?? [],
+    );
+    expect(shown).toContain(target.blocks[0].id);
+    expect(TestBed.inject(NavigationStore).sectionId()).toBe(target.id);
+    expect(TestBed.inject(ReadingProgressStore).get(docB.id)).toBeDefined();
+  });
+
+  it('na mesma obra, vira a página até a seção', () => {
+    const session = TestBed.inject(ReaderSession);
+    session.openWork(docA.id);
+    session.openTrackStep('t', step(docA.id, docA.sections[3].id));
+    expect(TestBed.inject(BookStore).turn()).toMatchObject({ from: 0 });
+  });
+});

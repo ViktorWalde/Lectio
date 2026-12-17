@@ -67,7 +67,6 @@ erDiagram
         uuid work_id PK, FK
         varchar last_block_id
         numeric progress_percent
-        int last_spread_index
     }
     annotations {
         uuid id PK

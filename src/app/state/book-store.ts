@@ -1,9 +1,10 @@
-import { Injectable, computed, inject, linkedSignal, signal } from '@angular/core';
+import { Injectable, computed, inject, signal } from '@angular/core';
 
+import { BookPageItem } from '../core/models';
 import { clamp } from '../core/preferences/preferences';
 import { SpreadPages, TurnPlan, planTurn, spreadPages } from '../core/reader/book-turn';
 import { buildBookPages, spreadForBlock, totalSpreads } from '../core/reader/pagination';
-import { bookPercent } from '../core/reader/progress';
+import { bookProgressRecord } from '../core/reader/progress';
 import { NavigationStore } from './navigation-store';
 import { PreferencesStore } from './preferences-store';
 import { ReadingProgressStore } from './reading-progress-store';
@@ -14,12 +15,22 @@ export interface PageTurn {
   readonly id: number;
   readonly from: number;
   readonly to: number;
+  /** Primeiro bloco da abertura de destino: vira o ponto de leitura quando a virada termina. */
+  readonly toBlockId: string | null;
   readonly plan: TurnPlan;
   readonly interactive: boolean;
 }
 
+/** Ponto de leitura no livro: um bloco da obra, não um número de abertura. */
+interface BookAnchor {
+  readonly workId: string;
+  readonly blockId: string;
+}
+
 /**
  * Modo Livro Aberto: paginação da obra aberta, abertura atual e viradas.
+ * A posição é o bloco (`anchor`); a abertura é derivada dele na paginação atual, então
+ * mudar fonte, entrelinha ou largura repagina sem tirar o leitor do trecho.
  * A abertura só é confirmada quando a virada termina (settle) — uma virada arrastada
  * pode ser desfeita. Pedir outra virada no meio conclui a atual na hora: cliques
  * rápidos avançam várias páginas sem esperar a animação.
@@ -44,10 +55,13 @@ export class BookStore {
   readonly totalSpreads = computed(() => totalSpreads(this.pages().length, this.twoPage()));
   readonly spreadIndices = computed(() => Array.from({ length: this.totalSpreads() }, (_, i) => i));
 
-  /** Abertura confirmada; reajustada se a paginação encolher (resize, fonte maior). */
-  readonly spread = linkedSignal<number, number>({
-    source: this.totalSpreads,
-    computation: (total, prev) => clamp(prev?.value ?? 0, 0, total - 1),
+  /** Bloco onde o leitor está; null = início da obra. Só vale para a obra em que foi marcado. */
+  private readonly anchor = signal<BookAnchor | null>(null);
+  /** Abertura confirmada: a que contém o ponto de leitura na paginação atual. */
+  readonly spread = computed(() => {
+    const anchor = this.anchor();
+    if (!anchor || anchor.workId !== this.nav.currentWork().id) return 0;
+    return spreadForBlock(this.pages(), anchor.blockId, this.twoPage());
   });
   readonly turn = signal<PageTurn | null>(null);
 
@@ -79,6 +93,16 @@ export class BookStore {
     if (to !== this.target()) this.turnTo(to, false);
   }
 
+  /** Vira até a abertura que contém o bloco (salto pelo sumário, busca ou caderno). */
+  goToBlock(blockId: string): void {
+    this.goTo(spreadForBlock(this.pages(), blockId, this.twoPage()));
+  }
+
+  /** Abre direto no bloco, sem virar a página, e registra o progresso (etapa de trilha). */
+  openAt(blockId: string): void {
+    this.commit(blockId);
+  }
+
   /** Inicia uma virada controlada pelo gesto; null se não há página naquele sentido. */
   beginDrag(direction: 'next' | 'prev'): PageTurn | null {
     const ok = direction === 'next' ? this.canNext() : this.canPrev();
@@ -91,24 +115,28 @@ export class BookStore {
     const current = this.turn();
     if (!current || current.id !== id) return;
     this.turn.set(null);
-    if (completed) this.commit(current.to);
+    if (completed) this.commit(current.toBlockId);
   }
 
-  /** Vai direto para a abertura, sem animação nem registro (restauração de posição). */
-  show(index: number): void {
+  /** Vai direto ao bloco, sem animação nem registro (restauração de posição); null = início. */
+  show(blockId: string | null): void {
     this.turn.set(null);
-    this.spread.set(clamp(index, 0, this.totalSpreads() - 1));
+    this.anchor.set(blockId ? { workId: this.nav.currentWork().id, blockId } : null);
   }
 
-  spreadOfBlock(blockId: string): number {
-    return spreadForBlock(this.pages(), blockId, this.twoPage());
+  private firstItemOf(spreadIndex: number): BookPageItem | undefined {
+    return spreadPages(this.pages(), spreadIndex, this.twoPage()).left?.items[0];
+  }
+
+  private firstBlockOf(spreadIndex: number): string | null {
+    return this.firstItemOf(spreadIndex)?.block.id ?? null;
   }
 
   private turnTo(to: number, interactive: boolean): PageTurn | null {
     const inFlight = this.turn();
     if (inFlight) this.settle(inFlight.id, true);
     if (this.prefs.motionReduced()) {
-      this.commit(to);
+      this.commit(this.firstBlockOf(to));
       return null;
     }
     const from = this.spread();
@@ -116,6 +144,7 @@ export class BookStore {
       id: ++this.turnSeq,
       from,
       to,
+      toBlockId: this.firstBlockOf(to),
       plan: planTurn(this.pages(), from, to, this.twoPage()),
       interactive,
     };
@@ -123,26 +152,16 @@ export class BookStore {
     return turn;
   }
 
-  private commit(index: number): void {
-    this.spread.set(index);
-    this.recordProgress(index);
+  private commit(blockId: string | null): void {
+    this.show(blockId);
+    this.recordProgress();
   }
 
-  private recordProgress(index: number): void {
-    const work = this.nav.currentWork();
-    const first = spreadPages(this.pages(), index, this.twoPage()).left?.items[0];
-    const total = this.totalSpreads();
-    const percent = bookPercent(index, total);
+  private recordProgress(): void {
+    const index = this.spread();
+    const first = this.firstItemOf(index);
     if (first) this.nav.sectionId.set(first.sectionId);
-    this.progress.save({
-      workId: work.id,
-      percent,
-      lastSectionId: first?.sectionId ?? work.sections[0].id,
-      lastBlockId: first?.block.id ?? work.sections[0].blocks[0].id,
-      scrollY: 0,
-      scrollRatio: percent / 100,
-      spreadIndex: index,
-      updatedAt: Date.now(),
-    });
+    const spread = { index, total: this.totalSpreads() };
+    this.progress.save(bookProgressRecord(this.nav.currentWork(), first, spread, Date.now()));
   }
 }
