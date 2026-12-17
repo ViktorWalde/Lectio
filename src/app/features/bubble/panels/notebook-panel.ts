@@ -6,7 +6,7 @@ import { HudStore } from '../../../state/hud-store';
 import { ReaderSession } from '../../../state/reader-session';
 import { ToastStore } from '../../../state/toast-store';
 
-const FILTERS: ReadonlyArray<{ id: ToneFilter; label: string }> = [
+const FILTERS: readonly { id: ToneFilter; label: string }[] = [
   { id: 'all', label: 'Todos' },
   { id: 'amber', label: 'Âmbar' },
   { id: 'sage', label: 'Sálvia' },

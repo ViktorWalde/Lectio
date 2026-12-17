@@ -63,7 +63,7 @@ export function searchInWork(work: Work, query: string, limit = 20): InTextMatch
   return hits;
 }
 
-export function countTopics(catalog: readonly Work[]): Array<{ name: string; count: number }> {
+export function countTopics(catalog: readonly Work[]): { name: string; count: number }[] {
   const counts = new Map<string, number>();
   for (const w of catalog) {
     for (const t of w.topics) counts.set(t, (counts.get(t) ?? 0) + 1);

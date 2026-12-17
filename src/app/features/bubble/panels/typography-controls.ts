@@ -8,7 +8,7 @@ import { ToastStore } from '../../../state/toast-store';
 
 type RangePref = keyof typeof PREF_LIMITS & keyof VisualPreferences;
 
-const FAMILIES: ReadonlyArray<{ id: FontFamilyId; label: string }> = [
+const FAMILIES: readonly { id: FontFamilyId; label: string }[] = [
   { id: 'serif_ergonomic', label: 'Newsreader' },
   { id: 'sans_clean', label: 'Jakarta Sans' },
   { id: 'mono_tech', label: 'JetBrains' },

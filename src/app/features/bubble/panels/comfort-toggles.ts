@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 
 import { BooleanPreference, PreferencesStore } from '../../../state/preferences-store';
 
-const TOGGLES: ReadonlyArray<{ key: BooleanPreference; label: string }> = [
+const TOGGLES: readonly { key: BooleanPreference; label: string }[] = [
   { key: 'atmosphereEnabled', label: 'Atmosfera & Profundidade' },
   { key: 'focusRulerEnabled', label: 'Régua de Foco' },
   { key: 'reducedMotion', label: 'Movimento Reduzido' },

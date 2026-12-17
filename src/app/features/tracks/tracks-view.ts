@@ -4,7 +4,7 @@ import { TrackMode } from '../../core/models';
 import { TracksStore } from '../../state/tracks-store';
 import { TrackCard } from './track-card';
 
-const MODES: ReadonlyArray<{ id: TrackMode; label: string }> = [
+const MODES: readonly { id: TrackMode; label: string }[] = [
   { id: 'linear', label: 'Modo Linear' },
   { id: 'exponential', label: 'Modo Exponencial' },
 ];

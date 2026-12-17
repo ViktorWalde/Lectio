@@ -1,4 +1,7 @@
 @let b = block();
+<!-- O toque no bloco só revela a barra de grifo no celular; pelo teclado, os botões
+     da barra recebem foco direto e ela aparece (:focus-visible no CSS). -->
+<!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
 <div
   [class.doc-block]="docs()"
   [class.book-block]="!docs()"
@@ -11,6 +14,8 @@
   (click)="onTap($event)"
 >
   @if (highlightable()) {
+    <!-- Só impede que o clique nos botões alterne o bloco (não é um controle). -->
+    <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
     <div class="inline-hl-bar" (click)="$event.stopPropagation()">
       @for (tone of tones; track tone.id) {
         <button

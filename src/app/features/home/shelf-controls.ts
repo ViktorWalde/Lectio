@@ -6,13 +6,13 @@ import { inputValue } from '../../shared/dom/input-events';
 import { LibraryStore } from '../../state/library-store';
 import { ShelfStore } from '../../state/shelf-store';
 
-const FORMATS: ReadonlyArray<{ id: FormatFilter; label: string }> = [
+const FORMATS: readonly { id: FormatFilter; label: string }[] = [
   { id: 'all', label: 'Todos' },
   { id: 'documentation', label: 'Docs' },
   { id: 'book', label: 'Livros' },
 ];
 
-const LAYOUTS: ReadonlyArray<{ id: ShelfLayout; label: string }> = [
+const LAYOUTS: readonly { id: ShelfLayout; label: string }[] = [
   { id: 'shelf', label: 'Prateleira' },
   { id: 'grid', label: 'Grade' },
 ];

@@ -10,12 +10,20 @@ async function stageBox(page: Page) {
   return box;
 }
 
-/** Arrasta com o mouse de `fromX` até `toX` (px) e, opcionalmente, segura antes de soltar. */
-async function drag(page: Page, fromX: number, toX: number, y: number, holdMs = 200) {
+interface Drag {
+  readonly fromX: number;
+  readonly toX: number;
+  readonly y: number;
+  /** Pausa antes de soltar: sem "arremesso", vale a distância percorrida. */
+  readonly holdMs?: number;
+}
+
+/** Arrasta com o mouse na horizontal. */
+async function drag(page: Page, { fromX, toX, y, holdMs = 200 }: Drag) {
   await page.mouse.move(fromX, y);
   await page.mouse.down();
   await page.mouse.move(toX, y, { steps: 12 });
-  await page.waitForTimeout(holdMs); // sem "arremesso": vale a distância percorrida
+  await page.waitForTimeout(holdMs);
   await page.mouse.up();
 }
 
@@ -44,7 +52,7 @@ test.describe('livro aberto — virada de página', () => {
     const edge = box.x + box.width - 12;
 
     // Curto (15% da largura) e parado antes de soltar: cancela.
-    await drag(page, edge, edge - box.width * 0.15, y);
+    await drag(page, { fromX: edge, toX: edge - box.width * 0.15, y });
     await expect(page.locator('.page-turn-stage')).toHaveCount(0);
     await expect(counter).toHaveText(/^\s*1\s*\//);
 
@@ -73,7 +81,7 @@ test.describe('livro aberto — virada de página', () => {
     const counter = await openBook(page);
     const box = await stageBox(page);
     const middle = box.x + box.width * 0.5;
-    await drag(page, middle, middle - box.width * 0.4, box.y + box.height / 2);
+    await drag(page, { fromX: middle, toX: middle - box.width * 0.4, y: box.y + box.height / 2 });
     await expect(page.locator('.page-turn-stage')).toHaveCount(0);
     await expect(counter).toHaveText(/^\s*1\s*\//);
   });
@@ -82,7 +90,7 @@ test.describe('livro aberto — virada de página', () => {
     const counter = await openBook(page);
     const box = await stageBox(page);
     const edge = box.x + 12;
-    await drag(page, edge, edge + box.width * 0.6, box.y + box.height / 2);
+    await drag(page, { fromX: edge, toX: edge + box.width * 0.6, y: box.y + box.height / 2 });
     await expect(page.locator('.page-turn-stage')).toHaveCount(0);
     await expect(counter).toHaveText(/^\s*1\s*\//);
   });

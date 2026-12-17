@@ -6,7 +6,7 @@ import { HudStore } from '../../state/hud-store';
 import { NavigationStore } from '../../state/navigation-store';
 import { ReaderSession } from '../../state/reader-session';
 
-const VIEWS: ReadonlyArray<{ id: AppView; label: string }> = [
+const VIEWS: readonly { id: AppView; label: string }[] = [
   { id: 'home', label: 'Estante' },
   { id: 'tracks', label: 'Trilhas' },
   { id: 'reader', label: 'Leitor' },

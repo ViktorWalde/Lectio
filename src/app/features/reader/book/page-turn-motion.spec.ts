@@ -1,4 +1,11 @@
-import { leafAngle, sampleKeyframes, settleDurationMs, turnFrame } from './page-turn-motion';
+import {
+  autoTurn,
+  leafAngle,
+  sampleKeyframes,
+  settleDurationMs,
+  settleTurn,
+  turnFrame,
+} from './page-turn-motion';
 
 const NEXT2 = { direction: 'next', twoPage: true } as const;
 const PREV2 = { direction: 'prev', twoPage: true } as const;
@@ -50,5 +57,11 @@ describe('page-turn motion', () => {
   it('settles faster when less distance remains', () => {
     expect(settleDurationMs(true, 0.9, 1)).toBeLessThan(settleDurationMs(true, 0.2, 1));
     expect(settleDurationMs(true, 0.99, 1)).toBeGreaterThanOrEqual(180);
+  });
+
+  it('a released drag continues from where the pointer left the leaf', () => {
+    expect(settleTurn(true, 0.55, true)).toMatchObject({ from: 0.55, to: 1, completes: true });
+    expect(settleTurn(true, 0.3, false)).toMatchObject({ from: 0.3, to: 0, completes: false });
+    expect(autoTurn(false).duration).toBeLessThan(autoTurn(true).duration);
   });
 });

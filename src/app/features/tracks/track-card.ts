@@ -5,7 +5,7 @@ import { stepsByTier } from '../../core/tracks/track-progress';
 import { ReaderSession } from '../../state/reader-session';
 import { TracksStore } from '../../state/tracks-store';
 
-const TIERS: ReadonlyArray<{ id: TrackTier; label: string }> = [
+const TIERS: readonly { id: TrackTier; label: string }[] = [
   { id: '1x', label: 'Base' },
   { id: '2x', label: 'Conexão' },
   { id: '4x', label: 'Maestria' },

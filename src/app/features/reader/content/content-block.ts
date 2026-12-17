@@ -11,7 +11,7 @@ import { InlineText } from './inline-text';
 
 export type BlockVariant = 'docs' | 'book';
 
-const TONES: ReadonlyArray<{ id: HighlightTone; label: string }> = [
+const TONES: readonly { id: HighlightTone; label: string }[] = [
   { id: 'amber', label: 'Grifar em Âmbar' },
   { id: 'sage', label: 'Grifar em Sálvia' },
   { id: 'terracotta', label: 'Grifar em Terracota' },

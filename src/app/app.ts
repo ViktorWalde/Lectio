@@ -21,7 +21,7 @@ import { PreferencesStore } from './state/preferences-store';
  * tela ativa e overlays, e encaminha o teclado. Nenhuma regra de negócio mora aqui.
  */
 @Component({
-  selector: 'app-root',
+  selector: 'lectio-root',
   imports: [
     Atmosphere,
     FocusRuler,

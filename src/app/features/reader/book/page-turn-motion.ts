@@ -67,6 +67,29 @@ export function settleDurationMs(twoPage: boolean, from: number, to: number): nu
   return Math.max(MIN_SETTLE_MS, Math.abs(to - from) * turnDurationMs(twoPage) * 0.85);
 }
 
+/** Um trecho animado da virada, do progresso `from` ao `to`. */
+export interface TurnSegment {
+  readonly from: number;
+  readonly to: number;
+  readonly duration: number;
+  readonly easing: string;
+  /** Desfecho ao terminar: a abertura muda (true) ou a folha volta ao lugar (false). */
+  readonly completes: boolean;
+}
+
+/** Virada automática (botão, teclado, canto): do início ao fim. */
+export function autoTurn(twoPage: boolean): TurnSegment {
+  const duration = turnDurationMs(twoPage);
+  return { from: 0, to: 1, duration, easing: TURN_EASING, completes: true };
+}
+
+/** Depois de soltar o arraste: do ponto atual até pousar (conclui) ou voltar (cancela). */
+export function settleTurn(twoPage: boolean, from: number, complete: boolean): TurnSegment {
+  const to = complete ? 1 : 0;
+  const duration = settleDurationMs(twoPage, from, to);
+  return { from, to, duration, easing: SETTLE_EASING, completes: complete };
+}
+
 const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
 
 /** Interpolação de Hermite entre as bordas a e b (0 antes de a, 1 depois de b). */

@@ -38,7 +38,7 @@ export class BubbleHost {
   private readonly highlights = inject(AnnotationsStore).currentWorkCount;
 
   /** Abas da bandeja direita, navegáveis entre si dentro da bolha. */
-  protected readonly trayTabs = computed<ReadonlyArray<{ id: BubbleId; label: string }>>(() => [
+  protected readonly trayTabs = computed<readonly { id: BubbleId; label: string }[]>(() => [
     { id: 'ergonomics', label: 'Ergonomia' },
     { id: 'notebook', label: `Grifos (${this.highlights()})` },
     { id: 'timer', label: '20-20-20' },

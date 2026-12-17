@@ -53,11 +53,11 @@ export class AnnotationsStore {
 
   setNote(blockId: string, note: string): void {
     const workId = this.nav.workId();
-    this.all.update((list) => setAnnotationNote(list, workId, blockId, note, Date.now()));
+    this.all.update((list) => setAnnotationNote(list, { workId, blockId }, note, Date.now()));
   }
 
   remove(blockId: string): void {
     const workId = this.nav.workId();
-    this.all.update((list) => removeAnnotation(list, workId, blockId));
+    this.all.update((list) => removeAnnotation(list, { workId, blockId }));
   }
 }

@@ -30,11 +30,11 @@ describe('annotations', () => {
     const other = { ...base, workId: 'other-work' };
     let list = upsertHighlight([], { ...base, tone: 'amber', now: 1 });
     list = upsertHighlight(list, { ...other, tone: 'sage', now: 1 });
-    list = setAnnotationNote(list, work.id, block.id, 'nota', 5);
+    list = setAnnotationNote(list, { workId: work.id, blockId: block.id }, 'nota', 5);
     expect(annotationsForWork(list, work.id).get(block.id)?.note).toBe('nota');
     expect(annotationsForWork(list, 'other-work').get(block.id)?.note).toBe('');
 
-    list = removeAnnotation(list, work.id, block.id);
+    list = removeAnnotation(list, { workId: work.id, blockId: block.id });
     expect(list.map((a) => a.workId)).toEqual(['other-work']);
   });
 });

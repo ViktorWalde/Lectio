@@ -14,15 +14,14 @@ import {
 import { PageTurn } from '../../../state/book-store';
 import { BookPageView, PageSide } from './book-page';
 import {
-  SETTLE_EASING,
-  TURN_EASING,
   TURN_PARTS,
   TurnFrame,
   TurnGeometry,
   TurnPart,
+  TurnSegment,
+  autoTurn,
   sampleKeyframes,
-  settleDurationMs,
-  turnDurationMs,
+  settleTurn,
   turnFrame,
 } from './page-turn-motion';
 
@@ -90,9 +89,7 @@ export class PageTurnView {
     if (!turn.interactive || this.releasing || !drag) return;
     if (drag.released) {
       this.releasing = true;
-      const target = drag.complete ? 1 : 0;
-      const duration = settleDurationMs(this.twoPage(), this.progress, target);
-      this.play(this.progress, target, duration, SETTLE_EASING, drag.complete);
+      this.play(settleTurn(this.twoPage(), this.progress, drag.complete));
       return;
     }
     this.progress = drag.progress;
@@ -106,27 +103,25 @@ export class PageTurnView {
     this.releasing = false;
     this.applyFrame(turnFrame(0, this.geometry()));
     if (!turn.interactive) {
-      this.play(0, 1, turnDurationMs(this.twoPage()), TURN_EASING, true);
+      this.play(autoTurn(this.twoPage()));
     }
   }
 
-  private play(
-    from: number,
-    to: number,
-    duration: number,
-    easing: string,
-    completed: boolean,
-  ): void {
+  private play(segment: TurnSegment): void {
     const id = this.currentId ?? 0;
+    const completed = segment.completes;
     const parts = this.parts();
     if (typeof parts.leaf.animate !== 'function') {
       this.settled.emit({ id, completed }); // ambiente sem Web Animations API (ex.: testes)
       return;
     }
-    const keyframes = sampleKeyframes(from, to, this.geometry());
-    this.animations = TURN_PARTS.map((part) =>
-      parts[part].animate(keyframes[part], { duration, easing, fill: 'forwards' }),
-    );
+    const keyframes = sampleKeyframes(segment.from, segment.to, this.geometry());
+    const timing: KeyframeAnimationOptions = {
+      duration: segment.duration,
+      easing: segment.easing,
+      fill: 'forwards',
+    };
+    this.animations = TURN_PARTS.map((part) => parts[part].animate(keyframes[part], timing));
     this.animations[0].finished.then(
       () => this.settled.emit({ id, completed }),
       () => undefined, // cancelada por uma nova virada ou pela destruição do componente

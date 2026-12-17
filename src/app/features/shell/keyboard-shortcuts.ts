@@ -24,18 +24,24 @@ export class KeyboardShortcuts {
 
   handle(e: KeyboardEvent): void {
     const key = e.key.toLowerCase();
-    if ((e.ctrlKey || e.metaKey) && key === 'k') {
-      e.preventDefault();
-      this.hud.toggle('search', 'center');
-      return;
-    }
-    if (e.key === 'Escape') {
-      this.dismiss();
-      return;
-    }
+    if (this.handleCommand(e, key)) return;
     if (isTypingTarget(e.target) || e.ctrlKey || e.metaKey || e.altKey) return;
     if (this.handleGlobalKey(e, key)) return;
     if (this.nav.inReader()) this.handleReaderKey(e, key);
+  }
+
+  /** Funcionam até dentro de campos de texto: Ctrl/⌘+K e Esc. */
+  private handleCommand(e: KeyboardEvent, key: string): boolean {
+    if ((e.ctrlKey || e.metaKey) && key === 'k') {
+      e.preventDefault();
+      this.hud.toggle('search', 'center');
+      return true;
+    }
+    if (e.key === 'Escape') {
+      this.dismiss();
+      return true;
+    }
+    return false;
   }
 
   /** Esc fecha a camada mais próxima: glossário → bolha → Modo Foco. */
