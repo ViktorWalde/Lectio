@@ -47,6 +47,7 @@
 }
 .doc-block:hover .inline-hl-bar,
 .doc-block.touch-active .inline-hl-bar,
+.inline-hl-bar:has(:focus-visible),
 .book-block:hover .inline-hl-bar,
 .book-block.touch-active .inline-hl-bar {
   opacity: 1;

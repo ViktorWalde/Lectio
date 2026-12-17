@@ -1,6 +1,6 @@
 import { Page, expect, test } from '@playwright/test';
 
-import { openHome, trackErrors } from './support/app';
+import { openHome, openWork, trackErrors } from './support/app';
 
 const shot = (page: Page, name: string) =>
   page.screenshot({ path: `test-results/screens/${test.info().project.name}-${name}.png` });
@@ -111,6 +111,18 @@ test.describe('accessibility', () => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await openHome(page);
     await expect(page.locator('.lectio-shell')).toHaveClass(/reduced-motion/);
+  });
+
+  test('a barra de grifo aparece ao chegar nela pelo teclado', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'navegação por Tab: teclado físico');
+    await openHome(page);
+    await openWork(page, 'C++23 & Abstrações');
+    for (let i = 0; i < 80; i++) {
+      await page.keyboard.press('Tab');
+      const onDot = await page.evaluate(() => !!document.activeElement?.closest('.hl-dot'));
+      if (onDot) break;
+    }
+    await expect(page.locator('.inline-hl-bar:has(.hl-dot:focus)')).toHaveCSS('opacity', '1');
   });
 });
 
