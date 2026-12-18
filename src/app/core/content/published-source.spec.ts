@@ -1,13 +1,24 @@
-import { GlossaryEntry } from '../models';
+import { GlossaryEntry, LearningTrack } from '../models';
 import { buildWork } from '../../testing/content-fixtures';
 import { combineSources } from './combined-source';
 import { WorkNotFoundError } from './content-source';
-import { parseManifest, upsertManifest } from './manifest';
+import { parseManifest, updateManifest } from './manifest';
 import { FetchJson, publishedSource } from './published-source';
 import { staticContentSource } from './static-source';
 
 const work = buildWork({ id: 'cppreference-c', sections: 2, blocksPerSection: 2 });
-const manifest = upsertManifest(undefined, work, 'cppreference-c/en.json');
+const track: LearningTrack = {
+  id: 'trilha-c',
+  title: 'Linguagem C',
+  subtitle: '',
+  level: '',
+  accent: 'sage',
+  steps: [],
+};
+const manifest = updateManifest(undefined, {
+  works: [{ work, file: 'cppreference-c/en.json' }],
+  tracks: [track],
+});
 const entry: GlossaryEntry = { term: 'termo', category: 'Teste', definition: 'definição' };
 
 /** Servidor de mentira: cada caminho devolve o JSON dado e conta os pedidos. */
@@ -21,7 +32,7 @@ function server(files: Record<string, unknown>) {
   return { calls, fetchJson };
 }
 
-describe('upsertManifest', () => {
+describe('updateManifest', () => {
   it('guarda a ficha sem o texto, com o arquivo, e troca a anterior de mesmo id', () => {
     const [entry] = manifest.works;
     expect(entry).not.toHaveProperty('sections');
@@ -29,16 +40,36 @@ describe('upsertManifest', () => {
     expect(entry.estimatedMin).toBe(work.sections.reduce((acc, s) => acc + s.estimatedMin, 0));
 
     const other = buildWork({ id: 'a-obra' });
-    const again = upsertManifest(upsertManifest(manifest, other, 'a.json'), work, 'novo.json');
+    const withOther = updateManifest(manifest, { works: [{ work: other, file: 'a.json' }] });
+    const again = updateManifest(withOther, { works: [{ work, file: 'novo.json' }] });
     expect(again.works.map((w) => [w.id, w.file])).toEqual([
       ['a-obra', 'a.json'],
       ['cppreference-c', 'novo.json'],
     ]);
+    expect(again.tracks).toEqual([track]);
+  });
+
+  it('põe os volumes de uma série em ordem e tira os que a série refeita não tem mais', () => {
+    const series = (volume: number) => ({ id: 'c', title: 'C', volume, volumes: 2 });
+    const second = { ...buildWork({ id: 'c-b' }), series: series(2) };
+    const first = { ...buildWork({ id: 'c-z' }), series: series(1) };
+    const before = updateManifest(manifest, {
+      works: [{ work: buildWork({ id: 'velha' }), file: 'c/velha.json' }],
+    });
+    const after = updateManifest(before, {
+      works: [
+        { work: second, file: 'c/b.json' },
+        { work: first, file: 'c/z.json' },
+      ],
+      replaces: (e) => e.file.startsWith('c/'),
+    });
+    expect(after.works.map((w) => w.id)).toEqual(['c-z', 'c-b', 'cppreference-c']);
   });
 
   it('recusa um manifesto sem a lista de obras ou com ficha sem arquivo', () => {
     expect(() => parseManifest(null)).toThrow();
     expect(() => parseManifest({ works: [{ id: 'x' }] })).toThrow();
+    expect(() => parseManifest({ works: [], tracks: [{ id: 't' }] })).toThrow();
     expect(parseManifest(manifest)).toEqual(manifest);
   });
 });

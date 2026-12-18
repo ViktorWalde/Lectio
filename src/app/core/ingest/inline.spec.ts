@@ -1,6 +1,6 @@
 import { anchorId } from './block-sink';
 import { flatText } from './dom';
-import { GAP, Gaps } from './gaps';
+import { Gaps } from './gaps';
 import { inlineSegments, tidy } from './inline';
 
 const fragment = (html: string): Element =>
@@ -38,12 +38,27 @@ describe('texto corrido do cppreference', () => {
     ]);
   });
 
-  it('mantém o texto dos links e conta o destino perdido no relatório', () => {
-    const gaps = new Gaps();
+  it('guarda o destino dos links, sem o espaço das pontas, e o link do código', () => {
     expect(
-      segments('see <a href="array.html">arrays</a> and <a href="x.html">more</a>', gaps),
-    ).toEqual([{ text: 'see arrays and more' }]);
-    expect(gaps.toRecord()).toEqual({ [GAP.link]: 2 });
+      segments(
+        'see <a href="array.html"> arrays </a> and <span class="t-lc"><a href="io.html">printf</a></span>',
+      ),
+    ).toEqual([
+      { text: 'see ' },
+      { text: 'arrays', link: { url: 'array.html' } },
+      { text: ' and ' },
+      { text: 'printf', code: true, link: { url: 'io.html' } },
+    ]);
+  });
+
+  it('não junta vizinhos com links diferentes nem guarda link para página inexistente', () => {
+    expect(
+      segments('<a href="a.html">um</a><a href="b.html">dois</a> <a class="new" href="c">três</a>'),
+    ).toEqual([
+      { text: 'um', link: { url: 'a.html' } },
+      { text: 'dois', link: { url: 'b.html' } },
+      { text: ' três' },
+    ]);
   });
 
   it('ignora o botão de edição e a volta da nota de rodapé', () => {

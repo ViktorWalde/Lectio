@@ -1,4 +1,7 @@
 import { WorkMeta } from '../models';
+import { C_GUIDES } from './c-guide';
+import type { VolumeGuide } from './guide';
+import type { SeriesSpec } from './series';
 
 /** Arquivo de uma fonte numa versão fixa: o hash garante que a coleta pega sempre o mesmo. */
 export interface ArchivePin {
@@ -23,16 +26,22 @@ export interface CppreferencePlan {
   readonly scope: readonly string[];
   readonly codeLanguage: string;
   readonly siteBase: string;
-  /** Arquivo da edição gerada, relativo a public/content/. */
-  readonly output: string;
+  /** Pasta da edição gerada, relativa a public/content/: um arquivo por volume. */
+  readonly outputDir: string;
+  /** A ficha comum aos volumes; cada volume troca id, título, resumo e temas. */
   readonly work: WorkMeta;
+  readonly series: SeriesSpec;
+  /** O guia escrito para o Lectiolume: apresentação, cartões e exercícios de cada volume. */
+  readonly guides: readonly VolumeGuide[];
 }
 
 const RETRIEVED = '2025-02-09';
 
 /**
- * Piloto: a referência da linguagem C (docs/11, § 10). Arquivo offline oficial, listado em
- * Cppreference:Archives e publicado no GitHub por quem mantém o gerador do arquivo.
+ * Piloto: a referência da linguagem C (docs/11, § 10), dividida em volumes por assunto.
+ * Arquivo offline oficial, listado em Cppreference:Archives e publicado no GitHub por quem
+ * mantém o gerador do arquivo. Os assuntos vêm do índice da linguagem (`c/language.html`), na
+ * ordem de estudo: expressões antes de comandos, declarações antes de inicialização.
  */
 export const CPPREFERENCE_C: CppreferencePlan = {
   sourceId: 'cppreference',
@@ -54,10 +63,10 @@ export const CPPREFERENCE_C: CppreferencePlan = {
   ],
   codeLanguage: 'c',
   siteBase: 'https://en.cppreference.com/w/',
-  output: 'cppreference-c/en.json',
+  outputDir: 'cppreference-c/',
   work: {
-    id: 'cppreference-c',
-    slug: 'cppreference-c',
+    id: 'linguagem-c',
+    slug: 'linguagem-c',
     title: 'C language',
     subtitle: 'Referência da linguagem C · cppreference.com',
     author: 'Colaboradores do cppreference.com',
@@ -71,6 +80,29 @@ export const CPPREFERENCE_C: CppreferencePlan = {
       'A referência da linguagem C do cppreference.com: conceitos básicos, palavras-chave, pré-processador, comandos, expressões, inicialização, declarações e funções, em inglês.',
     licenseCode: 'CC-BY-SA-3.0',
     sourceUrl: 'https://en.cppreference.com/w/c/language',
-    attribution: `"C language", do cppreference.com, pelos colaboradores do site, sob a licença CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Original: https://en.cppreference.com/w/c/language, arquivo offline de ${RETRIEVED}. Adaptado para o Lectiolume: a navegação do site, os avisos editoriais, os links e os botões de execução dos exemplos foram retirados, e o texto foi convertido para os blocos do leitor.`,
+    attribution: `"C language", do cppreference.com, pelos colaboradores do site, sob a licença CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Original: https://en.cppreference.com/w/c/language, arquivo offline de ${RETRIEVED}. Adaptado para o Lectiolume: o texto foi dividido em volumes por assunto e convertido para os blocos do leitor; a navegação do site e os avisos editoriais foram retirados; os links levam à página no Lectiolume ou no site; o botão de execução dos exemplos abre o Compiler Explorer. A apresentação e os exercícios de cada volume foram escritos para o Lectiolume e seguem a mesma licença.`,
   },
+  series: {
+    id: 'linguagem-c',
+    title: 'Linguagem C',
+    volumes: [
+      { key: 'basicos', categories: ['c/language/basic_concepts.html', 'c/keyword.html'] },
+      { key: 'expressoes', categories: ['c/language/expressions.html'] },
+      { key: 'comandos', categories: ['c/language/statements.html'] },
+      { key: 'declaracoes', categories: ['c/language/declarations.html'] },
+      { key: 'inicializacao', categories: ['c/language/initialization.html'] },
+      { key: 'funcoes', categories: ['c/language/functions.html'] },
+      { key: 'preprocessador', categories: ['c/preprocessor.html'] },
+      { key: 'diversos', categories: ['Miscellaneous'] },
+    ],
+    // O índice não lista estas; a ordem de leitura (quem cita primeiro) as poria longe.
+    follows: {
+      'c/language/typeof.html': 'c/language/typedef.html',
+      'c/language/escape.html': 'c/language/character_constant.html',
+    },
+    merges: { 'c/language/auto.html': 'c/language/storage_duration.html' },
+    drop: ['c/language.html'],
+    aliasDirs: ['c/keyword/'],
+  },
+  guides: C_GUIDES,
 };

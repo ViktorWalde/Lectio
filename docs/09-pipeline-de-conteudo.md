@@ -76,40 +76,73 @@ flowchart LR
 
 1. **Carregamento assíncrono — feito** ([10, A-3](10-diagnostico-arquitetura.md#a-3--conteúdo-síncrono-por-toda-parte-)). A estante carrega o manifesto na partida e cada obra ao abrir (`resource()` do Angular). O leitor mostra carregando, "obra não encontrada" e erro com "tentar de novo".
 2. **Busca.** A busca no texto (`core/reader/search.ts`) varre a obra aberta; a busca no acervo inteiro passa a usar um índice gerado pelo pipeline (ou o full-text do PostgreSQL, ver [03](03-banco-de-dados.md)).
-3. **Trilhas.** Continuam apontando para `workId` + `sectionId`, agora de obras oficiais. As trilhas autorais entram como mais uma fonte de `LearningTrack`, sem tocar no leitor.
+3. **Trilhas.** Continuam apontando para `workId` + `sectionId`, agora de obras oficiais. A ingestão grava as trilhas das séries no manifesto (`tracks`), e `publishedSource` as entrega junto com as fichas: a trilha "Linguagem C" tem um passo por volume.
 4. **Coloração de código.** O app colore com um colorizador próprio e simples ([02, seção 8](02-arquitetura-frontend.md#8-código)). Para linguagens que ele não conhece (CMake, YAML, XML de launch files do ROS 2...) ou para mais precisão, a ingestão pode gerar os tokens com uma gramática completa (Shiki, por exemplo, que roda bem fora do navegador) e gravá-los no bloco; o app passa a só desenhá-los.
 
 ## 4. Piloto: linguagem C do cppreference
 
-`npm run ingest -- cppreference-c` gera `public/content/cppreference-c/en.json`, a edição original (em inglês) da obra "C language". O plano está em `core/ingest/cppreference-c.ts`.
+`npm run ingest -- cppreference-c` gera a série "Linguagem C": 8 volumes por assunto, um arquivo cada (`public/content/cppreference-c/<volume>.en.json`), as fichas e a trilha no manifesto. O texto das páginas é a edição original (em inglês); a apresentação, os cartões e os exercícios são escritos para o Lectiolume, em português. O plano está em `core/ingest/cppreference-c.ts`.
 
 **Versão fixada.** O arquivo offline oficial de 9 fev. 2025 (`html-book-20250209.tar.xz`, listado em Cppreference:Archives e publicado no GitHub pelo projeto que gera o arquivo). O script recusa um download com sha256 diferente do fixado. O site do cppreference ficou só para leitura durante 2025, então essa versão está perto da atual; uma versão nova é um plano novo (outra data, outro hash), e a licença é lida de novo.
 
-**Recorte e ordem.** Entram `c/language.html`, `c/language/`, `c/preprocessor.html`, `c/preprocessor/`, `c/keyword.html` e `c/comment.html`. A ordem é a do índice da linguagem (`c/language.html`); uma página fora do índice entra logo depois da primeira que a cita. O arquivo grava cada redirecionamento como cópia da página de destino (`types.html` e `compatible_type.html` são a página `type`); o nome oficial vem do `wgPageName` do MediaWiki, e cada página entra uma vez só. Resultado: 106 seções e 4.418 blocos (1.714 parágrafos, 1.401 listas, 712 subtítulos, 537 blocos de código e 54 tabelas). Só `c/language/ndr.html` ("No Diagnostic Required") fica de fora, porque nenhuma página a cita.
+**Recorte e ordem.** Entram `c/language.html`, `c/language/`, `c/preprocessor.html`, `c/preprocessor/`, `c/keyword.html` e `c/comment.html`. A ordem é a do índice da linguagem (`c/language.html`); uma página fora do índice entra logo depois da primeira que a cita. O arquivo grava cada redirecionamento como cópia da página de destino (`types.html` e `compatible_type.html` são a página `type`); o nome oficial vem do `wgPageName` do MediaWiki, e cada página entra uma vez só. Só `c/language/ndr.html` ("No Diagnostic Required") fica de fora, porque nenhuma página a cita.
+
+**Volumes por assunto.** Os assuntos vêm do próprio índice da linguagem (`indexCategories`): cada página de assunto e as páginas listadas sob ela vão para o volume do assunto, e uma página fora do índice vai para o volume da página que a citou primeiro (`assignVolumes`). O plano ajusta o resto (`series` em `cppreference-c.ts`):
+
+- a ordem de estudo: conceitos básicos (com as palavras-chave), expressões, comandos, declarações, inicialização, funções, pré-processador e diversos; expressões vêm antes de comandos, e declarações antes de inicialização;
+- `follows`: página fora do índice que a ordem de leitura poria longe do assunto (`typeof` entra depois de `typedef`; as sequências de escape, depois das constantes de caractere);
+- `merges`: página quase vazia entra no fim de outra, antes das partes de referência, com um subtítulo próprio (`auto`, de um parágrafo, entra em "Storage-class specifiers"); os ids dos blocos não mudam, e os links para ela levam ao subtítulo;
+- `drop`: o índice da linguagem sai; a apresentação de cada volume e a trilha fazem o papel dele.
+
+| Volume | Páginas | Blocos | Exemplos executáveis | gzip |
+| :--- | ---: | ---: | ---: | ---: |
+| Conceitos básicos de C | 19 | 914 | 17 | 56 kB |
+| Expressões em C | 25 | 1.365 | 35 | 72 kB |
+| Comandos em C | 11 | 378 | 13 | 16 kB |
+| Declarações em C | 27 | 958 | 24 | 54 kB |
+| Inicialização em C | 4 | 182 | 5 | 12 kB |
+| Funções em C | 6 | 239 | 7 | 14 kB |
+| O pré-processador de C | 8 | 330 | 5 | 22 kB |
+| Tópicos diversos de C | 4 | 137 | 1 | 12 kB |
+
+Os blocos contam a apresentação e os exercícios. No total: 104 páginas, 120 seções e 4.503 blocos.
+
+**Guia em português.** Cada volume tem um arquivo em `core/ingest/c-guide/`: o título e o resumo da estante, o objetivo na trilha, os parágrafos da apresentação, uma linha por página (o texto do cartão) e de 4 a 6 exercícios, cada um com a página que explica o assunto. A marcação é mínima: `` `código` `` e `[rótulo](c/language/pointer.html#âncora)`, com o caminho a partir da raiz do arquivo offline; o mesmo resolvedor dos links da fonte troca pelo destino no acervo. A apresentação abre o volume (texto, "Como ler", os cartões e o caminho seguinte) e os exercícios o fecham. As duas seções têm `language: 'pt-BR'`, e o tradutor do navegador não mexe nelas. A ingestão recusa o guia com página sem cartão, cartão de página de fora do volume, exercício sem resposta válida ou volume sem exercícios. Os exercícios precisam de revisão técnica antes do lançamento ([11 §6](11-politica-de-conteudo.md#6-obras-autorais)).
+
+**Links.** A conversão guarda o `href` de cada link (inclusive o de código, como `printf`, e o dos nomes nas listas "veja também"); depois de dividir em volumes, `buildSeries` troca cada um pelo destino:
+
+- página publicada → `{ workId, sectionId, blockId }`, com o bloco da âncora quando ele existe (o subtítulo `Null_pointers` é o bloco `c-language-pointer.Null_pointers.0`);
+- página de palavra-chave (`c/keyword/break.html`, fora do recorte) → a página que ela cita primeiro (`aliasDirs`);
+- o resto → a página no site (`https://en.cppreference.com/w/...`), numa aba nova; links externos ficam como estão;
+- link para a própria seção sem âncora e o que não é página (imagem, `javascript:`) saem.
+
+Resultado: 1.625 links que abrem no leitor, 597 para o site e 42 retirados. A ingestão recusa link interno para seção ou bloco que não existe.
 
 **Do HTML para os blocos.**
 
 | No cppreference | No leitor |
 | :--- | :--- |
-| `h3`, `h4` (com a âncora do MediaWiki) | `heading`, que abre a âncora dos ids seguintes |
+| `h3`, `h4` (com a âncora do MediaWiki) | `heading`, que abre a âncora dos ids seguintes; "References", "Defect reports" e "External links" começam recolhidos (`collapsed`) |
 | `p`, texto solto, itens numerados (`t-li1`) | `paragraph` |
-| `code`, `tt`, `t-c`, `t-spar`, `t-lc` no meio do texto | segmento de código |
-| código do GeSHi (`div.mw-geshi`), saída de exemplo | `code`, com a linguagem da classe (`source-c`, `source-text`) |
+| `a` | segmento com `link` |
+| `code`, `tt`, `t-c`, `t-spar`, `t-lc` no meio do texto | segmento de código (com o link, se houver) |
+| código do GeSHi (`div.mw-geshi`), saída de exemplo | `code`, com a linguagem da classe (`source-c`, `source-text`); programa completo (tem `main`) ganha `runnable` |
 | quadro de sintaxe (`t-sdsc`) | `code` em C, uma forma por linha, com o número e a versão no fim |
 | parâmetros (`t-par`) e "Veja também" (`t-dsc`) | `list` "nome – descrição" |
 | texto de uma versão da norma (`t-rev`) | os blocos comuns, com "(since C23)" no fim do primeiro parágrafo |
 | `ul`, `ol`, referências à norma | `list`; lista dentro de lista é achatada com travessão |
+| tabela de uma linha que só arruma uma lista em colunas (as palavras-chave) | `list`, uma linha por item, com os links |
 | tabela comum (`wikitable`) | `table`, numa grade: célula mesclada não desloca as colunas |
 | índice da linguagem (`mainpagediv`) | categorias com listas, linha a linha |
-| navegação, botão "Run this code", `[edit]`, avisos editoriais do wiki | saem |
+| navegação, botão "Run this code", `[edit]`, avisos editoriais do wiki | saem; o leitor tem o próprio botão Executar |
 
-**No celular.** O arquivo da obra tem 1,6 MB (207 kB com gzip). Num celular simulado (processador 4× mais lento e rede 4G, Playwright), a estante abre em 1 s com o manifesto de 1 kB. No modo Documentação, a obra abria em 5,1 s, com a tela travada por até 3 s: o navegador montava os 4.418 blocos (1,7 s de script) e calculava o layout de todos (1,5 s de layout, mais pintura). Com `content-visibility: auto` em cada seção, só as seções perto da tela são desenhadas, e a obra abre em 2,2 s (1,1 s com o processador 2× mais lento). O preço é a altura estimada das seções ainda não desenhadas, tratado no leitor ([02 §6](02-arquitetura-frontend.md#6-performance-e-ciclo-de-vida)). O Livro Aberto ainda mede a obra inteira para paginar: 6 s com o processador 4× mais lento, 3 s com 2×.
+**No celular.** Num celular simulado (processador 4× mais lento e rede 4G, Playwright, com o build de produção), a estante abre em 1 s com o manifesto de 15 kB (2 kB com gzip). Antes da divisão, a obra era um arquivo só de 1,6 MB (207 kB com gzip): abria em 2,6 s no modo Documentação e levava 6,2 s para paginar no Livro Aberto, com a tela travada por até 3,4 s, porque o livro mede a obra inteira. Com os volumes, o maior (Expressões, 1.365 blocos, 72 kB com gzip) abre em 2,1 s e pagina em 2,0 s (tarefa mais longa: 1,6 s); um volume médio (Comandos) abre em 1,5 s e pagina em 0,9 s. Com o processador 2× mais lento, Expressões abre em 1,5 s e pagina em 1,1 s. No modo Documentação, só as seções perto da tela são desenhadas (`content-visibility: auto`); o preço é a altura estimada das que ainda não foram, tratado no leitor ([02 §6](02-arquitetura-frontend.md#6-performance-e-ciclo-de-vida)).
 
-**O que ainda se perde.** O relatório (`node_modules/.cache/lectio-ingest/cppreference-c.report.json`) conta, por tipo: 1.808 links (o texto fica, o destino sai), 19 avisos editoriais, 14 tabelas com células mescladas, 11 listas aninhadas e 1 bloco de código dentro de item de lista (sai da lista). Links entre seções são o próximo passo do leitor: o segmento ganha um destino, que vira link para a seção ou para o site.
+**O que ainda se perde.** O relatório (`node_modules/.cache/lectio-ingest/cppreference-c.report.json`) conta, por tipo: 19 avisos editoriais, 14 tabelas com células mescladas, 11 listas aninhadas e 1 bloco de código dentro de item de lista (sai da lista). As células de tabela são texto puro: o link dentro delas fica só com o texto.
 
 ## 5. Ordem sugerida
 
 1. ✅ Piloto: **linguagem C do cppreference** (CC BY-SA 3.0, HTML), que abre o lançamento ([política de conteúdo](11-politica-de-conteudo.md#10-ordem)). O original já sai do pipeline; a tradução (camada 1) é a próxima etapa, como segunda edição da mesma obra.
 2. ✅ Coleta + normalização para ela, com testes de normalização em `core/ingest/`.
-3. ✅ A obra na estante: a ingestão grava a ficha em `public/content/manifest.json` (`upsertManifest`, em ordem de id), e `publishedSource` lê o manifesto e cada obra ao abrir. Os créditos aparecem na abertura da obra, nos dois modos ([11 §8](11-politica-de-conteudo.md#8-créditos-no-app)). Falta o seletor de idioma, que chega com a tradução.
+3. ✅ A obra na estante: a ingestão grava as fichas em `public/content/manifest.json` (`updateManifest`: os volumes de uma série em ordem, trocando os da edição anterior, e as trilhas), e `publishedSource` lê o manifesto e cada volume ao abrir. Os créditos aparecem na abertura da obra, nos dois modos ([11 §8](11-politica-de-conteudo.md#8-créditos-no-app)). Falta o seletor de idioma, que chega com a tradução.
 4. ✅ Manifesto + um arquivo por obra.

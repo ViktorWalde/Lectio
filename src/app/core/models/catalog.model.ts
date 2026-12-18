@@ -9,15 +9,48 @@ export interface GlossaryEntry {
   curiosity?: string;
 }
 
+/**
+ * Destino de um link no texto. Com `workId`, é um trecho do acervo (a obra, a seção e, se for o
+ * caso, o bloco), aberto no próprio leitor; com `url`, uma página de fora, numa aba nova.
+ */
+export interface SegmentLink {
+  workId?: string;
+  sectionId?: string;
+  blockId?: string;
+  url?: string;
+}
+
 export interface TextSegment {
   text: string;
   glossaryTerm?: string;
   mark?: boolean;
   code?: boolean;
+  link?: SegmentLink;
 }
 
-export type ContentBlockType = 'paragraph' | 'heading' | 'list' | 'callout' | 'code' | 'table';
+export type ContentBlockType =
+  'paragraph' | 'heading' | 'list' | 'callout' | 'code' | 'table' | 'cards' | 'quiz';
 export type CalloutKind = 'note' | 'tip' | 'warning';
+
+/** Cartão de uma página de apresentação: o título, uma linha sobre o assunto e o destino. */
+export interface ContentCard {
+  title: string;
+  text: TextSegment[];
+  link: SegmentLink;
+}
+
+/** Pergunta de exercício: alternativas, a certa, a explicação e onde o assunto é explicado. */
+export interface QuizQuestion {
+  prompt: TextSegment[];
+  /** Trecho de código que a pergunta comenta, e a linguagem dele. */
+  code?: string;
+  codeLanguage?: string;
+  options: TextSegment[][];
+  /** Índice da alternativa certa em `options`. */
+  answer: number;
+  explanation: TextSegment[];
+  review?: { label: string; link: SegmentLink };
+}
 
 export interface ContentBlock {
   id: string;
@@ -35,6 +68,12 @@ export interface ContentBlock {
   codeContent?: string;
   tableHeaders?: string[];
   tableRows?: string[][];
+  /** Subtítulo cuja parte começa recolhida no modo Documentação (ex.: referências à norma). */
+  collapsed?: boolean;
+  /** Código que é um programa completo: o leitor oferece executá-lo no Compiler Explorer. */
+  runnable?: boolean;
+  cards?: ContentCard[];
+  quiz?: QuizQuestion;
 }
 
 export interface Section {
@@ -45,6 +84,20 @@ export interface Section {
   blocks: ContentBlock[];
   /** Página da fonte que deu origem à seção, quando a obra junta várias páginas. */
   sourceUrl?: string;
+  /**
+   * Idioma da seção, quando não é o da obra: a apresentação e os exercícios escritos em
+   * português numa obra em inglês. O tradutor do navegador não mexe nela.
+   */
+  language?: string;
+}
+
+/** Obra que é um volume de uma série (a linguagem C, dividida por assunto). */
+export interface WorkSeries {
+  id: string;
+  title: string;
+  /** Posição na série, a partir de 1. */
+  volume: number;
+  volumes: number;
 }
 
 /** Identificação e apresentação de uma obra: o que a ficha e a obra completa têm em comum. */
@@ -72,6 +125,7 @@ export interface WorkMeta {
   sourceUrl: string | null;
   /** Crédito exibido no fim da obra. */
   attribution: string;
+  series?: WorkSeries;
 }
 
 /** Ficha da obra no manifesto do acervo: estante, busca e "Continuar Lendo" não precisam do texto. */

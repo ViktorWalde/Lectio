@@ -2,7 +2,7 @@ import { TextSegment } from '../models';
 import { BlockSink } from './block-sink';
 import { flatText, hasClass } from './dom';
 import { GAP } from './gaps';
-import { hasText, inlineSegments, tidy } from './inline';
+import { codeSegment, hasText, inlineSegments, tidy } from './inline';
 import { tableGrid } from './table-grid';
 import { attachText, Convert, listBlock, walkChildren } from './walk';
 
@@ -68,7 +68,7 @@ function memberSegments(cell: Element, sink: BlockSink): TextSegment[] {
   const member = cell.querySelector('.t-dsc-member-div');
   if (!member) return inlineSegments(cell.childNodes, sink.gaps);
   const [name, ...rest] = [...member.children];
-  const code: TextSegment[] = name ? [{ text: flatText(name), code: true }] : [];
+  const code: TextSegment[] = name ? [{ ...codeSegment(name), text: flatText(name) }] : [];
   return tidy([...code, { text: ' ' }, ...inlineSegments(rest, sink.gaps)]);
 }
 
@@ -116,6 +116,18 @@ export function addLayoutTable(table: Element, sink: BlockSink, convert: Convert
   for (const row of rowsOf(table)) {
     for (const cell of cellsOf(row)) walkChildren(cell, sink, convert);
   }
+}
+
+/**
+ * Tabela que só diagrama uma lista em colunas: uma linha, e em cada célula um parágrafo de
+ * linhas separadas por `<br>` (a das palavras-chave). Vira uma lista só, com os links.
+ */
+export function isLineTable(table: Element): boolean {
+  const rows = rowsOf(table);
+  return (
+    rows.length === 1 &&
+    cellsOf(rows[0]).every((cell) => !flatText(cell) || cell.querySelector('p br') !== null)
+  );
 }
 
 /** Linhas separadas por `<br>` (as listas do índice, `mainpagediv`): uma lista, linha a linha. */

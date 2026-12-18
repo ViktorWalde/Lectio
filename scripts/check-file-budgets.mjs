@@ -61,7 +61,7 @@ function* walk(dir) {
   }
 }
 
-const files = [...walk(join(ROOT, 'src')), ...walk(join(ROOT, 'e2e'))];
+const files = ['src', 'e2e', 'tools'].flatMap((dir) => [...walk(join(ROOT, dir))]);
 const failures = [];
 const warnings = [];
 const byRole = new Map();

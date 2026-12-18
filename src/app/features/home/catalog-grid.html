@@ -11,7 +11,11 @@
     >
       <div class="grid-card-top">
         <span class="grid-badge" [style.background]="w.spineColor">
-          {{ w.format === 'book' ? 'Livro' : 'Documentação' }}
+          @if (w.series; as s) {
+            {{ s.title }} · volume {{ s.volume }}
+          } @else {
+            {{ w.format === 'book' ? 'Livro' : 'Documentação' }}
+          }
         </span>
         <span class="muted-label tabular">{{ progress.percentOf(w.id) }}%</span>
       </div>

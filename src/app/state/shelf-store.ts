@@ -2,6 +2,7 @@ import { Injectable, computed, inject, signal } from '@angular/core';
 
 import { FormatFilter, ShelfLayout, WorkSummary } from '../core/models';
 import { filterCatalog } from '../core/reader/search';
+import { groupBySeries } from '../core/reader/shelf-groups';
 import { LibraryStore } from './library-store';
 import { DESKTOP_HUD_MIN_WIDTH, PHONE_MAX_WIDTH, ViewportStore } from '../platform/viewport-store';
 
@@ -34,13 +35,17 @@ export class ShelfStore {
     return vw < DESKTOP_HUD_MIN_WIDTH ? 2 : 3;
   });
 
-  /** Obras agrupadas em prateleiras de `columns` volumes. */
-  readonly rows = computed(() => {
+  /**
+   * Obras por série (os volumes da linguagem C juntos, em ordem), cada grupo em prateleiras de
+   * `columns` volumes.
+   */
+  readonly groups = computed(() => {
     const cols = this.columns();
-    const list = this.works();
-    const rows: WorkSummary[][] = [];
-    for (let i = 0; i < list.length; i += cols) rows.push(list.slice(i, i + cols));
-    return rows;
+    return groupBySeries(this.works()).map(({ series, works }) => {
+      const rows: WorkSummary[][] = [];
+      for (let i = 0; i < works.length; i += cols) rows.push(works.slice(i, i + cols));
+      return { series, works, rows };
+    });
   });
 
   setQuery(query: string): void {
