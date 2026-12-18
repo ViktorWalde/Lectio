@@ -1,0 +1,38 @@
+<div class="toc-panel">
+  <div class="toc-actions">
+    <span class="muted-label">Progresso atual: {{ percent() }}%</span>
+    <div class="toc-buttons">
+      <button
+        type="button"
+        class="action-pill action-pill-sm"
+        [attr.aria-pressed]="isPinned(null)"
+        (click)="togglePin(null)"
+      >
+        {{ isPinned(null) ? '★ Obra fixada' : '☆ Fixar obra' }}
+      </button>
+      <button type="button" class="action-pill action-pill-sm" (click)="restart()">
+        Voltar ao início
+      </button>
+    </div>
+  </div>
+  <div class="toc-list">
+    @for (sec of nav.currentWork()?.sections ?? []; track sec.id) {
+      <div class="toc-row" [class.active]="nav.sectionId() === sec.id">
+        <button type="button" class="toc-item" (click)="jump(sec.id)">
+          <span>{{ sec.title }}</span>
+          <span class="muted-label tabular">{{ sec.estimatedMin }} min</span>
+        </button>
+        <button
+          type="button"
+          class="toc-pin"
+          [class.pinned]="isPinned(sec)"
+          [attr.aria-pressed]="isPinned(sec)"
+          [attr.aria-label]="(isPinned(sec) ? 'Desafixar ' : 'Fixar ') + sec.title"
+          (click)="togglePin(sec)"
+        >
+          {{ isPinned(sec) ? '★' : '☆' }}
+        </button>
+      </div>
+    }
+  </div>
+</div>

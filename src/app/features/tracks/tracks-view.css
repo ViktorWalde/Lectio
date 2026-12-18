@@ -1,0 +1,32 @@
+:host {
+  display: contents;
+}
+
+.tracks-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.tracks-header h1 {
+  margin: 0 0 8px;
+  font-family: var(--font-serif);
+  font-size: clamp(26px, 3.5vw, 36px);
+}
+.tracks-header p {
+  margin: 0;
+  max-width: 62ch;
+  color: var(--text-secondary);
+}
+.track-mode-toggle {
+  display: flex;
+  gap: 8px;
+}
+
+.tracks-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}

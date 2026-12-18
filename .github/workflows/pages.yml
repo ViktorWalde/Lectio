@@ -1,0 +1,54 @@
+# Publica o app no GitHub Pages só à mão: Actions → Pages → Run workflow, na main.
+# O site vai ao ar com a linguagem C e C++ (docs/11, § 10); até lá, entrar na main não publica.
+# Uma vez: Settings → Pages → Source: "GitHub Actions".
+name: Pages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Uma publicação por vez; a que está em curso termina antes da próxima.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  NODE_VERSION: 26
+
+jobs:
+  build:
+    name: Build para o Pages
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - id: pages
+        uses: actions/configure-pages@v6
+      - run: npm ci
+      # O site fica em https://<usuário>.github.io/<repositório>/: o base href vem do Pages,
+      # então renomear o repositório não quebra os caminhos.
+      - run: npx ng build --base-href "${{ steps.pages.outputs.base_path }}/"
+      - run: npm run pages:prepare
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist/lectiolume/browser
+
+  deploy:
+    name: Publicar
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

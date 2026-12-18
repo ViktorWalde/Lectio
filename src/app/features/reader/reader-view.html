@@ -1,0 +1,38 @@
+<section class="reader-view view-enter">
+  @switch (nav.workStatus()) {
+    @case ('ready') {
+      <lectio-track-context-bar />
+      @if (bookMode()) {
+        <lectio-book-reader />
+      } @else {
+        <lectio-docs-reader />
+      }
+    }
+    @case ('missing') {
+      <lectio-status-note
+        title="Obra não encontrada"
+        detail="O endereço aponta para uma obra que não está no acervo."
+      >
+        <button type="button" class="action-pill" (click)="session.setView('home')">
+          Ir para a estante
+        </button>
+      </lectio-status-note>
+    }
+    @case ('error') {
+      <lectio-status-note
+        title="Não foi possível abrir a obra"
+        detail="Verifique a conexão e tente de novo."
+      >
+        <button type="button" class="action-pill action-pill-primary" (click)="nav.retryWork()">
+          Tentar de novo
+        </button>
+        <button type="button" class="action-pill" (click)="session.setView('home')">
+          Ir para a estante
+        </button>
+      </lectio-status-note>
+    }
+    @default {
+      <lectio-status-note [title]="'Abrindo ' + (nav.workTitle() || 'a obra') + '…'" waiting />
+    }
+  }
+</section>

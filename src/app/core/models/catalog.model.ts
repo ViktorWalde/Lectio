@@ -40,7 +40,8 @@ export interface Section {
   blocks: ContentBlock[];
 }
 
-export interface Work {
+/** Identificação e apresentação de uma obra: o que a ficha e a obra completa têm em comum. */
+export interface WorkMeta {
   id: string;
   slug: string;
   title: string;
@@ -48,13 +49,31 @@ export interface Work {
   author: string;
   format: WorkFormat;
   versionLabel: string;
+  /** Idioma do texto (BCP 47, ex.: pt-BR, en). Define o par do tradutor do navegador. */
+  language: string;
   spineColor: string;
   spineAccent: string;
   topics: string[];
   summary: string;
-  /** Identificador SPDX (ex.: CC-BY-SA-4.0). */
-  licenseCode: string;
-  sourceUrl: string;
+  /**
+   * Identificador SPDX da licença da fonte (ex.: CC-BY-SA-4.0). null: texto de demonstração
+   * escrito para o app, sem fonte de terceiros. Só existe no acervo embarcado; no banco a
+   * licença é obrigatória (works.license_id NOT NULL).
+   */
+  licenseCode: string | null;
+  /** Página da fonte original; null quando não há fonte de terceiros. */
+  sourceUrl: string | null;
+  /** Crédito exibido no fim da obra. */
   attribution: string;
+}
+
+/** Ficha da obra no manifesto do acervo: estante, busca e "Continuar Lendo" não precisam do texto. */
+export interface WorkSummary extends WorkMeta {
+  /** Tempo total de leitura estimado, em minutos (soma das seções). */
+  estimatedMin: number;
+}
+
+/** Obra completa, carregada quando é aberta. */
+export interface Work extends WorkMeta {
   sections: Section[];
 }

@@ -1,0 +1,11 @@
+<header class="inir-hud-desktop" aria-label="Barra de navegação principal">
+  <div class="hud-island island-left" [class.island-active]="hud.leftIslandActive()">
+    <lectio-hud-nav-island />
+  </div>
+  <div class="hud-island island-center" [class.island-active]="hud.centerIslandActive()">
+    <lectio-hud-reading-island />
+  </div>
+  <div class="hud-island island-right" [class.island-active]="hud.rightIslandActive()">
+    <lectio-hud-tray-island />
+  </div>
+</header>

@@ -1,0 +1,65 @@
+<button
+  type="button"
+  class="icon-btn badge-host"
+  [class.active]="hud.bubble() === 'notebook'"
+  (click)="hud.toggle('notebook', 'right', $event)"
+  title="Caderno de Grifos & Notas (g)"
+  aria-label="Caderno de grifos"
+>
+  <lectio-icon name="bookmark" />
+  @if (highlights() > 0) {
+    <span class="mini-badge tabular">{{ highlights() }}</span>
+  }
+</button>
+
+<button
+  type="button"
+  class="icon-btn"
+  [class.active]="hud.bubble() === 'ergonomics'"
+  (click)="hud.toggle('ergonomics', 'right', $event)"
+  title="Centro de Controle & Ergonomia (e)"
+  aria-label="Configurações ergonômicas"
+>
+  <lectio-icon name="gear" />
+</button>
+
+@if (nav.inReader() && translation.available()) {
+  <button
+    type="button"
+    class="icon-btn badge-host translate-btn"
+    [class.active]="translation.active()"
+    [class.working]="translation.phase() === 'downloading' || translation.phase() === 'translating'"
+    [attr.aria-pressed]="translation.active()"
+    (click)="translation.toggle()"
+    [title]="translation.label()"
+    [attr.aria-label]="translation.label()"
+  >
+    <lectio-icon name="translate" />
+    @if (translation.phase() === 'downloading') {
+      <span class="mini-badge tabular">{{ translation.downloadPercent() }}</span>
+    }
+  </button>
+}
+
+@if (nav.inReader()) {
+  <button
+    type="button"
+    class="icon-btn"
+    (click)="hud.toggleFocusMode()"
+    title="Modo Foco (f)"
+    aria-label="Ativar modo foco"
+  >
+    <lectio-icon name="focus" />
+  </button>
+}
+
+<button
+  type="button"
+  class="icon-btn"
+  [class.active]="hud.bubble() === 'shortcuts'"
+  (click)="hud.toggle('shortcuts', 'right', $event)"
+  title="Atalhos de teclado (?)"
+  aria-label="Atalhos de teclado"
+>
+  <lectio-icon name="help" />
+</button>

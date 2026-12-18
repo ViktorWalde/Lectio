@@ -1,33 +1,15 @@
-import { ConsoleMessage, Page, expect, test } from '@playwright/test';
+import { Page, expect, test } from '@playwright/test';
 
-const WORK_COUNT = 6;
-
-/** Falha o teste se a aplicação emitir erro no console ou exceção não tratada. */
-function trackErrors(page: Page): string[] {
-  const errors: string[] = [];
-  page.on('pageerror', (err) => errors.push(`pageerror: ${err.message}`));
-  page.on('console', (msg: ConsoleMessage) => {
-    // Fontes do Google podem falhar offline; isso não é erro da aplicação.
-    if (msg.type() === 'error' && !msg.text().includes('fonts.g')) errors.push(msg.text());
-  });
-  return errors;
-}
-
-async function openHome(page: Page) {
-  await page.goto('/');
-  await expect(page.locator('.lectio-shell')).toBeVisible();
-  // Estante com animação de entrada escalonada: espera todos os volumes.
-  await expect(page.locator('.book-volume')).toHaveCount(WORK_COUNT);
-}
+import { openHome, openWork, trackErrors } from './support/app';
 
 const shot = (page: Page, name: string) =>
   page.screenshot({ path: `test-results/screens/${test.info().project.name}-${name}.png` });
 
-test.describe('Lectio smoke', () => {
+test.describe('Lectiolume smoke', () => {
   test('home renders the shelf without runtime errors', async ({ page }) => {
     const errors = trackErrors(page);
     await openHome(page);
-    await expect(page).toHaveTitle(/^Lectio/);
+    await expect(page).toHaveTitle(/^Lectiolume/);
     await expect(page.getByText('Leitura técnica longa sem fadiga')).toBeVisible();
     await page.waitForTimeout(600); // fim da animação de entrada
     await shot(page, '01-home');
@@ -43,16 +25,21 @@ test.describe('Lectio smoke', () => {
 
     // Rola até ~metade: no fim da obra o progresso vira 100% e ela sai de "Continuar Lendo".
     await page.evaluate(() =>
-      window.scrollTo(0, (document.documentElement.scrollHeight - window.innerHeight) / 2)
+      window.scrollTo(0, (document.documentElement.scrollHeight - window.innerHeight) / 2),
     );
     await page.waitForTimeout(800); // > debounce de persistência (400ms)
     const percent = await page.evaluate(
-      () => JSON.parse(localStorage.getItem('lectio.v1.progress') ?? '{}')['cpp23-moderno']?.percent
+      () =>
+        JSON.parse(localStorage.getItem('lectio.v2.progress') ?? '{}')['cpp23-moderno']?.percent,
     );
     expect(percent).toBeGreaterThan(0);
     expect(percent).toBeLessThan(100);
 
+    // Recarregar continua no leitor, na obra; a estante lista a leitura em andamento.
     await page.reload();
+    await expect(page).toHaveURL(/\/ler\/cpp23-moderno\/cpp-s\d$/);
+    await expect(page.locator('.doc-section-title').first()).toHaveText(/Zero-Overhead/);
+    await page.goto('/');
     await expect(page.locator('.continue-card', { hasText: 'C++23' })).toBeVisible();
     expect(errors).toEqual([]);
   });
@@ -73,7 +60,7 @@ test.describe('Lectio smoke', () => {
     const overflow = await page.evaluate(() => {
       const stage = document.querySelector('.book-stage')!.getBoundingClientRect();
       return Array.from(document.querySelectorAll('.book-sheet')).map(
-        (el) => el.getBoundingClientRect().right - stage.right
+        (el) => el.getBoundingClientRect().right - stage.right,
       );
     });
     expect(Math.max(...overflow)).toBeLessThanOrEqual(1);
@@ -82,7 +69,7 @@ test.describe('Lectio smoke', () => {
     test.skip(total < 2, 'obra cabe em uma única abertura neste viewport');
     await page.locator('.book-nav-bar .action-pill-primary').click();
     await expect(counter).toHaveText(/^\s*2\s*\//);
-    await page.waitForTimeout(800); // fim da virada 3D
+    await expect(page.locator('.page-turn-stage')).toHaveCount(0); // a folha pousou
     await shot(page, '04-book-turned');
     expect(errors).toEqual([]);
   });
@@ -128,6 +115,18 @@ test.describe('accessibility', () => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await openHome(page);
     await expect(page.locator('.lectio-shell')).toHaveClass(/reduced-motion/);
+  });
+
+  test('a barra de grifo aparece ao chegar nela pelo teclado', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'navegação por Tab: teclado físico');
+    await openHome(page);
+    await openWork(page, 'C++23 & Abstrações');
+    for (let i = 0; i < 80; i++) {
+      await page.keyboard.press('Tab');
+      const onDot = await page.evaluate(() => !!document.activeElement?.closest('.hl-dot'));
+      if (onDot) break;
+    }
+    await expect(page.locator('.inline-hl-bar:has(.hl-dot:focus)')).toHaveCSS('opacity', '1');
   });
 });
 

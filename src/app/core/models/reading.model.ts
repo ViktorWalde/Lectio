@@ -4,6 +4,10 @@ import { ContentBlock } from './catalog.model';
 
 export type HighlightTone = 'amber' | 'sage' | 'terracotta';
 
+/**
+ * Ponto exato de leitura de uma obra. A posição é `lastBlockId`, que vale nos dois modos;
+ * a abertura do Livro é derivada dele, porque depende de fonte, entrelinha e largura.
+ */
 export interface ReadingProgressRecord {
   workId: string;
   percent: number;
@@ -11,7 +15,6 @@ export interface ReadingProgressRecord {
   lastBlockId: string;
   scrollY: number;
   scrollRatio: number;
-  spreadIndex: number;
   updatedAt: number;
 }
 
@@ -43,14 +46,3 @@ export interface BookPage {
 }
 
 export type TurnDirection = 'next' | 'prev';
-
-export interface TurnSnapshot {
-  nonce: number;
-  direction: TurnDirection;
-  fromLeft: BookPage | null;
-  fromRight: BookPage | null;
-  toLeft: BookPage | null;
-  toRight: BookPage | null;
-  leafFront: BookPage | null;
-  leafBack: BookPage | null;
-}

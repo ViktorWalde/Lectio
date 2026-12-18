@@ -1,5 +1,5 @@
 -- ============================================================================
--- Lectio — 6 Consultas SQL Canônicas (PostgreSQL 15+)
+-- Lectiolume — 6 Consultas SQL Canônicas (PostgreSQL 15+)
 -- Validadas por database/tests/check.sh (npm run db:check).
 -- ============================================================================
 
@@ -160,19 +160,20 @@ WHERE s.id = $1::uuid;
 -- ----------------------------------------------------------------------------
 -- QUERY 5: Upsert Idempotente do Ponto Exato de Leitura
 -- Parâmetros: $1 user_id, $2 work_id, $3 section_id, $4 block_id,
---             $5 progress_percent, $6 scroll_offset, $7 spread_index
+--             $5 progress_percent, $6 scroll_offset
+-- A posição é o bloco: a abertura do Livro Aberto depende de fonte e tela e é
+-- recalculada no cliente, então não é gravada.
 -- ----------------------------------------------------------------------------
 INSERT INTO reading_progress (
     user_id, work_id, last_section_id, last_block_id,
-    progress_percent, last_scroll_offset, last_spread_index, last_read_at
+    progress_percent, last_scroll_offset, last_read_at
 )
-VALUES ($1::uuid, $2::uuid, $3::uuid, $4, $5, $6, $7, NOW())
+VALUES ($1::uuid, $2::uuid, $3::uuid, $4, $5, $6, NOW())
 ON CONFLICT (user_id, work_id) DO UPDATE SET
     last_section_id    = EXCLUDED.last_section_id,
     last_block_id      = EXCLUDED.last_block_id,
     progress_percent   = EXCLUDED.progress_percent,
     last_scroll_offset = EXCLUDED.last_scroll_offset,
-    last_spread_index  = EXCLUDED.last_spread_index,
     last_read_at       = NOW()
 RETURNING *;
 

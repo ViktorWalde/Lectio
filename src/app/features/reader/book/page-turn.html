@@ -1,0 +1,31 @@
+@let f = faces();
+<div
+  class="page-turn-stage"
+  data-part="stage"
+  [class.two-page]="twoPage()"
+  [class.single]="!twoPage()"
+  aria-hidden="true"
+  inert
+>
+  <div class="clock" data-part="clock"></div>
+  <div class="turn-bounds">
+    <div class="turn-space">
+      <div class="cast" [attr.data-side]="f.frontSide">
+        <div class="cast-strip" data-part="cast"></div>
+      </div>
+      <div class="face front" data-part="front" [attr.data-side]="f.frontSide">
+        <lectio-book-page [page]="f.front" [side]="f.frontSide" />
+      </div>
+      <div class="flap-shadow" data-part="flapShadow" [attr.data-side]="f.backSide"></div>
+      <div class="face flap" data-part="flap" [attr.data-side]="f.backSide">
+        <lectio-book-page [page]="f.back" [side]="f.backSide" />
+        @if (f.showThrough) {
+          <div class="show-through">
+            <lectio-book-page [page]="f.front" [side]="f.frontSide" />
+          </div>
+        }
+        <div class="curl" data-part="curl"></div>
+      </div>
+    </div>
+  </div>
+</div>

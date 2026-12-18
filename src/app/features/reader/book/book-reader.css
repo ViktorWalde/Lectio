@@ -1,0 +1,85 @@
+:host {
+  display: contents;
+}
+
+.book-desk {
+  padding: 20px;
+  border-radius: 26px;
+  background: radial-gradient(circle at 50% 35%, var(--book-desk), var(--bg-canvas));
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-md);
+}
+
+/* Largura e altura da página: book-frame.css (o molde que mede a página usa o mesmo). */
+.book-stage {
+  position: relative;
+  perspective: 2200px;
+  overflow: visible;
+}
+
+.book-base-grid {
+  border-radius: 16px;
+  background: var(--book-paper);
+  box-shadow:
+    0 18px 42px rgba(24, 16, 10, 0.22),
+    0 0 0 1px var(--border-subtle);
+}
+
+.book-gutter {
+  background: linear-gradient(
+    90deg,
+    rgba(32, 22, 12, 0.16),
+    rgba(32, 22, 12, 0.04) 50%,
+    rgba(32, 22, 12, 0.16)
+  );
+}
+/* Arrastar a página: a rolagem vertical continua com o navegador; o eixo horizontal é nosso. */
+.book-stage {
+  touch-action: pan-y;
+}
+.book-stage.dragging {
+  user-select: none;
+  cursor: grabbing;
+}
+
+/* Cantos dobráveis interativos */
+.page-curl-corner {
+  position: absolute;
+  bottom: 0;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  transition: transform 220ms var(--ease-spring);
+}
+.corner-right {
+  right: 0;
+  border-radius: 0 0 16px 0;
+  background: linear-gradient(
+    315deg,
+    var(--border-strong) 0%,
+    var(--book-paper) 45%,
+    transparent 50%
+  );
+}
+.corner-left {
+  left: 0;
+  border-radius: 0 0 0 16px;
+  background: linear-gradient(
+    45deg,
+    var(--border-strong) 0%,
+    var(--book-paper) 45%,
+    transparent 50%
+  );
+}
+.page-curl-corner:hover {
+  transform: scale(1.22);
+}
+
+@media (max-width: 639px) {
+  .book-desk {
+    padding: 12px;
+    border-radius: 18px;
+  }
+}

@@ -1,0 +1,29 @@
+:host {
+  display: contents;
+}
+
+.home-footer {
+  margin: 40px 0 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-subtle);
+  display: grid;
+  gap: 8px;
+  max-width: 72ch;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+.home-footer p {
+  margin: 0;
+}
+.home-footer strong {
+  color: var(--text-secondary);
+}
+.home-footer a {
+  color: var(--text-secondary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.home-footer a:hover {
+  color: var(--accent);
+}

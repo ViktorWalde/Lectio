@@ -1,0 +1,166 @@
+:host {
+  display: contents;
+}
+
+/* Palco da virada: cobre o livro inteiro, por cima das páginas fixas. */
+.page-turn-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  pointer-events: none;
+  /* As faces medem a página pelo palco: já têm a largura certa antes do primeiro quadro
+     (o leitor mede a altura delas para travar a do livro durante a virada). */
+  container-type: size;
+  --page-w: calc((100cqw - 10px) / 2);
+  --inset: 5px;
+  /* Folga do recorte: para cima a ponta da folha pode subir; dos lados e embaixo, só sombra. */
+  --room-top: 100cqh;
+  --bleed: 32px;
+}
+/* Página única: a folha sai pela esquerda do livro, como se desse a volta na lombada. */
+.page-turn-stage.single {
+  overflow: hidden;
+  border-radius: 16px;
+  --page-w: 100cqw;
+  --inset: 0px;
+}
+
+/* Relógio da animação (WAAPI): invisível, só dá o tempo. */
+.clock {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+/* Limite da virada. O verso girado e as faixas de luz passam da caixa do livro: sem este
+   limite, estenderiam a área de rolagem da página, que mudaria de tamanho a cada quadro
+   (repintura do documento inteiro e barra de rolagem piscando). Acima do livro há folga
+   para a ponta da folha; à direita, nada (o papel nunca passa da borda externa). */
+.turn-bounds {
+  position: absolute;
+  left: calc(-1 * var(--bleed));
+  right: 0;
+  top: calc(-1 * var(--room-top));
+  bottom: calc(-1 * var(--bleed));
+  overflow: clip;
+}
+.single .turn-bounds {
+  inset: 0;
+}
+
+/* Espaço da virada: origem na lombada, no topo do livro. */
+.turn-space {
+  position: absolute;
+  left: calc(var(--bleed) + 50cqw);
+  top: var(--room-top);
+  width: 0;
+  height: 0;
+}
+.single .turn-space {
+  left: 0;
+  top: 0;
+}
+
+/* Sombra da curva sobre a página que vai aparecendo: a caixa é a página, que recorta
+   a faixa. As faixas de luz têm gradiente fixo; só se movem (transform) e esmaecem
+   (opacity), sem repintar. Paradas em múltiplos do raio da curva (page-fold-shading.ts). */
+.cast {
+  position: absolute;
+  left: var(--inset);
+  top: 0;
+  width: var(--page-w);
+  height: 100cqh;
+  overflow: hidden;
+}
+.cast-strip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  will-change: transform, opacity;
+  opacity: 0;
+  /* 1,8 raios: forte junto à dobra (0), meia sombra em 0,4 r, some em 1,8 r. */
+  background: linear-gradient(
+    to right,
+    rgba(20, 12, 6, 0.45) 0%,
+    rgba(20, 12, 6, 0.2) 22.2%,
+    rgba(20, 12, 6, 0) 100%
+  );
+}
+
+.face,
+.flap-shadow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--page-w);
+  height: 100cqh;
+}
+/* Cada face mostra só o lado da lombada (clip-path calculado por quadro). A frente não
+   se move nem gira: fica alinhada aos pixels e o texto continua nítido. */
+.face.front {
+  left: var(--inset);
+}
+.face {
+  overflow: hidden; /* texto além da página não vaza durante a virada */
+  transform-origin: 0 0;
+  will-change: transform;
+  /* Mesma trilha das páginas fixas: a folha estica até a altura do livro e o texto
+     quebra na largura da página (coluna auto cresceria até o min-content). */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+
+/* Sombra do verso sobre o que está embaixo dele (camada própria: a face recorta). */
+.flap-shadow {
+  transform-origin: 0 0;
+  will-change: transform, opacity;
+  opacity: 0;
+  box-shadow:
+    0 0 26px rgba(20, 12, 6, 0.32),
+    0 2px 6px rgba(20, 12, 6, 0.12);
+}
+
+/* Página única: o verso é papel em branco, com o texto da frente transparecendo. */
+.show-through {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  opacity: 0.07;
+  transform: scaleX(-1);
+}
+
+/* Curvatura no verso, da dobra (borda direita) para a lombada, em 3,2 raios: vinco
+   escuro, brilho onde o papel curva para o leitor, sombreado leve até achatar. */
+.curl {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  transform-origin: 0 0;
+  will-change: transform, opacity;
+  opacity: 0;
+  background: linear-gradient(
+    to left,
+    rgba(20, 12, 6, 0.34) 0%,
+    rgba(20, 12, 6, 0.1) 6.25%,
+    rgba(255, 249, 238, 0.42) 15.6%,
+    rgba(255, 249, 238, 0) 31.25%,
+    rgba(20, 12, 6, 0.06) 50%,
+    rgba(20, 12, 6, 0) 100%
+  );
+}
+
+[data-side='left'] {
+  border-radius: 16px 0 0 16px;
+}
+[data-side='right'] {
+  border-radius: 0 16px 16px 0;
+}
+[data-side='single'] {
+  border-radius: 16px;
+}

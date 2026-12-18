@@ -1,0 +1,57 @@
+:host {
+  display: contents;
+}
+
+.book-nav-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+}
+.book-dots {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.book-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--border-strong);
+  cursor: pointer;
+  transition:
+    transform 180ms ease,
+    background-color 180ms ease;
+}
+.book-dot.active {
+  background: var(--accent);
+  transform: scale(1.35);
+}
+.book-counter {
+  font-size: 13px;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+/* Celular e tablet: o dock fixo cobre o fim do livro (e, em telas baixas, a barra inteira).
+   A barra gruda logo acima do dock e fica sempre ao alcance do polegar; no fim da rolagem,
+   volta ao lugar natural, abaixo do livro. */
+@media (max-width: 1023px) {
+  .book-nav-bar {
+    position: sticky;
+    bottom: calc(76px + env(safe-area-inset-bottom, 0px)); /* dock: 56 + 10, mais 10 de folga */
+    z-index: 20;
+    width: fit-content;
+    margin-inline: auto;
+    gap: 10px;
+    padding: 6px;
+    border-radius: 20px;
+    background: var(--bg-glass);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-lg);
+  }
+}

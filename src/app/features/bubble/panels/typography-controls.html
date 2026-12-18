@@ -1,0 +1,66 @@
+<div class="typo-controls">
+  <div class="typo-family-row">
+    @for (family of families; track family.id) {
+      <button
+        type="button"
+        class="action-pill action-pill-sm"
+        [class.action-pill-primary]="prefs.prefs().fontFamily === family.id"
+        (click)="prefs.set('fontFamily', family.id)"
+      >
+        {{ family.label }}
+      </button>
+    }
+    <button
+      type="button"
+      class="action-pill action-pill-sm"
+      (click)="balance()"
+      title="Aplicar proporção áurea de leitura"
+    >
+      Auto-Equilibrar
+    </button>
+  </div>
+
+  <div class="sliders-3col">
+    <label class="slider-card">
+      <span
+        >Fonte <strong class="tabular">{{ prefs.prefs().fontSizePx }}px</strong></span
+      >
+      <input
+        type="range"
+        [min]="limits.fontSizePx.min"
+        [max]="limits.fontSizePx.max"
+        [step]="limits.fontSizePx.step"
+        [value]="prefs.prefs().fontSizePx"
+        (input)="setRange('fontSizePx', $event)"
+      />
+    </label>
+
+    <label class="slider-card">
+      <span
+        >Entrelinha <strong class="tabular">{{ prefs.prefs().lineHeight.toFixed(2) }}</strong></span
+      >
+      <input
+        type="range"
+        [min]="limits.lineHeight.min"
+        [max]="limits.lineHeight.max"
+        [step]="limits.lineHeight.step"
+        [value]="prefs.prefs().lineHeight"
+        (input)="setRange('lineHeight', $event)"
+      />
+    </label>
+
+    <label class="slider-card">
+      <span
+        >Largura <strong class="tabular">{{ prefs.prefs().measureCh }}ch</strong></span
+      >
+      <input
+        type="range"
+        [min]="limits.measureCh.min"
+        [max]="limits.measureCh.max"
+        [step]="limits.measureCh.step"
+        [value]="prefs.prefs().measureCh"
+        (input)="setRange('measureCh', $event)"
+      />
+    </label>
+  </div>
+</div>

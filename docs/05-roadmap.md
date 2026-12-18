@@ -1,46 +1,75 @@
 # 05 — Roadmap
 
+```mermaid
+flowchart LR
+    F0["Fase 0<br/>Ambiente e validação"]:::done --> F1["Fase 1<br/>Estado em stores"]:::done --> F2["Fase 2<br/>Componentes + qualidade"]:::done
+    F2 --> F3["Fase 3<br/>Documentação oficial"]:::next --> F4["Fase 4<br/>Backend e sincronização"] --> F5["Fase 5<br/>Trilhas autorais"]
+    classDef done fill:#d9e8cf,stroke:#5f7f4a,color:#2c3a22
+    classDef next fill:#f3dcb8,stroke:#b86b25,color:#4a2a0c
+```
+
 ## Fase 0 — Ambiente e validação ✅ (dez/2026)
 
-- Projeto renomeado para **Lectio**, movido para a raiz do repositório, `git init`.
-- Angular 19 (fora de suporte) → **22.3**, zoneless; build voltou a compilar (faltava `@angular/forms`).
-- Monólito `leitor-ergonomico.ts` (6274 linhas, fora de `src/`) dividido em `app.ts` + `app.html` + `app.css` + `core/{models,data,preferences,reader,storage}`.
-- Testes: unitários (Vitest), E2E (Playwright desktop + mobile), validação SQL em Docker.
-- Correções listadas em [06-diagnostico-2026-12.md](06-diagnostico-2026-12.md).
+- Projeto renomeado para **Lectiolume**, movido para a raiz do repositório, `git init`.
+- Angular 19 (fora de suporte) → **22.3**, zoneless; o build voltou a compilar.
+- Monólito `leitor-ergonomico.ts` (6274 linhas, fora de `src/`) dividido em `app.ts/html/css` + `core/`.
+- Testes de unidade (Vitest), E2E (Playwright desktop + celular), validação SQL em Docker.
+- Correções em [06-diagnostico-2026-12.md](06-diagnostico-2026-12.md).
 
-## Fase 1 — Serviços de estado
+## Fase 1 — Estado em stores ✅ (dez/2026)
 
-Extrair de `App` (≈1100 linhas) serviços `@Injectable({ providedIn: 'root' })` baseados em Signals:
+O componente raiz (1.124 linhas de estado) virou 15 stores com signals e o orquestrador `ReaderSession`. Regras puras foram para `core/` com testes ([02 §3](02-arquitetura-frontend.md#3-estado-stores-e-orquestrador)).
 
-| Serviço | Estado que absorve |
-| :--- | :--- |
-| `PreferencesStore` | `prefs`, `updatePref`, `autoBalanceTypography`, movimento reduzido |
-| `ReadingProgressStore` | `progressMap`, registro de progresso (docs/livro), restauração, debounce/flush |
-| `AnnotationsStore` | `annotations`, índice por bloco, grifar/notar/remover |
-| `TracksStore` | passos concluídos, percentuais |
-| `BreakTimer` | timer 20-20-20 e pausa respiratória |
-| `HudController` | bolha ativa, âncora, foco de retorno, atalhos de teclado |
+## Fase 2 — Componentes e qualidade ✅ (dez/2026)
 
-Critério de saída: `App` só compõe; cada store com testes unitários próprios.
+- Template (1.763 linhas) e CSS (2.444) divididos em 43 componentes standalone, cada um com o próprio CSS. A regressão visual comprovou zero pixel de diferença na divisão.
+- **Virada de página do Livro Aberto reescrita**: a folha dobra como papel (o canto levanta, a dobra corre na diagonal e o verso desliza por cima), com luz e sombra na curva. O canto segue o dedo ou o mouse, e a altura do livro fica estável durante a virada ([02 §4](02-arquitetura-frontend.md#4-livro-aberto)).
+- Regras de engenharia verificadas por máquina: ESLint com fronteiras de camada, orçamento de arquivos por papel ([07](07-regras-de-engenharia.md)).
+- CI no GitHub Actions: formato, lint, orçamentos, unidade, build, e2e, regressão visual e SQL; Dependabot ([08](08-qualidade-e-ci.md)).
+- Orçamento de CSS por componente de volta a 4/8 kB (estava em 56/64 kB).
 
-## Fase 2 — Componentes de feature
+## Fase 3 — Documentação oficial ⏭️ (próxima)
 
-Dividir `app.html`/`app.css` em componentes standalone, cada um com seu CSS:
-`hud-islands`, `mobile-hud`, `bubble-host`, `shelf-home`, `learning-tracks`, `reader-docs`, `reader-book`, `ergonomics-panel`, `notebook`, `glossary-popup`.
+Indexar documentação técnica oficial e exibi-la no leitor, traduzida para o português, com o original em inglês como opção. Plano em [09 — Pipeline de conteúdo](09-pipeline-de-conteudo.md); fontes, licenças, tradução e obras autorais em [11 — Política de conteúdo](11-politica-de-conteudo.md).
 
-Critério de saída: o orçamento `anyComponentStyle` em `angular.json` (hoje 56/64 kB por causa do CSS único) volta ao padrão de 4/8 kB.
+Antes do pipeline, os pré-requisitos do [diagnóstico de arquitetura](10-diagnostico-arquitetura.md):
 
-## Fase 3 — Backend e sincronização
+- [x] A-1 — posição de leitura pelo bloco, com migração do progresso salvo.
+- [x] A-2 — rotas com URL por obra, seção e bloco.
+- [x] A-3 — `ContentSource` assíncrono (manifesto + obra sob demanda), sem "sempre há obra".
+- [x] A-13 — Livro paginado pela medida real da página: nada transborda, em qualquer tela.
+- [ ] A-6 — tipos de conteúdo que não aceitam blocos inválidos (o normalizador vai depender deles).
 
-- API (Supabase ou REST) sobre as 6 queries de `database/03-queries.sql`.
-- **Local-first:** a UI continua gravando no `localStorage` na hora; sincroniza com debounce (Query 5) e em `pagehide`.
+- [x] Política de conteúdo e registro das fontes avaliadas, com a licença de cada uma ([11](11-politica-de-conteudo.md)).
+- [x] Escolher a documentação piloto: linguagem C do cppreference (CC BY-SA 3.0), que abre o lançamento ([11 §10](11-politica-de-conteudo.md#10-ordem)).
+- [x] Publicação no Pages só à mão até o lançamento.
+- [ ] Coleta e normalização para `Work`/`Section`/`ContentBlock`, com ids de bloco estáveis.
+- [ ] `OfficialDocsSource` no token `CONTENT_SOURCE` (sem mudar componentes): manifesto + um arquivo por obra.
+- [x] Carregamento sob demanda por obra (a interface já é assíncrona; ver A-3).
+- [x] Ícone do tradutor nativo do navegador no leitor ([11 §5, camada 2](11-politica-de-conteudo.md#camada-2-tradutor-nativo-do-navegador-por-um-ícone-no-leitor)).
+- [ ] Tradução automática na importação, por bloco, com rótulo e revisão humana aos poucos ([11 §5, camada 1](11-politica-de-conteudo.md#camada-1-tradução-automática-na-importação)).
+- [ ] Créditos no leitor, seletor de idioma e página "Créditos e licenças" ([11 §7 e §8](11-politica-de-conteudo.md#7-idiomas-no-app)).
+- [ ] Obras autorais para as fontes que só podem ser citadas ([11 §6](11-politica-de-conteudo.md#6-obras-autorais)).
+- [ ] Lançamento com a linguagem C e C++ do cppreference; as bibliotecas padrão vêm em levas depois.
+- [ ] Busca no acervo inteiro com índice gerado pelo pipeline.
+- [ ] Medir a virada de página num celular intermediário (painel Performance) com páginas reais.
+- [ ] Medir a paginação por seção nas obras grandes (hoje o molde mede a obra inteira) e partir parágrafos longos entre páginas.
+
+Decisões pendentes: a licença das obras autorais, quem revisa as traduções e o motor da tradução na importação.
+
+## Fase 4 — Backend e sincronização
+
+- API (Supabase ou REST) sobre as 6 consultas de `database/03-queries.sql`.
+- **Local-first:** a interface continua gravando no `localStorage` na hora e sincroniza com debounce (Query 5) e em `pagehide`.
 - Conflitos: vence o `updated_at`/`last_read_at` mais recente; anotações fundidas por `id`.
-- **RLS:** `works.visibility = 'public'` legível por todos; `user_visual_preferences`, `reading_progress` e `annotations` restritos a `auth.uid() = user_id`.
+- **RLS:** `works.visibility = 'public'` legível por todos; preferências, progresso e anotações restritos a `auth.uid() = user_id`.
 - Busca por substring de código: índice `pg_trgm` em `sections.content_markdown`.
-- Acervo vindo do banco; `core/data/catalog.ts` vira fixture de testes.
 
-## Fase 4 — Qualidade contínua
+## Fase 5 — Trilhas autorais
 
-- CI (GitHub Actions): `npm test`, `npm run build`, `npm run e2e`, `npm run db:check`.
-- Auditoria de acessibilidade automatizada (axe) e regressão visual das 4 paletas.
-- Medir a virada de página em aparelho real (Performance panel) antes de afirmar taxa de quadros.
+Trilhas próprias montadas **sobre** a documentação oficial indexada: por onde começar para quem está entrando na área, arquitetura e engenharia de software, cibersegurança. Cada trilha é uma sequência de `workId` + `sectionId` com notas de marco. O modelo (`LearningTrack`, `track_steps`) e as telas (Trilhas, barra de contexto no leitor) já existem.
+
+## Qualidade contínua (sem fase)
+
+- Auditoria de acessibilidade automatizada (axe) nos estados da regressão visual.
+- Regressão visual das quatro paletas no Livro Aberto.

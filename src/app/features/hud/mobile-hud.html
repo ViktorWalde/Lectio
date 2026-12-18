@@ -1,0 +1,87 @@
+<header class="inir-hud-mobile" aria-label="Barra superior móvel">
+  <div class="mobile-top-pill">
+    <button
+      type="button"
+      class="mobile-brand-btn"
+      (click)="onBrand($event)"
+      [attr.aria-label]="nav.inReader() ? 'Abrir sumário' : 'Início Lectiolume'"
+    >
+      @if (nav.inReader()) {
+        <lectio-icon name="menu" [stroke]="1.9" />
+      } @else {
+        <span class="brand-dot"></span>
+      }
+    </button>
+
+    <button
+      type="button"
+      class="mobile-title-trigger"
+      (click)="hud.toggle('search', 'center', $event)"
+    >
+      <span class="mobile-title-text">
+        @switch (nav.view()) {
+          @case ('reader') {
+            {{ nav.workTitle() }}
+          }
+          @case ('tracks') {
+            Trilhas & Cursos
+          }
+          @default {
+            Lectiolume · Estante
+          }
+        }
+      </span>
+      @if (nav.inReader()) {
+        <span class="mobile-pct tabular">{{ percent() }}%</span>
+      }
+    </button>
+
+    @if (nav.inReader()) {
+      <button
+        type="button"
+        class="mobile-mode-chip"
+        (click)="session.toggleReadingMode()"
+        title="Alternar Docs / Livro"
+      >
+        {{ bookMode() ? 'Livro' : 'Docs' }}
+      </button>
+    }
+
+    @if (nav.inReader() && translation.available()) {
+      <button
+        type="button"
+        class="mobile-icon-btn translate-btn"
+        [class.active]="translation.active()"
+        [class.working]="
+          translation.phase() === 'downloading' || translation.phase() === 'translating'
+        "
+        [attr.aria-pressed]="translation.active()"
+        (click)="translation.toggle()"
+        [title]="translation.label()"
+        [attr.aria-label]="translation.label()"
+      >
+        <lectio-icon name="translate" />
+      </button>
+    }
+
+    <button
+      type="button"
+      class="mobile-icon-btn tablet-only"
+      [class.active]="hud.bubble() === 'notebook'"
+      (click)="hud.toggle('notebook', 'right', $event)"
+      aria-label="Grifos"
+    >
+      <lectio-icon name="bookmark" />
+    </button>
+
+    <button
+      type="button"
+      class="mobile-icon-btn"
+      [class.active]="hud.bubble() === 'ergonomics'"
+      (click)="hud.toggle('ergonomics', 'right', $event)"
+      aria-label="Ergonomia"
+    >
+      <lectio-icon name="gear" />
+    </button>
+  </div>
+</header>

@@ -1,0 +1,52 @@
+<lectio-translation-note />
+<section class="book-desk">
+  <div
+    #stage
+    class="book-stage book-frame"
+    [class.single-page]="!book.twoPage()"
+    [class.dragging]="dragging()"
+    (pointerdown)="onPointerDown($event)"
+  >
+    <div #grid class="book-base-grid">
+      @if (book.twoPage()) {
+        <lectio-book-page side="left" [page]="book.displayed().left">
+          @if (book.canPrev()) {
+            <button
+              type="button"
+              class="page-curl-corner corner-left"
+              (click)="book.prev()"
+              aria-label="Página anterior"
+            ></button>
+          }
+        </lectio-book-page>
+
+        <div class="book-gutter" aria-hidden="true"></div>
+
+        <lectio-book-page side="right" [page]="book.displayed().right">
+          @if (book.canNext()) {
+            <button
+              type="button"
+              class="page-curl-corner corner-right"
+              (click)="book.next()"
+              aria-label="Próxima página"
+            ></button>
+          }
+        </lectio-book-page>
+      } @else {
+        <lectio-book-page side="single" [page]="book.displayed().left" />
+      }
+    </div>
+
+    @if (book.turn(); as turn) {
+      <lectio-page-turn
+        [turn]="turn"
+        [twoPage]="book.twoPage()"
+        [drag]="drag()"
+        (settled)="onSettled($event)"
+      />
+    }
+  </div>
+
+  <lectio-book-nav />
+  <lectio-book-measure />
+</section>

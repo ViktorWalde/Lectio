@@ -1,0 +1,95 @@
+# Portões contra regressão. Cada job roda o mesmo script npm que se usa localmente.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: 26
+
+jobs:
+  qualidade:
+    name: Formato, lint, orçamentos, unidade e build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm run lint
+      - run: npm run lint:budgets
+      - run: npm test
+      - run: npm run build
+
+  e2e:
+    name: E2E funcional (desktop e celular)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: e2e-relatorio
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14
+
+  visual:
+    name: Regressão visual (imagem oficial do Playwright)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      # Mesma imagem e versão usadas localmente (scripts/playwright-docker.sh):
+      # as referências em e2e/__screenshots__ valem nos dois lugares.
+      - run: npm run e2e:visual
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: visual-diferencas
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14
+
+  banco:
+    name: SQL no PostgreSQL ${{ matrix.postgres }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        postgres: ['18', '15']
+    steps:
+      - uses: actions/checkout@v7
+      - run: bash database/tests/check.sh
+        env:
+          LECTIO_PG_IMAGE: postgres:${{ matrix.postgres }}-alpine

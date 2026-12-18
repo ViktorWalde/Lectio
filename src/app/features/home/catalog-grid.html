@@ -1,0 +1,35 @@
+<div class="catalog-grid">
+  @for (w of shelf.works(); track w.id) {
+    <article
+      class="grid-work-card"
+      role="button"
+      tabindex="0"
+      [attr.aria-label]="'Abrir ' + w.title"
+      (click)="session.openWork(w.id)"
+      (keydown.enter)="session.openWork(w.id)"
+      (keydown.space)="$event.preventDefault(); session.openWork(w.id)"
+    >
+      <div class="grid-card-top">
+        <span class="grid-badge" [style.background]="w.spineColor">
+          {{ w.format === 'book' ? 'Livro' : 'Documentação' }}
+        </span>
+        <span class="muted-label tabular">{{ progress.percentOf(w.id) }}%</span>
+      </div>
+      <h3>{{ w.title }}</h3>
+      <p class="grid-summary">{{ w.summary }}</p>
+      <div class="grid-tags">
+        @for (tp of w.topics; track tp) {
+          <span>{{ tp }}</span>
+        }
+      </div>
+      <div class="grid-foot">
+        <span>{{ w.author }}</span>
+        @if (w.licenseCode) {
+          <span>{{ w.licenseCode }}</span>
+        }
+      </div>
+    </article>
+  } @empty {
+    <p class="empty-hint">Nenhuma obra encontrada para os filtros atuais.</p>
+  }
+</div>

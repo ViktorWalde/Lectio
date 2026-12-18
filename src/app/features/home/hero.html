@@ -1,0 +1,39 @@
+<div class="hero-editorial">
+  <div class="hero-copy">
+    <span class="eyebrow">Biblioteca Digital Ergonômica</span>
+    <h1>Leitura técnica longa sem fadiga visual.</h1>
+    <p>
+      Alternância fluida entre documentação refluível e livro aberto a 120FPS, com paletas em tons
+      âmbar, grifos persistentes e trilhas guiadas.
+    </p>
+    <div class="hero-cta-row">
+      @if (resumeWork(); as work) {
+        <button
+          type="button"
+          class="action-pill action-pill-primary"
+          (click)="session.openWork(work.id)"
+        >
+          Continuar: {{ work.title }} →
+        </button>
+      }
+      <button type="button" class="action-pill" (click)="session.setView('tracks')">
+        Explorar Trilhas Guiadas
+      </button>
+    </div>
+  </div>
+
+  <div class="telemetry-row">
+    <div class="tele-card">
+      <span class="tele-label">Acervo</span>
+      <strong class="tabular">{{ workCount() }} obras</strong>
+    </div>
+    <div class="tele-card">
+      <span class="tele-label">Em andamento</span>
+      <strong class="tabular">{{ inProgress().length }}</strong>
+    </div>
+    <div class="tele-card">
+      <span class="tele-label">Grifos salvos</span>
+      <strong class="tabular">{{ highlights() }}</strong>
+    </div>
+  </div>
+</div>

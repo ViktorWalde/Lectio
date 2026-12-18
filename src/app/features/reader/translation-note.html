@@ -1,0 +1,16 @@
+@if (translation.active()) {
+  <p class="translation-note" role="status">
+    <lectio-icon name="translate" [size]="16" />
+    <span class="translation-note-text">
+      @if (translation.phase() === 'on') {
+        Traduzido para o {{ translation.targetName() }} pelo tradutor do navegador.
+      } @else {
+        Traduzindo para o {{ translation.targetName() }} pelo tradutor do navegador…
+      }
+      Tradução automática: pode conter erros.
+    </span>
+    <button type="button" class="action-pill action-pill-sm" (click)="translation.toggle()">
+      Ver original
+    </button>
+  </p>
+}

@@ -1,0 +1,17 @@
+:host {
+  display: contents;
+}
+
+.focus-ruler {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 40px;
+  pointer-events: none;
+  z-index: 40;
+  background: var(--accent-soft);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  will-change: transform;
+}

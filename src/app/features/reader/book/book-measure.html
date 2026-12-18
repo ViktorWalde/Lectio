@@ -1,0 +1,12 @@
+<!-- Mesma geometria das páginas reais (book-frame.css). Página vazia: altura útil do texto.
+     Coluna corrida: a obra inteira numa página só, para medir cada bloco. -->
+<div class="book-frame" [class.single-page]="!book.twoPage()">
+  <div #blank class="book-base-grid">
+    <lectio-book-page [side]="side()" [page]="blankPage()" />
+  </div>
+</div>
+<div class="book-frame" [class.single-page]="!book.twoPage()">
+  <div #galley class="book-base-grid">
+    <lectio-book-page [side]="side()" [page]="pagination.galley()?.page ?? null" />
+  </div>
+</div>

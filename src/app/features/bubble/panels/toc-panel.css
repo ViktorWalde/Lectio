@@ -1,0 +1,61 @@
+:host {
+  display: contents;
+}
+
+.toc-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.toc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.toc-buttons {
+  display: flex;
+  gap: 6px;
+}
+.toc-row {
+  display: flex;
+  align-items: stretch;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: var(--bg-surface);
+}
+.toc-row.active,
+.toc-row:hover {
+  border-color: var(--accent);
+  background: var(--bg-elevated);
+}
+.toc-item {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--text-primary);
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+.toc-pin {
+  width: 40px;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 0 10px 10px 0;
+  background: none;
+  color: var(--text-muted);
+  font-size: 16px;
+  cursor: pointer;
+}
+.toc-pin:hover,
+.toc-pin.pinned {
+  color: var(--accent);
+}

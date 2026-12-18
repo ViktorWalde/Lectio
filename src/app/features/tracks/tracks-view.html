@@ -1,0 +1,41 @@
+<section class="tracks-view view-enter">
+  <div class="tracks-header">
+    <div>
+      <span class="eyebrow">Aprendizado Estruturado</span>
+      <h1>Trilhas & Cursos Guiados</h1>
+      <p>
+        Escolha a visão <strong>Linear</strong> para seguir etapa por etapa sem se perder, ou
+        <strong>Exponencial</strong> para visualizar níveis de multiplicação (1x Base → 2x Conexão →
+        4x Maestria).
+      </p>
+    </div>
+    <div class="track-mode-toggle">
+      @for (mode of modes; track mode.id) {
+        <button
+          type="button"
+          class="action-pill"
+          [class.action-pill-primary]="tracks.mode() === mode.id"
+          (click)="tracks.setMode(mode.id)"
+        >
+          {{ mode.label }}
+        </button>
+      }
+    </div>
+  </div>
+
+  <div class="tracks-list">
+    @for (track of tracks.tracks(); track track.id) {
+      <lectio-track-card [track]="track" [mode]="tracks.mode()" />
+    } @empty {
+      @if (library.status() === 'error') {
+        <lectio-status-note title="Não foi possível carregar as trilhas">
+          <button type="button" class="action-pill action-pill-primary" (click)="library.reload()">
+            Tentar de novo
+          </button>
+        </lectio-status-note>
+      } @else if (library.status() === 'loading') {
+        <lectio-status-note title="Carregando as trilhas…" waiting />
+      }
+    }
+  </div>
+</section>

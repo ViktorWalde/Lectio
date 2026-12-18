@@ -1,0 +1,62 @@
+:host {
+  display: contents;
+}
+
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 16px;
+}
+.grid-work-card {
+  padding: 18px;
+  border-radius: 18px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.grid-work-card:hover {
+  border-color: var(--accent);
+}
+.grid-card-top,
+.grid-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.grid-badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  color: #fffaf2;
+  font-size: 11px;
+  font-weight: 600;
+}
+.grid-work-card h3 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 20px;
+}
+.grid-summary {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+.grid-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+}
+.grid-tags span {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+}

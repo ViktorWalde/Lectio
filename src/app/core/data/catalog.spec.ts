@@ -27,14 +27,24 @@ describe('demo catalog integrity', () => {
   });
 
   it('only uses licenses that exist in the database seed', () => {
-    for (const w of CATALOG) expect(SEEDED_SPDX, w.id).toContain(w.licenseCode);
+    for (const w of CATALOG) {
+      if (w.licenseCode !== null) expect(SEEDED_SPDX, w.id).toContain(w.licenseCode);
+    }
+  });
+
+  it('não atribui texto de demonstração a terceiros: sem licença nem fonte externa', () => {
+    for (const w of CATALOG.filter((w) => w.licenseCode === null)) {
+      expect(w.sourceUrl, w.id).toBeNull();
+      expect(w.author, w.id).toBe('Texto de demonstração');
+      expect(w.attribution, w.id).toMatch(/^Texto de demonstração/);
+    }
   });
 
   it('only links glossary terms that are defined', () => {
     const linked = CATALOG.flatMap((w) =>
       w.sections.flatMap((s) =>
-        s.blocks.flatMap((b) => (b.segments ?? []).map((seg) => seg.glossaryTerm))
-      )
+        s.blocks.flatMap((b) => (b.segments ?? []).map((seg) => seg.glossaryTerm)),
+      ),
     ).filter((t): t is string => Boolean(t));
     expect(linked.length).toBeGreaterThan(0);
     for (const term of linked) expect(GLOSSARY[term], term).toBeDefined();
@@ -53,7 +63,7 @@ describe('learning tracks integrity', () => {
         expect(work, `${track.id} → ${step.workId}`).toBeDefined();
         expect(
           work?.sections.some((s) => s.id === step.sectionId),
-          `${track.id} → ${step.sectionId}`
+          `${track.id} → ${step.sectionId}`,
         ).toBe(true);
       }
     }
@@ -68,7 +78,12 @@ describe('learning tracks integrity', () => {
 
 describe('palettes', () => {
   it('defines the four ergonomic palettes without pure white or pure black', () => {
-    expect(PALETTES.map((p) => p.id)).toEqual(['amber_paper', 'papyrus', 'deep_amber', 'night_sepia']);
+    expect(PALETTES.map((p) => p.id)).toEqual([
+      'amber_paper',
+      'papyrus',
+      'deep_amber',
+      'night_sepia',
+    ]);
     for (const p of PALETTES) {
       for (const c of [p.bg, p.surface, p.text]) {
         expect(c.toUpperCase()).not.toBe('#FFFFFF');

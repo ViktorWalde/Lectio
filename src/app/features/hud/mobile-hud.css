@@ -1,0 +1,106 @@
+:host {
+  display: contents;
+}
+
+.inir-hud-mobile {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .inir-hud-mobile {
+    display: block;
+    position: fixed;
+    top: calc(10px + env(safe-area-inset-top, 0px));
+    left: 12px;
+    right: 12px;
+    z-index: 60;
+  }
+  .mobile-top-pill {
+    height: 48px;
+    padding: 4px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--bg-glass);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-md);
+  }
+  .mobile-brand-btn,
+  .mobile-icon-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    border: 0;
+    background: transparent;
+    color: var(--text-primary);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .mobile-icon-btn.active {
+    background: var(--bg-surface);
+    color: var(--accent);
+  }
+  .mobile-title-trigger {
+    flex: 1;
+    min-width: 0;
+    height: 40px;
+    padding: 0 10px;
+    border-radius: 12px;
+    border: 0;
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    cursor: pointer;
+  }
+  .mobile-title-text {
+    font-size: 13px;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .mobile-pct {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .mobile-mode-chip {
+    height: 36px;
+    padding: 0 10px;
+    border-radius: 10px;
+    border: 1px solid var(--border-subtle);
+    background: var(--accent);
+    color: var(--accent-contrast);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 639px) {
+  .tablet-only {
+    display: none;
+  }
+}
+
+/* Tradutor do navegador trabalhando: o ícone pulsa de leve. */
+.translate-btn.working svg {
+  animation: translate-working 1.2s ease-in-out infinite;
+}
+:host-context(.reduced-motion) .translate-btn.working svg {
+  animation: none;
+}
+@keyframes translate-working {
+  50% {
+    opacity: 0.45;
+  }
+}

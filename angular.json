@@ -7,7 +7,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "lectio": {
+    "lectiolume": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -32,13 +32,13 @@
               "budgets": [
                 {
                   "type": "initial",
-                  "maximumWarning": "500kB",
-                  "maximumError": "1MB"
+                  "maximumWarning": "400kB",
+                  "maximumError": "500kB"
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "56kB",
-                  "maximumError": "64kB"
+                  "maximumWarning": "4kB",
+                  "maximumError": "8kB"
                 }
               ],
               "outputHashing": "all"
@@ -55,10 +55,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "lectio:build:production"
+              "buildTarget": "lectiolume:build:production"
             },
             "development": {
-              "buildTarget": "lectio:build:development"
+              "buildTarget": "lectiolume:build:development"
             }
           },
           "defaultConfiguration": "development"

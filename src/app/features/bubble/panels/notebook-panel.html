@@ -1,0 +1,57 @@
+<div class="notebook-panel">
+  <label class="notebook-scope">
+    <span>Mostrar</span>
+    <select (change)="setScope($event)">
+      <option value="current" [selected]="notes.scope() === 'current'">Esta obra</option>
+      <option value="all" [selected]="notes.scope() === 'all'">Todas as obras</option>
+      @for (w of annotatedWorks(); track w.id) {
+        <option [value]="'work:' + w.id" [selected]="notes.scope() === 'work:' + w.id">
+          {{ w.title }}
+        </option>
+      }
+    </select>
+  </label>
+
+  <div class="notebook-filters">
+    @for (filter of filters; track filter.id) {
+      <button
+        type="button"
+        class="action-pill action-pill-sm"
+        [class.action-pill-primary]="notes.toneFilter() === filter.id"
+        (click)="notes.setToneFilter(filter.id)"
+      >
+        {{ filter.label }}
+      </button>
+    }
+  </div>
+
+  <div class="notebook-list">
+    @for (ann of notes.notebookItems(); track ann.id) {
+      <div class="note-card" [attr.data-tone]="ann.tone">
+        @if (showWorkTitle()) {
+          <p class="note-work">{{ titleOf(ann.workId) }}</p>
+        }
+        <div class="note-card-head">
+          <button type="button" class="note-jump-btn" (click)="jump(ann)">Ir ao trecho →</button>
+          <button type="button" class="note-del-btn" (click)="remove(ann)" title="Remover grifo">
+            Remover
+          </button>
+        </div>
+        <p class="note-excerpt">“{{ ann.excerpt }}”</p>
+        <textarea
+          class="note-textarea"
+          rows="2"
+          placeholder="Adicionar anotação pessoal..."
+          aria-label="Anotação pessoal"
+          [value]="ann.note"
+          (input)="setNote(ann, $event)"
+        ></textarea>
+      </div>
+    } @empty {
+      <p class="empty-hint">
+        Passe o mouse ou toque em qualquer parágrafo no Leitor para grifar em Âmbar, Sálvia ou
+        Terracota.
+      </p>
+    }
+  </div>
+</div>

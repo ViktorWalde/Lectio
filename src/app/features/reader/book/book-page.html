@@ -1,0 +1,34 @@
+<div
+  class="book-sheet"
+  [class.sheet-left]="side() === 'left'"
+  [class.sheet-right]="side() === 'right'"
+  [class.sheet-single]="side() === 'single'"
+>
+  @if (page(); as p) {
+    <div
+      class="book-page-inner"
+      [style.font-family]="prefs.fontStack()"
+      [style.font-size.px]="pagination.fontSizePx()"
+      [style.line-height]="prefs.prefs().lineHeight"
+    >
+      <header class="book-running-head">
+        <span>{{ nav.workTitle() }}</span>
+        <span>{{ p.sectionTitle }}</span>
+      </header>
+
+      <div class="book-page-flow">
+        @for (item of p.items; track item.block.id) {
+          @if (item.isSectionStart) {
+            <h3 class="book-chapter-title">{{ item.sectionTitle }}</h3>
+          }
+          <lectio-content-block [block]="item.block" [sectionId]="item.sectionId" variant="book" />
+        }
+      </div>
+
+      <footer class="book-folio tabular">
+        <span>{{ p.pageNumber }}</span>
+      </footer>
+    </div>
+  }
+  <ng-content />
+</div>

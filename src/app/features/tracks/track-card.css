@@ -1,0 +1,156 @@
+:host {
+  display: contents;
+}
+
+.track-card {
+  padding: 22px;
+  border-radius: 20px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-sm);
+}
+.track-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.track-level {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+.track-card-head h2 {
+  margin: 4px 0;
+  font-family: var(--font-serif);
+}
+.track-card-head p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+.track-progress-badge {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.linear-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.linear-step-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+.linear-step-item.done {
+  border-color: var(--accent);
+}
+.step-check {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.linear-step-item.done .step-check {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  border-color: transparent;
+}
+.step-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.step-info strong {
+  font-size: 14px;
+}
+.step-info span {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.exp-tiers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.exp-tier-col {
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.exp-tier-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.exp-tier-head strong {
+  font-size: 18px;
+  color: var(--accent);
+}
+.exp-tier-head span {
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+.exp-node-btn {
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.exp-node-btn.done {
+  border-color: var(--accent);
+}
+.exp-node-btn strong {
+  font-size: 13px;
+}
+.exp-node-btn span {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 1023px) {
+  .exp-tiers-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 639px) {
+  .exp-tiers-grid {
+    grid-template-columns: 1fr;
+  }
+}

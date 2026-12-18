@@ -1,18 +1,6 @@
-*, *::before, *::after {
-  box-sizing: border-box;
-}
-
-html {
-  scrollbar-gutter: stable;
-  -webkit-text-size-adjust: 100%;
-}
-
-html, body {
-  margin: 0;
-  padding: 0;
-  min-height: 100%;
-  min-height: 100dvh;
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  background-color: #F4EDE1;
-  color: #2E2419;
-}
+/* Estilos globais, em ordem de cascata. Estilo de componente fica no CSS do componente. */
+@import './styles/fonts.css';
+@import './styles/tokens.css';
+@import './styles/base.css';
+@import './styles/primitives.css';
+@import './styles/motion.css';

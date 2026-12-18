@@ -8,7 +8,7 @@ As 6 consultas canônicas estão em `database/03-queries.sql`, parametrizadas (`
 | 2 | Continuar Lendo | `user_id` | `idx_progress_recent (user_id, last_read_at DESC)`; minutos restantes = soma das seções a partir da atual. |
 | 3 | Buscar neste texto | `work_id`, consulta | `websearch_to_tsquery('simple', …)` sobre `idx_sections_fts`, `ts_rank_cd`, trecho via `ts_headline`. |
 | 4 | Capítulo + grifos + glossário | `section_id`, `user_id?` | `idx_annotations_lookup`; glossário global + da obra, com `curiosity`. |
-| 5 | Upsert de progresso | user, work, section, block, %, scroll, spread | `INSERT … ON CONFLICT (user_id, work_id) DO UPDATE`. Chamar com debounce. |
+| 5 | Upsert de progresso | user, work, section, block, %, scroll | `INSERT … ON CONFLICT (user_id, work_id) DO UPDATE`. Chamar com debounce. A abertura do Livro não é gravada: é derivada do bloco no cliente. |
 | 6 | Upsert de preferências | user + 10 campos | `ON CONFLICT (user_id) DO UPDATE`; os `CHECK`s rejeitam valores fora de `PREF_LIMITS`. |
 
 ## Segurança do trecho (Query 3)

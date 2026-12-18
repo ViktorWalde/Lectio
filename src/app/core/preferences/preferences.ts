@@ -1,10 +1,4 @@
-import {
-  FontFamilyId,
-  NumericRange,
-  PaletteId,
-  ReadingMode,
-  VisualPreferences,
-} from '../models';
+import { FontFamilyId, NumericRange, PaletteId, ReadingMode, VisualPreferences } from '../models';
 
 /**
  * Fonte única de verdade para os limites tipográficos.
@@ -41,9 +35,9 @@ export const DEFAULT_PREFS: Readonly<VisualPreferences> = {
 };
 
 export const FONT_STACKS: Readonly<Record<FontFamilyId, string>> = {
-  serif_ergonomic: `'Newsreader', Georgia, serif`,
-  sans_clean: `'Plus Jakarta Sans', system-ui, sans-serif`,
-  mono_tech: `'JetBrains Mono', monospace`,
+  serif_ergonomic: 'var(--font-serif)',
+  sans_clean: 'var(--font-sans)',
+  mono_tech: 'var(--font-mono)',
 };
 
 const PALETTE_IDS: readonly PaletteId[] = ['amber_paper', 'papyrus', 'deep_amber', 'night_sepia'];
@@ -86,7 +80,7 @@ export function sanitizePreferences(raw: unknown): VisualPreferences {
     reducedMotion: bool(p['reducedMotion'], d.reducedMotion),
     gridInspectorEnabled: bool(p['gridInspectorEnabled'], d.gridInspectorEnabled),
     breakTimerMin: Math.round(
-      clampToRange(p['breakTimerMin'], PREF_LIMITS.breakTimerMin, d.breakTimerMin)
+      clampToRange(p['breakTimerMin'], PREF_LIMITS.breakTimerMin, d.breakTimerMin),
     ),
   };
 }
@@ -96,7 +90,7 @@ export function sanitizePreferences(raw: unknown): VisualPreferences {
  * Cada variável fora da faixa de conforto desconta pontos; o piso é 60.
  */
 export function typographyScore(
-  p: Pick<VisualPreferences, 'fontSizePx' | 'lineHeight' | 'measureCh'>
+  p: Pick<VisualPreferences, 'fontSizePx' | 'lineHeight' | 'measureCh'>,
 ): number {
   const outside = (v: number, band: { min: number; max: number }) => v < band.min || v > band.max;
   let score = 100;

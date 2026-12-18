@@ -28,7 +28,11 @@ describe('sanitizePreferences', () => {
   });
 
   it('replaces unknown enum values with defaults', () => {
-    const out = sanitizePreferences({ palette: 'neon', readingMode: 'scroll', fontFamily: 'comic' });
+    const out = sanitizePreferences({
+      palette: 'neon',
+      readingMode: 'scroll',
+      fontFamily: 'comic',
+    });
     expect(out.palette).toBe(DEFAULT_PREFS.palette);
     expect(out.readingMode).toBe(DEFAULT_PREFS.readingMode);
     expect(out.fontFamily).toBe(DEFAULT_PREFS.fontFamily);

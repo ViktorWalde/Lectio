@@ -1,0 +1,15 @@
+/*
+ * Fontes servidas pelo próprio app (@fontsource-variable): sem requisição a terceiros,
+ * funciona offline e deixa a renderização determinística para os testes visuais.
+ * Cada família vem fatiada por unicode-range: o navegador baixa só os subconjuntos usados.
+ */
+@import '@fontsource-variable/newsreader/opsz.css';
+@import '@fontsource-variable/newsreader/opsz-italic.css';
+@import '@fontsource-variable/plus-jakarta-sans/index.css';
+@import '@fontsource-variable/jetbrains-mono/index.css';
+
+:root {
+  --font-serif: 'Newsreader Variable', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans Variable', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+}

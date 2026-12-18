@@ -1,0 +1,65 @@
+:host {
+  display: contents;
+}
+
+.book-sheet {
+  position: relative;
+  background: linear-gradient(180deg, var(--book-paper), var(--book-paper-shade));
+  padding: 28px 34px 24px;
+  display: flex;
+  flex-direction: column;
+}
+.sheet-left {
+  border-radius: 16px 0 0 16px;
+  padding-right: 40px;
+}
+.sheet-right {
+  border-radius: 0 16px 16px 0;
+  padding-left: 40px;
+}
+.sheet-single {
+  border-radius: 16px;
+  padding: 24px 22px;
+}
+
+.book-page-inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-width: 54ch;
+  margin: 0 auto;
+  width: 100%;
+}
+.book-running-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 8px;
+  margin-bottom: 16px;
+}
+.book-running-head span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.book-page-flow {
+  flex: 1;
+}
+.book-chapter-title {
+  font-family: var(--font-serif);
+  font-size: 1.25em;
+  margin: 0 0 12px;
+}
+.book-folio {
+  margin-top: auto;
+  padding-top: 12px;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--text-muted);
+}

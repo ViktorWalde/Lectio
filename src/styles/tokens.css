@@ -1,0 +1,100 @@
+/*
+ * Tokens de cor, sombra e movimento. Definidos no shell (.lectio-shell) e herdados por
+ * todos os componentes; cada [data-palette] sobrescreve só o que muda.
+ */
+.lectio-shell {
+  --bg-canvas: #f4ede1;
+  --bg-surface: #efe5d5;
+  --bg-elevated: #f8f2e8;
+  --bg-glass: rgba(246, 239, 227, 0.84);
+  --border-subtle: rgba(84, 58, 30, 0.14);
+  --border-strong: rgba(84, 58, 30, 0.24);
+  --text-primary: #2e2419;
+  --text-secondary: #62513e;
+  --text-muted: #826e58;
+  --accent: #b5621e;
+  --accent-soft: rgba(181, 98, 30, 0.14);
+  --accent-contrast: #fffaf2;
+  --mark-bg: rgba(217, 146, 52, 0.26);
+  --hl-amber: rgba(219, 154, 62, 0.24);
+  --hl-sage: rgba(98, 142, 102, 0.22);
+  --hl-terracotta: rgba(191, 96, 68, 0.22);
+  --book-desk: #e5d9c5;
+  --book-paper: #f6efe2;
+  --book-paper-shade: #e7dbc6;
+  --code-bg: #26201a;
+  --code-text: #efe3d2;
+  /* Tokens de código: o fundo do código é escuro em todas as paletas; contraste ≥ 5:1 em todas. */
+  --code-keyword: #f0a860;
+  --code-type: #8fc1c4;
+  --code-function: #e9cf98;
+  --code-string: #b3cc8a;
+  --code-number: #eb9a82;
+  --code-comment: #a3937f;
+  --code-meta: #d9a9c9;
+  --shadow-sm: 0 2px 6px rgba(46, 36, 25, 0.08);
+  --shadow-md: 0 10px 28px rgba(46, 36, 25, 0.12), 0 2px 6px rgba(46, 36, 25, 0.06);
+  --shadow-lg: 0 20px 50px rgba(46, 36, 25, 0.16), 0 4px 12px rgba(46, 36, 25, 0.08);
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lectio-shell[data-palette='papyrus'] {
+  --bg-canvas: #eae1ce;
+  --bg-surface: #e2d6be;
+  --bg-elevated: #efe7d6;
+  --bg-glass: rgba(235, 226, 208, 0.86);
+  --border-subtle: rgba(74, 56, 32, 0.16);
+  --border-strong: rgba(74, 56, 32, 0.28);
+  --text-primary: #2b2318;
+  --text-secondary: #5c4c39;
+  --text-muted: #786651;
+  --accent: #8e5a2b;
+  --accent-soft: rgba(142, 90, 43, 0.15);
+  --book-desk: #dacdb4;
+  --book-paper: #eee5d2;
+  --book-paper-shade: #ded1b8;
+}
+
+.lectio-shell[data-palette='deep_amber'] {
+  --bg-canvas: #1f1a15;
+  --bg-surface: #2a231c;
+  --bg-elevated: #322a22;
+  --bg-glass: rgba(38, 32, 26, 0.84);
+  --border-subtle: rgba(233, 210, 178, 0.12);
+  --border-strong: rgba(233, 210, 178, 0.24);
+  --text-primary: #e9dcc9;
+  --text-secondary: #bfa98e;
+  --text-muted: #98836b;
+  --accent: #d98e45;
+  --accent-soft: rgba(217, 142, 69, 0.18);
+  --accent-contrast: #1b1510;
+  --mark-bg: rgba(217, 142, 69, 0.28);
+  --book-desk: #17130f;
+  --book-paper: #272019;
+  --book-paper-shade: #1c1712;
+  --code-bg: #15110e;
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.36);
+  --shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.48);
+}
+
+.lectio-shell[data-palette='night_sepia'] {
+  --bg-canvas: #15120f;
+  --bg-surface: #1f1a15;
+  --bg-elevated: #26201a;
+  --bg-glass: rgba(26, 22, 18, 0.88);
+  --border-subtle: rgba(220, 203, 180, 0.11);
+  --border-strong: rgba(220, 203, 180, 0.22);
+  --text-primary: #dccbb4;
+  --text-secondary: #aa967d;
+  --text-muted: #84725d;
+  --accent: #c9823e;
+  --accent-soft: rgba(201, 130, 62, 0.18);
+  --accent-contrast: #14100c;
+  --mark-bg: rgba(201, 130, 62, 0.26);
+  --book-desk: #0f0d0b;
+  --book-paper: #1d1814;
+  --book-paper-shade: #13100d;
+  --code-bg: #100d0a;
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.58);
+}

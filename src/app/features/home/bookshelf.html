@@ -1,0 +1,44 @@
+<div class="bookshelf-wrapper">
+  @for (row of shelf.rows(); track $index) {
+    <div class="shelf-row">
+      <div class="shelf-books" [style.--shelf-cols]="shelf.columns()">
+        @for (w of row; track w.id; let bi = $index) {
+          <article
+            class="book-volume"
+            role="button"
+            tabindex="0"
+            [attr.aria-label]="'Abrir ' + w.title"
+            [style.--delay.ms]="bi * 45"
+            (click)="session.openWork(w.id)"
+            (keydown.enter)="session.openWork(w.id)"
+            (keydown.space)="$event.preventDefault(); session.openWork(w.id)"
+          >
+            <div class="volume-cover" [style.background]="w.spineColor">
+              <div class="volume-groove"></div>
+              <div class="volume-pages-edge"></div>
+              <div class="volume-cover-content">
+                <span class="volume-format">
+                  {{ w.format === 'book' ? 'Livro' : 'Docs' }} · {{ w.versionLabel }}
+                </span>
+                <h3>{{ w.title }}</h3>
+                <p class="volume-author">{{ w.author }}</p>
+                <div class="volume-topics">
+                  @for (tp of w.topics.slice(0, 2); track tp) {
+                    <span>{{ tp }}</span>
+                  }
+                </div>
+                <div class="volume-footer">
+                  <span class="volume-license">{{ w.licenseCode ?? 'Demonstração' }}</span>
+                  <span class="volume-pct tabular">{{ progress.percentOf(w.id) }}%</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+      <div class="shelf-plank" aria-hidden="true"></div>
+    </div>
+  } @empty {
+    <p class="empty-hint">Nenhuma obra encontrada para os filtros atuais.</p>
+  }
+</div>

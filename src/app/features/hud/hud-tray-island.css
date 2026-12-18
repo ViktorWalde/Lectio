@@ -1,0 +1,32 @@
+:host {
+  display: contents;
+}
+
+.mini-badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-size: 10px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+/* Tradutor do navegador trabalhando: o ícone pulsa de leve. */
+.translate-btn.working svg {
+  animation: translate-working 1.2s ease-in-out infinite;
+}
+:host-context(.reduced-motion) .translate-btn.working svg {
+  animation: none;
+}
+@keyframes translate-working {
+  50% {
+    opacity: 0.45;
+  }
+}

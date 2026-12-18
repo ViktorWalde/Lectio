@@ -1,0 +1,17 @@
+/* Geometria da página, comum ao livro (book-reader) e ao molde que mede a página
+   (book-measure): a paginação só acerta se os dois tiverem a mesma largura e altura. */
+.book-frame {
+  max-width: 1120px;
+  margin: 0 auto 18px;
+}
+
+.book-base-grid {
+  display: grid;
+  /* minmax(0, 1fr): sem isso a coluna cresce até o min-content (cabeçalho nowrap, código) e a página vaza. */
+  grid-template-columns: minmax(0, 1fr) 10px minmax(0, 1fr);
+  min-height: 580px;
+}
+.single-page .book-base-grid {
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 500px;
+}

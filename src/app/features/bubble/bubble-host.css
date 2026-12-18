@@ -1,0 +1,124 @@
+:host {
+  display: contents;
+}
+
+.bubble-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 54;
+  background: rgba(18, 14, 10, 0.16);
+}
+
+.inir-bubble-shell {
+  position: fixed;
+  top: 72px;
+  z-index: 58;
+  width: min(560px, calc(100vw - 32px));
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transform: translate3d(0, -8px, 0) scale(0.98);
+  pointer-events: none;
+  transition:
+    grid-template-rows 280ms var(--ease-spring),
+    opacity 220ms ease,
+    transform 280ms var(--ease-spring);
+}
+.inir-bubble-shell[data-anchor='left'] {
+  left: 20px;
+  width: min(380px, calc(100vw - 32px));
+}
+.inir-bubble-shell[data-anchor='center'] {
+  left: 50%;
+  transform: translate3d(-50%, -8px, 0) scale(0.98);
+}
+.inir-bubble-shell[data-anchor='right'] {
+  right: 20px;
+}
+.inir-bubble-shell.open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  pointer-events: auto;
+}
+.inir-bubble-shell.open[data-anchor='center'] {
+  transform: translate3d(-50%, 0, 0) scale(1);
+}
+
+.inir-bubble-collapse {
+  overflow: hidden;
+}
+.inir-bubble-card {
+  border-radius: 20px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid var(--border-strong);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    var(--shadow-lg);
+  max-height: calc(100dvh - 108px);
+  display: flex;
+  flex-direction: column;
+}
+
+.bubble-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.bubble-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+}
+.bubble-title {
+  font-size: 14px;
+  font-weight: 700;
+}
+.bubble-tab-btn {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.bubble-tab-btn.active {
+  background: var(--bg-elevated);
+  border-color: var(--border-subtle);
+  color: var(--text-primary);
+}
+.bubble-body {
+  padding: 16px;
+  overflow-y: auto;
+}
+
+@media (max-width: 1023px) {
+  .inir-bubble-shell,
+  .inir-bubble-shell[data-anchor='left'],
+  .inir-bubble-shell[data-anchor='right'],
+  .inir-bubble-shell[data-anchor='center'] {
+    top: calc(64px + env(safe-area-inset-top, 0px));
+    left: 12px;
+    right: 12px;
+    width: auto;
+    transform: translate3d(0, -8px, 0);
+  }
+  .inir-bubble-shell.open,
+  .inir-bubble-shell.open[data-anchor='center'] {
+    transform: translate3d(0, 0, 0);
+  }
+  .inir-bubble-card {
+    max-height: calc(
+      100dvh - 156px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)
+    );
+  }
+}

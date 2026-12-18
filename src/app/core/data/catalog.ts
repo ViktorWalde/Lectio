@@ -10,17 +10,19 @@ export const CATALOG: readonly Work[] = [
     slug: 'cpp23-ergonomia-zero-overhead',
     title: 'C++23 & Abstrações Zero-Overhead',
     subtitle: 'Fluxos monádicos, spans e memória determinística sem exceções',
-    author: 'Acervo Comunitário C++',
+    author: 'Texto de demonstração',
     format: 'documentation',
     versionLabel: 'ISO C++23',
+    language: 'pt-BR',
     spineColor: '#8B4A2B',
     spineAccent: '#E3A869',
     topics: ['C++23', 'Performance', 'Arquitetura'],
     summary:
       'Guia técnico direto sobre tratamento explícito de erros com std::expected, vistas não-proprietárias e padrões seguros para código de alta performance.',
-    licenseCode: 'CC-BY-SA-4.0',
-    sourceUrl: 'https://en.cppreference.com/w/cpp/23',
-    attribution: 'Baseado em referências abertas da comunidade ISO C++ (CC-BY-SA-4.0).',
+    licenseCode: null,
+    sourceUrl: null,
+    attribution:
+      'Texto de demonstração, escrito para mostrar o Lectiolume. Não é a documentação oficial de C++ (cppreference ou o padrão ISO) nem foi revisado por quem a mantém.',
     sections: [
       {
         id: 'cpp-s1',
@@ -124,7 +126,12 @@ auto calibrate(TelemetrySample s) -> std::expected<float, ParseErr> {
           {
             id: 'cpp-b6',
             type: 'table',
-            tableHeaders: ['Mecanismo', 'Custo em Erro', 'Compatível -fno-exceptions', 'Legibilidade'],
+            tableHeaders: [
+              'Mecanismo',
+              'Custo em Erro',
+              'Compatível -fno-exceptions',
+              'Legibilidade',
+            ],
             tableRows: [
               ['Exceções C++', 'Alto (stack unwind)', 'Não', 'Alta no caminho feliz'],
               ['Códigos int', 'Mínimo', 'Sim', 'Baixa (fácil ignorar)'],
@@ -140,17 +147,19 @@ auto calibrate(TelemetrySample s) -> std::expected<float, ParseErr> {
     slug: 'sistemas-embarcados-dma-tempo-real',
     title: 'Sistemas Embarcados Determinísticos',
     subtitle: 'DMA, interrupções limpas e orçamento de latência em microcontroladores',
-    author: 'Cadernos de Firmware Aberto',
+    author: 'Texto de demonstração',
     format: 'book',
     versionLabel: '2ª Edição',
+    language: 'pt-BR',
     spineColor: '#4E6752',
     spineAccent: '#B8CFAF',
     topics: ['Embarcados', 'Performance', 'C++23'],
     summary:
       'Livro técnico voltado à leitura profunda sobre arquitetura de firmware, transferência por DMA, latência de ISR e prevenção de jitter.',
-    licenseCode: 'CC-BY-4.0',
-    sourceUrl: 'https://creativecommons.org/licenses/by/4.0/',
-    attribution: 'Cadernos de Firmware Aberto — Licença CC-BY-4.0.',
+    licenseCode: null,
+    sourceUrl: null,
+    attribution:
+      'Texto de demonstração, escrito para mostrar o Lectiolume. Não reproduz manuais de fabricantes nem foi revisado por especialistas em firmware.',
     sections: [
       {
         id: 'emb-s1',
@@ -260,17 +269,19 @@ public:
     slug: 'simulacoes-3d-fisica-verlet',
     title: 'Simulações 3D & Integração de Verlet',
     subtitle: 'Matemática visual, estabilidade numérica e motores didáticos em WebAssembly',
-    author: 'Caderno de Exatas Computacionais',
+    author: 'Texto de demonstração',
     format: 'book',
     versionLabel: 'Edição 2026',
+    language: 'pt-BR',
     spineColor: '#9A6324',
     spineAccent: '#F0CA86',
     topics: ['Matemática & Física', 'Performance', 'C++23'],
     summary:
       'Como construir simulações físicas interativas visualmente fiéis, unindo cálculo numérico estável com passo fixo desacoplado da taxa de quadros.',
-    licenseCode: 'CC-BY-SA-4.0',
-    sourceUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
-    attribution: 'Caderno de Exatas Computacionais (CC-BY-SA-4.0).',
+    licenseCode: null,
+    sourceUrl: null,
+    attribution:
+      'Texto de demonstração, escrito para mostrar o Lectiolume. Não foi revisado por especialistas em simulação numérica.',
     sections: [
       {
         id: 'fis-s1',
@@ -336,17 +347,19 @@ void velocity_verlet(Body& b, double dt, auto compute_accel) {
     slug: 'arquitetura-robotica-ros2-dds',
     title: 'Arquitetura Robótica com ROS 2',
     subtitle: 'Nós de ciclo de vida, QoS sobre DDS e pipelines determinísticos',
-    author: 'Guia Aberto de Robótica',
+    author: 'Texto de demonstração',
     format: 'documentation',
     versionLabel: 'ROS 2 Jazzy',
+    language: 'pt-BR',
     spineColor: '#5B5046',
     spineAccent: '#D8B48A',
     topics: ['Robótica', 'Arquitetura', 'Embarcados'],
     summary:
       'Referência prática sobre gerenciamento de estado com Lifecycle Nodes, calibração de perfis QoS e observabilidade em sistemas móveis.',
-    licenseCode: 'CC-BY-4.0',
-    sourceUrl: 'https://docs.ros.org/',
-    attribution: 'Síntese educacional baseada na documentação aberta ROS 2 (CC-BY-4.0).',
+    licenseCode: null,
+    sourceUrl: null,
+    attribution:
+      'Texto de demonstração, escrito para mostrar o Lectiolume. Não é a documentação oficial do ROS 2 nem foi revisado por quem a mantém.',
     sections: [
       {
         id: 'ros-s1',
@@ -386,17 +399,19 @@ void velocity_verlet(Body& b, double dt, auto compute_accel) {
     slug: 'kotlin-arquitetura-concorrencia-estruturada',
     title: 'Kotlin Moderno & Concorrência Estruturada',
     subtitle: 'Coroutines, Flows reativos e aplicações desktop/JVM de baixo footprint',
-    author: 'Manuais Livres JVM',
+    author: 'Texto de demonstração',
     format: 'documentation',
     versionLabel: 'Kotlin 2.1 / JDK 25',
+    language: 'pt-BR',
     spineColor: '#7A4236',
     spineAccent: '#E7B089',
     topics: ['Kotlin', 'Arquitetura', 'Performance'],
     summary:
       'Boas práticas para modelar estado previsível com StateFlow, isolar I/O em dispatchers adequados e reduzir memória em ferramentas desktop.',
-    licenseCode: 'MIT',
-    sourceUrl: 'https://kotlinlang.org/docs/home.html',
-    attribution: 'Referência técnica sob licença MIT.',
+    licenseCode: null,
+    sourceUrl: null,
+    attribution:
+      'Texto de demonstração, escrito para mostrar o Lectiolume. Não é a documentação oficial do Kotlin nem foi revisado por quem a mantém.',
     sections: [
       {
         id: 'kt-s1',
@@ -439,17 +454,19 @@ void velocity_verlet(Body& b, double dt, auto compute_accel) {
     slug: 'ergonomia-visual-interfaces-leitura',
     title: 'Ergonomia Visual & Sistemas de Grade 4/8px',
     subtitle: 'Raios concêntricos, contraste confortável e ritmo tipográfico em telas',
-    author: 'Estudos de Design Lectio',
+    author: 'Texto de demonstração',
     format: 'book',
     versionLabel: '1ª Edição',
+    language: 'pt-BR',
     spineColor: '#6D5638',
     spineAccent: '#E8C58E',
     topics: ['Arquitetura', 'Performance'],
     summary:
       'Os fundamentos geométricos e fisiológicos que tornam interfaces de leitura agradáveis por horas: grade espacial, hierarquia de profundidade e contraste sem halação.',
-    licenseCode: 'CC-BY-4.0',
-    sourceUrl: 'https://creativecommons.org/licenses/by/4.0/',
-    attribution: 'Estudos de Design Lectio (CC-BY-4.0).',
+    licenseCode: null,
+    sourceUrl: null,
+    attribution:
+      'Texto de demonstração, escrito para mostrar o Lectiolume. Descreve as escolhas de design do próprio app.',
     sections: [
       {
         id: 'ui-s1',

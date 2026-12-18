@@ -1,0 +1,7 @@
+/* Movimento reduzido (ajuste do app ou do sistema): animações e transições instantâneas. */
+.reduced-motion *,
+.reduced-motion *::before,
+.reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+}

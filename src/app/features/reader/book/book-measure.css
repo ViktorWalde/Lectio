@@ -1,0 +1,7 @@
+/* Invisível e fora do fluxo (0 px de altura), mas o navegador ainda faz o layout dele. */
+:host {
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}

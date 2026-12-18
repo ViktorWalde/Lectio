@@ -2,8 +2,10 @@ import { CATALOG } from '../data/catalog';
 import { Work } from '../models';
 import {
   PaginationMetrics,
+  bookItems,
   buildBookPages,
   firstPageOfSpread,
+  packPages,
   pageCapacity,
   spreadForBlock,
   totalSpreads,
@@ -26,7 +28,7 @@ describe('buildBookPages', () => {
       const placed = pages.flatMap((p) => p.items.map((i) => i.block.id));
       expect(placed).toEqual(blockIds(work));
       expect(pages.map((p) => p.pageNumber)).toEqual(pages.map((_, i) => i + 1));
-    }
+    },
   );
 
   it('flags only the first block of each section as a section start', () => {
@@ -56,6 +58,39 @@ describe('buildBookPages', () => {
   it('shrinks page capacity on phones and short viewports', () => {
     const phone = pageCapacity({ ...DESKTOP, viewportWidth: 390, viewportHeight: 700 });
     expect(phone).toBeLessThan(pageCapacity(DESKTOP));
+  });
+});
+
+describe('packPages', () => {
+  const items = bookItems(CATALOG[0]);
+  const ids = (pages: { items: { block: { id: string } }[] }[]) =>
+    pages.map((p) => p.items.map((i) => i.block.id));
+
+  it('fills each page until the next block does not fit, never splitting a block', () => {
+    const [a, b, c, d] = items.map((i) => i.block.id);
+    const size = new Map([a, b, c, d].map((id, n) => [id, [100, 150, 100, 60][n]]));
+    const pages = packPages(items.slice(0, 4), 300, (i) => size.get(i.block.id) ?? 0, 'Obra');
+    // 100 + 150 = 250; + 100 passaria de 300: c abre a página seguinte, onde d ainda cabe.
+    expect(ids(pages)).toEqual([
+      [a, b],
+      [c, d],
+    ]);
+  });
+
+  it('puts a block taller than the page alone on its own page', () => {
+    const [a, b, c] = items.map((i) => i.block.id);
+    const size = new Map([
+      [a, 100],
+      [b, 900],
+      [c, 100],
+    ]);
+    const pages = packPages(items.slice(0, 3), 300, (i) => size.get(i.block.id) ?? 0, 'Obra');
+    expect(ids(pages)).toEqual([[a], [b], [c]]);
+  });
+
+  it('titles each page with the section of its last block', () => {
+    const pages = packPages(items, 1, () => 1, 'Obra');
+    expect(pages.map((p) => p.sectionTitle)).toEqual(items.map((i) => i.sectionTitle));
   });
 });
 
