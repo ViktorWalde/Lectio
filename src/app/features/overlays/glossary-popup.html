@@ -1,9 +1,17 @@
-@if (glossary.active(); as gloss) {
-  <aside class="glossary-popup" role="dialog" aria-label="Curiosidade técnica">
+@for (item of shown(); track item.opening) {
+  <aside
+    class="glossary-popup"
+    role="dialog"
+    aria-label="Curiosidade técnica"
+    (pointerenter)="glossary.hold('pointer')"
+    (pointerleave)="glossary.release('pointer')"
+    (focusin)="glossary.hold('focus')"
+    (focusout)="glossary.release('focus')"
+  >
     <div class="glossary-head">
       <div>
-        <span class="glossary-cat">{{ gloss.category }}</span>
-        <h4>{{ gloss.term }}</h4>
+        <span class="glossary-cat">{{ item.entry.category }}</span>
+        <h4>{{ item.entry.term }}</h4>
       </div>
       <button
         type="button"
@@ -14,9 +22,12 @@
         ✕
       </button>
     </div>
-    <p class="glossary-def">{{ gloss.definition }}</p>
-    @if (gloss.curiosity) {
-      <p class="glossary-curiosity"><strong>Curiosidade:</strong> {{ gloss.curiosity }}</p>
+    <p class="glossary-def">{{ item.entry.definition }}</p>
+    @if (item.entry.curiosity) {
+      <p class="glossary-curiosity"><strong>Curiosidade:</strong> {{ item.entry.curiosity }}</p>
     }
+    <div class="glossary-timer" aria-hidden="true">
+      <span [style.animation-duration.ms]="visibleMs" [class.paused]="glossary.held()"></span>
+    </div>
   </aside>
 }

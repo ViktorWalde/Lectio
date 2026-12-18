@@ -325,7 +325,7 @@ sequenceDiagram
   - Direita: Grifos, Ergonomia, Modo Foco, Atalhos.
 - **< 1024 px:** pílula superior de 48 px (`env(safe-area-inset-top)`) e **dock inferior** de 56 px (`env(safe-area-inset-bottom)`).
 - **Bolhas** (busca, sumário, ergonomia, grifos, timer, código expandido, atalhos) abrem ancoradas à ilha de origem. Fechadas recebem `inert`; ao fechar, o foco volta ao botão de origem (`HudStore` guarda o `currentTarget` do clique como "algo que recebe foco", sem tipo do DOM).
-- **Glossário** é o único pop-up flutuante.
+- **Glossário** é o único pop-up flutuante. Fecha pelo ✕, pelo Esc ou sozinho 10 s depois de abrir (`GLOSSARY_VISIBLE_MS`). Com o ponteiro em cima ou o foco do teclado dentro dele, a contagem para e depois continua de onde parou; uma barra fina embaixo mostra o tempo que falta (escondida com movimento reduzido). Abrir outro termo recomeça a contagem.
 
 ## 6. Performance e ciclo de vida
 

@@ -33,13 +33,19 @@ async function snap(page: Page, name: string, opts: SnapOptions = {}): Promise<v
   });
 }
 
-/** Nenhuma animação finita rodando (as infinitas, como um indicador pulsando, não contam). */
+/**
+ * Nenhuma transição rodando. Não contam as animações infinitas (um indicador pulsando) nem as
+ * longas, de mais de 2 s (a contagem do glossário): não são entrada de painel.
+ */
 function transitionsDone(): boolean {
-  return document
-    .getAnimations()
-    .every(
-      (a) => a.playState !== 'running' || a.effect?.getComputedTiming().iterations === Infinity,
+  return document.getAnimations().every((a) => {
+    const timing = a.effect?.getComputedTiming();
+    return (
+      a.playState !== 'running' ||
+      timing?.iterations === Infinity ||
+      Number(timing?.duration ?? 0) > 2_000
     );
+  });
 }
 
 /** Botão visível entre as variantes desktop (ilha) e mobile (dock). */

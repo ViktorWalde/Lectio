@@ -2,7 +2,7 @@ import { ApplicationRef, Provider } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
 import { staticContentSource } from '../core/content/static-source';
-import { ContentBlock, LearningTrack, Section, Work } from '../core/models';
+import { ContentBlock, GlossaryEntry, LearningTrack, Section, Work } from '../core/models';
 import { CONTENT_SOURCE } from '../state/library-store';
 import { NavigationStore } from '../state/navigation-store';
 
@@ -67,9 +67,13 @@ function buildParagraph(id: string, repeat: number): ContentBlock {
   return { id, type: 'paragraph', segments: [{ text: FILLER.repeat(repeat) }] };
 }
 
-/** Provider do token CONTENT_SOURCE com as obras dadas (sem glossário). */
-export function provideContent(works: Work[], tracks: LearningTrack[] = []): Provider {
-  const source = staticContentSource(() => ({ works, glossary: {}, tracks }));
+/** Provider do token CONTENT_SOURCE com as obras, trilhas e verbetes dados. */
+export function provideContent(
+  works: Work[],
+  tracks: LearningTrack[] = [],
+  glossary: Record<string, GlossaryEntry> = {},
+): Provider {
+  const source = staticContentSource(() => ({ works, glossary, tracks }));
   return { provide: CONTENT_SOURCE, useValue: source };
 }
 

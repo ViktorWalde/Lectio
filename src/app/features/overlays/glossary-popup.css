@@ -54,3 +54,33 @@
     bottom: calc(78px + env(safe-area-inset-bottom, 0px));
   }
 }
+
+/* Tempo até o verbete sumir: encolhe junto com a contagem e para quando ela para. */
+.glossary-timer {
+  height: 3px;
+  margin-top: 12px;
+  border-radius: 999px;
+  background: var(--border-subtle);
+  overflow: hidden;
+}
+.glossary-timer span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left;
+  animation: glossary-countdown linear forwards;
+}
+.glossary-timer span.paused {
+  animation-play-state: paused;
+}
+:host-context(.reduced-motion) .glossary-timer {
+  display: none;
+}
+@keyframes glossary-countdown {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
