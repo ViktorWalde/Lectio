@@ -35,6 +35,12 @@ npm run db:check          # SQL: schema/seed 2x + 6 queries com asserções (req
 
 Mudança visual intencional: `npm run e2e:visual:update` e revise as imagens no diff. Detalhes em [08 — Qualidade e CI](docs/08-qualidade-e-ci.md).
 
+### Publicação (GitHub Pages)
+
+Cada push na `main` publica o app pelo workflow `.github/workflows/pages.yml` (uma vez: Settings → Pages → Source: GitHub Actions). O build usa o caminho do repositório como base, e `npm run pages:prepare` cria o `404.html` que faz os links diretos funcionarem e copia as licenças de terceiros para o site. Detalhes em [08 §2](docs/08-qualidade-e-ci.md#publicação-no-github-pages).
+
+Dados do leitor: preferências, progresso, grifos e trilhas ficam no `localStorage` do navegador, sem servidor nem conta.
+
 ### Banco local (opcional)
 
 ```bash

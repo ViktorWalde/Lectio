@@ -52,4 +52,6 @@ O **Índice de Ergonomia Tipográfica** parte de 100, aplica os descontos e tem 
 - Campos obrigatórios de origem: `author_name`, `original_source_url`, `attribution_notice`.
 - `visibility = 'private'` isola acervos pessoais do catálogo público.
 
-> As obras de demonstração em `core/data/catalog.ts` trazem autores e atribuições fictícios (diagnóstico, item D-10). Saem quando a documentação oficial for indexada.
+> As obras de demonstração em `core/data/catalog.ts` são textos escritos para mostrar o app. Não atribuem nada a terceiros: autor "Texto de demonstração", sem licença nem fonte (`licenseCode` e `sourceUrl` são `null`), e o crédito diz que não são documentação oficial. A estante mostra "Demonstração" no lugar da licença, e o rodapé da estante avisa o visitante. Saem quando a documentação oficial for indexada.
+>
+> Até dez/2026 elas traziam autores fictícios ("Acervo Comunitário C++", "Manuais Livres JVM"), licenças e links de fontes reais, com duas licenças erradas: o cppreference é CC BY-SA 3.0 e GFDL, e a documentação do Kotlin é Apache 2.0. Isso foi corrigido antes da publicação.

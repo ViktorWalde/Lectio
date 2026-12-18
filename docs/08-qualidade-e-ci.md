@@ -45,6 +45,18 @@ flowchart LR
 
 Os quatro jobs correm em paralelo (`.github/workflows/ci.yml`). Push novo no mesmo branch cancela a execução anterior.
 
+### Publicação no GitHub Pages
+
+`.github/workflows/pages.yml` publica o app a cada push na `main` (ou à mão, em Actions). Uma vez por repositório: Settings → Pages → Source: **GitHub Actions**.
+
+1. `ng build --base-href /<repositório>/`: o caminho vem do próprio Pages (`configure-pages`), então renomear o repositório não quebra o site.
+2. `npm run pages:prepare` (`scripts/prepare-pages.mjs`):
+   - copia `index.html` para `404.html`. O Pages não reescreve rotas: para `/ler/obra/secao` ele serve o `404.html` (com status 404), que carrega o app, e o roteador abre o trecho. Sem isso, um link compartilhado ou recarregar a página dá erro;
+   - põe `3rdpartylicenses.txt` dentro da pasta publicada. O Angular grava esse arquivo fora dela, e as licenças das dependências (MIT, Apache-2.0, 0BSD, OFL-1.1) pedem que o aviso acompanhe o software. O rodapé da estante tem o link.
+3. `upload-pages-artifact` e `deploy-pages` publicam `dist/lectio/browser/`.
+
+Para conferir antes de publicar: `npx ng build --base-href /Lectio/ && npm run pages:prepare` e sirva `dist/lectio/browser/` em `/Lectio/`, com o `404.html` para caminhos que não existem.
+
 ## 3. Regressão visual
 
 Screenshots só são comparáveis se fonte, antialiasing e Chromium forem idênticos. Por isso:

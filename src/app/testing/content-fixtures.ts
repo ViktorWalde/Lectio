@@ -39,8 +39,8 @@ export function buildWork({
     spineAccent: '#fff',
     topics: [],
     summary: '',
-    licenseCode: '',
-    sourceUrl: '',
+    licenseCode: null,
+    sourceUrl: null,
     attribution: '',
     sections: Array.from({ length: sections }, (_, s) =>
       buildSection(id, s, blocksPerSection, paragraphs === 'short'),

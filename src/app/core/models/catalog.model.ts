@@ -53,9 +53,15 @@ export interface WorkMeta {
   spineAccent: string;
   topics: string[];
   summary: string;
-  /** Identificador SPDX (ex.: CC-BY-SA-4.0). */
-  licenseCode: string;
-  sourceUrl: string;
+  /**
+   * Identificador SPDX da licença da fonte (ex.: CC-BY-SA-4.0). null: texto de demonstração
+   * escrito para o app, sem fonte de terceiros. Só existe no acervo embarcado; no banco a
+   * licença é obrigatória (works.license_id NOT NULL).
+   */
+  licenseCode: string | null;
+  /** Página da fonte original; null quando não há fonte de terceiros. */
+  sourceUrl: string | null;
+  /** Crédito exibido no fim da obra. */
   attribution: string;
 }
 

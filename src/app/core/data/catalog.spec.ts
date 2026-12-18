@@ -27,7 +27,17 @@ describe('demo catalog integrity', () => {
   });
 
   it('only uses licenses that exist in the database seed', () => {
-    for (const w of CATALOG) expect(SEEDED_SPDX, w.id).toContain(w.licenseCode);
+    for (const w of CATALOG) {
+      if (w.licenseCode !== null) expect(SEEDED_SPDX, w.id).toContain(w.licenseCode);
+    }
+  });
+
+  it('não atribui texto de demonstração a terceiros: sem licença nem fonte externa', () => {
+    for (const w of CATALOG.filter((w) => w.licenseCode === null)) {
+      expect(w.sourceUrl, w.id).toBeNull();
+      expect(w.author, w.id).toBe('Texto de demonstração');
+      expect(w.attribution, w.id).toMatch(/^Texto de demonstração/);
+    }
   });
 
   it('only links glossary terms that are defined', () => {

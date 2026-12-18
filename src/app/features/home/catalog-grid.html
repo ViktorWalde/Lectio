@@ -24,7 +24,9 @@
       </div>
       <div class="grid-foot">
         <span>{{ w.author }}</span>
-        <span>{{ w.licenseCode }}</span>
+        @if (w.licenseCode) {
+          <span>{{ w.licenseCode }}</span>
+        }
       </div>
     </article>
   } @empty {

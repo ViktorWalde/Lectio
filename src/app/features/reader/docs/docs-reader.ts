@@ -48,6 +48,7 @@ export class DocsReader {
 
   protected readonly pulsing = signal<string | null>(null);
   private restoring = false;
+  private destroyed = false;
   private frame: number | null = null;
   private readonly timers = new Set<ReturnType<typeof setTimeout>>();
 
@@ -58,10 +59,15 @@ export class DocsReader {
 
     afterRenderEffect(() => {
       const request = this.nav.scrollRequest();
-      if (request) untracked(() => this.apply(request));
+      if (!request) return;
+      untracked(() => this.nav.clearScrollRequest());
+      void this.position.fontsReady().then(() => {
+        if (!this.destroyed) this.apply(request);
+      });
     });
 
     inject(DestroyRef).onDestroy(() => {
+      this.destroyed = true;
       unregister();
       window.removeEventListener('scroll', onScroll);
       if (this.frame !== null) cancelAnimationFrame(this.frame);
@@ -99,7 +105,6 @@ export class DocsReader {
   }
 
   private apply(request: ScrollRequest): void {
-    this.nav.clearScrollRequest();
     const offset = this.hud.offsetPx();
     switch (request.kind) {
       case 'restore':

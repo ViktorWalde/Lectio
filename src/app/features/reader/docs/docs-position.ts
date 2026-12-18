@@ -2,17 +2,25 @@
 export class DocsPosition {
   constructor(private readonly root: HTMLElement) {}
 
-  /** Último bloco cujo topo já passou da linha `offsetPx` (o bloco sendo lido). */
+  /**
+   * O bloco sendo lido: o primeiro que ainda não terminou acima da linha `offsetPx`. Quando a
+   * linha cai num título de seção, é o primeiro bloco da seção nova, não o fim da anterior.
+   */
   blockAtTop(offsetPx: number): { blockId: string; sectionId: string } | null {
-    const blocks = this.root.querySelectorAll<HTMLElement>('.doc-block[data-block-id]');
-    let best: HTMLElement | undefined = blocks[0];
-    for (const el of blocks) {
-      if (el.getBoundingClientRect().top > offsetPx) break;
-      best = el;
-    }
-    const blockId = best?.dataset['blockId'];
-    const sectionId = best?.dataset['sectionId'];
+    const blocks = Array.from(this.root.querySelectorAll<HTMLElement>('.doc-block[data-block-id]'));
+    const reading =
+      blocks.find((el) => el.getBoundingClientRect().bottom > offsetPx) ?? blocks.at(-1);
+    const blockId = reading?.dataset['blockId'];
+    const sectionId = reading?.dataset['sectionId'];
     return blockId && sectionId ? { blockId, sectionId } : null;
+  }
+
+  /**
+   * Resolve quando as fontes da web chegaram. Antes disso o texto ainda muda de altura, e um
+   * destino calculado agora sai do lugar (a seção pedida acabava sob o HUD).
+   */
+  fontsReady(): Promise<unknown> {
+    return document.fonts?.ready ?? Promise.resolve();
   }
 
   /** Rola até o elemento `id`, deixando `gapPx` livres acima. Devolve false se não existe. */

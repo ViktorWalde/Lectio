@@ -83,6 +83,13 @@ Os cenários falham no código anterior e passam no novo. O CI verifica o banco 
 - `e2e/routing.spec.ts`, no desktop e no celular: link de seção e de bloco no navegador, a URL seguindo a rolagem, Voltar e Avançar preservando o trecho, obra inexistente;
 - `e2e/smoke.spec.ts`: recarregar continua no leitor.
 
+**Defeito achado ao preparar a publicação.** O link de uma seção abria a obra, mas a URL voltava para a seção anterior, e no desktop o título ficava sob o HUD (43 px do topo, com o HUD ocupando 80). Eram duas causas:
+
+- o leitor considerava "bloco sendo lido" o último cujo topo passou da linha de leitura; com a seção posicionada no topo, essa linha cai no título, que não é bloco, e o último bloco acima dela é o fim da seção anterior;
+- a rolagem até a seção acontecia antes de as fontes da web chegarem, e o texto acima encolhia 49 px depois.
+
+Agora o bloco lido é o primeiro que ainda não terminou acima da linha (`DocsPosition.blockAtTop`), e o leitor espera `document.fonts.ready` antes de atender um pedido de rolagem. O teste `o link de uma seção abre a obra já nela` passou a exigir o título logo abaixo do HUD e a URL na seção pedida: falha sem a correção, no desktop e no celular, e passa com ela.
+
 ### A-3 · Conteúdo síncrono por toda parte ✅
 
 **Problema.** O [09](09-pipeline-de-conteudo.md) prevê carregar as obras sob demanda, mas o estado supunha que o acervo inteiro estava na memória:

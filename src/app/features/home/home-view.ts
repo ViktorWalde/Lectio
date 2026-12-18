@@ -7,12 +7,13 @@ import { Bookshelf } from './bookshelf';
 import { CatalogGrid } from './catalog-grid';
 import { ContinueReading } from './continue-reading';
 import { Hero } from './hero';
+import { HomeFooter } from './home-footer';
 import { ShelfControls } from './shelf-controls';
 
 /** Tela inicial (rota /): apresentação, leituras em andamento e acervo (prateleira ou grade). */
 @Component({
   selector: 'lectio-home-view',
-  imports: [Hero, ContinueReading, ShelfControls, Bookshelf, CatalogGrid, StatusNote],
+  imports: [Hero, ContinueReading, ShelfControls, Bookshelf, CatalogGrid, StatusNote, HomeFooter],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="home-view view-enter">
@@ -26,6 +27,7 @@ import { ShelfControls } from './shelf-controls';
           } @else {
             <lectio-catalog-grid />
           }
+          <lectio-home-footer />
         }
         @case ('error') {
           <lectio-status-note

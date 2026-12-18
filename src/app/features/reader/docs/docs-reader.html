@@ -15,8 +15,12 @@
       <h1>{{ work.title }}</h1>
       <p class="work-subtitle">{{ work.subtitle }}</p>
       <div class="work-attribution">
-        <span>Por {{ work.author }}</span>
-        <span>Licença {{ work.licenseCode }}</span>
+        @if (work.licenseCode) {
+          <span>Por {{ work.author }}</span>
+          <span>Licença {{ work.licenseCode }}</span>
+        } @else {
+          <span>Texto de demonstração</span>
+        }
       </div>
     </header>
 
