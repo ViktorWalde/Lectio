@@ -48,12 +48,16 @@ export class DocsReader {
 
   protected readonly pulsing = signal<string | null>(null);
   private restoring = false;
+  /** Pedidos esperando as fontes: até se aplicarem, a página ainda não está no trecho lido. */
+  private waiting = 0;
   private destroyed = false;
   private frame: number | null = null;
   private readonly timers = new Set<ReturnType<typeof setTimeout>>();
 
   constructor() {
-    const unregister = this.progress.registerProbe(() => this.record());
+    const unregister = this.progress.registerProbe(() => {
+      if (this.waiting === 0) this.record();
+    });
     const onScroll = () => this.onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
 
@@ -61,7 +65,9 @@ export class DocsReader {
       const request = this.nav.scrollRequest();
       if (!request) return;
       untracked(() => this.nav.clearScrollRequest());
+      this.waiting++;
       void this.position.fontsReady().then(() => {
+        this.waiting--;
         if (!this.destroyed) this.apply(request);
       });
     });
@@ -76,11 +82,16 @@ export class DocsReader {
   }
 
   private onScroll(): void {
-    if (this.restoring || this.frame !== null) return;
+    if (this.settling() || this.frame !== null) return;
     this.frame = requestAnimationFrame(() => {
       this.frame = null;
-      if (!this.restoring) this.record();
+      if (!this.settling()) this.record();
     });
+  }
+
+  /** Posicionando: a rolagem agora é do leitor ou anterior a ele, não a leitura. */
+  private settling(): boolean {
+    return this.restoring || this.waiting > 0;
   }
 
   /** Grava o bloco no topo da janela e a fração rolada da obra. */

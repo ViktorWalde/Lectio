@@ -68,6 +68,34 @@ test.describe('endereços: a URL é o trecho aberto', () => {
     await expect(page.locator(`#blk-${reading}`)).toBeInViewport();
   });
 
+  test('voltar a uma obra retoma onde parou, mesmo com as fontes demorando', async ({ page }) => {
+    // O leitor espera as fontes antes de se posicionar. Rolar nessa espera não pode gravar
+    // o topo da página no lugar da posição salva.
+    await page.addInitScript(() => {
+      const fonts = document.fonts;
+      Object.defineProperty(fonts, 'ready', {
+        get: () => new Promise((resolve) => setTimeout(() => resolve(fonts), 1_500)),
+      });
+    });
+    await openHome(page);
+    await openWork(page, 'C++23 & Abstrações');
+    await page.waitForTimeout(1_500);
+    // Metade da obra: no fim, ela sai de "Continuar Lendo".
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight / 2));
+    await page.waitForTimeout(600);
+    const reading = await savedBlock(page, 'cpp23-moderno');
+    expect(reading).not.toBe('cpp-b1');
+
+    await page.goto('/');
+    await page.locator('.continue-card').first().click();
+    await page.waitForTimeout(300);
+    await page.mouse.move(400, 400);
+    await page.mouse.wheel(0, 120);
+    await page.waitForTimeout(2_000);
+    expect(await savedBlock(page, 'cpp23-moderno')).toBe(reading);
+    await expect(page.locator(`#blk-${reading}`)).toBeInViewport();
+  });
+
   test('obra inexistente: aviso e caminho de volta à estante', async ({ page }) => {
     const errors = trackErrors(page);
     await page.goto('/ler/obra-que-nao-existe');

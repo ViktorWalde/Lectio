@@ -90,6 +90,8 @@ Os cenários falham no código anterior e passam no novo. O CI verifica o banco 
 
 Agora o bloco lido é o primeiro que ainda não terminou acima da linha (`DocsPosition.blockAtTop`), e o leitor espera `document.fonts.ready` antes de atender um pedido de rolagem. O teste `o link de uma seção abre a obra já nela` passou a exigir o título logo abaixo do HUD e a URL na seção pedida: falha sem a correção, no desktop e no celular, e passa com ela.
 
+**Efeito colateral corrigido depois.** Esperar as fontes abriu uma janela em que o leitor ainda não tinha se posicionado, mas já gravava a rolagem. Quem voltava a uma obra e rolava nesse intervalo (com fontes lentas, até alguns segundos) perdia a posição salva: o topo da página era gravado no lugar dela, e o leitor "restaurava" o topo. Agora, enquanto há pedido esperando as fontes, nem a rolagem nem a gravação ao sair da página registram posição. O teste `voltar a uma obra retoma onde parou, mesmo com as fontes demorando` atrasa `document.fonts.ready` em 1,5 s e rola nesse intervalo: falha sem a correção (a posição `cpp-b5` vira `cpp-b1`) e passa com ela.
+
 ### A-3 · Conteúdo síncrono por toda parte ✅
 
 **Problema.** O [09](09-pipeline-de-conteudo.md) prevê carregar as obras sob demanda, mas o estado supunha que o acervo inteiro estava na memória:
