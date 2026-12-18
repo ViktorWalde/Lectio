@@ -24,6 +24,14 @@
   --book-paper-shade: #e7dbc6;
   --code-bg: #26201a;
   --code-text: #efe3d2;
+  /* Tokens de código: o fundo do código é escuro em todas as paletas; contraste ≥ 5:1 em todas. */
+  --code-keyword: #f0a860;
+  --code-type: #8fc1c4;
+  --code-function: #e9cf98;
+  --code-string: #b3cc8a;
+  --code-number: #eb9a82;
+  --code-comment: #a3937f;
+  --code-meta: #d9a9c9;
   --shadow-sm: 0 2px 6px rgba(46, 36, 25, 0.08);
   --shadow-md: 0 10px 28px rgba(46, 36, 25, 0.12), 0 2px 6px rgba(46, 36, 25, 0.06);
   --shadow-lg: 0 20px 50px rgba(46, 36, 25, 0.16), 0 4px 12px rgba(46, 36, 25, 0.08);

@@ -23,6 +23,29 @@
   opacity: 0.4;
   user-select: none;
 }
+/* Cores dos tokens: tokens.css (--code-*), com contraste ≥ 5:1 no fundo do código. */
+.tk-keyword {
+  color: var(--code-keyword);
+}
+.tk-type {
+  color: var(--code-type);
+}
+.tk-function {
+  color: var(--code-function);
+}
+.tk-string {
+  color: var(--code-string);
+}
+.tk-number {
+  color: var(--code-number);
+}
+.tk-comment {
+  color: var(--code-comment);
+  font-style: italic;
+}
+.tk-meta {
+  color: var(--code-meta);
+}
 .book-pre {
   font-size: 11.5px;
 }

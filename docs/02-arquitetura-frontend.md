@@ -333,7 +333,7 @@ sequenceDiagram
 - **Persistência com debounce:** o progresso é gravado 400 ms após a última mudança e forçado quando a página some (`PageLifecycle.onHide`: `pagehide`/`visibilitychange`, mais confiáveis que `beforeunload` no celular).
 - **Anotações:** índice bloco → grifo (`Map`) reconstruído em O(n) quando a lista muda e consultado em O(1) no render.
 - **Timers:** cada store e componente cancela os seus no `DestroyRef`.
-- **Bundle:** 358 kB iniciais (92 kB transferidos), com o roteador. Telas e acervo de demonstração ficam em chunks carregados sob demanda: leitor 48 kB, estante 23 kB, acervo 18 kB, trilhas 9 kB. Orçamento: 400 kB aviso / 500 kB erro; CSS por componente 4 kB / 8 kB.
+- **Bundle:** 367 kB iniciais (94 kB transferidos), com o roteador. Telas e acervo de demonstração ficam em chunks carregados sob demanda: leitor 48 kB, estante 30 kB, acervo 18 kB, trilhas 9 kB. Orçamento: 400 kB aviso / 500 kB erro; CSS por componente 4 kB / 8 kB.
 
 ## 7. Persistência local
 
@@ -367,6 +367,14 @@ Outros passos possíveis: pedir armazenamento persistente (`navigator.storage.pe
 
 Ao mudar o formato persistido, crie a chave da versão seguinte e registre a migração em `core/storage/storage-migrations.ts`. Ao não encontrar a chave atual, `readJson` lê a versão anterior (as migrações se encadeiam), converte, valida, grava a chave nova e só então apaga a antiga. Assim, os dados do leitor não se perdem quando o formato muda.
 
-## 8. Cópia de código
+## 8. Código
 
-Três níveis: `navigator.clipboard.writeText` (contexto seguro) → `textarea` + `document.execCommand('copy')` (os dois em `SystemClipboard`, `platform/clipboard.ts`) → seleção automática do bloco, feita pelo componente que mostra o código (`CodeListing.selectAll`), com instrução de `Ctrl+C`.
+**Coloração.** `CodeListing` colore os tokens (palavra-chave, tipo, função, texto, número, comentário, diretiva ou anotação) com `highlightCode` (`core/code/`), escolhendo a gramática pelo `language` do bloco: C, C++, Kotlin, Java, Python, shell e JavaScript/TypeScript. Linguagem desconhecida fica sem cor.
+
+- É um colorizador simples, feito para ler melhor, não um analisador: reconhece palavras-chave e tipos por lista, nomes com maiúscula como tipos (C++, Kotlin, Java) e um nome seguido de `(` como função.
+- Comentários e textos de várias linhas são cortados por linha, para a numeração continuar valendo; o texto de todas as linhas, juntado, é sempre o código original (teste em `highlight.spec.ts`).
+- O template desenha cada token como `<span class="tk-…">`, sem `innerHTML`: nada do conteúdo vira HTML.
+- As cores ficam em `tokens.css` (`--code-keyword`, `--code-type`…). O fundo do código é escuro em todas as paletas, e todas as cores têm contraste de pelo menos 5:1 com ele (o comentário, mais discreto, 5,4:1; as outras, 7:1 ou mais).
+- Por que não uma biblioteca: o Prism é CommonJS e colore a página sozinho ao carregar; o highlight.js devolve HTML, que teria de entrar por `innerHTML` e quebra entre linhas; o Shiki é preciso, mas pesado para rodar no navegador. Quando a documentação oficial entrar ([09](09-pipeline-de-conteudo.md)), a ingestão pode gerar os tokens com uma gramática completa, e o app só os desenha.
+
+**Cópia.** Três níveis: `navigator.clipboard.writeText` (contexto seguro) → `textarea` + `document.execCommand('copy')` (os dois em `SystemClipboard`, `platform/clipboard.ts`) → seleção automática do bloco, feita pelo componente que mostra o código (`CodeListing.selectAll`), com instrução de `Ctrl+C`.

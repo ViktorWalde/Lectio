@@ -25,7 +25,11 @@ import { CodeViewStore } from '../../../state/code-view-store';
             {{ code.copiedBlockId() === block.id ? 'Copiado ✓' : 'Copiar' }}
           </button>
         </lectio-code-toolbar>
-        <lectio-code-listing [code]="block.codeContent" [wrap]="code.wrap()" />
+        <lectio-code-listing
+          [code]="block.codeContent"
+          [language]="block.language"
+          [wrap]="code.wrap()"
+        />
       </div>
     }
   `,
