@@ -48,16 +48,12 @@ export class DocsReader {
 
   protected readonly pulsing = signal<string | null>(null);
   private restoring = false;
-  /** Pedidos esperando as fontes: até se aplicarem, a página ainda não está no trecho lido. */
-  private waiting = 0;
   private destroyed = false;
   private frame: number | null = null;
   private readonly timers = new Set<ReturnType<typeof setTimeout>>();
 
   constructor() {
-    const unregister = this.progress.registerProbe(() => {
-      if (this.waiting === 0) this.record();
-    });
+    const unregister = this.progress.registerProbe(() => this.record());
     const onScroll = () => this.onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
 
@@ -65,11 +61,9 @@ export class DocsReader {
       const request = this.nav.scrollRequest();
       if (!request) return;
       untracked(() => this.nav.clearScrollRequest());
-      this.waiting++;
-      void this.position.fontsReady().then(() => {
-        this.waiting--;
-        if (!this.destroyed) this.apply(request);
-      });
+      this.apply(request);
+      // Medir o destino calcula o layout, e é aí que as fontes do texto começam a carregar.
+      if (this.position.fontsLoading()) this.realignWhenFontsArrive(request);
     });
 
     inject(DestroyRef).onDestroy(() => {
@@ -82,16 +76,23 @@ export class DocsReader {
   }
 
   private onScroll(): void {
-    if (this.settling() || this.frame !== null) return;
+    if (this.restoring || this.frame !== null) return;
     this.frame = requestAnimationFrame(() => {
       this.frame = null;
-      if (!this.settling()) this.record();
+      if (!this.restoring) this.record();
     });
   }
 
-  /** Posicionando: a rolagem agora é do leitor ou anterior a ele, não a leitura. */
-  private settling(): boolean {
-    return this.restoring || this.waiting > 0;
+  /**
+   * Com as fontes da web ainda chegando, o texto acima do destino muda de altura depois do
+   * posicionamento, e o trecho sai do lugar. Quando elas chegam, posiciona de novo, a menos
+   * que alguém já tenha rolado: aí vale onde a pessoa está.
+   */
+  private realignWhenFontsArrive(request: ScrollRequest): void {
+    const placedY = window.scrollY;
+    void this.position.fontsReady().then(() => {
+      if (!this.destroyed && Math.abs(window.scrollY - placedY) < 1) this.apply(request);
+    });
   }
 
   /** Grava o bloco no topo da janela e a fração rolada da obra. */

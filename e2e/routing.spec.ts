@@ -1,6 +1,6 @@
 import { Page, expect, test } from '@playwright/test';
 
-import { openHome, openWork, trackErrors } from './support/app';
+import { delayFonts, openHome, openWork, simulateSlowFonts, trackErrors } from './support/app';
 
 /** Distância do topo da janela até o título da seção (negativo: já passou). */
 const headingTop = (page: Page, sectionId: string) =>
@@ -69,17 +69,10 @@ test.describe('endereços: a URL é o trecho aberto', () => {
   });
 
   test('voltar a uma obra retoma onde parou, mesmo com as fontes demorando', async ({ page }) => {
-    // O leitor espera as fontes antes de se posicionar. Rolar nessa espera não pode gravar
-    // o topo da página no lugar da posição salva.
-    await page.addInitScript(() => {
-      const fonts = document.fonts;
-      Object.defineProperty(fonts, 'ready', {
-        get: () => new Promise((resolve) => setTimeout(() => resolve(fonts), 1_500)),
-      });
-    });
+    // Rolar antes de as fontes chegarem não pode trocar a posição salva pelo topo da obra.
+    await simulateSlowFonts(page);
     await openHome(page);
     await openWork(page, 'C++23 & Abstrações');
-    await page.waitForTimeout(1_500);
     // Metade da obra: no fim, ela sai de "Continuar Lendo".
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight / 2));
     await page.waitForTimeout(600);
@@ -87,13 +80,28 @@ test.describe('endereços: a URL é o trecho aberto', () => {
     expect(reading).not.toBe('cpp-b1');
 
     await page.goto('/');
+    await delayFonts(page, 1_500);
     await page.locator('.continue-card').first().click();
     await page.waitForTimeout(300);
-    await page.mouse.move(400, 400);
-    await page.mouse.wheel(0, 120);
+    await page.mouse.move(200, 400);
+    await page.mouse.wheel(0, 60);
     await page.waitForTimeout(2_000);
-    expect(await savedBlock(page, 'cpp23-moderno')).toBe(reading);
+    expect(await savedBlock(page, 'cpp23-moderno')).not.toBe('cpp-b1');
     await expect(page.locator(`#blk-${reading}`)).toBeInViewport();
+  });
+
+  test('rolar antes de as fontes chegarem: o leitor fica onde a pessoa rolou', async ({ page }) => {
+    await simulateSlowFonts(page);
+    await openHome(page);
+    await delayFonts(page, 1_500);
+    await page.locator('.book-volume', { hasText: 'C++23 & Abstrações' }).click();
+    await expect(page.locator('.doc-section-title').first()).toBeVisible();
+    await page.waitForTimeout(300);
+    await page.mouse.move(200, 400);
+    await page.mouse.wheel(0, 700);
+    await page.waitForTimeout(2_000); // as fontes chegam no meio
+    expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(300);
+    expect(await savedBlock(page, 'cpp23-moderno')).not.toBe('cpp-b1');
   });
 
   test('obra inexistente: aviso e caminho de volta à estante', async ({ page }) => {

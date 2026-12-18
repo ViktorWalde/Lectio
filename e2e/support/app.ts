@@ -34,3 +34,31 @@ export async function fontsReady(page: Page): Promise<void> {
     await document.fonts.ready;
   });
 }
+
+interface SlowFontsWindow {
+  fontsArriveAt: number;
+}
+
+/**
+ * Simula fontes da web lentas (rede ruim, primeira visita): depois de `delayFonts`, o
+ * `document.fonts` diz que ainda está carregando e só resolve `ready` quando elas "chegam".
+ */
+export async function simulateSlowFonts(page: Page): Promise<void> {
+  await page.addInitScript(() => {
+    const fonts = document.fonts;
+    const w = window as unknown as SlowFontsWindow;
+    w.fontsArriveAt = 0;
+    const wait = () => Math.max(0, w.fontsArriveAt - Date.now());
+    Object.defineProperty(fonts, 'status', { get: () => (wait() > 0 ? 'loading' : 'loaded') });
+    Object.defineProperty(fonts, 'ready', {
+      get: () => new Promise((resolve) => setTimeout(() => resolve(fonts), wait())),
+    });
+  });
+}
+
+/** As fontes simuladas chegam `ms` depois de agora. */
+export async function delayFonts(page: Page, ms: number): Promise<void> {
+  await page.evaluate((delay) => {
+    (window as unknown as SlowFontsWindow).fontsArriveAt = Date.now() + delay;
+  }, ms);
+}

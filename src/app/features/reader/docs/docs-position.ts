@@ -23,6 +23,11 @@ export class DocsPosition {
     return document.fonts?.ready ?? Promise.resolve();
   }
 
+  /** Alguma fonte usada no layout ainda está baixando: o texto vai mudar de altura. */
+  fontsLoading(): boolean {
+    return document.fonts?.status === 'loading';
+  }
+
   /** Rola até o elemento `id`, deixando `gapPx` livres acima. Devolve false se não existe. */
   scrollTo(id: string, gapPx: number, behavior: ScrollBehavior): boolean {
     const el = this.root.querySelector<HTMLElement>(`#${CSS.escape(id)}`);

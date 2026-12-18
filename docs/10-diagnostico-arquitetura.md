@@ -88,9 +88,20 @@ Os cenários falham no código anterior e passam no novo. O CI verifica o banco 
 - o leitor considerava "bloco sendo lido" o último cujo topo passou da linha de leitura; com a seção posicionada no topo, essa linha cai no título, que não é bloco, e o último bloco acima dela é o fim da seção anterior;
 - a rolagem até a seção acontecia antes de as fontes da web chegarem, e o texto acima encolhia 49 px depois.
 
-Agora o bloco lido é o primeiro que ainda não terminou acima da linha (`DocsPosition.blockAtTop`), e o leitor espera `document.fonts.ready` antes de atender um pedido de rolagem. O teste `o link de uma seção abre a obra já nela` passou a exigir o título logo abaixo do HUD e a URL na seção pedida: falha sem a correção, no desktop e no celular, e passa com ela.
+Agora o bloco lido é o primeiro que ainda não terminou acima da linha (`DocsPosition.blockAtTop`), e o leitor se posiciona de novo quando as fontes chegam (detalhes abaixo). O teste `o link de uma seção abre a obra já nela` passou a exigir o título logo abaixo do HUD e a URL na seção pedida: falha sem a correção, no desktop e no celular, e passa com ela.
 
-**Efeito colateral corrigido depois.** Esperar as fontes abriu uma janela em que o leitor ainda não tinha se posicionado, mas já gravava a rolagem. Quem voltava a uma obra e rolava nesse intervalo (com fontes lentas, até alguns segundos) perdia a posição salva: o topo da página era gravado no lugar dela, e o leitor "restaurava" o topo. Agora, enquanto há pedido esperando as fontes, nem a rolagem nem a gravação ao sair da página registram posição. O teste `voltar a uma obra retoma onde parou, mesmo com as fontes demorando` atrasa `document.fonts.ready` em 1,5 s e rola nesse intervalo: falha sem a correção (a posição `cpp-b5` vira `cpp-b1`) e passa com ela.
+**Fontes lentas: duas tentativas até acertar.** A primeira correção fazia o leitor esperar `document.fonts.ready` antes de se posicionar. Isso abriu uma janela em que a página ainda estava no lugar errado:
+
+- primeiro, a rolagem nessa espera era gravada, e quem voltava a uma obra e rolava perdia a posição salva (o topo da obra era gravado no lugar dela);
+- a correção disso (ignorar a rolagem na espera) criou o oposto: quem rolava antes de as fontes chegarem era puxado de volta ao topo ou à posição salva, e a rolagem não era gravada. O CI mostrou isso como teste instável (`persists reading progress` falhou na primeira tentativa e passou na repetição, já com as fontes em cache).
+
+A solução final não espera: o leitor se posiciona na hora, como antes, e, se as fontes do texto ainda estão carregando, posiciona de novo quando elas chegam, a menos que a página já tenha sido rolada; nesse caso vale onde a pessoa está. O estado das fontes é lido depois do primeiro posicionamento, porque é a medição do destino que calcula o layout e faz o navegador começar a baixar as fontes do texto (antes dela, `document.fonts.status` ainda diz `loaded`).
+
+Os testes simulam fontes lentas (`simulateSlowFonts` em `e2e/support/app.ts`, que controla `ready` e `status`):
+
+- `o link de uma seção abre a obra já nela`: sem o segundo posicionamento, o título fica a 43 px do topo, sob o HUD;
+- `voltar a uma obra retoma onde parou, mesmo com as fontes demorando`: falhava com a primeira correção (a posição `cpp-b5` virava `cpp-b1`);
+- `rolar antes de as fontes chegarem: o leitor fica onde a pessoa rolou`: falhava com a segunda (a página voltava a `scrollY = 0`).
 
 ### A-3 · Conteúdo síncrono por toda parte ✅
 
