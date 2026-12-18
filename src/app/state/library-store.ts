@@ -1,14 +1,23 @@
 import { Injectable, InjectionToken, computed, inject, resource } from '@angular/core';
 
+import { combineSources } from '../core/content/combined-source';
 import { ContentSource } from '../core/content/content-source';
+import { publishedSource } from '../core/content/published-source';
 import { DEMO_CONTENT } from '../core/data/demo-content';
 import { GlossaryEntry, Work, WorkSummary } from '../core/models';
 import { countTopics } from '../core/reader/search';
+import { PublishedFiles } from '../platform/published-files';
 
-/** Troque o provider deste token para servir a documentação oficial indexada. */
+/**
+ * Origem do acervo: as obras geradas pelo pipeline (public/content/) e, por enquanto, o
+ * acervo de demonstração, que sai do site com o lançamento (docs/11 §10).
+ */
 export const CONTENT_SOURCE = new InjectionToken<ContentSource>('CONTENT_SOURCE', {
   providedIn: 'root',
-  factory: () => DEMO_CONTENT,
+  factory: () => {
+    const files = inject(PublishedFiles);
+    return combineSources([publishedSource((path) => files.json(path)), DEMO_CONTENT]);
+  },
 });
 
 export type CatalogStatus = 'loading' | 'ready' | 'error';

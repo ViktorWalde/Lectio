@@ -24,7 +24,7 @@ flowchart TB
 | Pasta | Responsabilidade | Testes |
 | :--- | :--- | :--- |
 | `core/models` | Tipos por domínio, espelhando as tabelas do banco | — |
-| `core/content` | `ContentSource` assíncrono (manifesto + obra sob demanda) e `staticContentSource` | ✔ |
+| `core/content` | `ContentSource` assíncrono (manifesto + obra sob demanda), `staticContentSource`, `publishedSource`, `combineSources`, manifesto gerado e licenças | ✔ |
 | `core/navigation` | Endereços do app: `/`, `/trilhas`, `/ler/:obra/:secao#bloco` | ✔ |
 | `core/data` | Acervo, glossário, paletas e trilhas **de demonstração** | integridade referencial |
 | `core/preferences` | `PREF_LIMITS`, padrões, sanitização, Índice de Ergonomia | ✔ |
@@ -128,7 +128,7 @@ As duas formas do leitor são uma rota só (`readerMatcher`): trocar de seção 
 
 ### Conteúdo assíncrono
 
-`ContentSource` entrega o manifesto (`loadCatalog`: fichas das obras, sem o texto; trilhas; glossário) e cada obra quando ela é aberta (`loadWork`). `LibraryStore` carrega o manifesto com `resource()` na partida, e `NavigationStore.currentWork` é um `resource()` do `workId`. Não há obra padrão: enquanto o texto não chega, `currentWork` é `undefined`, e `workStatus` diz se está carregando, se a obra não existe (`missing`) ou se falhou (`error`). O acervo de demonstração fica num chunk à parte (`import()` preguiçoso), pelo mesmo caminho assíncrono que a fonte real terá.
+`ContentSource` entrega o manifesto (`loadCatalog`: fichas das obras, sem o texto; trilhas; glossário) e cada obra quando ela é aberta (`loadWork`). `LibraryStore` carrega o manifesto com `resource()` na partida, e `NavigationStore.currentWork` é um `resource()` do `workId`. Não há obra padrão: enquanto o texto não chega, `currentWork` é `undefined`, e `workStatus` diz se está carregando, se a obra não existe (`missing`) ou se falhou (`error`). A fonte é a junção (`combineSources`) do acervo gerado pelo pipeline (`publishedSource`: `content/manifest.json` na partida, cada obra ao abrir, com `PublishedFiles`, de `platform/`, fazendo o `fetch` relativo ao `<base href>`) e do acervo de demonstração, num chunk à parte (`import()` preguiçoso). Uma obra de fonte aberta mostra os créditos na abertura (`WorkCredits`: autor, licença com link, versão e "Ver na fonte"), no cabeçalho do modo Documentação e logo abaixo do livro, e o aviso completo da licença no fim ([11 §8](11-politica-de-conteudo.md#8-créditos-no-app)).
 
 ### Abrir uma obra
 
@@ -192,7 +192,7 @@ flowchart LR
     P --> B["BookStore<br/>abertura e viradas"]
 ```
 
-- **Regras da montagem.** Blocos inteiros, na ordem; a página fecha quando o próximo bloco não cabe. Um bloco maior que a página (código longo no celular) fica sozinho e estica o livro: bloco não se parte.
+- **Regras da montagem.** Blocos inteiros, na ordem; a página fecha quando o próximo bloco não cabe. Um bloco maior que a página (código longo no celular) fica sozinho e estica o livro: bloco não se parte. Um subtítulo não fica sozinho no pé da página: desce com o bloco que ele abre, se os dois cabem juntos.
 - **Uma geometria só.** A largura e a altura da página vêm de `book-frame.css`, usado pelo livro e pelo molde. Se divergirem, a paginação erra.
 - **Quando mede de novo.** Quando a obra ou a tipografia mudam (`afterRenderEffect`) e quando o tamanho muda sem aviso (`ResizeObserver`: largura da tela, fonte da web que termina de carregar, quebra de linha do código). Medida igual à anterior não repagina.
 - **Estimativa de reserva.** Antes da primeira medida, e nos testes sem layout (jsdom), vale `buildBookPages`, que estima pelo tamanho do texto com a fonte desenhada na página.
@@ -333,7 +333,8 @@ sequenceDiagram
 - **Persistência com debounce:** o progresso é gravado 400 ms após a última mudança e forçado quando a página some (`PageLifecycle.onHide`: `pagehide`/`visibilitychange`, mais confiáveis que `beforeunload` no celular).
 - **Anotações:** índice bloco → grifo (`Map`) reconstruído em O(n) quando a lista muda e consultado em O(1) no render.
 - **Timers:** cada store e componente cancela os seus no `DestroyRef`.
-- **Bundle:** 367 kB iniciais (94 kB transferidos), com o roteador. Telas e acervo de demonstração ficam em chunks carregados sob demanda: leitor 48 kB, estante 30 kB, acervo 18 kB, trilhas 9 kB. Orçamento: 400 kB aviso / 500 kB erro; CSS por componente 4 kB / 8 kB.
+- **Obra grande no modo Documentação:** cada `.doc-section` tem `content-visibility: auto`, e o navegador só desenha as seções perto da tela; as outras ocupam uma altura estimada (1.600 px, ou a última medida). A linguagem C (4.418 blocos) abre em 2,2 s num celular simulado com o processador 4× mais lento, contra 5,1 s sem isso ([09 §4](09-pipeline-de-conteudo.md#4-piloto-linguagem-c-do-cppreference)). Três cuidados acompanham a estimativa: (1) antes de rolar até um trecho, `DocsPosition` desenha a seção dele e as de cima até uma tela e meia, para a medida não mudar depois de rolar; (2) o ponto de leitura procura primeiro a seção e só depois os blocos dela, sem obrigar o navegador a desenhar seções longe da tela; (3) quando uma seção acima da leitura é desenhada e muda de altura, o Chrome e o Firefox compensam a rolagem sozinhos (*scroll anchoring*), e onde o navegador não faz isso (Safari) `keepReadingPlace` compensa por um `ResizeObserver`. Com o processador simulado e a compensação do navegador desligada, rolar para cima pulava até 12 mil px sem `keepReadingPlace` e 0 px com ele. A contenção impede que a margem do último bloco se junte à da seção, e as margens da seção e do rodapé descontam esses 14 px.
+- **Bundle:** 380 kB iniciais (98 kB transferidos), com o roteador. Telas e acervo de demonstração ficam em chunks carregados sob demanda: leitor 58 kB, estante 30 kB, acervo de demonstração 18 kB, trilhas 9 kB. A obra gerada não entra no bundle: é um arquivo de `public/content/`. Orçamento: 400 kB aviso / 500 kB erro; CSS por componente 4 kB / 8 kB.
 
 ## 7. Persistência local
 

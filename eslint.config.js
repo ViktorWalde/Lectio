@@ -163,7 +163,7 @@ module.exports = tseslint.config(
     },
   },
   {
-    files: ['*.config.{js,ts}', 'eslint.config.js', 'scripts/**/*.mjs'],
+    files: ['*.config.{js,ts}', 'eslint.config.js', 'scripts/**/*.mjs', 'tools/**/*.mjs'],
     languageOptions: { globals: { require: 'readonly', module: 'writable', process: 'readonly' } },
     rules: { '@typescript-eslint/no-require-imports': 'off' },
   },

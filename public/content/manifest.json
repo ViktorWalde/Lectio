@@ -1,0 +1,26 @@
+{
+ "works": [
+  {
+   "id": "cppreference-c",
+   "slug": "cppreference-c",
+   "title": "C language",
+   "subtitle": "Referência da linguagem C · cppreference.com",
+   "author": "Colaboradores do cppreference.com",
+   "format": "documentation",
+   "versionLabel": "cppreference, arquivo de 2025-02-09",
+   "language": "en",
+   "spineColor": "#34495E",
+   "spineAccent": "#A9C3D6",
+   "topics": [
+    "C",
+    "Linguagem"
+   ],
+   "summary": "A referência da linguagem C do cppreference.com: conceitos básicos, palavras-chave, pré-processador, comandos, expressões, inicialização, declarações e funções, em inglês.",
+   "licenseCode": "CC-BY-SA-3.0",
+   "sourceUrl": "https://en.cppreference.com/w/c/language",
+   "attribution": "\"C language\", do cppreference.com, pelos colaboradores do site, sob a licença CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Original: https://en.cppreference.com/w/c/language, arquivo offline de 2025-02-09. Adaptado para o Lectiolume: a navegação do site, os avisos editoriais, os links e os botões de execução dos exemplos foram retirados, e o texto foi convertido para os blocos do leitor.",
+   "estimatedMin": 435,
+   "file": "cppreference-c/en.json"
+  }
+ ]
+}

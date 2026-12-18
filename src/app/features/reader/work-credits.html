@@ -1,0 +1,17 @@
+@if (license(); as lic) {
+  @let w = work();
+  <p class="work-credits">
+    <span>Por {{ w.author }}</span>
+    @if (lic.url) {
+      <a [href]="lic.url" target="_blank" rel="license noopener">Licença {{ lic.label }}</a>
+    } @else {
+      <span>Licença {{ lic.label }}</span>
+    }
+    @if (withVersion()) {
+      <span>{{ w.versionLabel }}</span>
+    }
+    @if (w.sourceUrl) {
+      <a [href]="w.sourceUrl" target="_blank" rel="noopener">Ver na fonte ↗</a>
+    }
+  </p>
+}

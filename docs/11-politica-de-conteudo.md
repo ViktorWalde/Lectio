@@ -9,7 +9,7 @@ Decidida em dez/2026, quando o acervo de demonstração começou a dar lugar a c
 1. **Publicamos o texto de uma fonte só quando a licença permite**, com o crédito visível no app.
 2. **O que a licença não deixa republicar vira obra autoral.** O texto é escrito do zero, com exemplos próprios, e cita a fonte com link.
 3. **O foco é o português do Brasil.** Uma obra de fonte em inglês ganha tradução automática na importação, revisada aos poucos, e o original em inglês fica disponível como opção de leitura. No leitor, um ícone usa o tradutor nativo do navegador para traduzir na hora ([§ 5](#5-tradução-duas-camadas)).
-4. **O site vai ao ar com C e C++.** O lançamento traz a referência da linguagem C e da linguagem C++ do cppreference; as bibliotecas padrão entram em levas depois. Até lá, a publicação no GitHub Pages é só à mão ([§ 10](#10-ordem)).
+4. **O lançamento é com C e C++.** O lançamento traz a referência da linguagem C e da linguagem C++ do cppreference; as bibliotecas padrão entram em levas depois. Até lá, o site no GitHub Pages é uma prévia, publicada só à mão ([§ 10](#10-ordem)).
 
 ## 2. Três tipos de obra
 
@@ -44,13 +44,13 @@ A regra está no código e é testada:
 
 | Fonte | Tema | Licença | Uso |
 | :--- | :--- | :--- | :--- |
-| [cppreference.com](https://en.cppreference.com/) | C e C++ | CC BY-SA 3.0 (também GFDL) | traduzir; o FAQ pede link de volta |
+| [cppreference.com](https://en.cppreference.com/) | C e C++ | CC BY-SA 3.0 (também GFDL) | traduzir (**piloto**: linguagem C); o FAQ pede link de volta |
 | [GNU C Intro and Reference Manual](https://www.gnu.org/software/c-intro-and-ref/) | C | GFDL 1.3, com seção invariante | traduzir, por último (obrigações pesadas) |
 | [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/) | C++ | própria: "só uso pessoal ou interno" | referência |
 | [Documentação do Kotlin](https://kotlinlang.org/docs/) | Kotlin | Apache 2.0 | traduzir |
 | [Dev.java](https://dev.java/learn/) | Java | UPL, segundo o README; sem arquivo de licença | referência até a Oracle confirmar |
 | [The Java Tutorials](https://docs.oracle.com/javase/tutorial/) | Java | termos da Oracle, não confirmados | referência |
-| [Google eng-practices](https://google.github.io/eng-practices/) | Engenharia de software | CC BY 3.0 | traduzir (**piloto**) |
+| [Google eng-practices](https://google.github.io/eng-practices/) | Engenharia de software | CC BY 3.0 | traduzir |
 | [Software Engineering at Google](https://abseil.io/resources/swe-book) | Engenharia de software | CC BY-NC-ND 4.0 | referência |
 | [The Architecture of Open Source Applications](https://aosabook.org/en/) | Arquitetura | CC BY 3.0 | traduzir; crédito por capítulo |
 | [arc42](https://arc42.org/) | Arquitetura | CC BY-SA 4.0 | traduzir |
@@ -125,12 +125,13 @@ src/app/core/content/
   licenses.ts                    licenças analisadas: o que permitem e o que exigem
   sources.ts                     regra de uso (traduzir ou só citar)
   source-catalog.ts              fontes avaliadas, com a evidência da licença
-content/                         (a criar com o piloto)
+src/app/core/ingest/             normalização: HTML da fonte → seções e blocos, validação
+content/                         (a criar com a tradução)
   translations/<fonte>/pt-BR/    tradução por bloco: texto, estado e hash do original
   authored/<obra>/               obras autorais em Markdown
   glossario-de-traducao.md       termos com tradução fixa
-tools/ingest/                    (a criar) coleta, normalização e validação
-public/content/                  saída gerada: manifesto + um arquivo por edição
+tools/ingest/                    coleta (versão fixa, hash conferido) e gravação: npm run ingest
+public/content/                  saída gerada: o manifesto e um arquivo por edição
 ```
 
 ## 10. Ordem
@@ -138,8 +139,8 @@ public/content/                  saída gerada: manifesto + um arquivo por ediç
 **Até o lançamento**
 
 1. ✅ **Ícone do tradutor nativo no leitor** (camada 2). Não depende do pipeline: já traduz o acervo de demonstração para o inglês.
-2. **Piloto: linguagem C do cppreference.** Fixar uma versão datada, do arquivo offline oficial ou de uma coleta com data (o site ficou só para leitura a partir de 2025, durante uma migração: conferir o estado dele antes de fixar). Importar o original e gerar a tradução automática (camada 1). O motor é escolhido comparando opções numa amostra desse piloto.
-3. **Com o piloto:** créditos e seletor de idioma no leitor, e a página "Créditos e licenças". O acervo de demonstração sai do site.
+2. **Piloto: linguagem C do cppreference.** ✅ Versão fixada: o arquivo offline oficial de 9 fev. 2025. ✅ Original importado pelo pipeline: 106 seções ([09 §4](09-pipeline-de-conteudo.md#4-piloto-linguagem-c-do-cppreference)). Falta a tradução automática (camada 1); o motor é escolhido comparando opções numa amostra desse piloto.
+3. **Com o piloto:** ✅ a obra na estante, com os créditos na abertura e no fim ([09 §5](09-pipeline-de-conteudo.md#5-ordem-sugerida)). Falta o seletor de idioma e a página "Créditos e licenças". O acervo de demonstração sai do site.
 4. **Linguagem C++ do cppreference.**
 5. **Lançamento:** publicar à mão pelo workflow do Pages ([08](08-qualidade-e-ci.md#publicação-no-github-pages)).
 

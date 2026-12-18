@@ -40,6 +40,7 @@ const RULES = [
     max: 200,
   },
   { role: 'código', test: (p) => p.endsWith('.ts') && p.startsWith('src/'), max: 200 },
+  { role: 'ferramenta', test: (p) => p.endsWith('.mjs') && p.startsWith('tools/'), max: 200 },
 ];
 
 const SKIP_DIRS = new Set([

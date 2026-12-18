@@ -142,3 +142,8 @@ export function licenseTerms(spdx: string): LicenseTerms | undefined {
 export function knownLicenses(): readonly LicenseTerms[] {
   return TERMS;
 }
+
+/** Nome curto para a interface: "CC BY-SA 3.0" no lugar do SPDX "CC-BY-SA-3.0". */
+export function licenseLabel(spdx: string): string {
+  return spdx.startsWith('CC-') ? spdx.replace('CC-', 'CC ').replace(/-(\d)/, ' $1') : spdx;
+}

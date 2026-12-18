@@ -1,6 +1,6 @@
 import { ConsoleMessage, Page, expect } from '@playwright/test';
 
-export const WORK_COUNT = 6;
+export const WORK_COUNT = 7;
 
 /** Coleta erros de console e exceções não tratadas; o teste compara com []. */
 export function trackErrors(page: Page): string[] {

@@ -48,6 +48,14 @@
       </p>
     }
 
+    @case ('heading') {
+      <lectio-text-block [block]="b" [docs]="docs()" />
+    }
+
+    @case ('list') {
+      <lectio-text-block [block]="b" [docs]="docs()" />
+    }
+
     @case ('callout') {
       <aside
         [class.doc-callout]="docs()"
@@ -95,13 +103,15 @@
     @case ('table') {
       <div class="table-scroll">
         <table class="doc-table" [class.book-table]="!docs()">
-          <thead>
-            <tr>
-              @for (h of b.tableHeaders || []; track $index) {
-                <th>{{ h }}</th>
-              }
-            </tr>
-          </thead>
+          @if (b.tableHeaders?.length) {
+            <thead>
+              <tr>
+                @for (h of b.tableHeaders; track $index) {
+                  <th>{{ h }}</th>
+                }
+              </tr>
+            </thead>
+          }
           <tbody>
             @for (row of b.tableRows || []; track $index) {
               <tr>
