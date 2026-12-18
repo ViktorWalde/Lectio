@@ -9,6 +9,7 @@ Decidida em dez/2026, quando o acervo de demonstração começou a dar lugar a c
 1. **Publicamos o texto de uma fonte só quando a licença permite**, com o crédito visível no app.
 2. **O que a licença não deixa republicar vira obra autoral.** O texto é escrito do zero, com exemplos próprios, e cita a fonte com link.
 3. **O foco é o português do Brasil.** Uma obra de fonte em inglês ganha tradução automática na importação, revisada aos poucos, e o original em inglês fica disponível como opção de leitura. No leitor, um ícone usa o tradutor nativo do navegador para traduzir na hora ([§ 5](#5-tradução-duas-camadas)).
+4. **O site vai ao ar com C e C++.** O lançamento traz a referência da linguagem C e da linguagem C++ do cppreference; as bibliotecas padrão entram em levas depois. Até lá, a publicação no GitHub Pages é só à mão ([§ 10](#10-ordem)).
 
 ## 2. Três tipos de obra
 
@@ -134,13 +135,20 @@ public/content/                  saída gerada: manifesto + um arquivo por ediç
 
 ## 10. Ordem
 
+**Até o lançamento**
+
 1. ✅ **Ícone do tradutor nativo no leitor** (camada 2). Não depende do pipeline: já traduz o acervo de demonstração para o inglês.
-2. **Piloto: Google eng-practices.** CC BY 3.0, e o repositório está arquivado, então a versão já está congelada. Importar o original, gerar a tradução automática (camada 1) e publicar as duas edições.
-3. **Com o piloto:** créditos e seletor de idioma no leitor, e a página "Créditos e licenças".
-4. **Documentação do Kotlin.**
-5. **cppreference** (C e C++), o maior.
-6. **AOSA e arc42** (arquitetura).
-7. **Obras autorais:** boas práticas de C++ moderno (Core Guidelines e norma como referência), Java (enquanto a licença do dev.java não for confirmada) e engenharia de software (Software Engineering at Google como referência).
-8. **GNU C manual,** por último.
+2. **Piloto: linguagem C do cppreference.** Fixar uma versão datada, do arquivo offline oficial ou de uma coleta com data (o site ficou só para leitura a partir de 2025, durante uma migração: conferir o estado dele antes de fixar). Importar o original e gerar a tradução automática (camada 1). O motor é escolhido comparando opções numa amostra desse piloto.
+3. **Com o piloto:** créditos e seletor de idioma no leitor, e a página "Créditos e licenças". O acervo de demonstração sai do site.
+4. **Linguagem C++ do cppreference.**
+5. **Lançamento:** publicar à mão pelo workflow do Pages ([08](08-qualidade-e-ci.md#publicação-no-github-pages)).
+
+**Depois do lançamento**
+
+6. **Bibliotecas padrão de C e C++** (cppreference), em levas.
+7. **Google eng-practices** e **documentação do Kotlin.**
+8. **AOSA e arc42** (arquitetura).
+9. **Obras autorais:** boas práticas de C++ moderno (Core Guidelines e norma como referência), Java (enquanto a licença do dev.java não for confirmada) e engenharia de software (Software Engineering at Google como referência).
+10. **GNU C manual,** por último.
 
 Decisões pendentes: a licença das obras autorais, quem revisa as traduções e o motor da tradução na importação.

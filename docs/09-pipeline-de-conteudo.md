@@ -84,7 +84,7 @@ flowchart LR
 
 ## 4. Ordem sugerida
 
-1. Piloto: **Google eng-practices** (CC BY 3.0, Markdown, repositório arquivado), escolhido pela [política de conteúdo](11-politica-de-conteudo.md#10-ordem). Original e tradução saem como duas edições da mesma obra.
+1. Piloto: **linguagem C do cppreference** (CC BY-SA 3.0, HTML), que abre o lançamento ([política de conteúdo](11-politica-de-conteudo.md#10-ordem)). Original e tradução saem como duas edições da mesma obra.
 2. Escrever coleta + normalização para ela, com testes de normalização em `core/`.
 3. `OfficialDocsSource` lendo um JSON gerado: `staticContentSource(() => fetch(...))` já resolve o caso de um arquivo só.
 4. Manifesto + um arquivo por obra quando o acervo crescer; a interface não muda.

@@ -41,7 +41,8 @@ Antes do pipeline, os pré-requisitos do [diagnóstico de arquitetura](10-diagno
 - [ ] A-6 — tipos de conteúdo que não aceitam blocos inválidos (o normalizador vai depender deles).
 
 - [x] Política de conteúdo e registro das fontes avaliadas, com a licença de cada uma ([11](11-politica-de-conteudo.md)).
-- [x] Escolher a documentação piloto: Google eng-practices (CC BY 3.0, em Markdown, repositório arquivado).
+- [x] Escolher a documentação piloto: linguagem C do cppreference (CC BY-SA 3.0), que abre o lançamento ([11 §10](11-politica-de-conteudo.md#10-ordem)).
+- [x] Publicação no Pages só à mão até o lançamento.
 - [ ] Coleta e normalização para `Work`/`Section`/`ContentBlock`, com ids de bloco estáveis.
 - [ ] `OfficialDocsSource` no token `CONTENT_SOURCE` (sem mudar componentes): manifesto + um arquivo por obra.
 - [x] Carregamento sob demanda por obra (a interface já é assíncrona; ver A-3).
@@ -49,6 +50,7 @@ Antes do pipeline, os pré-requisitos do [diagnóstico de arquitetura](10-diagno
 - [ ] Tradução automática na importação, por bloco, com rótulo e revisão humana aos poucos ([11 §5, camada 1](11-politica-de-conteudo.md#camada-1-tradução-automática-na-importação)).
 - [ ] Créditos no leitor, seletor de idioma e página "Créditos e licenças" ([11 §7 e §8](11-politica-de-conteudo.md#7-idiomas-no-app)).
 - [ ] Obras autorais para as fontes que só podem ser citadas ([11 §6](11-politica-de-conteudo.md#6-obras-autorais)).
+- [ ] Lançamento com a linguagem C e C++ do cppreference; as bibliotecas padrão vêm em levas depois.
 - [ ] Busca no acervo inteiro com índice gerado pelo pipeline.
 - [ ] Medir a virada de página num celular intermediário (painel Performance) com páginas reais.
 - [ ] Medir a paginação por seção nas obras grandes (hoje o molde mede a obra inteira) e partir parágrafos longos entre páginas.

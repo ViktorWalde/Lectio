@@ -17,7 +17,7 @@ export const SOURCE_CATALOG: readonly SourceRecord[] = [
     licenseEvidence: 'https://en.cppreference.com/w/Cppreference:FAQ',
     licenseCheckedAt: '2026-12',
     licenseConfirmed: true,
-    note: 'Também GFDL; o Lectiolume adota a CC BY-SA 3.0. O FAQ pede link de volta para o cppreference.com e oferece um arquivo para leitura offline (Cppreference:Archives).',
+    note: 'Também GFDL; o Lectiolume adota a CC BY-SA 3.0. O FAQ pede link de volta para o cppreference.com e oferece um arquivo para leitura offline (Cppreference:Archives). Piloto do pipeline: a linguagem C.',
   },
   {
     id: 'gnu-c-intro',
@@ -97,7 +97,7 @@ export const SOURCE_CATALOG: readonly SourceRecord[] = [
     licenseEvidence: 'https://github.com/google/eng-practices/blob/master/LICENSE',
     licenseCheckedAt: '2026-12',
     licenseConfirmed: true,
-    note: 'Repositório arquivado: a versão já está congelada. Piloto do pipeline.',
+    note: 'Repositório arquivado: a versão já está congelada.',
   },
   {
     id: 'swe-at-google',

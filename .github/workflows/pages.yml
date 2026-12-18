@@ -1,10 +1,9 @@
-# Publica o app no GitHub Pages a cada push na main (ou à mão, em Actions).
+# Publica o app no GitHub Pages só à mão: Actions → Pages → Run workflow, na main.
+# O site vai ao ar com a linguagem C e C++ (docs/11, § 10); até lá, entrar na main não publica.
 # Uma vez: Settings → Pages → Source: "GitHub Actions".
 name: Pages
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
