@@ -104,6 +104,23 @@ test.describe('endereços: a URL é o trecho aberto', () => {
     expect(await savedBlock(page, 'cpp23-moderno')).not.toBe('cpp-b1');
   });
 
+  test('rolar logo depois de a obra abrir também é gravado', async ({ page }) => {
+    // Logo após posicionar, o leitor ignora a rolagem que ele mesmo causou; a de quem lê,
+    // nesse intervalo, não pode se perder.
+    await openHome(page);
+    await page.locator('.book-volume', { hasText: 'C++23 & Abstrações' }).click();
+    await page.evaluate(async () => {
+      while (!document.querySelector('.doc-section-title')) {
+        await new Promise((r) => requestAnimationFrame(r));
+      }
+      await new Promise((r) => requestAnimationFrame(r));
+      window.scrollTo(0, (document.documentElement.scrollHeight - window.innerHeight) / 2);
+    });
+    await page.waitForTimeout(800);
+    expect(await savedBlock(page, 'cpp23-moderno')).not.toBeUndefined();
+    expect(await savedBlock(page, 'cpp23-moderno')).not.toBe('cpp-b1');
+  });
+
   test('obra inexistente: aviso e caminho de volta à estante', async ({ page }) => {
     const errors = trackErrors(page);
     await page.goto('/ler/obra-que-nao-existe');

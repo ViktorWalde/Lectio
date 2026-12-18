@@ -103,6 +103,8 @@ Os testes simulam fontes lentas (`simulateSlowFonts` em `e2e/support/app.ts`, qu
 - `voltar a uma obra retoma onde parou, mesmo com as fontes demorando`: falhava com a primeira correção (a posição `cpp-b5` virava `cpp-b1`);
 - `rolar antes de as fontes chegarem: o leitor fica onde a pessoa rolou`: falhava com a segunda (a página voltava a `scrollY = 0`).
 
+**A janela de 160 ms.** Mesmo assim, o teste `persists reading progress` voltou a falhar uma vez no CI. Depois de posicionar, o leitor ignora a rolagem por 160 ms (`RESTORE_SETTLE_MS`), para não gravar o movimento que ele mesmo fez; uma rolagem de quem lê nesse intervalo nunca era gravada. A janela já existia antes da publicação (o teste novo falha também com o leitor de `1507da0`); o segundo posicionamento, quando as fontes chegam, abria uma segunda janela e tornava o caso mais provável. Agora, no fim da janela, se a página saiu de onde o leitor a deixou, a posição é gravada. O teste `rolar logo depois de a obra abrir também é gravado` rola no quadro seguinte ao da abertura: falhava em 6 de 6 execuções e passa.
+
 ### A-3 · Conteúdo síncrono por toda parte ✅
 
 **Problema.** O [09](09-pipeline-de-conteudo.md) prevê carregar as obras sob demanda, mas o estado supunha que o acervo inteiro estava na memória:

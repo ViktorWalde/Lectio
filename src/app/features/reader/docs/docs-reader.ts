@@ -21,7 +21,10 @@ import { DocsPosition } from './docs-position';
 /** Margem extra abaixo do HUD ao posicionar um trecho no topo. */
 const RESTORE_GAP_PX = 12;
 const JUMP_GAP_PX = 16;
-/** Após restaurar, ignora a rolagem por este tempo (o layout ainda está assentando). */
+/**
+ * Após restaurar, ignora a rolagem por este tempo (o layout ainda está assentando); no fim,
+ * se a página saiu de onde o leitor a deixou, quem lê rolou nesse intervalo, e isso é gravado.
+ */
 const RESTORE_SETTLE_MS = 160;
 const PULSE_MS = 1300;
 
@@ -152,7 +155,11 @@ export class DocsReader {
     } else if (saved.scrollRatio > 0) {
       this.position.scrollToRatio(saved.scrollRatio);
     }
-    this.later(() => (this.restoring = false), RESTORE_SETTLE_MS);
+    const placedY = window.scrollY;
+    this.later(() => {
+      this.restoring = false;
+      if (Math.abs(window.scrollY - placedY) >= 1) this.record();
+    }, RESTORE_SETTLE_MS);
   }
 
   private pulse(blockId: string): void {
