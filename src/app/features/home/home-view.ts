@@ -8,18 +8,32 @@ import { CatalogGrid } from './catalog-grid';
 import { ContinueReading } from './continue-reading';
 import { Hero } from './hero';
 import { HomeFooter } from './home-footer';
+import { QuickPlaces } from '../quick-access/quick-places';
 import { ShelfControls } from './shelf-controls';
 
-/** Tela inicial (rota /): apresentação, leituras em andamento e acervo (prateleira ou grade). */
+/**
+ * Tela inicial (rota /): apresentação, acesso rápido, leituras em andamento e acervo
+ * (prateleira ou grade).
+ */
 @Component({
   selector: 'lectio-home-view',
-  imports: [Hero, ContinueReading, ShelfControls, Bookshelf, CatalogGrid, StatusNote, HomeFooter],
+  imports: [
+    Hero,
+    QuickPlaces,
+    ContinueReading,
+    ShelfControls,
+    Bookshelf,
+    CatalogGrid,
+    StatusNote,
+    HomeFooter,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="home-view view-enter">
       @switch (library.status()) {
         @case ('ready') {
           <lectio-hero />
+          <lectio-quick-places />
           <lectio-continue-reading />
           <lectio-shelf-controls />
           @if (shelf.layout() === 'shelf') {

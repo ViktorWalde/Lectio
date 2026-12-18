@@ -74,6 +74,13 @@ describe('shortcutFor', () => {
     expect(commandOf('k', book)).toBeUndefined();
   });
 
+  it('1 a 9 abrem os fixados em qualquer tela, mas não enquanto se digita', () => {
+    for (const key of ['1', '5', '9']) expect(commandOf(key, home)).toBe('openPinned');
+    expect(commandOf('3', book)).toBe('openPinned');
+    expect(commandOf('3', { ...docs, typing: true })).toBeUndefined();
+    expect(commandOf('0', home)).toBeUndefined();
+  });
+
   it('a ajuda mostra os seis atalhos que faltavam (A-7)', () => {
     const labels = SHORTCUTS.flatMap((s) => s.labels);
     for (const key of ['/', '?', 'h', 'l', 'j', 'k']) expect(labels).toContain(key);

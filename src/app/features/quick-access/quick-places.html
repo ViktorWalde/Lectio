@@ -1,0 +1,55 @@
+@if (!quick.isEmpty()) {
+  <section class="quick" [attr.data-variant]="variant()" aria-label="Acesso rápido">
+    @if (variant() === 'shelf') {
+      <h2 class="quick-title">Acesso rápido</h2>
+    }
+    @if (quick.pins().length > 0) {
+      <div class="quick-group">
+        <h3 class="quick-label">Fixados</h3>
+        <ul class="quick-list">
+          @for (pin of quick.pins(); track key(pin); let i = $index) {
+            <li class="quick-item">
+              <button
+                type="button"
+                class="quick-open"
+                [attr.aria-keyshortcuts]="i + 1"
+                (click)="open(pin)"
+              >
+                <kbd>{{ i + 1 }}</kbd>
+                <span class="quick-name">{{ pin.sectionTitle ?? pin.workTitle }}</span>
+                @if (pin.sectionTitle) {
+                  <span class="quick-work">{{ pin.workTitle }}</span>
+                }
+              </button>
+              @if (variant() === 'shelf') {
+                <button
+                  type="button"
+                  class="quick-unpin"
+                  [attr.aria-label]="'Desafixar ' + (pin.sectionTitle ?? pin.workTitle)"
+                  (click)="unpin(pin)"
+                >
+                  ×
+                </button>
+              }
+            </li>
+          }
+        </ul>
+      </div>
+    }
+    @if (recents().length > 0) {
+      <div class="quick-group">
+        <h3 class="quick-label">Recentes</h3>
+        <ul class="quick-list">
+          @for (place of recents(); track key(place)) {
+            <li class="quick-item">
+              <button type="button" class="quick-open" (click)="open(place)">
+                <span class="quick-name">{{ place.sectionTitle ?? place.workTitle }}</span>
+                <span class="quick-work">{{ place.workTitle }}</span>
+              </button>
+            </li>
+          }
+        </ul>
+      </div>
+    }
+  </section>
+}

@@ -10,6 +10,7 @@ export type CommandId =
   | 'shortcuts'
   | 'ergonomics'
   | 'notebook'
+  | 'openPinned'
   | 'toc'
   | 'focusMode'
   | 'readingMode'
@@ -73,6 +74,13 @@ export const SHORTCUTS: readonly Shortcut[] = [
     context: 'app',
     labels: ['g'],
     description: 'Abrir Caderno de Grifos',
+  },
+  {
+    command: 'openPinned',
+    keys: ['1', '2', '3', '4', '5', '6', '7', '8', '9'],
+    context: 'app',
+    labels: ['1–9'],
+    description: 'Abrir o fixado com esse número',
   },
   { command: 'toc', keys: ['t'], context: 'reader', labels: ['t'], description: 'Abrir Sumário' },
   {

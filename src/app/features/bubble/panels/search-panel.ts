@@ -9,6 +9,7 @@ import {
 } from '@angular/core';
 
 import { inputValue } from '../../../shared/dom/input-events';
+import { QuickPlaces } from '../../quick-access/quick-places';
 import { HudStore } from '../../../state/hud-store';
 import { LibraryStore } from '../../../state/library-store';
 import { NavigationStore } from '../../../state/navigation-store';
@@ -16,9 +17,13 @@ import { ReaderSession } from '../../../state/reader-session';
 import { ReadingProgressStore } from '../../../state/reading-progress-store';
 import { SearchStore } from '../../../state/search-store';
 
-/** Busca por teclado: trocar de obra ou localizar trechos na obra aberta (↑ ↓ Enter). */
+/**
+ * Busca por teclado: trocar de obra ou localizar trechos na obra aberta (↑ ↓ Enter). Vazia,
+ * mostra antes os fixados e os recentes.
+ */
 @Component({
   selector: 'lectio-search-panel',
+  imports: [QuickPlaces],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './search-panel.html',
   styleUrl: './search-panel.css',

@@ -31,6 +31,9 @@
   </div>
 
   @if (search.scope() === 'works') {
+    @if (!search.query()) {
+      <lectio-quick-places variant="panel" />
+    }
     <div class="search-results" role="listbox" aria-label="Obras encontradas">
       @for (w of search.works(); track w.id; let idx = $index) {
         <button

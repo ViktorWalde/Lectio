@@ -10,6 +10,8 @@ export const STORAGE_KEYS = {
   progress: 'lectio.v2.progress',
   annotations: 'lectio.v1.annotations',
   completedSteps: 'lectio.v1.trackSteps',
+  pins: 'lectio.v1.pins',
+  recents: 'lectio.v1.recents',
 } as const;
 
 export type StorageKey = (typeof STORAGE_KEYS)[keyof typeof STORAGE_KEYS];

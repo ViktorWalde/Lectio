@@ -2,6 +2,7 @@ import { Locator, Page, expect, test } from '@playwright/test';
 
 import { fontsReady, openHome, openWork } from './support/app';
 import { freezeTurn, openBook, releaseTurn } from './support/book';
+import { seedQuickState } from './support/quick-state';
 
 const ISOLATE_OVERLAYS = 'e2e/support/isolate-overlays.css';
 
@@ -21,6 +22,8 @@ interface SnapOptions {
 async function snap(page: Page, name: string, opts: SnapOptions = {}): Promise<void> {
   await fontsReady(page);
   await page.mouse.move(0, 0); // nenhum hover acidental no screenshot
+  // Entradas de painel terminadas: no meio da transição o texto fica em meio pixel.
+  if (!opts.frozen) await page.waitForFunction(transitionsDone);
   // Sempre do topo: a posição de rolagem depende de cliques anteriores, e na página inteira
   // a janela rolada desloca os elementos fixos (HUD, dock) entre capturas.
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
@@ -28,6 +31,15 @@ async function snap(page: Page, name: string, opts: SnapOptions = {}): Promise<v
     fullPage: opts.fullPage ?? false,
     ...(opts.frozen ? { animations: 'allow' as const } : {}),
   });
+}
+
+/** Nenhuma animação finita rodando (as infinitas, como um indicador pulsando, não contam). */
+function transitionsDone(): boolean {
+  return document
+    .getAnimations()
+    .every(
+      (a) => a.playState !== 'running' || a.effect?.getComputedTiming().iterations === Infinity,
+    );
 }
 
 /** Botão visível entre as variantes desktop (ilha) e mobile (dock). */
@@ -45,6 +57,31 @@ test.describe('estante', () => {
     await openHome(page);
     await page.locator('.layout-toggle .action-pill', { hasText: 'Grade' }).click();
     await snap(page, 'home-grid', { fullPage: true });
+  });
+});
+
+test.describe('acesso rápido', () => {
+  test.beforeEach(async ({ page }) => seedQuickState(page));
+
+  test('estante com fixados e recentes', async ({ page }) => {
+    await openHome(page);
+    await snap(page, 'home-quick');
+  });
+
+  test('busca vazia: fixados e recentes', async ({ page }) => {
+    await openHome(page);
+    await openWork(page, 'C++23 & Abstrações');
+    await page.keyboard.press('Control+k');
+    await snap(page, 'bubble-search-quick');
+  });
+
+  test('caderno de todas as obras', async ({ page }) => {
+    await openHome(page);
+    await openWork(page, 'C++23 & Abstrações');
+    await page.keyboard.press('g');
+    await page.locator('.notebook-scope select').selectOption('all');
+    await expect(page.locator('.note-card')).toHaveCount(2);
+    await snap(page, 'bubble-notebook-all');
   });
 });
 

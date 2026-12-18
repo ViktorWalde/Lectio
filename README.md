@@ -2,7 +2,7 @@
 
 > Antes chamado Lectio (e, antes, ÂmbarLib). O prefixo `lectio` nos seletores e nas chaves do armazenamento é o começo do nome atual e ficou para não perder dados salvos.
 
-Biblioteca digital para **leitura técnica longa com conforto visual**: paletas em tons âmbar sem branco ou preto puros, alternância entre leitura contínua (**Documentação**) e paginação editorial (**Livro Aberto**), grifos e notas, glossário interativo e trilhas de estudo guiadas.
+Biblioteca digital para **leitura técnica longa com conforto visual**: paletas em tons âmbar sem branco ou preto puros, alternância entre leitura contínua (**Documentação**) e paginação editorial (**Livro Aberto**), grifos e notas (com um caderno de todas as obras), acesso rápido a obras e seções fixadas (teclas `1` a `9`) e recentes, glossário interativo e trilhas de estudo guiadas.
 
 > **Estado:** frontend funcional (v0.1). O foco agora é indexar **documentação técnica oficial** ([pipeline](docs/09-pipeline-de-conteudo.md)); até lá, o acervo é de demonstração, carregado sob demanda pela mesma interface assíncrona que a fonte real vai usar. O banco PostgreSQL está modelado e validado, ainda sem API ligando os dois. Ver [roadmap](docs/05-roadmap.md).
 
@@ -14,7 +14,7 @@ Biblioteca digital para **leitura técnica longa com conforto visual**: paletas 
 | Testes | Vitest (unidade) · Playwright (E2E desktop + celular, regressão visual em Docker) |
 | Qualidade | ESLint (angular-eslint + typescript-eslint, fronteiras de camada) · orçamento de arquivos · Prettier · GitHub Actions |
 | Banco | PostgreSQL 15+ (`pg_trgm`, full-text `tsvector`), Docker Compose para desenvolvimento |
-| Persistência atual | `localStorage` versionado (`lectio.v1.*`, `lectio.v2.progress`) com validação de formato e migração |
+| Persistência atual | `localStorage` versionado (`lectio.v1.*`, `lectio.v2.progress`) com validação de formato e migração. Os dados ficam só neste navegador ([detalhes](docs/02-arquitetura-frontend.md#7-persistência-local)) |
 
 ## Como executar
 
@@ -59,11 +59,11 @@ src/
 │   ├── app.ts / .html / .css   # Shell: compõe HUD, a tela da rota e overlays (sem regra)
 │   ├── app.routes.ts           # Telas por URL: /, /trilhas, /ler/:obra/:secao#bloco
 │   ├── core/                   # TypeScript puro (sem Angular): modelos, regras, dados de demonstração
-│   │   ├── models/ content/ navigation/ data/ preferences/ reader/ tracks/ ergonomics/ storage/ shortcuts/
+│   │   ├── models/ content/ navigation/ data/ preferences/ reader/ tracks/ ergonomics/ storage/ shortcuts/ quick-access/
 │   ├── platform/               # Adaptadores do navegador: armazenamento, área de transferência, janela
 │   ├── state/                  # Stores com signals (um por assunto) + orquestradores da leitura
 │   ├── features/               # Componentes por área
-│   │   ├── shell/ hud/ bubble/ home/ tracks/ overlays/
+│   │   ├── shell/ hud/ bubble/ home/ tracks/ overlays/ quick-access/
 │   │   └── reader/             # docs/ (contínuo) · book/ (Livro Aberto, virada) · content/ (blocos)
 │   ├── shared/                 # Apresentacionais: ícone, listagem de código, aviso de situação, eventos de input
 │   └── testing/                # Só para testes: obras sintéticas, roteador simulado, armazenamento em memória
@@ -95,5 +95,7 @@ Fronteiras: `core ← state ← features`, `shared` sem estado; `core` e `state`
 Aperte `?` no app (ou o botão de atalhos no HUD) para ver a lista. Ela sai da mesma tabela que o teclado obedece, [`core/shortcuts/shortcuts.ts`](src/app/core/shortcuts/shortcuts.ts), então não fica desatualizada. Para criar um atalho, edite só essa tabela; o compilador cobra a ação correspondente em `features/shell/keyboard-shortcuts.ts`.
 
 Na busca, `↑` / `↓` e `Enter` percorrem e abrem os resultados.
+
+Para o **acesso rápido**, fixe uma obra ou seção pela estrela do Sumário (`t`). Os fixados aparecem na estante e na busca vazia, numerados: `1` a `9` os abrem de qualquer tela. As seções visitadas há pouco aparecem ao lado, em "Recentes".
 
 No Livro Aberto também dá para **arrastar a página**: com o dedo, em qualquer ponto; com o mouse, a partir das bordas externas. O canto da folha segue o ponteiro e o papel dobra (começar na metade de cima puxa o canto de cima). Passou de 40% da largura do livro (ou soltou com impulso), a página vira; senão, volta.

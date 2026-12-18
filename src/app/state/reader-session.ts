@@ -3,6 +3,7 @@ import { NavigationBehaviorOptions, Router } from '@angular/router';
 
 import { AppView, ReadingMode, TrackStep } from '../core/models';
 import { TRACKS_SEGMENT, readerCommands } from '../core/navigation/reader-url';
+import { QuickTarget } from '../core/quick-access/quick-access';
 import { NavigationStore } from './navigation-store';
 import { PreferencesStore } from './preferences-store';
 import { ReaderPlacement } from './reader-placement';
@@ -45,8 +46,21 @@ export class ReaderSession {
 
   jumpToBlock(sectionId: string, blockId: string): void {
     const workId = this.nav.workId();
-    if (!workId) return;
+    if (workId) this.openBlock(workId, sectionId, blockId);
+  }
+
+  /** Um trecho de qualquer obra (caderno de todas as obras). */
+  openBlock(workId: string, sectionId: string, blockId: string): void {
     void this.router.navigate(readerCommands(workId, sectionId), { ...JUMP, fragment: blockId });
+  }
+
+  /** Um lugar do acesso rápido: a seção, ou a obra onde o leitor parou. */
+  openPlace(target: QuickTarget): void {
+    if (target.sectionId) {
+      void this.router.navigate(readerCommands(target.workId, target.sectionId), JUMP);
+    } else {
+      this.openWork(target.workId);
+    }
   }
 
   /** Abre a etapa. Na mesma obra, vira a página (ou rola) até ela; vindo de fora, abre direto. */

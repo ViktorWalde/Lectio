@@ -50,7 +50,8 @@ flowchart LR
     Bubble --> Search["search-panel"] & Toc["toc-panel"] & Notebook["notebook-panel"] & Timer["timer-panel"] & Pause["pause-panel"] & Code["code-panel"] & Keys["shortcuts-panel"] & Ergo["ergonomics-panel"]
     Ergo --> Pal["palette-picker"] & Typo["typography-controls"] & Comfort["comfort-toggles"]
     App --> Outlet{{"router-outlet"}}
-    Outlet -.->|"/"| Home["home-view"] --> Hero["hero"] & Cont["continue-reading"] & ShelfC["shelf-controls"] & Shelf["bookshelf"] & Grid["catalog-grid"]
+    Search --> Quick["quick-places"]
+    Outlet -.->|"/"| Home["home-view"] --> Hero["hero"] & Quick & Cont["continue-reading"] & ShelfC["shelf-controls"] & Shelf["bookshelf"] & Grid["catalog-grid"]
     Outlet -.->|"/trilhas"| TracksV["tracks-view"] --> Card["track-card"]
     Outlet -.->|"/ler/…"| Reader["reader-view"] --> Ctx["track-context-bar"] & Docs["docs-reader"] & Book["book-reader"]
     Docs --> Block["content-block"]
@@ -74,12 +75,13 @@ Cada store é `@Injectable({ providedIn: 'root' })`. O signal fica privado (`xSt
 flowchart LR
     Session(["ReaderSession<br/>ações"]) --> Router[["Router"]] & Nav & Prefs & Progress & Placement & Tracks
     Routing(["ReaderRouting<br/>URL ↔ leitura"]) --> Router & Nav & Progress & Placement & Hud
-    Placement(["ReaderPlacement<br/>posiciona o leitor"]) --> Book & Nav & Prefs & Progress & Toast
+    Placement(["ReaderPlacement<br/>posiciona o leitor"]) --> Book & Nav & Prefs & Progress & Toast & Quick
 
     Book["BookStore"] --> Pagination & Nav & Prefs & Progress & Viewport
     Pagination["BookPagination"] --> Nav & Prefs & Viewport
     Progress["ReadingProgressStore"] --> Library & Nav
     Annot["AnnotationsStore"] --> Nav
+    Quick["QuickAccessStore"] --> Library
     Tracks["TracksStore"] --> Library & Nav
     Search["SearchStore"] --> Library & Nav
     Shelf["ShelfStore"] --> Library & Viewport
@@ -98,9 +100,9 @@ O grafo não tem ciclos. Abrir uma obra, trocar de tela, seguir uma etapa de tri
 
 | Orquestrador | Papel |
 | :--- | :--- |
-| `ReaderSession` | **Ações** chamadas pelas telas: trocar de tela, abrir obra, saltar para seção ou bloco, etapa de trilha, modo de leitura. Toda navegação vira uma URL |
+| `ReaderSession` | **Ações** chamadas pelas telas: trocar de tela, abrir obra, saltar para seção ou bloco, abrir um lugar do acesso rápido ou um trecho de outra obra, etapa de trilha, modo de leitura. Toda navegação vira uma URL |
 | `ReaderRouting` | **Ponte URL ↔ leitura**: mede a posição antes de cada navegação, atualiza a tela quando ela termina e manda o leitor ao destino; quando o leitor muda de seção, substitui a URL |
-| `ReaderPlacement` | **Posiciona** o leitor no destino (bloco, seção ou posição salva) assim que o texto da obra chega |
+| `ReaderPlacement` | **Posiciona** o leitor no destino (bloco, seção ou posição salva) assim que o texto da obra chega, e registra a seção nos recentes |
 
 ### Rotas e URL
 
@@ -161,6 +163,17 @@ sequenceDiagram
     N-->>RR: sectionId mudou (effect)
     RR->>R: navigate /ler/:obra/:secao (replaceUrl)
 ```
+
+### Acesso rápido
+
+Três atalhos para voltar a um trecho sem passar pela estante inteira:
+
+- **Fixados.** No Sumário, a estrela fixa uma seção, e "Fixar obra" fixa a obra (que abre onde o leitor parou). São até 9, um por tecla: `1` a `9` abrem o fixado de mesmo número em qualquer tela. Um fixado novo entra no fim, para a tecla dos outros não mudar.
+- **Recentes.** As 8 últimas seções a que o leitor chegou, sem repetição. `ReaderPlacement` registra a visita ao posicionar o leitor, seja qual for o caminho (link, sumário, busca, trilha, Voltar).
+- **Onde aparecem.** Na estante, entre a apresentação e "Continuar Lendo", com o botão de desafixar; na busca (`Ctrl+K`) com o campo vazio, antes da lista de obras. Sem fixados nem recentes, a seção some.
+- **Caderno de todas as obras.** O caderno de grifos mostra a obra aberta, todas as obras (do grifo mais novo ao mais antigo, com o nome da obra) ou uma obra escolhida. "Ir ao trecho" abre a outra obra direto no bloco (`ReaderSession.openBlock`).
+
+As regras ficam em `core/quick-access/quick-access.ts` (funções puras, com validação do que foi gravado), o estado em `QuickAccessStore`, e a tela em `features/quick-access/quick-places`, usada pela estante e pela busca. Fixados e recentes guardam os títulos, para aparecer sem carregar o texto da obra. Lugares de obras que saíram do acervo ficam gravados, mas não aparecem.
 
 ## 4. Livro Aberto
 
@@ -318,7 +331,7 @@ sequenceDiagram
 - **Persistência com debounce:** o progresso é gravado 400 ms após a última mudança e forçado quando a página some (`PageLifecycle.onHide`: `pagehide`/`visibilitychange`, mais confiáveis que `beforeunload` no celular).
 - **Anotações:** índice bloco → grifo (`Map`) reconstruído em O(n) quando a lista muda e consultado em O(1) no render.
 - **Timers:** cada store e componente cancela os seus no `DestroyRef`.
-- **Bundle:** 348 kB iniciais (89 kB transferidos), com o roteador. Telas e acervo de demonstração ficam em chunks carregados sob demanda: leitor 47 kB, estante 21 kB, acervo 18 kB, trilhas 9 kB. Orçamento: 400 kB aviso / 500 kB erro; CSS por componente 4 kB / 8 kB.
+- **Bundle:** 358 kB iniciais (92 kB transferidos), com o roteador. Telas e acervo de demonstração ficam em chunks carregados sob demanda: leitor 48 kB, estante 23 kB, acervo 18 kB, trilhas 9 kB. Orçamento: 400 kB aviso / 500 kB erro; CSS por componente 4 kB / 8 kB.
 
 ## 7. Persistência local
 
@@ -330,6 +343,18 @@ Chaves versionadas em `core/storage/local-store.ts`. O prefixo `lectio.` vem do 
 | `lectio.v2.progress` | `Record<workId, ReadingProgressRecord>` (registros malformados descartados, campos extras removidos, `percent` 0–100). Migrada de `v1`, que ainda guardava `spreadIndex` |
 | `lectio.v1.annotations` | `AnnotationRecord[]` (só registros completos com tom conhecido) |
 | `lectio.v1.trackSteps` | `Record<"trackId:ordem", true>` |
+| `lectio.v1.pins` | Fixados, na ordem das teclas: obra, seção (ou `null`), títulos e data. No máximo 9, sem repetição |
+| `lectio.v1.recents` | Seções visitadas, da mais nova para a mais antiga, no mesmo formato. No máximo 8 |
+
+**Quanto os dados duram.** Fechar a aba, o navegador ou o computador não apaga nada: na próxima visita, preferências, progresso, grifos, trilhas, fixados e recentes estão lá. Os limites são do próprio armazenamento local:
+
+- vale para um navegador num aparelho; não há conta nem sincronização entre aparelhos;
+- janela anônima ou privada apaga tudo ao fechar;
+- "limpar dados de navegação" (cookies e dados de sites) apaga;
+- no Safari (Mac, iPhone e iPad), o WebKit apaga o armazenamento de um site depois de 7 dias de uso do Safari sem visitá-lo ([WebKit, bug 211775](https://bugs.webkit.org/show_bug.cgi?id=211775));
+- o armazenamento é por origem: no GitHub Pages, todos os sites de projeto da mesma conta (`<conta>.github.io/<repo>`) dividem a mesma origem, e o prefixo `lectio.` evita colisão com eles.
+
+Para não depender disso, os próximos passos possíveis são exportar e importar um arquivo de backup, pedir armazenamento persistente (`navigator.storage.persist()`, que protege da limpeza automática, mas não do Safari nem do usuário) ou, com a API do [roadmap](05-roadmap.md), sincronizar com uma conta.
 
 Ao mudar o formato persistido, crie a chave da versão seguinte e registre a migração em `core/storage/storage-migrations.ts`. Ao não encontrar a chave atual, `readJson` lê a versão anterior (as migrações se encadeiam), converte, valida, grava a chave nova e só então apaga a antiga. Assim, os dados do leitor não se perdem quando o formato muda.
 

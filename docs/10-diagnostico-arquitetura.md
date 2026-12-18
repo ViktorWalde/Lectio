@@ -174,7 +174,7 @@ O que era do componente voltou para ele:
 
 - **Uma tabela** (`core/shortcuts/shortcuts.ts`): para cada comando, as teclas, onde vale (qualquer tela, leitor, Livro Aberto ou Documentação), como aparece na ajuda e a descrição.
 - **Casamento puro** (`core/shortcuts/shortcut-match.ts`): `shortcutFor(tecla, contexto)` decide o comando. A regra "tecla única não vale enquanto se digita nem com Ctrl/Alt" ficou num lugar só.
-- **O tradutor** (`KeyboardShortcuts`) só liga cada comando à ação, num `Record<CommandId, () => void>`: comando novo na tabela sem ação não compila.
+- **O tradutor** (`KeyboardShortcuts`) só liga cada comando à ação, num `Record<CommandId, (key: string) => void>`: comando novo na tabela sem ação não compila. A ação recebe a tecla porque um comando pode ter várias (`openPinned`, de `1` a `9`).
 - **O painel "?"** desenha a mesma tabela. O README aponta para ele em vez de repetir a lista.
 
 **Proteção.** `shortcut-match.spec.ts`: nenhuma tecla repetida no mesmo contexto, a regra dos campos de texto, a mesma tecla com papéis diferentes por modo (`k` rola na Documentação e não faz nada no Livro) e os 6 atalhos que faltavam na ajuda. As 2 imagens de referência do painel de atalhos (desktop e celular) foram atualizadas e revisadas; as outras 35 não mudaram.

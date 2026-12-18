@@ -1,4 +1,17 @@
 <div class="notebook-panel">
+  <label class="notebook-scope">
+    <span>Mostrar</span>
+    <select (change)="setScope($event)">
+      <option value="current" [selected]="notes.scope() === 'current'">Esta obra</option>
+      <option value="all" [selected]="notes.scope() === 'all'">Todas as obras</option>
+      @for (w of annotatedWorks(); track w.id) {
+        <option [value]="'work:' + w.id" [selected]="notes.scope() === 'work:' + w.id">
+          {{ w.title }}
+        </option>
+      }
+    </select>
+  </label>
+
   <div class="notebook-filters">
     @for (filter of filters; track filter.id) {
       <button
@@ -15,16 +28,12 @@
   <div class="notebook-list">
     @for (ann of notes.notebookItems(); track ann.id) {
       <div class="note-card" [attr.data-tone]="ann.tone">
+        @if (showWorkTitle()) {
+          <p class="note-work">{{ titleOf(ann.workId) }}</p>
+        }
         <div class="note-card-head">
-          <button type="button" class="note-jump-btn" (click)="jump(ann.sectionId, ann.blockId)">
-            Ir ao trecho →
-          </button>
-          <button
-            type="button"
-            class="note-del-btn"
-            (click)="remove(ann.blockId)"
-            title="Remover grifo"
-          >
+          <button type="button" class="note-jump-btn" (click)="jump(ann)">Ir ao trecho →</button>
+          <button type="button" class="note-del-btn" (click)="remove(ann)" title="Remover grifo">
             Remover
           </button>
         </div>
@@ -35,7 +44,7 @@
           placeholder="Adicionar anotação pessoal..."
           aria-label="Anotação pessoal"
           [value]="ann.note"
-          (input)="setNote(ann.blockId, $event)"
+          (input)="setNote(ann, $event)"
         ></textarea>
       </div>
     } @empty {
