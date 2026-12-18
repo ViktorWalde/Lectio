@@ -1,0 +1,24 @@
+@let b = block();
+@if (b.type === 'heading') {
+  @if (b.headingLevel === 4) {
+    <h4 class="block-heading level-4" [class.book]="!docs()">
+      <lectio-inline-text [segments]="b.segments" [allowMark]="false" />
+    </h4>
+  } @else {
+    <h3 class="block-heading" [class.book]="!docs()">
+      <lectio-inline-text [segments]="b.segments" [allowMark]="false" />
+    </h3>
+  }
+} @else if (b.listOrdered) {
+  <ol class="block-list" [class.book]="!docs()">
+    @for (item of b.listItems || []; track $index) {
+      <li><lectio-inline-text [segments]="item" /></li>
+    }
+  </ol>
+} @else {
+  <ul class="block-list" [class.book]="!docs()">
+    @for (item of b.listItems || []; track $index) {
+      <li><lectio-inline-text [segments]="item" /></li>
+    }
+  </ul>
+}

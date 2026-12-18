@@ -117,6 +117,27 @@ describe('outros blocos', () => {
     expect(table.tableRows).toEqual([['std::span<T>', 'EN[Nenhuma alocação]']]);
   });
 
+  it('subtítulo e lista: o texto de cada um, com o código no meio mantido', async () => {
+    const { translate } = fakeTranslator();
+    const heading = await translateBlock(
+      { id: 'h', type: 'heading', headingLevel: 3, segments: [{ text: 'Sintaxe' }] },
+      translate,
+    );
+    expect(heading.segments).toEqual([{ text: 'EN[Sintaxe]' }]);
+    const list = await translateBlock(
+      {
+        id: 'l',
+        type: 'list',
+        listItems: [[{ text: 'name', code: true }, { text: ' – o nome' }], [{ text: 'outro' }]],
+      },
+      translate,
+    );
+    // Cada item como um parágrafo: a frase inteira de uma vez, com o código recolocado.
+    expect(list.listItems?.[0]).toContainEqual({ text: 'name', code: true });
+    expect(list.listItems?.[0].map((seg) => seg.text).join('')).toBe('EN[name – o nome]');
+    expect(list.listItems?.[1]).toEqual([{ text: 'EN[outro]' }]);
+  });
+
   it('cara de código: símbolos, snake_case, camelCase, sem palavras', () => {
     for (const code of ['std::span', 'f(x)', 'unique_ptr', 'Vec<T>', 'getValue', 'O(1)', '0x1F']) {
       expect(looksLikeCode(code), code).toBe(true);

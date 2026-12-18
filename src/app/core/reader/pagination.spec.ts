@@ -88,6 +88,22 @@ describe('packPages', () => {
     expect(ids(pages)).toEqual([[a], [b], [c]]);
   });
 
+  it('leva o subtítulo do pé da página junto com o bloco que ele abre', () => {
+    const [a, b, c] = items.map((i) => i.block.id);
+    const heading = { ...items[1], block: { ...items[1].block, type: 'heading' as const } };
+    const trio = [items[0], heading, items[2]];
+    const size = new Map([
+      [a, 200],
+      [b, 50],
+      [c, 100],
+    ]);
+    const sizeOf = (i: (typeof items)[number]) => size.get(i.block.id) ?? 0;
+    expect(ids(packPages(trio, 300, sizeOf, 'Obra'))).toEqual([[a], [b, c]]);
+    // Subtítulo e bloco que não cabem juntos numa página: o subtítulo fica onde estava.
+    size.set(c, 280);
+    expect(ids(packPages(trio, 300, sizeOf, 'Obra'))).toEqual([[a, b], [c]]);
+  });
+
   it('titles each page with the section of its last block', () => {
     const pages = packPages(items, 1, () => 1, 'Obra');
     expect(pages.map((p) => p.sectionTitle)).toEqual(items.map((i) => i.sectionTitle));

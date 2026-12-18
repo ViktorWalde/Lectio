@@ -16,12 +16,17 @@ export interface TextSegment {
   code?: boolean;
 }
 
-export type ContentBlockType = 'paragraph' | 'callout' | 'code' | 'table';
+export type ContentBlockType = 'paragraph' | 'heading' | 'list' | 'callout' | 'code' | 'table';
 export type CalloutKind = 'note' | 'tip' | 'warning';
 
 export interface ContentBlock {
   id: string;
   type: ContentBlockType;
+  /** Subtítulo dentro da seção: 3 abaixo do título da seção, 4 abaixo de um subtítulo 3. */
+  headingLevel?: 3 | 4;
+  /** Itens de uma lista; cada item é uma linha de texto. */
+  listItems?: TextSegment[][];
+  listOrdered?: boolean;
   calloutKind?: CalloutKind;
   calloutTitle?: string;
   segments?: TextSegment[];
@@ -38,6 +43,8 @@ export interface Section {
   title: string;
   estimatedMin: number;
   blocks: ContentBlock[];
+  /** Página da fonte que deu origem à seção, quando a obra junta várias páginas. */
+  sourceUrl?: string;
 }
 
 /** Identificação e apresentação de uma obra: o que a ficha e a obra completa têm em comum. */

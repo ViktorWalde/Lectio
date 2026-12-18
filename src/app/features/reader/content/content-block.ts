@@ -15,6 +15,7 @@ import { CodeViewStore } from '../../../state/code-view-store';
 import { ToastStore } from '../../../state/toast-store';
 import { BlockSelection } from './block-selection';
 import { InlineText } from './inline-text';
+import { TextBlock } from './text-block';
 
 export type BlockVariant = 'docs' | 'book';
 
@@ -25,12 +26,12 @@ const TONES: readonly { id: HighlightTone; label: string }[] = [
 ];
 
 /**
- * Um bloco da obra (parágrafo, destaque, código ou tabela) com a barra rápida de grifos.
+ * Um bloco da obra (parágrafo, subtítulo, lista, destaque, código ou tabela) com a barra rápida de grifos.
  * O mesmo componente atende os dois modos; `variant` só ajusta classes e controles.
  */
 @Component({
   selector: 'lectio-content-block',
-  imports: [InlineText, CodeToolbar, CodeListing],
+  imports: [InlineText, TextBlock, CodeToolbar, CodeListing],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './content-block.html',
   styleUrl: './content-block.css',
@@ -54,7 +55,7 @@ export class ContentBlockView {
   protected readonly annotation = computed(() => this.annotations.get(this.block().id));
   protected readonly highlightable = computed(() => {
     const type = this.block().type;
-    return type === 'paragraph' || type === 'callout';
+    return type === 'paragraph' || type === 'list' || type === 'callout';
   });
   protected readonly codeTitle = computed(() => {
     const b = this.block();

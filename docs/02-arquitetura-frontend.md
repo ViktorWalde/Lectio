@@ -192,7 +192,7 @@ flowchart LR
     P --> B["BookStore<br/>abertura e viradas"]
 ```
 
-- **Regras da montagem.** Blocos inteiros, na ordem; a página fecha quando o próximo bloco não cabe. Um bloco maior que a página (código longo no celular) fica sozinho e estica o livro: bloco não se parte.
+- **Regras da montagem.** Blocos inteiros, na ordem; a página fecha quando o próximo bloco não cabe. Um bloco maior que a página (código longo no celular) fica sozinho e estica o livro: bloco não se parte. Um subtítulo não fica sozinho no pé da página: desce com o bloco que ele abre, se os dois cabem juntos.
 - **Uma geometria só.** A largura e a altura da página vêm de `book-frame.css`, usado pelo livro e pelo molde. Se divergirem, a paginação erra.
 - **Quando mede de novo.** Quando a obra ou a tipografia mudam (`afterRenderEffect`) e quando o tamanho muda sem aviso (`ResizeObserver`: largura da tela, fonte da web que termina de carregar, quebra de linha do código). Medida igual à anterior não repagina.
 - **Estimativa de reserva.** Antes da primeira medida, e nos testes sem layout (jsdom), vale `buildBookPages`, que estima pelo tamanho do texto com a fonte desenhada na página.

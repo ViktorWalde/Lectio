@@ -81,6 +81,11 @@ export async function translateBlock(
         tableHeaders: block.tableHeaders && (await translateCells(block.tableHeaders, translate)),
         tableRows: block.tableRows && (await translateRows(block.tableRows, translate)),
       };
+    case 'list':
+      return {
+        ...block,
+        listItems: block.listItems && (await translateItems(block.listItems, translate)),
+      };
     default:
       return {
         ...block,
@@ -136,6 +141,15 @@ async function translatePiece(text: string, translate: TranslateText): Promise<s
   const lead = text.slice(0, text.indexOf(core));
   const trail = text.slice(lead.length + core.length);
   return lead + (await translate(core)) + trail;
+}
+
+async function translateItems(
+  items: readonly TextSegment[][],
+  translate: TranslateText,
+): Promise<TextSegment[][]> {
+  const out: TextSegment[][] = [];
+  for (const item of items) out.push(await translateSegments(item, translate));
+  return out;
 }
 
 async function translateRows(rows: string[][], translate: TranslateText): Promise<string[][]> {

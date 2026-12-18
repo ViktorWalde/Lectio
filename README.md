@@ -37,6 +37,14 @@ npm run db:check          # SQL: schema/seed 2x + 6 queries com asserções (req
 
 Mudança visual intencional: `npm run e2e:visual:update` e revise as imagens no diff. Detalhes em [08 — Qualidade e CI](docs/08-qualidade-e-ci.md).
 
+### Conteúdo
+
+```bash
+npm run ingest -- cppreference-c   # linguagem C do cppreference → public/content/cppreference-c/en.json
+```
+
+Baixa a versão fixada da fonte (e confere o hash), converte nos blocos do leitor, valida licença, crédito e ids, e grava a edição. Detalhes em [09 — Pipeline de conteúdo](docs/09-pipeline-de-conteudo.md).
+
 ### Publicação (GitHub Pages)
 
 A publicação é à mão: Actions → Pages → Run workflow, na `main` (workflow `.github/workflows/pages.yml`; uma vez: Settings → Pages → Source: GitHub Actions). Entrar na `main` não publica; o site vai ao ar com a linguagem C e C++ ([11 §10](docs/11-politica-de-conteudo.md#10-ordem)). O build usa o caminho do repositório como base, e `npm run pages:prepare` cria o `404.html` que faz os links diretos funcionarem e copia as licenças de terceiros para o site. Detalhes em [08 §2](docs/08-qualidade-e-ci.md#publicação-no-github-pages).
@@ -59,7 +67,7 @@ src/
 │   ├── app.ts / .html / .css   # Shell: compõe HUD, a tela da rota e overlays (sem regra)
 │   ├── app.routes.ts           # Telas por URL: /, /trilhas, /ler/:obra/:secao#bloco
 │   ├── core/                   # TypeScript puro (sem Angular): modelos, regras, dados de demonstração
-│   │   ├── models/ content/ navigation/ data/ preferences/ reader/ tracks/ ergonomics/ storage/ shortcuts/ quick-access/ backup/ code/ translation/
+│   │   ├── models/ content/ ingest/ navigation/ data/ preferences/ reader/ tracks/ ergonomics/ storage/ shortcuts/ quick-access/ backup/ code/ translation/
 │   ├── platform/               # Adaptadores do navegador: armazenamento, área de transferência, download, janela, tradutor
 │   ├── state/                  # Stores com signals (um por assunto) + orquestradores da leitura
 │   ├── features/               # Componentes por área
@@ -70,6 +78,8 @@ src/
 └── styles/                     # Globais: fontes, tokens de paleta, base, primitivos, movimento
 e2e/                            # Playwright: funcional, visual (+ __screenshots__) e apoio
 scripts/                        # Playwright em Docker, orçamento de arquivos
+tools/ingest/                   # Pipeline de conteúdo: coleta, conversão e validação (npm run ingest)
+public/content/                 # Obras geradas pelo pipeline
 database/                       # Schema, seed, consultas e testes SQL
 .github/                        # CI, Dependabot, template de PR
 docs/                           # Documentação técnica (abaixo)

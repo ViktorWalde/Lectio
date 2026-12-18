@@ -1,0 +1,27 @@
+:host {
+  display: block;
+}
+
+.block-heading {
+  margin: 10px 0 0;
+  font-family: var(--font-serif);
+  font-size: 1.15em;
+  line-height: 1.3;
+}
+.block-heading.level-4 {
+  font-size: 1.02em;
+}
+.block-heading.book {
+  font-size: 1.08em;
+}
+
+.block-list {
+  margin: 0;
+  padding-left: 1.4em;
+}
+.block-list li + li {
+  margin-top: 0.35em;
+}
+.block-list.book {
+  text-align: left;
+}
