@@ -49,6 +49,8 @@ export interface WorkMeta {
   author: string;
   format: WorkFormat;
   versionLabel: string;
+  /** Idioma do texto (BCP 47, ex.: pt-BR, en). Define o par do tradutor do navegador. */
+  language: string;
   spineColor: string;
   spineAccent: string;
   topics: string[];

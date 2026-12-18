@@ -1,5 +1,5 @@
 @let p = prefs.prefs();
-@if (nav.currentWork(); as work) {
+@if (translation.displayedWork(); as work) {
   <article
     class="docs-article"
     [style.max-width]="p.measureCh + 'ch'"
@@ -7,6 +7,7 @@
     [style.font-size.px]="p.fontSizePx"
     [style.line-height]="p.lineHeight"
   >
+    <lectio-translation-note />
     <header class="work-doc-header">
       <div class="doc-meta-row">
         <span class="doc-format-pill">{{ work.versionLabel }}</span>

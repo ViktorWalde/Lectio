@@ -33,7 +33,7 @@ flowchart TB
 | `core/tracks`, `core/ergonomics` | Progresso de trilhas; relógio da pausa 20-20-20 | ✔ |
 | `core/storage` | Leitura e gravação JSON validadas, tolerantes a falha, com migração entre versões; recebem o armazenamento por parâmetro | ✔ |
 | `core/shortcuts` | Tabela única dos atalhos de teclado e o casamento tecla → comando | ✔ |
-| `platform/` | Adaptadores do navegador: armazenamento (`KEY_VALUE_STORAGE`), área de transferência, ciclo de vida da página, `ViewportStore` | por meio dos stores |
+| `platform/` | Adaptadores do navegador: armazenamento (`KEY_VALUE_STORAGE`), área de transferência, ciclo de vida da página, `ViewportStore`, tradutor nativo (`NATIVE_TRANSLATOR`) | por meio dos stores |
 | `state/` | Estado da aplicação em signals, um store por assunto; a ponte URL ↔ leitura. Não toca o navegador | livro, paginação, sessão, rotas, HUD e código |
 | `features/` | Componentes por área | unidade (shell, texto, geometria, luz, movimento e gesto da virada) + e2e + visual |
 | `shared/` | Componentes apresentacionais sem estado do app | e2e + visual |
@@ -378,3 +378,25 @@ Ao mudar o formato persistido, crie a chave da versão seguinte e registre a mig
 - Por que não uma biblioteca: o Prism é CommonJS e colore a página sozinho ao carregar; o highlight.js devolve HTML, que teria de entrar por `innerHTML` e quebra entre linhas; o Shiki é preciso, mas pesado para rodar no navegador. Quando a documentação oficial entrar ([09](09-pipeline-de-conteudo.md)), a ingestão pode gerar os tokens com uma gramática completa, e o app só os desenha.
 
 **Cópia.** Três níveis: `navigator.clipboard.writeText` (contexto seguro) → `textarea` + `document.execCommand('copy')` (os dois em `SystemClipboard`, `platform/clipboard.ts`) → seleção automática do bloco, feita pelo componente que mostra o código (`CodeListing.selectAll`), com instrução de `Ctrl+C`.
+
+## 9. Tradutor nativo do navegador
+
+Camada 2 da [política de conteúdo](11-politica-de-conteudo.md#camada-2-tradutor-nativo-do-navegador-por-um-ícone-no-leitor): um ícone no leitor traduz a obra aberta para o outro idioma (pt-BR ⇄ inglês) com o tradutor embutido no navegador (Translator API), no próprio aparelho.
+
+```mermaid
+flowchart LR
+    Icon["Ícone no HUD<br/>(computador e celular)"] -->|toggle| RT["ReaderTranslation<br/>(state/)"]
+    RT -->|prepare| BT["BrowserTranslator<br/>(state/)"]
+    BT -->|"availability · create"| NT["NATIVE_TRANSLATOR<br/>(platform/)"]
+    RT -->|"translateSection<br/>(core/translation/)"| NT
+    RT -->|displayedWork| Docs["Modo Documentação"]
+    RT -->|displayedWork| Book["BookPagination<br/>(o molde mede de novo)"]
+```
+
+- **Onde aparece.** `NATIVE_TRANSLATOR` é `null` onde a API não existe (Safari, Firefox, iPhone) ou fora de contexto seguro. A consulta de disponibilidade tem limite de 3 s: o Chromium dos testes expõe a API, mas nunca responde, e sem resposta o ícone não aparece. O idioma de cada obra vem do campo `language` (`WorkMeta`).
+- **Dois stores.** `BrowserTranslator` cuida do tradutor do navegador: se ele existe para o idioma da obra, quanto do modelo já baixou e um tradutor pronto por par de idiomas (o modelo baixa uma vez e serve as obras seguintes). `ReaderTranslation` traduz a obra aberta e diz ao leitor o que desenhar.
+- **Download no gesto.** Baixar o modelo exige um gesto de quem usa, então `toggle()` chama `prepare()`, e ele `create()`, direto do clique, antes de qualquer `await`. O ícone mostra o progresso em %.
+- **O que traduz.** `core/translation/translate-work.ts` traduz título de seção e blocos, um por vez (o tradutor atende em fila), a seção aberta primeiro. Um parágrafo vai inteiro, para a frase sair natural, e os trechos mantidos (código no meio do texto e termos do glossário) são recolocados no lugar; se o tradutor mexer num deles, o parágrafo é traduzido pedaço por pedaço entre eles. Blocos de código não passam pelo tradutor, e células de tabela com cara de código também não. Um bloco que falha fica no original, e um aviso conta quantos.
+- **Onde aparece o texto.** `displayedWork` troca só as seções já traduzidas, com os mesmos ids de bloco: progresso, grifos, links de trecho e a posição do Livro continuam valendo. O Modo Documentação e a paginação do Livro leem `displayedWork`; o molde do Livro mede o texto traduzido e repagina. Sumário, busca e título da obra ficam no idioma original. O realce de trecho (`mark`) de um parágrafo traduzido inteiro se perde.
+- **Aviso.** `TranslationNote` mostra "Traduzido pelo navegador… Tradução automática: pode conter erros" e "Ver original", dentro do artigo no Modo Documentação e acima do livro no Livro Aberto.
+- **Guardado na sessão.** As seções traduzidas ficam em memória por obra e idioma enquanto o app está aberto: desligar e religar não traduz de novo. Abrir outra obra no meio para a tradução, sem deixar sessão pela metade.

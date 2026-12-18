@@ -3,8 +3,8 @@ import { Injectable, computed, inject, signal } from '@angular/core';
 import { BookPage } from '../core/models';
 import { PageMeasure, measuredPages, sameMeasure } from '../core/reader/page-measure';
 import { bookItems, buildBookPages } from '../core/reader/pagination';
-import { NavigationStore } from './navigation-store';
 import { PreferencesStore } from './preferences-store';
+import { ReaderTranslation } from './reader-translation';
 import { ViewportStore } from '../platform/viewport-store';
 
 /** A obra inteira numa página só, sem paginar: o molde mede cada bloco nela. */
@@ -22,7 +22,8 @@ export interface Galley {
 export class BookPagination {
   private readonly prefs = inject(PreferencesStore);
   private readonly viewport = inject(ViewportStore);
-  private readonly nav = inject(NavigationStore);
+  /** A obra como o leitor a desenha: traduzida, quando o tradutor do navegador está ligado. */
+  private readonly work = inject(ReaderTranslation).displayedWork;
 
   /** Página de livro é mais estreita que a coluna de documentação: limita a fonte. */
   readonly fontSizePx = computed(() =>
@@ -30,7 +31,7 @@ export class BookPagination {
   );
 
   readonly galley = computed<Galley | null>(() => {
-    const work = this.nav.currentWork();
+    const work = this.work();
     if (!work) return null;
     const page = { pageNumber: 0, sectionTitle: work.title, items: bookItems(work) };
     return { workId: work.id, page };
@@ -39,7 +40,7 @@ export class BookPagination {
   private readonly measure = signal<PageMeasure | null>(null);
 
   readonly pages = computed<BookPage[]>(() => {
-    const work = this.nav.currentWork();
+    const work = this.work();
     const items = this.galley()?.page.items;
     if (!work || !items) return [];
     return (

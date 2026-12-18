@@ -35,6 +35,7 @@ export function buildWork({
     author: 'Teste',
     format: 'documentation',
     versionLabel: '1.0',
+    language: 'pt-BR',
     spineColor: '#000',
     spineAccent: '#fff',
     topics: [],

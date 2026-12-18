@@ -1,7 +1,16 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 export type IconName =
-  'menu' | 'search' | 'bookmark' | 'gear' | 'focus' | 'help' | 'shelf' | 'tracks' | 'book';
+  | 'menu'
+  | 'search'
+  | 'bookmark'
+  | 'gear'
+  | 'focus'
+  | 'help'
+  | 'shelf'
+  | 'tracks'
+  | 'book'
+  | 'translate';
 
 /** Ícones de traço (24×24, currentColor). Decorativos: o rótulo fica no botão. */
 @Component({

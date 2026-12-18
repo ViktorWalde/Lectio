@@ -13,9 +13,11 @@ import { scrollRatio } from '../../../core/reader/progress';
 import { HudStore } from '../../../state/hud-store';
 import { NavigationStore, ScrollRequest } from '../../../state/navigation-store';
 import { PreferencesStore } from '../../../state/preferences-store';
+import { ReaderTranslation } from '../../../state/reader-translation';
 import { ReadingProgressStore } from '../../../state/reading-progress-store';
 import { BlockSelection } from '../content/block-selection';
 import { ContentBlockView } from '../content/content-block';
+import { TranslationNote } from '../translation-note';
 import { DocsPosition } from './docs-position';
 
 /** Margem extra abaixo do HUD ao posicionar um trecho no topo. */
@@ -35,7 +37,7 @@ const PULSE_MS = 1300;
  */
 @Component({
   selector: 'lectio-docs-reader',
-  imports: [ContentBlockView],
+  imports: [ContentBlockView, TranslationNote],
   providers: [BlockSelection],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './docs-reader.html',
@@ -44,6 +46,8 @@ const PULSE_MS = 1300;
 export class DocsReader {
   protected readonly nav = inject(NavigationStore);
   protected readonly prefs = inject(PreferencesStore);
+  /** Texto exibido: o da obra ou o traduzido pelo navegador. */
+  protected readonly translation = inject(ReaderTranslation);
   private readonly progress = inject(ReadingProgressStore);
   private readonly hud = inject(HudStore);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);

@@ -23,6 +23,24 @@
   <lectio-icon name="gear" />
 </button>
 
+@if (nav.inReader() && translation.available()) {
+  <button
+    type="button"
+    class="icon-btn badge-host translate-btn"
+    [class.active]="translation.active()"
+    [class.working]="translation.phase() === 'downloading' || translation.phase() === 'translating'"
+    [attr.aria-pressed]="translation.active()"
+    (click)="translation.toggle()"
+    [title]="translation.label()"
+    [attr.aria-label]="translation.label()"
+  >
+    <lectio-icon name="translate" />
+    @if (translation.phase() === 'downloading') {
+      <span class="mini-badge tabular">{{ translation.downloadPercent() }}</span>
+    }
+  </button>
+}
+
 @if (nav.inReader()) {
   <button
     type="button"

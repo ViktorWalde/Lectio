@@ -2,7 +2,7 @@
 
 > Antes chamado Lectio (e, antes, ÂmbarLib). O prefixo `lectio` nos seletores e nas chaves do armazenamento é o começo do nome atual e ficou para não perder dados salvos.
 
-Biblioteca digital para **leitura técnica longa com conforto visual**: paletas em tons âmbar sem branco ou preto puros, alternância entre leitura contínua (**Documentação**) e paginação editorial (**Livro Aberto**), grifos e notas (com um caderno de todas as obras), acesso rápido a obras e seções fixadas (teclas `1` a `9`) e recentes, glossário interativo, código colorido por tipo de token, trilhas de estudo guiadas e backup dos seus dados num arquivo.
+Biblioteca digital para **leitura técnica longa com conforto visual**: paletas em tons âmbar sem branco ou preto puros, alternância entre leitura contínua (**Documentação**) e paginação editorial (**Livro Aberto**), grifos e notas (com um caderno de todas as obras), acesso rápido a obras e seções fixadas (teclas `1` a `9`) e recentes, glossário interativo, código colorido por tipo de token, tradução da obra aberta pelo tradutor nativo do navegador (onde ele existe), trilhas de estudo guiadas e backup dos seus dados num arquivo.
 
 > **Estado:** frontend funcional (v0.1). O foco agora é indexar **documentação técnica oficial**, traduzida para o português com o original em inglês como opção ([pipeline](docs/09-pipeline-de-conteudo.md), [política de conteúdo](docs/11-politica-de-conteudo.md)); até lá, o acervo é de demonstração, carregado sob demanda pela mesma interface assíncrona que a fonte real vai usar. O banco PostgreSQL está modelado e validado, ainda sem API ligando os dois. Ver [roadmap](docs/05-roadmap.md).
 
@@ -59,8 +59,8 @@ src/
 │   ├── app.ts / .html / .css   # Shell: compõe HUD, a tela da rota e overlays (sem regra)
 │   ├── app.routes.ts           # Telas por URL: /, /trilhas, /ler/:obra/:secao#bloco
 │   ├── core/                   # TypeScript puro (sem Angular): modelos, regras, dados de demonstração
-│   │   ├── models/ content/ navigation/ data/ preferences/ reader/ tracks/ ergonomics/ storage/ shortcuts/ quick-access/ backup/ code/
-│   ├── platform/               # Adaptadores do navegador: armazenamento, área de transferência, download, janela
+│   │   ├── models/ content/ navigation/ data/ preferences/ reader/ tracks/ ergonomics/ storage/ shortcuts/ quick-access/ backup/ code/ translation/
+│   ├── platform/               # Adaptadores do navegador: armazenamento, área de transferência, download, janela, tradutor
 │   ├── state/                  # Stores com signals (um por assunto) + orquestradores da leitura
 │   ├── features/               # Componentes por área
 │   │   ├── shell/ hud/ bubble/ home/ tracks/ overlays/ quick-access/

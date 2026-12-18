@@ -1,0 +1,29 @@
+:host {
+  display: contents;
+}
+
+.translation-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 0 0 20px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  /* Dentro do artigo, não herda a fonte nem o tamanho do texto de leitura. */
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.translation-note lectio-icon,
+.translation-note svg {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.translation-note-text {
+  flex: 1;
+  min-width: 12em;
+}

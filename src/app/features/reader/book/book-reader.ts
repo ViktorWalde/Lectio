@@ -10,6 +10,7 @@ import {
 
 import { BookStore } from '../../../state/book-store';
 import { BlockSelection } from '../content/block-selection';
+import { TranslationNote } from '../translation-note';
 import { lockHeightWhileTurning } from './book-height-lock';
 import { BookMeasure } from './book-measure';
 import { BookNav } from './book-nav';
@@ -42,7 +43,7 @@ interface Gesture {
  */
 @Component({
   selector: 'lectio-book-reader',
-  imports: [BookPageView, PageTurnView, BookNav, BookMeasure],
+  imports: [BookPageView, PageTurnView, BookNav, BookMeasure, TranslationNote],
   providers: [BlockSelection],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './book-reader.html',

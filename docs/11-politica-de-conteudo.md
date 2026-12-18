@@ -91,6 +91,7 @@ flowchart LR
 - **O ícone só aparece onde o navegador tem o tradutor:** hoje Chrome e Edge no computador, e Chrome no Android a partir da versão 161. No iPhone, no Safari e no Firefox ele não aparece, e a camada 1 cobre esses leitores.
 - Traduz primeiro a seção aberta e depois o resto, bloco a bloco. O resultado fica guardado enquanto o app está aberto.
 - O leitor mostra "Traduzido pelo navegador" no topo da obra, e o mesmo ícone volta ao original.
+- **Feito (dez/2026)**, nos dois modos de leitura. Detalhes em [02 §9](02-arquitetura-frontend.md#9-tradutor-nativo-do-navegador).
 
 ## 6. Obras autorais
 
@@ -133,7 +134,7 @@ public/content/                  saída gerada: manifesto + um arquivo por ediç
 
 ## 10. Ordem
 
-1. **Ícone do tradutor nativo no leitor** (camada 2). Não depende do pipeline: já traduz o acervo de demonstração para o inglês.
+1. ✅ **Ícone do tradutor nativo no leitor** (camada 2). Não depende do pipeline: já traduz o acervo de demonstração para o inglês.
 2. **Piloto: Google eng-practices.** CC BY 3.0, e o repositório está arquivado, então a versão já está congelada. Importar o original, gerar a tradução automática (camada 1) e publicar as duas edições.
 3. **Com o piloto:** créditos e seletor de idioma no leitor, e a página "Créditos e licenças".
 4. **Documentação do Kotlin.**

@@ -5,6 +5,7 @@ import { HudStore } from '../../state/hud-store';
 import { NavigationStore } from '../../state/navigation-store';
 import { PreferencesStore } from '../../state/preferences-store';
 import { ReaderSession } from '../../state/reader-session';
+import { ReaderTranslation } from '../../state/reader-translation';
 import { ReadingProgressStore } from '../../state/reading-progress-store';
 
 /** Pílula superior (< 1024px): menu/sumário, título com busca, modo e atalhos rápidos. */
@@ -19,6 +20,7 @@ export class MobileHud {
   protected readonly hud = inject(HudStore);
   protected readonly nav = inject(NavigationStore);
   protected readonly session = inject(ReaderSession);
+  protected readonly translation = inject(ReaderTranslation);
   protected readonly percent = inject(ReadingProgressStore).currentPercent;
   private readonly prefs = inject(PreferencesStore);
   protected readonly bookMode = computed(() => this.prefs.readingMode() === 'book_spread');

@@ -45,7 +45,7 @@ Antes do pipeline, os pré-requisitos do [diagnóstico de arquitetura](10-diagno
 - [ ] Coleta e normalização para `Work`/`Section`/`ContentBlock`, com ids de bloco estáveis.
 - [ ] `OfficialDocsSource` no token `CONTENT_SOURCE` (sem mudar componentes): manifesto + um arquivo por obra.
 - [x] Carregamento sob demanda por obra (a interface já é assíncrona; ver A-3).
-- [ ] Ícone do tradutor nativo do navegador no leitor ([11 §5, camada 2](11-politica-de-conteudo.md#camada-2-tradutor-nativo-do-navegador-por-um-ícone-no-leitor)).
+- [x] Ícone do tradutor nativo do navegador no leitor ([11 §5, camada 2](11-politica-de-conteudo.md#camada-2-tradutor-nativo-do-navegador-por-um-ícone-no-leitor)).
 - [ ] Tradução automática na importação, por bloco, com rótulo e revisão humana aos poucos ([11 §5, camada 1](11-politica-de-conteudo.md#camada-1-tradução-automática-na-importação)).
 - [ ] Créditos no leitor, seletor de idioma e página "Créditos e licenças" ([11 §7 e §8](11-politica-de-conteudo.md#7-idiomas-no-app)).
 - [ ] Obras autorais para as fontes que só podem ser citadas ([11 §6](11-politica-de-conteudo.md#6-obras-autorais)).

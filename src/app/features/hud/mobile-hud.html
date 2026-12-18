@@ -47,6 +47,23 @@
       </button>
     }
 
+    @if (nav.inReader() && translation.available()) {
+      <button
+        type="button"
+        class="mobile-icon-btn translate-btn"
+        [class.active]="translation.active()"
+        [class.working]="
+          translation.phase() === 'downloading' || translation.phase() === 'translating'
+        "
+        [attr.aria-pressed]="translation.active()"
+        (click)="translation.toggle()"
+        [title]="translation.label()"
+        [attr.aria-label]="translation.label()"
+      >
+        <lectio-icon name="translate" />
+      </button>
+    }
+
     <button
       type="button"
       class="mobile-icon-btn tablet-only"
