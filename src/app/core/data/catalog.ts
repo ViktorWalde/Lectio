@@ -21,7 +21,7 @@ export const CATALOG: readonly Work[] = [
     licenseCode: null,
     sourceUrl: null,
     attribution:
-      'Texto de demonstração, escrito para mostrar o Lectio. Não é a documentação oficial de C++ (cppreference ou o padrão ISO) nem foi revisado por quem a mantém.',
+      'Texto de demonstração, escrito para mostrar o Lectiolume. Não é a documentação oficial de C++ (cppreference ou o padrão ISO) nem foi revisado por quem a mantém.',
     sections: [
       {
         id: 'cpp-s1',
@@ -157,7 +157,7 @@ auto calibrate(TelemetrySample s) -> std::expected<float, ParseErr> {
     licenseCode: null,
     sourceUrl: null,
     attribution:
-      'Texto de demonstração, escrito para mostrar o Lectio. Não reproduz manuais de fabricantes nem foi revisado por especialistas em firmware.',
+      'Texto de demonstração, escrito para mostrar o Lectiolume. Não reproduz manuais de fabricantes nem foi revisado por especialistas em firmware.',
     sections: [
       {
         id: 'emb-s1',
@@ -278,7 +278,7 @@ public:
     licenseCode: null,
     sourceUrl: null,
     attribution:
-      'Texto de demonstração, escrito para mostrar o Lectio. Não foi revisado por especialistas em simulação numérica.',
+      'Texto de demonstração, escrito para mostrar o Lectiolume. Não foi revisado por especialistas em simulação numérica.',
     sections: [
       {
         id: 'fis-s1',
@@ -355,7 +355,7 @@ void velocity_verlet(Body& b, double dt, auto compute_accel) {
     licenseCode: null,
     sourceUrl: null,
     attribution:
-      'Texto de demonstração, escrito para mostrar o Lectio. Não é a documentação oficial do ROS 2 nem foi revisado por quem a mantém.',
+      'Texto de demonstração, escrito para mostrar o Lectiolume. Não é a documentação oficial do ROS 2 nem foi revisado por quem a mantém.',
     sections: [
       {
         id: 'ros-s1',
@@ -406,7 +406,7 @@ void velocity_verlet(Body& b, double dt, auto compute_accel) {
     licenseCode: null,
     sourceUrl: null,
     attribution:
-      'Texto de demonstração, escrito para mostrar o Lectio. Não é a documentação oficial do Kotlin nem foi revisado por quem a mantém.',
+      'Texto de demonstração, escrito para mostrar o Lectiolume. Não é a documentação oficial do Kotlin nem foi revisado por quem a mantém.',
     sections: [
       {
         id: 'kt-s1',
@@ -460,7 +460,7 @@ void velocity_verlet(Body& b, double dt, auto compute_accel) {
     licenseCode: null,
     sourceUrl: null,
     attribution:
-      'Texto de demonstração, escrito para mostrar o Lectio. Descreve as escolhas de design do próprio app.',
+      'Texto de demonstração, escrito para mostrar o Lectiolume. Descreve as escolhas de design do próprio app.',
     sections: [
       {
         id: 'ui-s1',

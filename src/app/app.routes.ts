@@ -23,13 +23,13 @@ export const routes: Routes = [
   {
     path: '',
     pathMatch: 'full',
-    title: 'Lectio',
+    title: 'Lectiolume',
     data: view('home'),
     loadComponent: () => import('./features/home/home-view').then((m) => m.HomeView),
   },
   {
     path: TRACKS_SEGMENT,
-    title: 'Trilhas · Lectio',
+    title: 'Trilhas · Lectiolume',
     data: view('tracks'),
     loadComponent: () => import('./features/tracks/tracks-view').then((m) => m.TracksView),
   },

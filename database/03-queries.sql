@@ -1,5 +1,5 @@
 -- ============================================================================
--- Lectio — 6 Consultas SQL Canônicas (PostgreSQL 15+)
+-- Lectiolume — 6 Consultas SQL Canônicas (PostgreSQL 15+)
 -- Validadas por database/tests/check.sh (npm run db:check).
 -- ============================================================================
 

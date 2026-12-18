@@ -99,7 +99,7 @@ Para não perder o rumo: o componente que existia antes desta regra tinha 1.124 
 - **Sem `FormsModule`** para controles simples: `[value]` + `(input)` com `shared/dom/input-events.ts`.
 - **Estado local de um subárvore**: `@Injectable()` sem `providedIn`, no `providers` do componente (ex.: `BlockSelection` no leitor).
 - **Listeners de alta frequência** (`scroll`, `pointermove`, `mousemove`) são nativos, passivos e coalescidos por `requestAnimationFrame`; só existem enquanto o componente que precisa deles está montado.
-- **Prefixo `lectio-`** em todo seletor (lint).
+- **Prefixo `lectio-`** em todo seletor (lint). É o começo de Lectiolume; vem do nome anterior do app e ficou, como as chaves `lectio.v*` do armazenamento.
 
 ## 6. CSS
 

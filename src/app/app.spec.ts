@@ -26,11 +26,11 @@ describe('App (shell)', () => {
     return { fixture, el: fixture.nativeElement as HTMLElement };
   }
 
-  it('renders the Lectio shell with the default palette', async () => {
+  it('renders the Lectiolume shell with the default palette', async () => {
     const { el } = await render();
     const shell = el.querySelector('.lectio-shell');
     expect(shell?.getAttribute('data-palette')).toBe('amber_paper');
-    expect(el.textContent).toContain('Lectio');
+    expect(el.textContent).toContain('Lectiolume');
   });
 
   it('lists every work of the catalog on the shelf', async () => {
@@ -47,7 +47,7 @@ describe('App (shell)', () => {
     expect(nav.view()).toBe('reader');
     expect(nav.currentWork()?.id).toBe(work.id);
     expect(el.querySelector('.docs-article')?.textContent).toContain(work.sections[0].title);
-    expect(document.title).toBe(`${work.title} · Lectio`);
+    expect(document.title).toBe(`${work.title} · Lectiolume`);
   });
 
   it('opens a shared section link directly', async () => {

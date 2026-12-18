@@ -8,7 +8,7 @@ export interface ContentCatalog {
 }
 
 /**
- * Origem de todo o conteúdo exibido pelo Lectio. É assíncrona: o manifesto chega na partida e
+ * Origem de todo o conteúdo exibido pelo Lectiolume. É assíncrona: o manifesto chega na partida e
  * cada obra só quando é aberta, então o bundle não cresce com o acervo.
  *
  * Hoje é o acervo de demonstração (core/data). O destino é a documentação técnica oficial

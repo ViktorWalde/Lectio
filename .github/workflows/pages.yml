@@ -40,7 +40,7 @@ jobs:
       - run: npm run pages:prepare
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: dist/lectio/browser
+          path: dist/lectiolume/browser
 
   deploy:
     name: Publicar

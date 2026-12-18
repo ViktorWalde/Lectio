@@ -1,5 +1,5 @@
 -- ============================================================================
--- Lectio — Carga Inicial (Licenças SPDX, Temas e Glossário Base)
+-- Lectiolume — Carga Inicial (Licenças SPDX, Temas e Glossário Base)
 -- Idempotente: reaplicar não duplica linhas (ver uq_glossary_work_term).
 -- O glossário espelha src/app/core/data/glossary.ts.
 -- ============================================================================

@@ -20,7 +20,7 @@ test.describe('endereços: a URL é o trecho aberto', () => {
     const errors = trackErrors(page);
     await page.goto('/ler/cpp23-moderno/cpp-s2');
     await expect(page.locator('#sec-cpp-s2 .doc-section-title')).toBeInViewport();
-    await expect(page).toHaveTitle('C++23 & Abstrações Zero-Overhead · Lectio');
+    await expect(page).toHaveTitle('C++23 & Abstrações Zero-Overhead · Lectiolume');
     // Depois de as fontes chegarem, o título fica logo abaixo do HUD (72–80 px), não sob ele,
     // e a URL continua na seção pedida: o leitor não a troca pela anterior.
     await page.evaluate(() => document.fonts.ready);

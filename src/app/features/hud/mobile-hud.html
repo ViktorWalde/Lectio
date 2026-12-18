@@ -4,7 +4,7 @@
       type="button"
       class="mobile-brand-btn"
       (click)="onBrand($event)"
-      [attr.aria-label]="nav.inReader() ? 'Abrir sumário' : 'Início Lectio'"
+      [attr.aria-label]="nav.inReader() ? 'Abrir sumário' : 'Início Lectiolume'"
     >
       @if (nav.inReader()) {
         <lectio-icon name="menu" [stroke]="1.9" />
@@ -27,7 +27,7 @@
             Trilhas & Cursos
           }
           @default {
-            Lectio · Estante
+            Lectiolume · Estante
           }
         }
       </span>

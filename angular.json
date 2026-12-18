@@ -7,7 +7,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "lectio": {
+    "lectiolume": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -55,10 +55,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "lectio:build:production"
+              "buildTarget": "lectiolume:build:production"
             },
             "development": {
-              "buildTarget": "lectio:build:development"
+              "buildTarget": "lectiolume:build:development"
             }
           },
           "defaultConfiguration": "development"

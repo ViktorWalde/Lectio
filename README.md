@@ -1,4 +1,6 @@
-# Lectio
+# Lectiolume
+
+> Antes chamado Lectio (e, antes, ÂmbarLib). O prefixo `lectio` nos seletores e nas chaves do armazenamento é o começo do nome atual e ficou para não perder dados salvos.
 
 Biblioteca digital para **leitura técnica longa com conforto visual**: paletas em tons âmbar sem branco ou preto puros, alternância entre leitura contínua (**Documentação**) e paginação editorial (**Livro Aberto**), grifos e notas, glossário interativo e trilhas de estudo guiadas.
 

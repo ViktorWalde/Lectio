@@ -5,11 +5,11 @@ import { openHome, openWork, trackErrors } from './support/app';
 const shot = (page: Page, name: string) =>
   page.screenshot({ path: `test-results/screens/${test.info().project.name}-${name}.png` });
 
-test.describe('Lectio smoke', () => {
+test.describe('Lectiolume smoke', () => {
   test('home renders the shelf without runtime errors', async ({ page }) => {
     const errors = trackErrors(page);
     await openHome(page);
-    await expect(page).toHaveTitle(/^Lectio/);
+    await expect(page).toHaveTitle(/^Lectiolume/);
     await expect(page.getByText('Leitura técnica longa sem fadiga')).toBeVisible();
     await page.waitForTimeout(600); // fim da animação de entrada
     await shot(page, '01-home');

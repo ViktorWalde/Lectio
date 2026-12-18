@@ -7,7 +7,7 @@
 import { copyFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
-const out = 'dist/lectio';
+const out = 'dist/lectiolume';
 const site = join(out, 'browser');
 
 const required = [join(site, 'index.html'), join(out, '3rdpartylicenses.txt')];

@@ -1,6 +1,6 @@
 # 06 — Diagnóstico Técnico (17/dez/2026)
 
-Diagnóstico do pacote original `ambarlib-projeto-completo.zip` e das correções aplicadas na reorganização para **Lectio**. Cada item foi **reproduzido** (build, navegador, banco) antes de ser corrigido; os testes que protegem cada correção estão indicados.
+Diagnóstico do pacote original `ambarlib-projeto-completo.zip` e das correções aplicadas na reorganização para **Lectiolume**. Cada item foi **reproduzido** (build, navegador, banco) antes de ser corrigido; os testes que protegem cada correção estão indicados.
 
 > O diagnóstico seguinte, de arquitetura e princípios de engenharia, está em [10](10-diagnostico-arquitetura.md).
 

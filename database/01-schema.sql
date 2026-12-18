@@ -1,5 +1,5 @@
 -- ============================================================================
--- Lectio — Schema Relacional Completo (PostgreSQL 15+)
+-- Lectiolume — Schema Relacional Completo (PostgreSQL 15+)
 -- Idempotente: pode ser reaplicado sobre um banco existente.
 -- ============================================================================
 

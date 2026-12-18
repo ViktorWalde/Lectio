@@ -2,7 +2,7 @@
 
 ## 1. Propósito
 
-O **Lectio** ataca três problemas de plataformas de leitura técnica (PDFs rígidos, excesso de luz azul, perda de contexto entre dispositivos):
+O **Lectiolume** ataca três problemas de plataformas de leitura técnica (PDFs rígidos, excesso de luz azul, perda de contexto entre dispositivos):
 
 1. **Conforto ocular prolongado:** nenhuma paleta usa branco puro (`#FFFFFF`) ou preto absoluto (`#000000`) em fundo, superfície ou texto — garantido por teste (`core/data/catalog.spec.ts`).
 2. **Conteúdo refluível + metáfora de livro físico:** alternância entre leitura contínua (*Documentação*) e paginação editorial (*Livro Aberto*), retomando o bloco onde o leitor parou.

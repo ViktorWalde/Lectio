@@ -322,7 +322,7 @@ sequenceDiagram
 
 ## 7. Persistência local
 
-Chaves versionadas em `core/storage/local-store.ts`. O armazenamento chega pelo token `KEY_VALUE_STORAGE` (`platform/storage.ts`): o `localStorage` no navegador, `null` quando ele está bloqueado (o app segue só em memória) e um armazenamento em memória nos testes.
+Chaves versionadas em `core/storage/local-store.ts`. O prefixo `lectio.` vem do nome anterior do app (Lectio) e é o começo de Lectiolume; trocá-lo só apagaria os dados salvos. O armazenamento chega pelo token `KEY_VALUE_STORAGE` (`platform/storage.ts`): o `localStorage` no navegador, `null` quando ele está bloqueado (o app segue só em memória) e um armazenamento em memória nos testes.
 
 | Chave | Conteúdo |
 | :--- | :--- |

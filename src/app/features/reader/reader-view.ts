@@ -30,7 +30,7 @@ export class ReaderView {
     const title = inject(Title);
     effect(() => {
       const work = this.nav.workTitle();
-      title.setTitle(work ? `${work} · Lectio` : 'Lectio');
+      title.setTitle(work ? `${work} · Lectiolume` : 'Lectiolume');
     });
   }
 }

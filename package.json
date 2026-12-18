@@ -1,7 +1,7 @@
 {
-  "name": "lectio",
+  "name": "lectiolume",
   "version": "0.1.0",
-  "description": "Lectio — biblioteca digital de leitura técnica ergonômica (Angular + Signals, Modo Documentação e Livro Aberto).",
+  "description": "Lectiolume — biblioteca digital de leitura técnica ergonômica (Angular + Signals, Modo Documentação e Livro Aberto).",
   "private": true,
   "packageManager": "npm@12.2.3",
   "engines": {

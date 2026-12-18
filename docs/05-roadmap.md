@@ -10,7 +10,7 @@ flowchart LR
 
 ## Fase 0 — Ambiente e validação ✅ (dez/2026)
 
-- Projeto renomeado para **Lectio**, movido para a raiz do repositório, `git init`.
+- Projeto renomeado para **Lectiolume**, movido para a raiz do repositório, `git init`.
 - Angular 19 (fora de suporte) → **22.3**, zoneless; o build voltou a compilar.
 - Monólito `leitor-ergonomico.ts` (6274 linhas, fora de `src/`) dividido em `app.ts/html/css` + `core/`.
 - Testes de unidade (Vitest), E2E (Playwright desktop + celular), validação SQL em Docker.

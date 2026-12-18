@@ -1,6 +1,6 @@
 # 09 — Pipeline de Conteúdo (documentação oficial)
 
-**Foco atual do produto:** o Lectio exibe **documentação técnica oficial** com conforto de leitura. Não há conteúdo autoral ainda: as trilhas próprias (por onde começar na área, arquitetura e engenharia de software, cibersegurança…) vêm depois, montadas **sobre** a documentação indexada.
+**Foco atual do produto:** o Lectiolume exibe **documentação técnica oficial** com conforto de leitura. Não há conteúdo autoral ainda: as trilhas próprias (por onde começar na área, arquitetura e engenharia de software, cibersegurança…) vêm depois, montadas **sobre** a documentação indexada.
 
 > Licenciamento e atribuição ficam fora do escopo nesta fase, por decisão do produto (dez/2026). O modelo já tem os campos (`licenseCode`, `sourceUrl`, `attribution`), que o pipeline preenche com a origem e a versão da fonte. A política vem depois.
 
