@@ -51,7 +51,8 @@ flowchart LR
     Ergo --> Pal["palette-picker"] & Typo["typography-controls"] & Comfort["comfort-toggles"]
     App --> Outlet{{"router-outlet"}}
     Search --> Quick["quick-places"]
-    Outlet -.->|"/"| Home["home-view"] --> Hero["hero"] & Quick & Cont["continue-reading"] & ShelfC["shelf-controls"] & Shelf["bookshelf"] & Grid["catalog-grid"]
+    Outlet -.->|"/"| Home["home-view"] --> Hero["hero"] & Quick & Cont["continue-reading"] & ShelfC["shelf-controls"] & Shelf["bookshelf"] & Grid["catalog-grid"] & Footer["home-footer"]
+    Footer --> Backup["data-backup"]
     Outlet -.->|"/trilhas"| TracksV["tracks-view"] --> Card["track-card"]
     Outlet -.->|"/ler/…"| Reader["reader-view"] --> Ctx["track-context-bar"] & Docs["docs-reader"] & Book["book-reader"]
     Docs --> Block["content-block"]
@@ -80,6 +81,7 @@ flowchart LR
     Book["BookStore"] --> Pagination & Nav & Prefs & Progress & Viewport
     Pagination["BookPagination"] --> Nav & Prefs & Viewport
     Progress["ReadingProgressStore"] --> Library & Nav
+    BackupS(["DataBackup<br/>backup"]) --> Prefs & Progress & Annot & Tracks & Quick
     Annot["AnnotationsStore"] --> Nav
     Quick["QuickAccessStore"] --> Library
     Tracks["TracksStore"] --> Library & Nav
@@ -354,7 +356,14 @@ Chaves versionadas em `core/storage/local-store.ts`. O prefixo `lectio.` vem do 
 - no Safari (Mac, iPhone e iPad), o WebKit apaga o armazenamento de um site depois de 7 dias de uso do Safari sem visitá-lo ([WebKit, bug 211775](https://bugs.webkit.org/show_bug.cgi?id=211775));
 - o armazenamento é por origem: no GitHub Pages, todos os sites de projeto da mesma conta (`<conta>.github.io/<repo>`) dividem a mesma origem, e o prefixo `lectio.` evita colisão com eles.
 
-Para não depender disso, os próximos passos possíveis são exportar e importar um arquivo de backup, pedir armazenamento persistente (`navigator.storage.persist()`, que protege da limpeza automática, mas não do Safari nem do usuário) ou, com a API do [roadmap](05-roadmap.md), sincronizar com uma conta.
+**Backup.** No rodapé da estante, "Exportar backup" baixa um arquivo `lectiolume-backup-AAAA-MM-DD.json` com tudo o que está acima, e "Importar backup" lê um desses arquivos. Antes de importar, o app mostra o que o arquivo traz ("Backup de 18/12/2026, 14:32: progresso em 3 obras, 5 grifos…") e pede confirmação.
+
+- **Formato.** `{ format: "lectiolume-backup", version: 1, exportedAt, data }`, com `data` em seções: `preferences`, `progress`, `annotations`, `completedSteps`, `pins`, `recents`. A versão do arquivo é independente das chaves do armazenamento. Arquivo de versão mais nova é recusado com aviso; seção ausente fica como está.
+- **Validação.** Cada seção passa pelas mesmas regras de leitura do armazenamento: registro malformado sai, o resto entra. Arquivos acima de 5 MB (o tamanho do armazenamento local) são recusados antes da leitura.
+- **Importar junta, não substitui.** De cada obra e de cada grifo fica o registro mais recente (`updatedAt`); etapas concluídas somam; os fixados daqui mantêm a tecla e os do arquivo entram depois, até 9; recentes ficam os 8 mais novos dos dois lados. As preferências visuais não têm data e passam a ser as do arquivo. Num navegador vazio, isso é uma restauração exata.
+- **Onde fica.** Regras puras em `core/backup/` (`backup.ts`: formato, validação, resumo; `backup-merge.ts`: junção). `DataBackup` (`state/`) tira a foto dos stores (medindo antes a posição de leitura) e entrega a cada um o resultado da junção pelo método `replaceAll`; o progresso é gravado na hora, sem esperar o debounce. O download passa por `FileDownload` (`platform/`).
+
+Outros passos possíveis: pedir armazenamento persistente (`navigator.storage.persist()`, que protege da limpeza automática, mas não do Safari nem do usuário) ou, com a API do [roadmap](05-roadmap.md), sincronizar com uma conta.
 
 Ao mudar o formato persistido, crie a chave da versão seguinte e registre a migração em `core/storage/storage-migrations.ts`. Ao não encontrar a chave atual, `readJson` lê a versão anterior (as migrações se encadeiam), converte, valida, grava a chave nova e só então apaga a antiga. Assim, os dados do leitor não se perdem quando o formato muda.
 

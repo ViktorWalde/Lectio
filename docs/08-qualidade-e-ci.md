@@ -66,7 +66,7 @@ Screenshots só são comparáveis se fonte, antialiasing e Chromium forem idênt
 - Animações desligadas no screenshot; o estado "virada no meio" congela a animação numa fração exata do tempo (`e2e/support/book.ts`).
 - Cada screenshot rola ao topo e tira o mouse de cima antes da captura.
 
-Estados cobertos: estante (prateleira e grade), acesso rápido (estante, busca vazia e caderno de todas as obras, com fixados, recentes e grifos gravados antes de o app abrir), trilhas (linear e exponencial), leitor em documentação (obra inteira, Modo Foco, Sépia Noturno, glossário, grifo + toast + caderno), as bolhas (busca, ergonomia, sumário, atalhos, timer), livro aberto (duas aberturas) e a virada congelada a 40% (avançando) e 60% (voltando).
+Estados cobertos: estante (prateleira e grade, e o resumo do backup antes de importar), acesso rápido (estante, busca vazia e caderno de todas as obras, com fixados, recentes e grifos gravados antes de o app abrir), trilhas (linear e exponencial), leitor em documentação (obra inteira, Modo Foco, Sépia Noturno, glossário, grifo + toast + caderno), as bolhas (busca, ergonomia, sumário, atalhos, timer), livro aberto (duas aberturas) e a virada congelada a 40% (avançando) e 60% (voltando).
 
 ### Mudança visual intencional
 

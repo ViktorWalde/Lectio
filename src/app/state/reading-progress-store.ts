@@ -83,6 +83,12 @@ export class ReadingProgressStore {
     this.recordsState.update((m) => ({ ...m, [record.workId]: record }));
   }
 
+  /** Todo o progresso de uma vez (backup importado), gravado na hora. */
+  replaceAll(records: Readonly<Record<string, ReadingProgressRecord>>): void {
+    this.recordsState.set({ ...records });
+    this.flush();
+  }
+
   restart(work: Work): void {
     this.save(startOfWork(work, Date.now()));
   }

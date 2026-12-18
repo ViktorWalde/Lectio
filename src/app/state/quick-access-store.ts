@@ -53,6 +53,16 @@ export class QuickAccessStore {
     return this.pins()[n - 1];
   }
 
+  /** Tudo o que está gravado, inclusive lugares de obras fora do acervo atual (backup). */
+  snapshot(): { pins: QuickEntry[]; recents: QuickEntry[] } {
+    return { pins: this.pinsState(), recents: this.recentsState() };
+  }
+
+  replaceAll(pins: readonly QuickEntry[], recents: readonly QuickEntry[]): void {
+    this.pinsState.set(sanitizeQuickEntries(pins, MAX_PINS));
+    this.recentsState.set(sanitizeQuickEntries(recents, MAX_RECENTS));
+  }
+
   togglePin(entry: Omit<QuickEntry, 'at'>): PinResult {
     const { pins, result } = togglePin(this.pinsState(), { ...entry, at: Date.now() });
     if (result !== 'full') this.pinsState.set(pins);

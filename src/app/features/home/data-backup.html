@@ -1,0 +1,47 @@
+<section class="backup" aria-labelledby="backup-title">
+  <p>
+    <strong id="backup-title">Backup.</strong> Para levar seus dados a outro navegador, ou não
+    perdê-los ao limpar este, salve um arquivo. Importar junta o arquivo ao que já está aqui, sem
+    apagar nada; as preferências visuais passam a ser as do arquivo.
+  </p>
+  <div class="backup-actions">
+    <button type="button" class="action-pill action-pill-sm" (click)="export()">
+      Exportar backup
+    </button>
+    <button #importBtn type="button" class="action-pill action-pill-sm" (click)="picker.click()">
+      Importar backup
+    </button>
+    <input
+      #picker
+      class="backup-file"
+      type="file"
+      accept="application/json,.json"
+      tabindex="-1"
+      aria-hidden="true"
+      (change)="onFile($event)"
+    />
+  </div>
+  @let current = view();
+  @switch (current.kind) {
+    @case ('preview') {
+      <div class="backup-preview" role="status">
+        <p>{{ current.text }}</p>
+        <div class="backup-actions">
+          <button
+            type="button"
+            class="action-pill action-pill-sm action-pill-primary"
+            (click)="confirm(current.sections)"
+          >
+            Importar
+          </button>
+          <button type="button" class="action-pill action-pill-sm" (click)="close()">
+            Cancelar
+          </button>
+        </div>
+      </div>
+    }
+    @case ('error') {
+      <p class="backup-error" role="alert">{{ current.text }}</p>
+    }
+  }
+</section>

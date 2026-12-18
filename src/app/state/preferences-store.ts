@@ -38,6 +38,11 @@ export class PreferencesStore {
     this.prefsState.update((prev) => sanitizePreferences({ ...prev, [key]: value }));
   }
 
+  /** Todas de uma vez (backup importado). */
+  replaceAll(prefs: VisualPreferences): void {
+    this.prefsState.set(sanitizePreferences(prefs));
+  }
+
   toggle(key: BooleanPreference): void {
     this.set(key, !this.prefs()[key]);
   }

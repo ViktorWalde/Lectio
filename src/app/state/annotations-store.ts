@@ -82,6 +82,11 @@ export class AnnotationsStore {
     );
   }
 
+  /** Todos os grifos de uma vez (backup importado). */
+  replaceAll(list: readonly AnnotationRecord[]): void {
+    this.allState.set([...list]);
+  }
+
   setScope(scope: NotebookScope): void {
     this.scopeState.set(scope);
   }

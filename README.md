@@ -2,7 +2,7 @@
 
 > Antes chamado Lectio (e, antes, ÂmbarLib). O prefixo `lectio` nos seletores e nas chaves do armazenamento é o começo do nome atual e ficou para não perder dados salvos.
 
-Biblioteca digital para **leitura técnica longa com conforto visual**: paletas em tons âmbar sem branco ou preto puros, alternância entre leitura contínua (**Documentação**) e paginação editorial (**Livro Aberto**), grifos e notas (com um caderno de todas as obras), acesso rápido a obras e seções fixadas (teclas `1` a `9`) e recentes, glossário interativo e trilhas de estudo guiadas.
+Biblioteca digital para **leitura técnica longa com conforto visual**: paletas em tons âmbar sem branco ou preto puros, alternância entre leitura contínua (**Documentação**) e paginação editorial (**Livro Aberto**), grifos e notas (com um caderno de todas as obras), acesso rápido a obras e seções fixadas (teclas `1` a `9`) e recentes, glossário interativo, trilhas de estudo guiadas e backup dos seus dados num arquivo.
 
 > **Estado:** frontend funcional (v0.1). O foco agora é indexar **documentação técnica oficial** ([pipeline](docs/09-pipeline-de-conteudo.md)); até lá, o acervo é de demonstração, carregado sob demanda pela mesma interface assíncrona que a fonte real vai usar. O banco PostgreSQL está modelado e validado, ainda sem API ligando os dois. Ver [roadmap](docs/05-roadmap.md).
 
@@ -14,7 +14,7 @@ Biblioteca digital para **leitura técnica longa com conforto visual**: paletas 
 | Testes | Vitest (unidade) · Playwright (E2E desktop + celular, regressão visual em Docker) |
 | Qualidade | ESLint (angular-eslint + typescript-eslint, fronteiras de camada) · orçamento de arquivos · Prettier · GitHub Actions |
 | Banco | PostgreSQL 15+ (`pg_trgm`, full-text `tsvector`), Docker Compose para desenvolvimento |
-| Persistência atual | `localStorage` versionado (`lectio.v1.*`, `lectio.v2.progress`) com validação de formato e migração. Os dados ficam só neste navegador ([detalhes](docs/02-arquitetura-frontend.md#7-persistência-local)) |
+| Persistência atual | `localStorage` versionado (`lectio.v1.*`, `lectio.v2.progress`) com validação de formato e migração. Os dados ficam só neste navegador; o rodapé da estante exporta e importa um backup ([detalhes](docs/02-arquitetura-frontend.md#7-persistência-local)) |
 
 ## Como executar
 
@@ -59,8 +59,8 @@ src/
 │   ├── app.ts / .html / .css   # Shell: compõe HUD, a tela da rota e overlays (sem regra)
 │   ├── app.routes.ts           # Telas por URL: /, /trilhas, /ler/:obra/:secao#bloco
 │   ├── core/                   # TypeScript puro (sem Angular): modelos, regras, dados de demonstração
-│   │   ├── models/ content/ navigation/ data/ preferences/ reader/ tracks/ ergonomics/ storage/ shortcuts/ quick-access/
-│   ├── platform/               # Adaptadores do navegador: armazenamento, área de transferência, janela
+│   │   ├── models/ content/ navigation/ data/ preferences/ reader/ tracks/ ergonomics/ storage/ shortcuts/ quick-access/ backup/
+│   ├── platform/               # Adaptadores do navegador: armazenamento, área de transferência, download, janela
 │   ├── state/                  # Stores com signals (um por assunto) + orquestradores da leitura
 │   ├── features/               # Componentes por área
 │   │   ├── shell/ hud/ bubble/ home/ tracks/ overlays/ quick-access/

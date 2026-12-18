@@ -53,6 +53,20 @@ test.describe('estante', () => {
     await snap(page, 'home-shelf', { fullPage: true });
   });
 
+  test('backup: resumo antes de importar', async ({ page }) => {
+    await openHome(page);
+    const data = { annotations: [], pins: [], completedSteps: { 'cpp-essencial:1': true } };
+    const buffer = Buffer.from(JSON.stringify({ format: 'lectiolume-backup', version: 1, data }));
+    await page.locator('.backup input[type="file"]').setInputFiles({
+      name: 'backup.json',
+      mimeType: 'application/json',
+      buffer,
+    });
+    await expect(page.locator('.backup-preview')).toBeVisible();
+    await fontsReady(page);
+    await expect(page.locator('.home-footer')).toHaveScreenshot('home-backup-preview.png');
+  });
+
   test('grade', async ({ page }) => {
     await openHome(page);
     await page.locator('.layout-toggle .action-pill', { hasText: 'Grade' }).click();

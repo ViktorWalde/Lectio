@@ -1,0 +1,33 @@
+:host {
+  display: contents;
+}
+
+.backup {
+  display: grid;
+  gap: 8px;
+}
+.backup p {
+  margin: 0;
+}
+.backup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+/* O seletor de arquivo do sistema abre pelo botão "Importar backup". */
+.backup-file {
+  display: none;
+}
+.backup-preview {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+}
+.backup-error {
+  color: var(--text-secondary);
+  font-weight: 600;
+}

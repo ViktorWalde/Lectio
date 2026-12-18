@@ -60,6 +60,11 @@ export class TracksStore {
     this.completedState.update((done) => toggleStep(done, trackId, order));
   }
 
+  /** Etapas concluídas de uma vez (backup importado). */
+  replaceCompleted(steps: Readonly<CompletedSteps>): void {
+    this.completedState.set({ ...steps });
+  }
+
   completion(track: LearningTrack): number {
     return completionPercent(track, this.completed());
   }
