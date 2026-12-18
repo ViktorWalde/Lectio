@@ -1,0 +1,17 @@
+.work-credits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.work-credits a {
+  color: var(--text-secondary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.work-credits a:hover,
+.work-credits a:focus-visible {
+  color: var(--accent);
+}

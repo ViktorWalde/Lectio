@@ -9,8 +9,10 @@ import {
 } from '@angular/core';
 
 import { BookStore } from '../../../state/book-store';
+import { NavigationStore } from '../../../state/navigation-store';
 import { BlockSelection } from '../content/block-selection';
 import { TranslationNote } from '../translation-note';
+import { WorkCredits } from '../work-credits';
 import { lockHeightWhileTurning } from './book-height-lock';
 import { BookMeasure } from './book-measure';
 import { BookNav } from './book-nav';
@@ -43,7 +45,7 @@ interface Gesture {
  */
 @Component({
   selector: 'lectio-book-reader',
-  imports: [BookPageView, PageTurnView, BookNav, BookMeasure, TranslationNote],
+  imports: [BookPageView, PageTurnView, BookNav, BookMeasure, TranslationNote, WorkCredits],
   providers: [BlockSelection],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './book-reader.html',
@@ -51,6 +53,7 @@ interface Gesture {
 })
 export class BookReader {
   protected readonly book = inject(BookStore);
+  protected readonly nav = inject(NavigationStore);
   private readonly stage = viewChild.required<ElementRef<HTMLElement>>('stage');
   private readonly grid = viewChild.required<ElementRef<HTMLElement>>('grid');
 

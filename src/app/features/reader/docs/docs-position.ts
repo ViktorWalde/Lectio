@@ -7,9 +7,13 @@ export class DocsPosition {
    * linha cai num título de seção, é o primeiro bloco da seção nova, não o fim da anterior.
    */
   blockAtTop(offsetPx: number): { blockId: string; sectionId: string } | null {
-    const blocks = Array.from(this.root.querySelectorAll<HTMLElement>('.doc-block[data-block-id]'));
-    const reading =
-      blocks.find((el) => el.getBoundingClientRect().bottom > offsetPx) ?? blocks.at(-1);
+    // Primeiro a seção, depois os blocos só dela: medir um bloco de uma seção que não está
+    // desenhada (content-visibility) obrigaria o navegador a desenhá-la.
+    const section = firstBelow(this.root.querySelectorAll<HTMLElement>('.doc-section'), offsetPx);
+    const blocks = (section ?? this.root).querySelectorAll<HTMLElement>(
+      '.doc-block[data-block-id]',
+    );
+    const reading = firstBelow(blocks, offsetPx);
     const blockId = reading?.dataset['blockId'];
     const sectionId = reading?.dataset['sectionId'];
     return blockId && sectionId ? { blockId, sectionId } : null;
@@ -32,6 +36,7 @@ export class DocsPosition {
   scrollTo(id: string, gapPx: number, behavior: ScrollBehavior): boolean {
     const el = this.root.querySelector<HTMLElement>(`#${CSS.escape(id)}`);
     if (!el) return false;
+    drawAbove(el);
     const top = el.getBoundingClientRect().top + window.scrollY - gapPx;
     window.scrollTo({ top: Math.max(0, top), behavior });
     return true;
@@ -40,5 +45,31 @@ export class DocsPosition {
   scrollToRatio(ratio: number): void {
     const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
     window.scrollTo({ top: Math.round(maxScroll * ratio), behavior: 'instant' });
+  }
+}
+
+/** O primeiro elemento que ainda não terminou acima da linha; se todos terminaram, o último. */
+function firstBelow(list: NodeListOf<HTMLElement>, lineY: number): HTMLElement | undefined {
+  const items = Array.from(list);
+  return items.find((el) => el.getBoundingClientRect().bottom > lineY) ?? items.at(-1);
+}
+
+/**
+ * Seções longe da tela ficam sem desenhar, com uma altura estimada (content-visibility,
+ * docs-reader.css). Depois de rolar, as que ficam logo acima do destino entram na margem de
+ * desenho e assumem a altura real, e o trecho sairia do lugar. Por isso a seção do destino e
+ * as de cima, até uma tela e meia, são desenhadas antes da medida, e continuam assim.
+ */
+function drawAbove(target: HTMLElement): void {
+  let section = target.closest<HTMLElement>('.doc-section');
+  if (!section) return;
+  section.style.contentVisibility = 'visible';
+  let covered = target.getBoundingClientRect().top - section.getBoundingClientRect().top;
+  while (covered < window.innerHeight * 1.5) {
+    const previous: Element | null = section.previousElementSibling;
+    if (!(previous instanceof HTMLElement) || !previous.classList.contains('doc-section')) return;
+    section = previous;
+    section.style.contentVisibility = 'visible';
+    covered += section.getBoundingClientRect().height;
   }
 }

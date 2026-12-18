@@ -4,7 +4,7 @@
 
 Biblioteca digital para **leitura técnica longa com conforto visual**: paletas em tons âmbar sem branco ou preto puros, alternância entre leitura contínua (**Documentação**) e paginação editorial (**Livro Aberto**), grifos e notas (com um caderno de todas as obras), acesso rápido a obras e seções fixadas (teclas `1` a `9`) e recentes, glossário interativo, código colorido por tipo de token, tradução da obra aberta pelo tradutor nativo do navegador (onde ele existe), trilhas de estudo guiadas e backup dos seus dados num arquivo.
 
-> **Estado:** frontend funcional (v0.1). O foco agora é indexar **documentação técnica oficial**, traduzida para o português com o original em inglês como opção ([pipeline](docs/09-pipeline-de-conteudo.md), [política de conteúdo](docs/11-politica-de-conteudo.md)); até lá, o acervo é de demonstração, carregado sob demanda pela mesma interface assíncrona que a fonte real vai usar. O banco PostgreSQL está modelado e validado, ainda sem API ligando os dois. Ver [roadmap](docs/05-roadmap.md).
+> **Estado:** frontend funcional (v0.1). O foco agora é indexar **documentação técnica oficial**, traduzida para o português com o original em inglês como opção ([pipeline](docs/09-pipeline-de-conteudo.md), [política de conteúdo](docs/11-politica-de-conteudo.md)); a referência da linguagem C do cppreference já está na estante, em inglês, e o resto do acervo é de demonstração. O site no ar é uma prévia. O banco PostgreSQL está modelado e validado, ainda sem API ligando os dois. Ver [roadmap](docs/05-roadmap.md).
 
 ## Stack
 
@@ -40,14 +40,14 @@ Mudança visual intencional: `npm run e2e:visual:update` e revise as imagens no 
 ### Conteúdo
 
 ```bash
-npm run ingest -- cppreference-c   # linguagem C do cppreference → public/content/cppreference-c/en.json
+npm run ingest -- cppreference-c   # linguagem C do cppreference → public/content/cppreference-c/en.json e manifest.json
 ```
 
 Baixa a versão fixada da fonte (e confere o hash), converte nos blocos do leitor, valida licença, crédito e ids, e grava a edição. Detalhes em [09 — Pipeline de conteúdo](docs/09-pipeline-de-conteudo.md).
 
 ### Publicação (GitHub Pages)
 
-A publicação é à mão: Actions → Pages → Run workflow, na `main` (workflow `.github/workflows/pages.yml`; uma vez: Settings → Pages → Source: GitHub Actions). Entrar na `main` não publica; o site vai ao ar com a linguagem C e C++ ([11 §10](docs/11-politica-de-conteudo.md#10-ordem)). O build usa o caminho do repositório como base, e `npm run pages:prepare` cria o `404.html` que faz os links diretos funcionarem e copia as licenças de terceiros para o site. Detalhes em [08 §2](docs/08-qualidade-e-ci.md#publicação-no-github-pages).
+A publicação é à mão: Actions → Pages → Run workflow, na `main` (workflow `.github/workflows/pages.yml`; uma vez: Settings → Pages → Source: GitHub Actions). Entrar na `main` não publica; o site no ar é uma prévia até o lançamento com a linguagem C e C++ ([11 §10](docs/11-politica-de-conteudo.md#10-ordem)). O build usa o caminho do repositório como base, e `npm run pages:prepare` cria o `404.html` que faz os links diretos funcionarem e copia as licenças de terceiros para o site. Detalhes em [08 §2](docs/08-qualidade-e-ci.md#publicação-no-github-pages).
 
 Dados do leitor: preferências, progresso, grifos e trilhas ficam no `localStorage` do navegador, sem servidor nem conta.
 
@@ -79,7 +79,7 @@ src/
 e2e/                            # Playwright: funcional, visual (+ __screenshots__) e apoio
 scripts/                        # Playwright em Docker, orçamento de arquivos
 tools/ingest/                   # Pipeline de conteúdo: coleta, conversão e validação (npm run ingest)
-public/content/                 # Obras geradas pelo pipeline
+public/content/                 # Obras geradas pelo pipeline e o manifesto que a estante lê
 database/                       # Schema, seed, consultas e testes SQL
 .github/                        # CI, Dependabot, template de PR
 docs/                           # Documentação técnica (abaixo)

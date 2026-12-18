@@ -6,18 +6,13 @@
 
 ## 1. O contrato que já existe
 
-A interface toda passa por um único ponto: `ContentSource` (`core/content/content-source.ts`), servido pelo token `CONTENT_SOURCE` (`state/library-store.ts`). Ele é assíncrono: `loadCatalog()` entrega o manifesto (fichas das obras sem o texto, trilhas e glossário) e `loadWork(id)` entrega uma obra quando ela é aberta, ou rejeita com `WorkNotFoundError`. Hoje o provider é o acervo de demonstração (`DEMO_CONTENT`), num chunk carregado sob demanda. Trocar a origem é trocar o provider: **nenhum componente muda**.
+A interface toda passa por um único ponto: `ContentSource` (`core/content/content-source.ts`), servido pelo token `CONTENT_SOURCE` (`state/library-store.ts`). Ele é assíncrono: `loadCatalog()` entrega o manifesto (fichas das obras sem o texto, trilhas e glossário) e `loadWork(id)` entrega uma obra quando ela é aberta, ou rejeita com `WorkNotFoundError`. O provider junta duas fontes (`combineSources`): o acervo gerado pelo pipeline (`publishedSource`), que lê `content/manifest.json` na partida e baixa o arquivo de cada obra só quando ela é aberta, e o acervo de demonstração (`DEMO_CONTENT`), num chunk carregado sob demanda, até o lançamento. O caminho é relativo ao `<base href>`, porque no GitHub Pages o app mora em `/Lectiolume/`. Trocar a origem é trocar o provider: **nenhum componente muda**.
 
 ```mermaid
 flowchart LR
-    subgraph hoje["Hoje"]
-        Demo["core/data — DEMO_CONTENT<br/>(chunk sob demanda)"]
-    end
-    subgraph depois["Com a ingestão"]
-        Http["OfficialDocsSource<br/>manifesto + obras sob demanda"]
-    end
-    Demo -.-> Token(("CONTENT_SOURCE"))
-    Http --> Token
+    Http["publishedSource<br/>public/content/manifest.json<br/>+ uma obra por arquivo, ao abrir"] --> Combine["combineSources"]
+    Demo["DEMO_CONTENT<br/>(chunk sob demanda; sai no lançamento)"] -.-> Combine
+    Combine --> Token(("CONTENT_SOURCE"))
     Token --> Library["LibraryStore"] --> UI["Estante · Busca · Leitor · Trilhas"]
 ```
 
@@ -64,7 +59,7 @@ flowchart LR
     Enrich --> Check{"4. Validação<br/>esquema, ids únicos,<br/>referências do glossário,<br/>blocos vazios"}
     Check -->|falha| Report[["relatório e<br/>pipeline para"]]
     Check -->|ok| Out["5. Saída<br/>manifest.json + uma obra por arquivo"]
-    Out --> App["App: OfficialDocsSource"]
+    Out --> App["App: publishedSource"]
     Out --> DB[("PostgreSQL<br/>works / sections")]
 ```
 
@@ -108,11 +103,13 @@ flowchart LR
 | índice da linguagem (`mainpagediv`) | categorias com listas, linha a linha |
 | navegação, botão "Run this code", `[edit]`, avisos editoriais do wiki | saem |
 
+**No celular.** O arquivo da obra tem 1,6 MB (207 kB com gzip). Num celular simulado (processador 4× mais lento e rede 4G, Playwright), a estante abre em 1 s com o manifesto de 1 kB. No modo Documentação, a obra abria em 5,1 s, com a tela travada por até 3 s: o navegador montava os 4.418 blocos (1,7 s de script) e calculava o layout de todos (1,5 s de layout, mais pintura). Com `content-visibility: auto` em cada seção, só as seções perto da tela são desenhadas, e a obra abre em 2,2 s (1,1 s com o processador 2× mais lento). O preço é a altura estimada das seções ainda não desenhadas, tratado no leitor ([02 §6](02-arquitetura-frontend.md#6-performance-e-ciclo-de-vida)). O Livro Aberto ainda mede a obra inteira para paginar: 6 s com o processador 4× mais lento, 3 s com 2×.
+
 **O que ainda se perde.** O relatório (`node_modules/.cache/lectio-ingest/cppreference-c.report.json`) conta, por tipo: 1.808 links (o texto fica, o destino sai), 19 avisos editoriais, 14 tabelas com células mescladas, 11 listas aninhadas e 1 bloco de código dentro de item de lista (sai da lista). Links entre seções são o próximo passo do leitor: o segmento ganha um destino, que vira link para a seção ou para o site.
 
 ## 5. Ordem sugerida
 
 1. ✅ Piloto: **linguagem C do cppreference** (CC BY-SA 3.0, HTML), que abre o lançamento ([política de conteúdo](11-politica-de-conteudo.md#10-ordem)). O original já sai do pipeline; a tradução (camada 1) é a próxima etapa, como segunda edição da mesma obra.
 2. ✅ Coleta + normalização para ela, com testes de normalização em `core/ingest/`.
-3. `OfficialDocsSource` lendo o JSON gerado: `staticContentSource(() => fetch(...))` já resolve o caso de um arquivo só. Junto vêm os créditos na abertura da obra e o seletor de idioma ([11 §10](11-politica-de-conteudo.md#10-ordem)).
-4. Manifesto + um arquivo por obra quando o acervo crescer; a interface não muda.
+3. ✅ A obra na estante: a ingestão grava a ficha em `public/content/manifest.json` (`upsertManifest`, em ordem de id), e `publishedSource` lê o manifesto e cada obra ao abrir. Os créditos aparecem na abertura da obra, nos dois modos ([11 §8](11-politica-de-conteudo.md#8-créditos-no-app)). Falta o seletor de idioma, que chega com a tradução.
+4. ✅ Manifesto + um arquivo por obra.

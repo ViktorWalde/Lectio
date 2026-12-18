@@ -47,7 +47,7 @@ Os quatro jobs correm em paralelo (`.github/workflows/ci.yml`). Push novo no mes
 
 ### Publicação no GitHub Pages
 
-`.github/workflows/pages.yml` publica o app **só à mão**: Actions → Pages → Run workflow, na `main`. Entrar na `main` não publica, porque o site vai ao ar quando a linguagem C e C++ estiver no acervo ([11 §10](11-politica-de-conteudo.md#10-ordem)). Uma vez por repositório: Settings → Pages → Source: **GitHub Actions**.
+`.github/workflows/pages.yml` publica o app **só à mão**: Actions → Pages → Run workflow, na `main`. Entrar na `main` não publica. Desde 18/12/2026 o site está no ar como prévia (a linguagem C e o acervo de demonstração); o lançamento é com a linguagem C e C++ ([11 §10](11-politica-de-conteudo.md#10-ordem)). Uma vez por repositório: Settings → Pages → Source: **GitHub Actions**.
 
 1. `ng build --base-href /<repositório>/`: o caminho vem do próprio Pages (`configure-pages`), então renomear o repositório não quebra o site.
 2. `npm run pages:prepare` (`scripts/prepare-pages.mjs`):

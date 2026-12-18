@@ -2,6 +2,7 @@
  * Normalização do pipeline de conteúdo (docs/09): funções puras, sem rede nem disco. O script
  * tools/ingest/ingest.mjs as usa com o DOM do jsdom; os testes, com o do ambiente de teste.
  */
+export { MANIFEST_FILE, upsertManifest } from '../content/manifest';
 export { SOURCE_CATALOG } from '../content/source-catalog';
 export { CPPREFERENCE_C } from './cppreference-c';
 export type { CppreferencePlan } from './cppreference-c';

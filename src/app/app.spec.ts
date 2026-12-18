@@ -5,6 +5,7 @@ import { Router } from '@angular/router';
 import { App } from './app';
 import { appConfig } from './app.config';
 import { CATALOG } from './core/data/catalog';
+import { PublishedFiles } from './platform/published-files';
 import { NavigationStore } from './state/navigation-store';
 import { PreferencesStore } from './state/preferences-store';
 import { ReaderSession } from './state/reader-session';
@@ -15,7 +16,12 @@ describe('App (shell)', () => {
     localStorage.clear();
     await TestBed.configureTestingModule({
       imports: [App],
-      providers: [...appConfig.providers, provideLocationMocks()],
+      providers: [
+        ...appConfig.providers,
+        provideLocationMocks(),
+        // Sem servidor nos testes: o acervo gerado chega vazio, e a estante mostra a demonstração.
+        { provide: PublishedFiles, useValue: { json: () => Promise.resolve({ works: [] }) } },
+      ],
     }).compileComponents();
   });
 

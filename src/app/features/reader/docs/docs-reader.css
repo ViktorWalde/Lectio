@@ -47,9 +47,17 @@
   color: var(--text-muted);
 }
 
+/*
+ * Seção longe da tela fica sem desenhar, com uma altura estimada até chegar perto: uma obra
+ * de milhares de blocos abre sem travar (docs-position.ts e section-anchoring.ts cuidam da
+ * rolagem). A contenção impede que a margem do último bloco (14 px) se junte à da seção;
+ * 18 + 14 dá os 32 px de antes.
+ */
 .doc-section {
   scroll-margin-top: calc(var(--hud-offset, 80px) + 12px);
-  margin-bottom: 32px;
+  margin-bottom: 18px;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1600px;
 }
 .doc-section-title {
   font-family: var(--font-serif);
@@ -58,7 +66,7 @@
 }
 
 .doc-license-footer {
-  margin-top: 28px;
+  margin-top: 18px; /* + os 14 px do último bloco: os 32 px de antes (ver .doc-section) */
   padding-top: 16px;
   border-top: 1px solid var(--border-subtle);
   font-size: 12px;

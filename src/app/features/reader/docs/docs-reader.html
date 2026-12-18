@@ -15,14 +15,11 @@
       </div>
       <h1>{{ work.title }}</h1>
       <p class="work-subtitle">{{ work.subtitle }}</p>
-      <div class="work-attribution">
-        @if (work.licenseCode) {
-          <span>Por {{ work.author }}</span>
-          <span>Licença {{ work.licenseCode }}</span>
-        } @else {
-          <span>Texto de demonstração</span>
-        }
-      </div>
+      @if (work.licenseCode) {
+        <lectio-work-credits [work]="work" [withVersion]="false" />
+      } @else {
+        <div class="work-attribution"><span>Texto de demonstração</span></div>
+      }
     </header>
 
     @for (sec of work.sections; track sec.id) {

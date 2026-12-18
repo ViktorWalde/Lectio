@@ -1,4 +1,4 @@
-import { knownLicenses, licenseTerms } from './licenses';
+import { knownLicenses, licenseLabel, licenseTerms } from './licenses';
 import { SOURCE_CATALOG } from './source-catalog';
 import { SourceRecord, sourceUse, translationLicense } from './sources';
 
@@ -15,6 +15,12 @@ describe('licenças analisadas', () => {
       expect(terms.obligations.length, terms.spdx).toBeGreaterThan(0);
       expect(terms.url, terms.spdx).toMatch(/^https:\/\//);
     }
+  });
+
+  it('nome curto na interface: CC com espaços, o resto como está', () => {
+    expect(licenseLabel('CC-BY-SA-3.0')).toBe('CC BY-SA 3.0');
+    expect(licenseLabel('CC-BY-4.0')).toBe('CC BY 4.0');
+    expect(licenseLabel('Apache-2.0')).toBe('Apache-2.0');
   });
 
   it('CompartilhaIgual exige publicar a tradução na mesma licença', () => {

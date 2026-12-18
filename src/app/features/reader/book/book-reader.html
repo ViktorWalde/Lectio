@@ -48,5 +48,8 @@
   </div>
 
   <lectio-book-nav />
+  @if (nav.currentWork(); as work) {
+    <lectio-work-credits class="book-credits" [work]="work" />
+  }
   <lectio-book-measure />
 </section>

@@ -9,7 +9,7 @@ Decidida em dez/2026, quando o acervo de demonstração começou a dar lugar a c
 1. **Publicamos o texto de uma fonte só quando a licença permite**, com o crédito visível no app.
 2. **O que a licença não deixa republicar vira obra autoral.** O texto é escrito do zero, com exemplos próprios, e cita a fonte com link.
 3. **O foco é o português do Brasil.** Uma obra de fonte em inglês ganha tradução automática na importação, revisada aos poucos, e o original em inglês fica disponível como opção de leitura. No leitor, um ícone usa o tradutor nativo do navegador para traduzir na hora ([§ 5](#5-tradução-duas-camadas)).
-4. **O site vai ao ar com C e C++.** O lançamento traz a referência da linguagem C e da linguagem C++ do cppreference; as bibliotecas padrão entram em levas depois. Até lá, a publicação no GitHub Pages é só à mão ([§ 10](#10-ordem)).
+4. **O lançamento é com C e C++.** O lançamento traz a referência da linguagem C e da linguagem C++ do cppreference; as bibliotecas padrão entram em levas depois. Até lá, o site no GitHub Pages é uma prévia, publicada só à mão ([§ 10](#10-ordem)).
 
 ## 2. Três tipos de obra
 
@@ -131,7 +131,7 @@ content/                         (a criar com a tradução)
   authored/<obra>/               obras autorais em Markdown
   glossario-de-traducao.md       termos com tradução fixa
 tools/ingest/                    coleta (versão fixa, hash conferido) e gravação: npm run ingest
-public/content/                  saída gerada: um arquivo por edição (depois, o manifesto)
+public/content/                  saída gerada: o manifesto e um arquivo por edição
 ```
 
 ## 10. Ordem
@@ -140,7 +140,7 @@ public/content/                  saída gerada: um arquivo por edição (depois,
 
 1. ✅ **Ícone do tradutor nativo no leitor** (camada 2). Não depende do pipeline: já traduz o acervo de demonstração para o inglês.
 2. **Piloto: linguagem C do cppreference.** ✅ Versão fixada: o arquivo offline oficial de 9 fev. 2025. ✅ Original importado pelo pipeline: 106 seções ([09 §4](09-pipeline-de-conteudo.md#4-piloto-linguagem-c-do-cppreference)). Falta a tradução automática (camada 1); o motor é escolhido comparando opções numa amostra desse piloto.
-3. **Com o piloto:** créditos e seletor de idioma no leitor, e a página "Créditos e licenças". O acervo de demonstração sai do site.
+3. **Com o piloto:** ✅ a obra na estante, com os créditos na abertura e no fim ([09 §5](09-pipeline-de-conteudo.md#5-ordem-sugerida)). Falta o seletor de idioma e a página "Créditos e licenças". O acervo de demonstração sai do site.
 4. **Linguagem C++ do cppreference.**
 5. **Lançamento:** publicar à mão pelo workflow do Pages ([08](08-qualidade-e-ci.md#publicação-no-github-pages)).
 

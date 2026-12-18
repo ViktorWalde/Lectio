@@ -126,6 +126,14 @@ function report(work, result, extra) {
   return { sections: work.sections.length, blocks: blocks.length, byType, ...result, ...extra };
 }
 
+/** Põe a ficha da obra no manifesto que a estante lê na partida (core/content/manifest.ts). */
+function writeManifest(core, work, file) {
+  const path = join(OUT, core.MANIFEST_FILE);
+  const current = existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : undefined;
+  const manifest = core.upsertManifest(current, work, file);
+  writeFileSync(path, `${JSON.stringify(manifest, null, 1)}\n`);
+}
+
 async function main(name) {
   const core = await loadCore();
   const plan = { 'cppreference-c': core.CPPREFERENCE_C }[name];
@@ -158,6 +166,7 @@ async function main(name) {
   const out = join(OUT, plan.output);
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, `${JSON.stringify(work, null, 1)}\n`);
+  writeManifest(core, work, plan.output);
   say(`${work.title}: ${summary.sections} seções, ${summary.blocks} blocos → ${out}`);
   say(`Relatório: ${join(CACHE, `${name}.report.json`)}`);
 }

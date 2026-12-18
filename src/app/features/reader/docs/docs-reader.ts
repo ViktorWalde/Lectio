@@ -18,7 +18,9 @@ import { ReadingProgressStore } from '../../../state/reading-progress-store';
 import { BlockSelection } from '../content/block-selection';
 import { ContentBlockView } from '../content/content-block';
 import { TranslationNote } from '../translation-note';
+import { WorkCredits } from '../work-credits';
 import { DocsPosition } from './docs-position';
+import { keepReadingPlace } from './section-anchoring';
 
 /** Margem extra abaixo do HUD ao posicionar um trecho no topo. */
 const RESTORE_GAP_PX = 12;
@@ -37,7 +39,7 @@ const PULSE_MS = 1300;
  */
 @Component({
   selector: 'lectio-docs-reader',
-  imports: [ContentBlockView, TranslationNote],
+  imports: [ContentBlockView, TranslationNote, WorkCredits],
   providers: [BlockSelection],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './docs-reader.html',
@@ -60,6 +62,7 @@ export class DocsReader {
   private readonly timers = new Set<ReturnType<typeof setTimeout>>();
 
   constructor() {
+    keepReadingPlace(this.host.nativeElement, this.translation.displayedWork);
     const unregister = this.progress.registerProbe(() => this.record());
     const onScroll = () => this.onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
