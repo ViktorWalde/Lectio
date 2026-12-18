@@ -9,7 +9,7 @@ import { BookPagination } from './book-pagination';
 import { NavigationStore } from './navigation-store';
 import { PreferencesStore } from './preferences-store';
 import { ReadingProgressStore } from './reading-progress-store';
-import { ViewportStore } from './viewport-store';
+import { ViewportStore } from '../platform/viewport-store';
 
 /** Ponto de leitura no livro: um bloco da obra, não um número de abertura. */
 interface BookAnchor {
@@ -46,7 +46,8 @@ export class BookStore {
     if (!anchor || anchor.workId !== this.nav.currentWork()?.id) return 0;
     return spreadForBlock(this.pages(), anchor.blockId, this.twoPage());
   });
-  readonly turn = signal<PageTurn | null>(null);
+  private readonly turnState = signal<PageTurn | null>(null);
+  readonly turn = this.turnState.asReadonly();
 
   /** Para onde o leitor está indo: destino da virada em curso ou a abertura atual. */
   readonly target = computed(() => this.turn()?.to ?? this.spread());
@@ -94,14 +95,14 @@ export class BookStore {
   settle(id: number, completed: boolean): void {
     const current = this.turn();
     if (!current || current.id !== id) return;
-    this.turn.set(null);
+    this.turnState.set(null);
     if (completed) this.commit(current.toBlockId);
   }
 
   /** Vai direto ao bloco, sem animação nem registro (restauração de posição); null = início. */
   show(blockId: string | null): void {
     const workId = this.nav.currentWork()?.id;
-    this.turn.set(null);
+    this.turnState.set(null);
     this.anchor.set(blockId && workId ? { workId, blockId } : null);
   }
 
@@ -136,7 +137,7 @@ export class BookStore {
       plan: planTurn(this.pages(), from, to, this.twoPage()),
       interactive,
     };
-    this.turn.set(turn);
+    this.turnState.set(turn);
     return turn;
   }
 
@@ -149,7 +150,7 @@ export class BookStore {
     const work = this.nav.currentWork();
     if (!work) return;
     const at = this.anchorItem();
-    if (at) this.nav.sectionId.set(at.sectionId);
+    if (at) this.nav.setSection(at.sectionId);
     const spread = { index: this.spread(), total: this.totalSpreads() };
     this.progress.save(bookProgressRecord(work, at, spread, Date.now()));
   }

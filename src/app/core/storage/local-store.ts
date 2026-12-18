@@ -15,18 +15,32 @@ export const STORAGE_KEYS = {
 export type StorageKey = (typeof STORAGE_KEYS)[keyof typeof STORAGE_KEYS];
 
 /**
+ * O que o app usa de um armazenamento chave → texto: o `localStorage` no navegador
+ * (platform/storage.ts) ou um falso em memória nos testes. null = indisponível.
+ */
+export interface KeyValueStorage {
+  getItem(key: string): string | null;
+  setItem(key: string, value: string): void;
+  removeItem(key: string): void;
+}
+
+/**
  * Lê e valida um valor JSON. Sem a chave atual, migra a versão anterior (grava a nova e só
  * então apaga a antiga). Qualquer falha (storage bloqueado, JSON corrompido, formato
  * inesperado) cai no `sanitize(undefined)`, nunca em exceção.
  */
-export function readJson<T>(key: StorageKey, sanitize: (raw: unknown) => T): T {
+export function readJson<T>(
+  storage: KeyValueStorage | null,
+  key: StorageKey,
+  sanitize: (raw: unknown) => T,
+): T {
   try {
-    const raw = globalThis.localStorage?.getItem(key);
+    const raw = storage?.getItem(key);
     if (raw) return sanitize(JSON.parse(raw));
-    const legacy = readLegacy(key);
+    const legacy = storage && readLegacy(storage, key);
     if (!legacy) return sanitize(undefined);
     const value = sanitize(legacy.value);
-    if (writeJson(key, value)) legacy.keys.forEach((k) => globalThis.localStorage?.removeItem(k));
+    if (writeJson(storage, key, value)) legacy.keys.forEach((k) => storage.removeItem(k));
     return value;
   } catch {
     return sanitize(undefined);
@@ -34,20 +48,28 @@ export function readJson<T>(key: StorageKey, sanitize: (raw: unknown) => T): T {
 }
 
 /** Valor da versão anterior mais recente que existir, já migrado até `key`. */
-function readLegacy(key: string): { value: unknown; keys: string[] } | null {
+function readLegacy(
+  storage: KeyValueStorage,
+  key: string,
+): { value: unknown; keys: string[] } | null {
   const step = STORAGE_MIGRATIONS[key];
   if (!step) return null;
-  const raw = globalThis.localStorage?.getItem(step.from);
-  const older = raw ? { value: JSON.parse(raw), keys: [] } : readLegacy(step.from);
+  const raw = storage.getItem(step.from);
+  const older = raw ? { value: JSON.parse(raw), keys: [] } : readLegacy(storage, step.from);
   if (!older) return null;
   return { value: step.migrate(older.value), keys: [...older.keys, step.from] };
 }
 
 /** Grava sem propagar erros (cota excedida, modo privado, iframe sandbox). Devolve se gravou. */
-export function writeJson(key: StorageKey, value: unknown): boolean {
+export function writeJson(
+  storage: KeyValueStorage | null,
+  key: StorageKey,
+  value: unknown,
+): boolean {
+  if (!storage) return false;
   try {
-    globalThis.localStorage?.setItem(key, JSON.stringify(value));
-    return globalThis.localStorage !== undefined;
+    storage.setItem(key, JSON.stringify(value));
+    return true;
   } catch {
     /* storage indisponível: a sessão segue apenas em memória */
     return false;

@@ -7,7 +7,7 @@
         placeholder="Buscar na estante por título, autor ou assunto..."
         aria-label="Buscar na estante"
         [value]="shelf.query()"
-        (input)="shelf.query.set(valueOf($event))"
+        (input)="shelf.setQuery(valueOf($event))"
       />
       <span class="count-chip tabular">{{ shelf.works().length }}</span>
     </div>
@@ -22,7 +22,7 @@
         <button
           type="button"
           [class.active]="shelf.format() === format.id"
-          (click)="shelf.format.set(format.id)"
+          (click)="shelf.setFormat(format.id)"
         >
           {{ format.label }}
         </button>
@@ -35,7 +35,7 @@
           type="button"
           class="action-pill action-pill-sm"
           [class.action-pill-primary]="shelf.layout() === layout.id"
-          (click)="shelf.layout.set(layout.id)"
+          (click)="shelf.setLayout(layout.id)"
         >
           {{ layout.label }}
         </button>
@@ -48,7 +48,7 @@
       type="button"
       class="topic-chip"
       [class.active]="shelf.topic() === null"
-      (click)="shelf.topic.set(null)"
+      (click)="shelf.setTopic(null)"
     >
       Todos os Temas <span class="tabular">{{ workCount() }}</span>
     </button>
@@ -57,7 +57,7 @@
         type="button"
         class="topic-chip"
         [class.active]="shelf.topic() === t.name"
-        (click)="toggleTopic(t.name)"
+        (click)="shelf.toggleTopic(t.name)"
       >
         {{ t.name }} <span class="tabular">{{ t.count }}</span>
       </button>

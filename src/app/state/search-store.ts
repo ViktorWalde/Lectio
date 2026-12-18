@@ -11,9 +11,12 @@ export class SearchStore {
   private readonly library = inject(LibraryStore);
   private readonly nav = inject(NavigationStore);
 
-  readonly query = signal('');
-  readonly scope = signal<SearchScope>('works');
-  readonly selected = signal(0);
+  private readonly queryState = signal('');
+  readonly query = this.queryState.asReadonly();
+  private readonly scopeState = signal<SearchScope>('works');
+  readonly scope = this.scopeState.asReadonly();
+  private readonly selectedState = signal(0);
+  readonly selected = this.selectedState.asReadonly();
 
   readonly works = computed(() => searchWorks(this.library.works(), this.query()));
   readonly matches = computed(() => {
@@ -25,17 +28,17 @@ export class SearchStore {
   );
 
   setQuery(query: string): void {
-    this.query.set(query);
-    this.selected.set(0);
+    this.queryState.set(query);
+    this.selectedState.set(0);
   }
 
   setScope(scope: SearchScope): void {
-    this.scope.set(scope);
-    this.selected.set(0);
+    this.scopeState.set(scope);
+    this.selectedState.set(0);
   }
 
   resetSelection(): void {
-    this.selected.set(0);
+    this.selectedState.set(0);
   }
 
   /** Move a seleção com rotação nas pontas; devolve o novo índice. */
@@ -43,7 +46,7 @@ export class SearchStore {
     const len = this.resultCount();
     if (len === 0) return 0;
     const next = (this.selected() + delta + len) % len;
-    this.selected.set(next);
+    this.selectedState.set(next);
     return next;
   }
 }

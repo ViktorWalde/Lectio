@@ -7,12 +7,19 @@ export const DESKTOP_HUD_MIN_WIDTH = 1024;
 /** Abaixo desta largura o layout é de smartphone. */
 export const PHONE_MAX_WIDTH = 639;
 
-/** O que o dispositivo informa: tamanho da janela e preferência de movimento do sistema. */
+/**
+ * O que o dispositivo informa: tamanho da janela e preferência de movimento do sistema.
+ * Só leitura: muda quando a janela muda (em teste, `resizeWindow` de testing/).
+ */
 @Injectable({ providedIn: 'root' })
 export class ViewportStore {
-  readonly width = signal(window.innerWidth);
-  readonly height = signal(window.innerHeight);
-  readonly prefersReducedMotion = signal(false);
+  private readonly widthState = signal(window.innerWidth);
+  private readonly heightState = signal(window.innerHeight);
+  private readonly reducedMotionState = signal(false);
+
+  readonly width = this.widthState.asReadonly();
+  readonly height = this.heightState.asReadonly();
+  readonly prefersReducedMotion = this.reducedMotionState.asReadonly();
 
   readonly isDesktopHud = computed(() => this.width() >= DESKTOP_HUD_MIN_WIDTH);
   readonly isTwoPageSpread = computed(() => this.width() >= TWO_PAGE_SPREAD_MIN_WIDTH);
@@ -20,14 +27,14 @@ export class ViewportStore {
 
   constructor() {
     const onResize = () => {
-      this.width.set(window.innerWidth);
-      this.height.set(window.innerHeight);
+      this.widthState.set(window.innerWidth);
+      this.heightState.set(window.innerHeight);
     };
     window.addEventListener('resize', onResize, { passive: true });
 
     const motionQuery = window.matchMedia?.('(prefers-reduced-motion: reduce)') ?? null;
-    const onMotion = (e: MediaQueryListEvent) => this.prefersReducedMotion.set(e.matches);
-    this.prefersReducedMotion.set(motionQuery?.matches ?? false);
+    const onMotion = (e: MediaQueryListEvent) => this.reducedMotionState.set(e.matches);
+    this.reducedMotionState.set(motionQuery?.matches ?? false);
     motionQuery?.addEventListener('change', onMotion);
 
     inject(DestroyRef).onDestroy(() => {

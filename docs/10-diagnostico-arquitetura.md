@@ -11,10 +11,10 @@ Segundo diagnóstico, feito depois da reorganização registrada em [06](06-diag
 | A-1 | Posição no Livro guardada como número da abertura, não como trecho | Fonte única da verdade; não persistir dado derivado | Alta · defeito confirmado | ✅ Corrigido |
 | A-2 | Não há rotas nem URL: tela, obra e seção vivem só na memória | Endereçabilidade; não reinventar o roteador | Alta | ✅ Corrigido |
 | A-3 | O estado assume conteúdo síncrono e que "sempre há obra" | Projetar para a mudança já planejada; falhar cedo | Alta · bloqueia a Fase 3 | ✅ Corrigido |
-| A-4 | Os stores deixam qualquer tela gravar seus signals | Encapsulamento | Média | Aberto |
-| A-5 | `core/` e `state/` usam DOM e `localStorage` diretamente | Inversão de dependência | Média | Aberto |
+| A-4 | Os stores deixam qualquer tela gravar seus signals | Encapsulamento | Média | ✅ Corrigido |
+| A-5 | `core/` e `state/` usam DOM e `localStorage` diretamente | Inversão de dependência | Média | ✅ Corrigido |
 | A-6 | Os tipos de conteúdo aceitam combinações inválidas | Estados inválidos irrepresentáveis | Média | Aberto |
-| A-7 | Atalhos de teclado em duas fontes; a ajuda do app já divergiu | Fonte única da verdade | Média · defeito confirmado | Aberto |
+| A-7 | Atalhos de teclado em duas fontes; a ajuda do app já divergiu | Fonte única da verdade | Média · defeito confirmado | ✅ Corrigido |
 | A-8 | Modelo TS e SQL divergem; sem migrações | Contrato único; evolução versionada | Média | Parcial |
 | A-9 | Testes presos ao acervo de demonstração; stores sem teste | Testes independentes dos dados reais | Baixa | Parcial |
 | A-10 | O mesmo padrão repetido em vários arquivos | DRY | Baixa | Aberto |
@@ -106,27 +106,48 @@ Os cenários falham no código anterior e passam no novo. O CI verifica o banco 
 
 ## Média
 
-### A-4 · Signals graváveis por fora
+### A-4 · Signals graváveis por fora ✅
 
-A [02 §3](02-arquitetura-frontend.md#3-estado-stores-e-orquestrador) diz que os stores expõem signals somente leitura, mas todos ficam graváveis por fora. Há 9 escritas diretas vindas das telas: `docs-reader.ts` grava `nav.sectionId` e `nav.scrollRequest`, `keyboard-shortcuts.ts` grava `hud.focusMode`, e `shelf-controls` e `tracks-view` gravam filtros direto.
-
-**Correção.** O signal fica privado, o store expõe `asReadonly()` e métodos de ação. O script de orçamento pode acusar `readonly x = signal(` público em `state/`. `NavigationStore.view` já segue esse formato desde A-2: só `ReaderRouting` muda a tela, por `showView()`.
-
-### A-5 · Plataforma acessada diretamente
-
-A [07 §2](07-regras-de-engenharia.md#2-camadas-e-fronteiras) proíbe DOM em `core/`, mas o ESLint só barra imports do Angular. Os casos:
-
-- `core/platform/clipboard.ts` usa `document` e `navigator`;
-- `core/storage/local-store.ts` usa `localStorage`;
-- na camada de estado, `ReaderRouting` e `ReaderPlacement` chamam `window.scrollTo` (antes era `ReaderSession`), `CodeViewStore` procura um seletor do template (`pre[data-code-id]`) e `HudStore` guarda um `HTMLElement` para devolver o foco.
-
-**Consequência.** O pipeline não vai conseguir reaproveitar `core/` no Node, como o [09](09-pipeline-de-conteudo.md) planeja, e os stores só podem ser testados com jsdom e o `localStorage` real.
+**Problema.** A [02 §3](02-arquitetura-frontend.md#3-estado-stores-e-orquestrador) dizia que os stores expõem signals somente leitura, mas 32 signals, em 14 stores, ficavam graváveis por fora. Havia 10 escritas diretas vindas das telas (`docs-reader.ts` gravava `nav.sectionId` e `nav.scrollRequest`, `keyboard-shortcuts.ts` gravava `hud.focusMode`, e `shelf-controls`, `notebook-panel` e `tracks-view` gravavam filtros direto do template) e mais 12 de um store em outro (a maior parte em `ReaderPlacement`, sobre `NavigationStore`).
 
 **Correção.**
 
-- `no-restricted-globals` no ESLint para `core/` e `state/`;
-- adaptadores injetáveis (`InjectionToken`) para armazenamento, rolagem e área de transferência, numa camada `platform/`;
-- devolução de foco no componente.
+- Cada signal de store é privado (`xState`) e sai por `x = xState.asReadonly()`, o formato que `NavigationStore.view` já usava desde A-2. Quem lê continua chamando `store.x()`.
+- Quem precisa mudar chama um método com nome de intenção: `NavigationStore.selectWork` (trocar de obra zera a seção, regra que antes ficava em quem chamava), `setSection`, `requestScroll` e `clearScrollRequest`; `ShelfStore.setQuery`, `setFormat`, `setLayout`, `setTopic` e `toggleTopic`; `TracksStore.setMode` e `activate`; `AnnotationsStore.setToneFilter`; `HudStore.exitFocusMode`.
+- `ViewportStore` não tem nenhum método de escrita: muda só quando a janela muda. Os testes redimensionam a janela do jsdom (`resizeWindow` em `testing/platform-fixtures.ts`) em vez de gravar a largura.
+
+**Proteção.** Uma regra de ESLint (`no-restricted-syntax` em `state/`) acusa qualquer `signal(`, `linkedSignal(` ou `model(` que não seja `private`. Foi conferida plantando um signal público no `ToastStore`.
+
+### A-5 · Plataforma acessada diretamente ✅
+
+**Problema.** A [07 §2](07-regras-de-engenharia.md#2-camadas-e-fronteiras) proibia DOM em `core/`, mas o ESLint só barrava imports do Angular. Os casos:
+
+- `core/platform/clipboard.ts` usava `document` e `navigator`;
+- `core/storage/local-store.ts` usava `localStorage`;
+- na camada de estado, `ViewportStore` e `ReadingProgressStore` escutavam `window` e `document`, `ReaderRouting` e `ReaderPlacement` chamavam `window.scrollTo`, `CodeViewStore` procurava um seletor do template (`pre[data-code-id]`) e `HudStore` guardava um `HTMLElement` para devolver o foco.
+
+Com isso, o pipeline não conseguiria reaproveitar `core/` no Node, como o [09](09-pipeline-de-conteudo.md) planeja, e os stores só podiam ser testados com jsdom e o `localStorage` real.
+
+**Correção.** Uma camada nova, `platform/`, adapta o navegador. Ela só importa `core/`.
+
+| Adaptador | Substitui | Em teste |
+| :--- | :--- | :--- |
+| `KEY_VALUE_STORAGE` (`platform/storage.ts`, `InjectionToken`) | `globalThis.localStorage` dentro de `core/storage`; `readJson`/`writeJson` recebem o armazenamento como parâmetro | `provideMemoryStorage()` |
+| `SystemClipboard` (`platform/clipboard.ts`) | `copyText` em `core/platform` | um falso que aceita ou recusa a cópia |
+| `PageLifecycle` (`platform/page-lifecycle.ts`) | `pagehide` e `visibilitychange` no `ReadingProgressStore` | — |
+| `ViewportStore` (movido para `platform/`) | `window.innerWidth`, `resize` e `matchMedia` em `state/` | `resizeWindow()` |
+| `ViewportScroller` do Angular | `window.scrollTo` e `history.scrollRestoration` | o do `@angular/common` |
+
+O que era do componente voltou para ele:
+
+- **Cópia, plano C.** `CodeViewStore.copy(bloco, selectByHand)` recebe de quem mostra o código a função que seleciona o trecho na tela (`CodeListing.selectAll`). O seletor `pre[data-code-id]` e o input `codeId` saíram.
+- **Foco.** `HudStore` guarda só "algo que recebe foco" (`{ focus(): void }`), tirado do `currentTarget` do clique, sem `instanceof HTMLElement`.
+
+**Proteção.**
+
+- `no-restricted-globals` em `core/` e `state/`: `window`, `document`, `navigator`, `localStorage`, `location`, `history`, `matchMedia`, `getComputedStyle`, `requestAnimationFrame`, `CSS`, `scrollTo` e afins. Tipos como `Event` continuam livres.
+- `core/` não importa `platform/`; `platform/` não importa `state/`, `features/` nem `shared/`.
+- Testes novos que só ficaram possíveis com os adaptadores: armazenamento bloqueado e cota excedida (`local-store.spec.ts`), plano C da cópia (`code-view-store.spec.ts`) e devolução do foco (`hud-store.spec.ts`).
 
 ### A-6 · Tipos que aceitam estados inválidos
 
@@ -136,11 +157,18 @@ A [07 §2](07-regras-de-engenharia.md#2-camadas-e-fronteiras) proíbe DOM em `co
 
 **Correção.** União discriminada por `type`, ids com tipo próprio (`WorkId`, `SectionId`, `BlockId`) e `readonly`. O normalizador do pipeline vai produzir esses dados, então o compilador passa a pegar os erros dele.
 
-### A-7 · Atalhos com duas fontes
+### A-7 · Atalhos com duas fontes ✅
 
-O painel de ajuda (`core/data/shortcuts.ts`) não mostra 6 atalhos que funcionam em `features/shell/keyboard-shortcuts.ts`: `/`, `?`, `h`, `l`, `j` e `k`. O README tem a lista completa, à mão: é uma terceira cópia.
+**Problema.** O painel de ajuda (`core/data/shortcuts.ts`) não mostrava 6 atalhos que funcionavam em `features/shell/keyboard-shortcuts.ts`: `/`, `?`, `h`, `l`, `j` e `k`. O README tinha a lista completa, à mão: era uma terceira cópia.
 
-**Correção.** Uma tabela única de comandos (teclas, descrição, quando vale, ação), da qual saem o tratamento do teclado e a ajuda.
+**Correção.**
+
+- **Uma tabela** (`core/shortcuts/shortcuts.ts`): para cada comando, as teclas, onde vale (qualquer tela, leitor, Livro Aberto ou Documentação), como aparece na ajuda e a descrição.
+- **Casamento puro** (`core/shortcuts/shortcut-match.ts`): `shortcutFor(tecla, contexto)` decide o comando. A regra "tecla única não vale enquanto se digita nem com Ctrl/Alt" ficou num lugar só.
+- **O tradutor** (`KeyboardShortcuts`) só liga cada comando à ação, num `Record<CommandId, () => void>`: comando novo na tabela sem ação não compila.
+- **O painel "?"** desenha a mesma tabela. O README aponta para ele em vez de repetir a lista.
+
+**Proteção.** `shortcut-match.spec.ts`: nenhuma tecla repetida no mesmo contexto, a regra dos campos de texto, a mesma tecla com papéis diferentes por modo (`k` rola na Documentação e não faz nada no Livro) e os 6 atalhos que faltavam na ajuda. As 2 imagens de referência do painel de atalhos (desktop e celular) foram atualizadas e revisadas; as outras 35 não mudaram.
 
 ### A-8 · Contrato TS ↔ SQL e migrações
 
@@ -207,9 +235,10 @@ Totais das 6 obras de demonstração. Depois da correção, toda página além d
   - **Feito em A-1:** `src/app/testing/content-fixtures.ts` (`buildWork`, `provideContent`) monta obras de qualquer tamanho.
   - **Feito em A-2:** `src/app/testing/routing-fixtures.ts` (`provideTestRouting`, `visit`, `goBack`) roda as rotas reais com histórico simulado, sem montar componentes. Os testes de `BookStore`, `ReaderSession` e das rotas não dependem mais do acervo de demonstração.
   - **Feito em A-13:** obras sintéticas de parágrafos curtos (`buildWork({ paragraphs: 'short' })`) e um teste ponta a ponta que confere a paginação no navegador.
-  - **Falta:** testes dos stores e meta de cobertura para `core/` e `state/`.
+  - **Feito em A-5:** testes de `HudStore` e `CodeViewStore`; os testes dos stores usam armazenamento em memória e janela redimensionada, sem o `localStorage` real.
+  - **Falta:** testes dos demais stores e meta de cobertura para `core/` e `state/`.
 - **A-10 · Duplicação.**
-  - 4 stores gravam no `localStorage` do mesmo jeito, e as preferências gravam a cada passo do controle deslizante;
+  - 4 stores gravam no armazenamento do mesmo jeito, e as preferências gravam a cada passo do controle deslizante;
   - o listener agrupado por quadro (rAF) aparece em 4 componentes;
   - `readingMode() === 'book_spread'` aparece em 5 lugares.
 
@@ -231,5 +260,5 @@ Totais das 6 obras de demonstração. Depois da correção, toda página além d
 1. ~~A-1, com a migração do `localStorage`~~ ✅
 2. ~~A-2 e A-3 juntos, antes do pipeline~~ ✅
 3. ~~A-13~~ ✅ (virou paginação pela medida real)
-4. A-4, A-5 e A-7: mecânicos e verificáveis por lint.
+4. ~~A-4, A-5 e A-7: mecânicos e verificáveis por lint~~ ✅
 5. A-6 antes de escrever o normalizador do pipeline. O restante entra quando a área for mexida.

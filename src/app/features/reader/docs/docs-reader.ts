@@ -86,7 +86,7 @@ export class DocsReader {
     const top = this.position.blockAtTop(this.hud.offsetPx() + 24);
     const sectionId = top?.sectionId ?? work.sections[0].id;
     const blockId = top?.blockId ?? work.sections[0].blocks[0].id;
-    this.nav.sectionId.set(sectionId);
+    this.nav.setSection(sectionId);
     this.progress.save({
       workId: work.id,
       percent: Math.round(ratio * 100),
@@ -99,7 +99,7 @@ export class DocsReader {
   }
 
   private apply(request: ScrollRequest): void {
-    this.nav.scrollRequest.set(null);
+    this.nav.clearScrollRequest();
     const offset = this.hud.offsetPx();
     switch (request.kind) {
       case 'restore':

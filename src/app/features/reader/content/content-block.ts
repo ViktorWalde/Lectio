@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  input,
+  viewChild,
+} from '@angular/core';
 
 import { ContentBlock, HighlightTone } from '../../../core/models';
 import { CodeListing } from '../../../shared/code/code-listing';
@@ -39,6 +46,8 @@ export class ContentBlockView {
   protected readonly code = inject(CodeViewStore);
   private readonly annotations = inject(AnnotationsStore);
   private readonly toast = inject(ToastStore);
+  /** Só existe em blocos de código; seleciona o trecho quando a cópia falha. */
+  private readonly listing = viewChild(CodeListing);
 
   protected readonly tones = TONES;
   protected readonly docs = computed(() => this.variant() === 'docs');
@@ -74,7 +83,7 @@ export class ContentBlockView {
 
   protected copy(e: Event): void {
     e.stopPropagation();
-    void this.code.copy(this.block());
+    void this.code.copy(this.block(), () => this.listing()?.selectAll());
   }
 
   protected expand(e: Event): void {

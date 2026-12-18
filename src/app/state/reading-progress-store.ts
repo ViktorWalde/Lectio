@@ -8,6 +8,8 @@ import {
   sanitizeProgressMap,
   writeJson,
 } from '../core/storage/local-store';
+import { PageLifecycle } from '../platform/page-lifecycle';
+import { KEY_VALUE_STORAGE } from '../platform/storage';
 import { LibraryStore } from './library-store';
 import { NavigationStore } from './navigation-store';
 
@@ -26,10 +28,12 @@ export type ProgressProbe = () => void;
 export class ReadingProgressStore {
   private readonly library = inject(LibraryStore);
   private readonly nav = inject(NavigationStore);
+  private readonly storage = inject(KEY_VALUE_STORAGE);
 
-  readonly records = signal<Record<string, ReadingProgressRecord>>(
-    readJson(STORAGE_KEYS.progress, sanitizeProgressMap),
+  private readonly recordsState = signal<Record<string, ReadingProgressRecord>>(
+    readJson(this.storage, STORAGE_KEYS.progress, sanitizeProgressMap),
   );
+  readonly records = this.recordsState.asReadonly();
   readonly continueReading = computed(() =>
     continueReadingEntries(this.records(), this.library.works()),
   );
@@ -57,17 +61,13 @@ export class ReadingProgressStore {
       this.persistTimeout = setTimeout(() => this.flush(), PERSIST_DEBOUNCE_MS);
     });
 
-    const onHide = () => {
+    const stopWatching = inject(PageLifecycle).onHide(() => {
       this.checkpoint();
       this.flush();
-    };
-    const onVisibility = () => document.visibilityState === 'hidden' && onHide();
-    window.addEventListener('pagehide', onHide);
-    document.addEventListener('visibilitychange', onVisibility);
+    });
     inject(DestroyRef).onDestroy(() => {
       this.flush();
-      window.removeEventListener('pagehide', onHide);
-      document.removeEventListener('visibilitychange', onVisibility);
+      stopWatching();
     });
   }
 
@@ -80,7 +80,7 @@ export class ReadingProgressStore {
   }
 
   save(record: ReadingProgressRecord): void {
-    this.records.update((m) => ({ ...m, [record.workId]: record }));
+    this.recordsState.update((m) => ({ ...m, [record.workId]: record }));
   }
 
   restart(work: Work): void {
@@ -101,6 +101,6 @@ export class ReadingProgressStore {
   flush(): void {
     clearTimeout(this.persistTimeout);
     this.persistTimeout = undefined;
-    writeJson(STORAGE_KEYS.progress, this.records());
+    writeJson(this.storage, STORAGE_KEYS.progress, this.records());
   }
 }

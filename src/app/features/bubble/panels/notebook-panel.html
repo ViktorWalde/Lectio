@@ -5,7 +5,7 @@
         type="button"
         class="action-pill action-pill-sm"
         [class.action-pill-primary]="notes.toneFilter() === filter.id"
-        (click)="notes.toneFilter.set(filter.id)"
+        (click)="notes.setToneFilter(filter.id)"
       >
         {{ filter.label }}
       </button>

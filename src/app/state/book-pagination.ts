@@ -5,7 +5,7 @@ import { PageMeasure, measuredPages, sameMeasure } from '../core/reader/page-mea
 import { bookItems, buildBookPages } from '../core/reader/pagination';
 import { NavigationStore } from './navigation-store';
 import { PreferencesStore } from './preferences-store';
-import { ViewportStore } from './viewport-store';
+import { ViewportStore } from '../platform/viewport-store';
 
 /** A obra inteira numa página só, sem paginar: o molde mede cada bloco nela. */
 export interface Galley {

@@ -30,6 +30,7 @@ flowchart TB
     features["features/<br/>componentes por tela e área"]
     shared["shared/<br/>apresentacionais reutilizáveis"]
     state["state/<br/>stores com signals + orquestradores"]
+    platform["platform/<br/>adaptadores do navegador"]
     core["core/<br/>TypeScript puro: modelos, regras, dados"]
 
     shell --> features
@@ -37,17 +38,24 @@ flowchart TB
     features --> shared
     features --> core
     state --> core
+    state --> platform
     shared --> core
+    shared --> platform
+    platform --> core
 ```
 
 | Camada | Pode importar | Não pode | Verificado por |
 | :--- | :--- | :--- | :--- |
-| `core/` | só `core/` | Angular, DOM, `state/`, `features/`, `shared/` | ESLint (`no-restricted-syntax`, `no-restricted-imports`) |
-| `state/` | `core/`, Angular | `features/`, `shared/` | ESLint |
+| `core/` | só `core/` | Angular, globais do navegador, `platform/`, `state/`, `features/`, `shared/` | ESLint (`no-restricted-syntax`, `no-restricted-globals`, `no-restricted-imports`) |
+| `platform/` | `core/`, Angular, navegador | `state/`, `features/`, `shared/` | ESLint |
+| `state/` | `core/`, `platform/`, Angular | `features/`, `shared/`, globais do navegador, signal público | ESLint (`no-restricted-globals`, `no-restricted-syntax`) |
 | `shared/` | `core/`, Angular | `state/`, `features/` (recebe dados por `input()`) | ESLint |
 | `features/` | tudo acima | outra feature para usar estado dela (vá pelo store) | revisão |
 
 Por quê: `core/` testa sem TestBed e vai ser reaproveitado no pipeline de conteúdo ([09](09-pipeline-de-conteudo.md)); `state/` testa sem renderizar; componentes ficam finos.
+
+- **O navegador entra por `platform/`.** `core/` e `state/` não tocam `window`, `document`, `navigator`, `localStorage` e afins: o que precisam do ambiente chega por um adaptador injetável (`KEY_VALUE_STORAGE`, `SystemClipboard`, `PageLifecycle`, `ViewportStore`) ou pelo `ViewportScroller` do Angular. Em teste, troca-se o adaptador (`provideMemoryStorage`, `resizeWindow`). O que depende de um elemento da tela (selecionar um trecho, devolver o foco) fica no componente, que passa ao store uma função ou um objeto com `focus()`.
+- **Store encapsulado.** Signal de store é privado (`xState`) e sai por `asReadonly()`; a mudança passa por um método do próprio store, com nome de intenção (`selectWork`, `toggleTopic`). Assim a regra de cada mudança (trocar de obra zera a seção) mora num lugar só.
 
 ## 3. Onde colocar código novo
 
@@ -55,7 +63,8 @@ Por quê: `core/` testa sem TestBed e vai ser reaproveitado no pipeline de conte
 flowchart TD
     Q{"O que é?"}
     Q -->|"regra, cálculo, transformação de dados"| C["core/&lt;domínio&gt;/arquivo.ts<br/>função pura + .spec.ts"]
-    Q -->|"estado compartilhado entre telas"| S["state/&lt;nome&gt;-store.ts<br/>signals + métodos de ação"]
+    Q -->|"estado compartilhado entre telas"| S["state/&lt;nome&gt;-store.ts<br/>signals privados + asReadonly() + métodos de ação"]
+    Q -->|"acesso ao navegador (armazenamento, eventos da janela, área de transferência)"| P["platform/arquivo.ts<br/>adaptador injetável"]
     Q -->|"ação que mexe em vários stores"| O["orquestrador em state/<br/>(ex.: ReaderSession)"]
     Q -->|"pedaço de tela"| F{"Usa estado do app?"}
     F -->|sim| FE["features/&lt;área&gt;/componente"]

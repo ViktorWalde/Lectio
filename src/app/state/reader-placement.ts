@@ -1,3 +1,4 @@
+import { ViewportScroller } from '@angular/common';
 import { Injectable, effect, inject, signal, untracked } from '@angular/core';
 
 import { Section, Work } from '../core/models';
@@ -31,6 +32,7 @@ export class ReaderPlacement {
   private readonly progress = inject(ReadingProgressStore);
   private readonly book = inject(BookStore);
   private readonly toast = inject(ToastStore);
+  private readonly scroller = inject(ViewportScroller);
   private readonly pending = signal<Arrival | null>(null);
 
   constructor() {
@@ -44,10 +46,7 @@ export class ReaderPlacement {
 
   /** Destino vindo da URL. Trocar de obra zera a seção até o texto novo chegar. */
   open(target: ReaderTarget, motion: Motion): void {
-    if (this.nav.workId() !== target.workId) {
-      this.nav.workId.set(target.workId);
-      this.nav.sectionId.set(null);
-    }
+    this.nav.selectWork(target.workId);
     const work = this.nav.currentWork();
     if (work?.id === target.workId) this.apply(work, { target, motion });
     else this.pending.set({ target, motion });
@@ -59,9 +58,9 @@ export class ReaderPlacement {
     if (!work) return;
     const saved = this.progress.get(work.id);
     const section = work.sections.find((s) => s.id === saved?.lastSectionId) ?? work.sections[0];
-    this.nav.sectionId.set(section?.id ?? null);
+    this.nav.setSection(section?.id ?? null);
     if (this.isBookMode()) this.book.show(saved?.lastBlockId ?? null);
-    else this.nav.scrollRequest.set({ kind: 'restore' });
+    else this.nav.requestScroll({ kind: 'restore' });
   }
 
   /** Leitura reiniciada: progresso zerado e o leitor no começo da obra. */
@@ -70,8 +69,8 @@ export class ReaderPlacement {
     if (!work) return;
     this.progress.restart(work);
     this.book.show(null);
-    this.nav.sectionId.set(work.sections[0]?.id ?? null);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    this.nav.setSection(work.sections[0]?.id ?? null);
+    this.scroller.scrollToPosition([0, 0], { behavior: 'smooth' });
     this.toast.show('Leitura reiniciada para o início da obra');
   }
 
@@ -95,8 +94,8 @@ export class ReaderPlacement {
     const blockId = section.blocks[0]?.id;
     if (this.isBookMode() && blockId) this.toBlock(section.id, blockId, motion);
     else {
-      this.nav.sectionId.set(section.id);
-      this.nav.scrollRequest.set({
+      this.nav.setSection(section.id);
+      this.nav.requestScroll({
         kind: 'section',
         sectionId: section.id,
         smooth: motion === 'jump',
@@ -105,9 +104,9 @@ export class ReaderPlacement {
   }
 
   private toBlock(sectionId: string, blockId: string, motion: Motion): void {
-    this.nav.sectionId.set(sectionId);
+    this.nav.setSection(sectionId);
     if (!this.isBookMode()) {
-      this.nav.scrollRequest.set({ kind: 'block', blockId, smooth: motion === 'jump' });
+      this.nav.requestScroll({ kind: 'block', blockId, smooth: motion === 'jump' });
     } else if (motion === 'jump') this.book.goToBlock(blockId);
     else this.book.openAt(blockId);
   }

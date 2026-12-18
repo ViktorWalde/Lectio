@@ -6,10 +6,43 @@ const angular = require('angular-eslint');
 /**
  * Regras de engenharia verificáveis (docs/07-regras-de-engenharia.md):
  * - fronteiras de camada: core ← state ← features; shared não conhece estado;
+ *   core/ e state/ não tocam o navegador: platform/ o adapta;
  * - funções pequenas e de baixa complexidade (o tamanho de arquivo fica com
  *   scripts/check-file-budgets.mjs, que conhece o papel de cada arquivo);
  * - componentes OnPush com o prefixo lectio.
  */
+
+/**
+ * Portas do navegador. core/ e state/ não as tocam: o que precisam do ambiente vem de
+ * platform/ (adaptadores injetáveis, trocáveis em teste). Tipos como Event e Element
+ * continuam livres; o que se proíbe é o acesso direto.
+ */
+const BROWSER_GLOBALS = [
+  'window',
+  'document',
+  'navigator',
+  'localStorage',
+  'sessionStorage',
+  'location',
+  'history',
+  'matchMedia',
+  'getComputedStyle',
+  'requestAnimationFrame',
+  'CSS',
+  'scrollTo',
+  'scrollBy',
+  'scrollX',
+  'scrollY',
+  'innerWidth',
+  'innerHeight',
+  'addEventListener',
+  'removeEventListener',
+];
+const browserBan = (layer) =>
+  BROWSER_GLOBALS.map((name) => ({
+    name,
+    message: `${layer}/ não acessa o navegador: use um adaptador de platform/.`,
+  }));
 
 /** Proíbe importar camadas acima (o caminho relativo pode ter qualquer profundidade). */
 const layerBan = (layers, message) => ({
@@ -56,11 +89,12 @@ module.exports = tseslint.config(
         {
           paths: [],
           ...layerBan(
-            ['state', 'features', 'shared'],
+            ['state', 'features', 'shared', 'platform'],
             'core/ é a base: não importa camadas de cima.',
           ),
         },
       ],
+      'no-restricted-globals': ['error', ...browserBan('core')],
       'no-restricted-syntax': [
         'error',
         {
@@ -76,6 +110,30 @@ module.exports = tseslint.config(
       'no-restricted-imports': [
         'error',
         layerBan(['features', 'shared'], 'state/ não conhece componentes.'),
+      ],
+      'no-restricted-globals': ['error', ...browserBan('state')],
+      'no-restricted-syntax': [
+        'error',
+        {
+          // Quem lê um store não grava nele: o signal fica privado, sai por asReadonly() e
+          // muda só pelos métodos do próprio store (docs/07, regra de encapsulamento).
+          selector:
+            'PropertyDefinition[accessibility!="private"][value.callee.name=/^(signal|linkedSignal|model)$/]',
+          message:
+            'Signal gravável público em state/: declare-o private e exponha xState.asReadonly() e métodos.',
+        },
+      ],
+    },
+  },
+  {
+    files: ['src/app/platform/**/*.ts'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        layerBan(
+          ['state', 'features', 'shared'],
+          'platform/ só adapta o navegador: não conhece estado nem componentes.',
+        ),
       ],
     },
   },

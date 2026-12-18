@@ -1,7 +1,7 @@
 import { DestroyRef, Injectable, inject, signal } from '@angular/core';
 
 import { ContentBlock } from '../core/models';
-import { copyText, selectContents } from '../core/platform/clipboard';
+import { SystemClipboard } from '../platform/clipboard';
 import { HudStore } from './hud-store';
 import { ToastStore } from './toast-store';
 
@@ -12,10 +12,14 @@ const COPIED_FEEDBACK_MS = 1800;
 export class CodeViewStore {
   private readonly hud = inject(HudStore);
   private readonly toast = inject(ToastStore);
+  private readonly clipboard = inject(SystemClipboard);
 
-  readonly wrap = signal(true);
-  readonly copiedBlockId = signal<string | null>(null);
-  readonly expanded = signal<ContentBlock | null>(null);
+  private readonly wrapState = signal(true);
+  readonly wrap = this.wrapState.asReadonly();
+  private readonly copiedBlockIdState = signal<string | null>(null);
+  readonly copiedBlockId = this.copiedBlockIdState.asReadonly();
+  private readonly expandedState = signal<ContentBlock | null>(null);
+  readonly expanded = this.expandedState.asReadonly();
   private copiedTimeout: ReturnType<typeof setTimeout> | undefined;
 
   constructor() {
@@ -23,26 +27,29 @@ export class CodeViewStore {
   }
 
   toggleWrap(): void {
-    this.wrap.update((v) => !v);
+    this.wrapState.update((v) => !v);
   }
 
   expand(block: ContentBlock): void {
-    this.expanded.set(block);
+    this.expandedState.set(block);
     this.hud.open('code', 'center');
   }
 
-  async copy(block: ContentBlock): Promise<void> {
+  /**
+   * Copia o código do bloco. Se o navegador recusar, `selectByHand` seleciona o trecho na
+   * tela (quem mostra o código sabe onde ele está) para o usuário copiar com Ctrl+C.
+   */
+  async copy(block: ContentBlock, selectByHand: () => void): Promise<void> {
     const text = block.codeContent ?? '';
     if (!text) return;
-    if (await copyText(text)) {
-      this.copiedBlockId.set(block.id);
+    if (await this.clipboard.copy(text)) {
+      this.copiedBlockIdState.set(block.id);
       this.toast.show('Código copiado para a área de transferência');
       clearTimeout(this.copiedTimeout);
-      this.copiedTimeout = setTimeout(() => this.copiedBlockId.set(null), COPIED_FEEDBACK_MS);
+      this.copiedTimeout = setTimeout(() => this.copiedBlockIdState.set(null), COPIED_FEEDBACK_MS);
       return;
     }
-    const pre = document.querySelector(`pre[data-code-id="${CSS.escape(block.id)}"]`);
-    if (pre) selectContents(pre);
+    selectByHand();
     this.toast.show('Trecho selecionado — pressione Ctrl+C para copiar');
   }
 }

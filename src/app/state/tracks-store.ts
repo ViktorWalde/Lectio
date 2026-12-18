@@ -14,6 +14,7 @@ import {
   toggleStep,
   trackContext,
 } from '../core/tracks/track-progress';
+import { KEY_VALUE_STORAGE } from '../platform/storage';
 import { LibraryStore } from './library-store';
 import { NavigationStore } from './navigation-store';
 
@@ -21,13 +22,17 @@ import { NavigationStore } from './navigation-store';
 @Injectable({ providedIn: 'root' })
 export class TracksStore {
   private readonly nav = inject(NavigationStore);
+  private readonly storage = inject(KEY_VALUE_STORAGE);
 
   readonly tracks = inject(LibraryStore).tracks;
-  readonly mode = signal<TrackMode>('linear');
-  readonly activeTrackId = signal<string | null>(null);
-  readonly completed = signal<CompletedSteps>(
-    readJson(STORAGE_KEYS.completedSteps, sanitizeCompletedSteps),
+  private readonly modeState = signal<TrackMode>('linear');
+  readonly mode = this.modeState.asReadonly();
+  private readonly activeTrackIdState = signal<string | null>(null);
+  readonly activeTrackId = this.activeTrackIdState.asReadonly();
+  private readonly completedState = signal<CompletedSteps>(
+    readJson(this.storage, STORAGE_KEYS.completedSteps, sanitizeCompletedSteps),
   );
+  readonly completed = this.completedState.asReadonly();
 
   /** Etapa da trilha ativa que corresponde ao trecho aberto no leitor. */
   readonly activeContext = computed(() =>
@@ -35,7 +40,16 @@ export class TracksStore {
   );
 
   constructor() {
-    effect(() => writeJson(STORAGE_KEYS.completedSteps, this.completed()));
+    effect(() => writeJson(this.storage, STORAGE_KEYS.completedSteps, this.completed()));
+  }
+
+  setMode(mode: TrackMode): void {
+    this.modeState.set(mode);
+  }
+
+  /** Trilha que o leitor está seguindo (null: leitura livre). */
+  activate(trackId: string | null): void {
+    this.activeTrackIdState.set(trackId);
   }
 
   isDone(trackId: string, order: number): boolean {
@@ -43,7 +57,7 @@ export class TracksStore {
   }
 
   toggleDone(trackId: string, order: number): void {
-    this.completed.update((done) => toggleStep(done, trackId, order));
+    this.completedState.update((done) => toggleStep(done, trackId, order));
   }
 
   completion(track: LearningTrack): number {

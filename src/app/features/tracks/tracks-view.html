@@ -15,7 +15,7 @@
           type="button"
           class="action-pill"
           [class.action-pill-primary]="tracks.mode() === mode.id"
-          (click)="tracks.mode.set(mode.id)"
+          (click)="tracks.setMode(mode.id)"
         >
           {{ mode.label }}
         </button>

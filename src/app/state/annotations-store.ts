@@ -13,6 +13,7 @@ import {
   sanitizeAnnotations,
   writeJson,
 } from '../core/storage/local-store';
+import { KEY_VALUE_STORAGE } from '../platform/storage';
 import { NavigationStore } from './navigation-store';
 
 export type ToneFilter = 'all' | HighlightTone;
@@ -21,11 +22,14 @@ export type ToneFilter = 'all' | HighlightTone;
 @Injectable({ providedIn: 'root' })
 export class AnnotationsStore {
   private readonly nav = inject(NavigationStore);
+  private readonly storage = inject(KEY_VALUE_STORAGE);
 
-  readonly all = signal<AnnotationRecord[]>(
-    readJson(STORAGE_KEYS.annotations, sanitizeAnnotations),
+  private readonly allState = signal<AnnotationRecord[]>(
+    readJson(this.storage, STORAGE_KEYS.annotations, sanitizeAnnotations),
   );
-  readonly toneFilter = signal<ToneFilter>('all');
+  readonly all = this.allState.asReadonly();
+  private readonly toneFilterState = signal<ToneFilter>('all');
+  readonly toneFilter = this.toneFilterState.asReadonly();
 
   readonly byBlockId = computed(() => {
     const workId = this.nav.workId();
@@ -40,7 +44,11 @@ export class AnnotationsStore {
   });
 
   constructor() {
-    effect(() => writeJson(STORAGE_KEYS.annotations, this.all()));
+    effect(() => writeJson(this.storage, STORAGE_KEYS.annotations, this.all()));
+  }
+
+  setToneFilter(tone: ToneFilter): void {
+    this.toneFilterState.set(tone);
   }
 
   get(blockId: string): AnnotationRecord | undefined {
@@ -50,7 +58,7 @@ export class AnnotationsStore {
   highlight(sectionId: string, block: ContentBlock, tone: HighlightTone): void {
     const workId = this.nav.workId();
     if (!workId) return;
-    this.all.update((list) =>
+    this.allState.update((list) =>
       upsertHighlight(list, { workId, sectionId, block, tone, now: Date.now() }),
     );
   }
@@ -58,12 +66,12 @@ export class AnnotationsStore {
   setNote(blockId: string, note: string): void {
     const workId = this.nav.workId();
     if (!workId) return;
-    this.all.update((list) => setAnnotationNote(list, { workId, blockId }, note, Date.now()));
+    this.allState.update((list) => setAnnotationNote(list, { workId, blockId }, note, Date.now()));
   }
 
   remove(blockId: string): void {
     const workId = this.nav.workId();
     if (!workId) return;
-    this.all.update((list) => removeAnnotation(list, { workId, blockId }));
+    this.allState.update((list) => removeAnnotation(list, { workId, blockId }));
   }
 }

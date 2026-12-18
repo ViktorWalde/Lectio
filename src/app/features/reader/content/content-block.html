@@ -83,12 +83,7 @@
             </button>
           }
         </lectio-code-toolbar>
-        <lectio-code-listing
-          [code]="b.codeContent"
-          [wrap]="code.wrap()"
-          [codeId]="b.id"
-          [compact]="!docs()"
-        />
+        <lectio-code-listing [code]="b.codeContent" [wrap]="code.wrap()" [compact]="!docs()" />
       </div>
     }
 

@@ -5,7 +5,8 @@ const TOAST_VISIBLE_MS = 2400;
 /** Mensagem curta de confirmação (uma por vez; a nova substitui a anterior). */
 @Injectable({ providedIn: 'root' })
 export class ToastStore {
-  readonly message = signal<string | null>(null);
+  private readonly messageState = signal<string | null>(null);
+  readonly message = this.messageState.asReadonly();
   private timeout: ReturnType<typeof setTimeout> | undefined;
 
   constructor() {
@@ -13,8 +14,8 @@ export class ToastStore {
   }
 
   show(message: string): void {
-    this.message.set(message);
+    this.messageState.set(message);
     clearTimeout(this.timeout);
-    this.timeout = setTimeout(() => this.message.set(null), TOAST_VISIBLE_MS);
+    this.timeout = setTimeout(() => this.messageState.set(null), TOAST_VISIBLE_MS);
   }
 }

@@ -36,8 +36,4 @@ export class ShelfControls {
   protected readonly formatPillOffset = computed(
     () => FORMATS.findIndex((f) => f.id === this.shelf.format()) * 100,
   );
-
-  protected toggleTopic(name: string): void {
-    this.shelf.topic.update((current) => (current === name ? null : name));
-  }
 }

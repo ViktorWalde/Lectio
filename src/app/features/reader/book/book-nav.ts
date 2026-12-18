@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 
 import { BookStore } from '../../../state/book-store';
-import { ViewportStore } from '../../../state/viewport-store';
+import { ViewportStore } from '../../../platform/viewport-store';
 
 /** Até aqui as bolinhas (uma por abertura) cabem na linha dos botões, do tablet para cima. */
 const MAX_DOTS = 15;

@@ -1,3 +1,4 @@
+import { ViewportScroller } from '@angular/common';
 import {
   ApplicationConfig,
   inject,
@@ -22,7 +23,7 @@ export const appConfig: ApplicationConfig = {
     provideAppInitializer(() => {
       // Com 'auto', o Voltar do navegador rola a página para a posição da entrada de destino
       // antes de o leitor medir onde o usuário parou, e o ponto de leitura vira o topo da obra.
-      history.scrollRestoration = 'manual';
+      inject(ViewportScroller).setHistoryScrollRestoration('manual');
       inject(ReaderRouting);
     }),
   ],

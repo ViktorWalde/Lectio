@@ -8,14 +8,15 @@ import { LibraryStore } from './library-store';
 export class GlossaryStore {
   private readonly library = inject(LibraryStore);
 
-  readonly active = signal<GlossaryEntry | null>(null);
+  private readonly activeState = signal<GlossaryEntry | null>(null);
+  readonly active = this.activeState.asReadonly();
 
   open(term: string): void {
     const entry = this.library.glossaryEntry(term);
-    if (entry) this.active.set(entry);
+    if (entry) this.activeState.set(entry);
   }
 
   close(): void {
-    this.active.set(null);
+    this.activeState.set(null);
   }
 }

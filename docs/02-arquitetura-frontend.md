@@ -14,6 +14,10 @@ flowchart TB
     features --> state["state/ — 15 stores + 3 orquestradores da leitura"]
     features --> shared["shared/ — ícone, código, aviso de situação, eventos de input"]
     state --> core["core/ — modelos, regras puras, dados"]
+    state --> platform["platform/ — adaptadores do navegador"]
+    features --> platform
+    shared --> platform
+    platform --> core
     features --> core
 ```
 
@@ -27,11 +31,13 @@ flowchart TB
 | `core/reader` | Paginação, plano da virada, progresso, anotações, busca | ✔ |
 | `core/geometry` | Transformações afins 2D e recorte de polígonos (base da dobra da página) | ✔ |
 | `core/tracks`, `core/ergonomics` | Progresso de trilhas; relógio da pausa 20-20-20 | ✔ |
-| `core/storage`, `core/platform` | `localStorage` tolerante a falha, com migração entre versões; área de transferência | ✔ |
-| `state/` | Estado da aplicação em signals, um store por assunto; a ponte URL ↔ leitura | livro, sessão e rotas |
+| `core/storage` | Leitura e gravação JSON validadas, tolerantes a falha, com migração entre versões; recebem o armazenamento por parâmetro | ✔ |
+| `core/shortcuts` | Tabela única dos atalhos de teclado e o casamento tecla → comando | ✔ |
+| `platform/` | Adaptadores do navegador: armazenamento (`KEY_VALUE_STORAGE`), área de transferência, ciclo de vida da página, `ViewportStore` | por meio dos stores |
+| `state/` | Estado da aplicação em signals, um store por assunto; a ponte URL ↔ leitura. Não toca o navegador | livro, paginação, sessão, rotas, HUD e código |
 | `features/` | Componentes por área | unidade (shell, texto, geometria, luz, movimento e gesto da virada) + e2e + visual |
 | `shared/` | Componentes apresentacionais sem estado do app | e2e + visual |
-| `testing/` | Conteúdo sintético (`buildWork`, `provideContent`) e roteador com histórico simulado (`provideTestRouting`, `visit`, `goBack`); fora do build do app | — |
+| `testing/` | Conteúdo sintético (`buildWork`, `provideContent`), roteador com histórico simulado (`provideTestRouting`, `visit`, `goBack`), armazenamento em memória (`provideMemoryStorage`) e janela redimensionável (`resizeWindow`); fora do build do app | — |
 
 ## 2. Árvore de componentes
 
@@ -58,11 +64,11 @@ flowchart LR
 
 As três telas (linhas tracejadas) são carregadas só quando a rota é aberta. Enquanto o conteúdo não chega, cada uma mostra `status-note` (carregando, não encontrado, falhou).
 
-`KeyboardShortcuts` (serviço em `features/shell`) recebe o `keydown` da janela pelo `host` do `App` e traduz teclas em ações dos stores.
+`KeyboardShortcuts` (serviço em `features/shell`) recebe o `keydown` da janela pelo `host` do `App`. Qual tecla dispara qual comando, e onde, vem da tabela `core/shortcuts/shortcuts.ts`, a mesma que o painel "?" exibe; o serviço só liga cada comando à ação dos stores.
 
 ## 3. Estado: stores e orquestrador
 
-Cada store é `@Injectable({ providedIn: 'root' })`, expõe `signal`/`computed` somente leitura e métodos de ação. Setas = "injeta".
+Cada store é `@Injectable({ providedIn: 'root' })`. O signal fica privado (`xState`) e sai por `x = xState.asReadonly()`; quem quer mudar o estado chama um método de ação do store (`nav.setSection`, `shelf.toggleTopic`). O lint recusa signal público em `state/`. Setas = "injeta"; os adaptadores de `platform/` ficam fora do grafo.
 
 ```mermaid
 flowchart LR
@@ -84,7 +90,7 @@ flowchart LR
     Timer["BreakTimerStore"] --> Hud & Prefs & Toast
     CodeV["CodeViewStore"] --> Hud & Toast
     Library["LibraryStore"] --> Source[("CONTENT_SOURCE")]
-    Viewport["ViewportStore"]
+    Viewport["ViewportStore<br/>(platform/)"]
     Toast["ToastStore"]
 ```
 
@@ -113,7 +119,7 @@ As duas formas do leitor são uma rota só (`readerMatcher`): trocar de seção 
 
 - **Leitura → URL.** Quando o leitor passa para outra seção (rolando ou virando a página), `ReaderRouting` substitui a URL (`replaceUrl`), sem criar entrada no histórico. Essa navegação leva uma marca (`info`) para não voltar ao leitor como pedido de salto.
 - **Chegar de fora × saltar dentro.** Um destino na obra que já está aberta vira a página ou rola com suavidade (`jump`). Vindo de outra tela ou obra, o leitor é posicionado direto, sem animação (`place`).
-- **Rolagem é do app.** O roteador não rola a página (sem `withInMemoryScrolling`), porque o leitor desconta a altura do HUD e restaura a posição salva. O `app.config` também desliga a restauração de rolagem do navegador (`history.scrollRestoration = 'manual'`). Com ela ligada, o Voltar rolava a página antes da medição final, e o ponto de leitura virava o topo da obra.
+- **Rolagem é do app.** O roteador não rola a página (sem `withInMemoryScrolling`), porque o leitor desconta a altura do HUD e restaura a posição salva. O `app.config` também desliga a restauração de rolagem do navegador (`ViewportScroller.setHistoryScrollRestoration('manual')`). Com ela ligada, o Voltar rolava a página antes da medição final, e o ponto de leitura virava o topo da obra.
 - **Obra atual fora do leitor.** A obra aberta continua sendo a atual na estante (caderno de grifos, busca no texto, botão Leitor). Antes de abrir alguma nesta visita, a atual é a última lida.
 
 ### Conteúdo assíncrono
@@ -303,20 +309,20 @@ sequenceDiagram
   - Centro: busca (`Ctrl+K`) ou, no leitor, obra atual, Docs/Livro, anel de progresso e timer 20-20-20.
   - Direita: Grifos, Ergonomia, Modo Foco, Atalhos.
 - **< 1024 px:** pílula superior de 48 px (`env(safe-area-inset-top)`) e **dock inferior** de 56 px (`env(safe-area-inset-bottom)`).
-- **Bolhas** (busca, sumário, ergonomia, grifos, timer, código expandido, atalhos) abrem ancoradas à ilha de origem. Fechadas recebem `inert`; ao fechar, o foco volta ao botão de origem (`HudStore` guarda o gatilho).
+- **Bolhas** (busca, sumário, ergonomia, grifos, timer, código expandido, atalhos) abrem ancoradas à ilha de origem. Fechadas recebem `inert`; ao fechar, o foco volta ao botão de origem (`HudStore` guarda o `currentTarget` do clique como "algo que recebe foco", sem tipo do DOM).
 - **Glossário** é o único pop-up flutuante.
 
 ## 6. Performance e ciclo de vida
 
 - **Listeners nativos só quando úteis:** `scroll` existe enquanto o `DocsReader` está montado; `mousemove` enquanto a Régua de Foco está ligada no leitor; `pointermove` só durante um gesto de arraste. Todos passivos e coalescidos em um por quadro (`requestAnimationFrame`); fora do Angular, porque em modo zoneless cada evento de `host` agendaria uma renderização.
-- **Persistência com debounce:** o progresso é gravado 400 ms após a última mudança e forçado em `pagehide`/`visibilitychange` (mais confiáveis que `beforeunload` no celular).
+- **Persistência com debounce:** o progresso é gravado 400 ms após a última mudança e forçado quando a página some (`PageLifecycle.onHide`: `pagehide`/`visibilitychange`, mais confiáveis que `beforeunload` no celular).
 - **Anotações:** índice bloco → grifo (`Map`) reconstruído em O(n) quando a lista muda e consultado em O(1) no render.
 - **Timers:** cada store e componente cancela os seus no `DestroyRef`.
-- **Bundle:** 331 kB iniciais (86 kB transferidos), com o roteador. Telas e acervo de demonstração ficam em chunks carregados sob demanda: leitor 44 kB, estante 20 kB, acervo 18 kB, trilhas 9 kB. Orçamento: 400 kB aviso / 500 kB erro; CSS por componente 4 kB / 8 kB.
+- **Bundle:** 348 kB iniciais (89 kB transferidos), com o roteador. Telas e acervo de demonstração ficam em chunks carregados sob demanda: leitor 47 kB, estante 21 kB, acervo 18 kB, trilhas 9 kB. Orçamento: 400 kB aviso / 500 kB erro; CSS por componente 4 kB / 8 kB.
 
 ## 7. Persistência local
 
-Chaves versionadas em `core/storage/local-store.ts`:
+Chaves versionadas em `core/storage/local-store.ts`. O armazenamento chega pelo token `KEY_VALUE_STORAGE` (`platform/storage.ts`): o `localStorage` no navegador, `null` quando ele está bloqueado (o app segue só em memória) e um armazenamento em memória nos testes.
 
 | Chave | Conteúdo |
 | :--- | :--- |
@@ -329,4 +335,4 @@ Ao mudar o formato persistido, crie a chave da versão seguinte e registre a mig
 
 ## 8. Cópia de código
 
-Três níveis (`core/platform/clipboard.ts`): `navigator.clipboard.writeText` (contexto seguro) → `textarea` + `document.execCommand('copy')` → seleção automática do bloco com instrução de `Ctrl+C`.
+Três níveis: `navigator.clipboard.writeText` (contexto seguro) → `textarea` + `document.execCommand('copy')` (os dois em `SystemClipboard`, `platform/clipboard.ts`) → seleção automática do bloco, feita pelo componente que mostra o código (`CodeListing.selectAll`), com instrução de `Ctrl+C`.

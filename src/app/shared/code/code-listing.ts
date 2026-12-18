@@ -1,4 +1,13 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  computed,
+  input,
+  viewChild,
+} from '@angular/core';
+
+import { selectContents } from '../../platform/clipboard';
 
 /** Código com numeração de linhas; `wrap` quebra linhas longas em vez de rolar. */
 @Component({
@@ -10,9 +19,13 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
 export class CodeListing {
   readonly code = input<string | undefined>('');
   readonly wrap = input(true);
-  /** Âncora para o fallback de cópia (seleção manual do trecho). */
-  readonly codeId = input<string | null>(null);
   readonly compact = input(false);
 
   protected readonly lines = computed(() => (this.code() ?? '').split('\n'));
+  private readonly pre = viewChild.required<ElementRef<HTMLElement>>('pre');
+
+  /** Seleciona o código na tela: o plano C da cópia, para o usuário usar Ctrl+C. */
+  selectAll(): void {
+    selectContents(this.pre().nativeElement);
+  }
 }

@@ -1,3 +1,4 @@
+import { ViewportScroller } from '@angular/common';
 import { DestroyRef, Injectable, effect, inject, untracked } from '@angular/core';
 import {
   ActivatedRouteSnapshot,
@@ -37,6 +38,7 @@ export class ReaderRouting {
   private readonly progress = inject(ReadingProgressStore);
   private readonly placement = inject(ReaderPlacement);
   private readonly hud = inject(HudStore);
+  private readonly scroller = inject(ViewportScroller);
 
   constructor() {
     const events = this.router.events.subscribe((e) => {
@@ -66,7 +68,7 @@ export class ReaderRouting {
     this.nav.showView(view);
     if (view !== from) {
       this.hud.close();
-      if (view !== 'reader') window.scrollTo({ top: 0, behavior: 'instant' });
+      if (view !== 'reader') this.scroller.scrollToPosition([0, 0], { behavior: 'instant' });
     }
     const target = readerTargetOf(route);
     if (view === 'reader' && target) {
@@ -74,7 +76,7 @@ export class ReaderRouting {
       this.placement.open(target, sameWork ? 'jump' : 'place');
     } else if (!fromWorkId) {
       // Fora do leitor, a obra atual (caderno de grifos, busca no texto) é a última lida.
-      this.nav.workId.set(this.progress.lastReadWorkId() ?? null);
+      this.nav.selectWork(this.progress.lastReadWorkId() ?? null);
     }
   }
 

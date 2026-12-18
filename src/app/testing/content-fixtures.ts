@@ -80,6 +80,6 @@ export function settle(): Promise<void> {
 
 /** Abre a obra direto na NavigationStore, sem passar pela rota, e espera o texto chegar. */
 export async function loadWork(workId: string): Promise<void> {
-  TestBed.inject(NavigationStore).workId.set(workId);
+  TestBed.inject(NavigationStore).selectWork(workId);
   await settle();
 }

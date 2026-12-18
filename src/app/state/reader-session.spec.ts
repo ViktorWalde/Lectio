@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 
 import { TrackStep } from '../core/models';
 import { buildWork, provideContent, settle } from '../testing/content-fixtures';
+import { provideMemoryStorage, resizeWindow } from '../testing/platform-fixtures';
 import { provideTestRouting, visit } from '../testing/routing-fixtures';
 import { BookStore } from './book-store';
 import { NavigationStore } from './navigation-store';
@@ -10,18 +11,15 @@ import { PreferencesStore } from './preferences-store';
 import { ReaderSession } from './reader-session';
 import { ReadingProgressStore } from './reading-progress-store';
 import { TracksStore } from './tracks-store';
-import { ViewportStore } from './viewport-store';
 
 const docA = buildWork({ id: 'a' });
 const docB = buildWork({ id: 'b' });
 
 function setup(): void {
-  localStorage.clear();
   TestBed.configureTestingModule({
-    providers: [provideContent([docA, docB]), provideTestRouting()],
+    providers: [provideContent([docA, docB]), provideTestRouting(), provideMemoryStorage()],
   });
-  TestBed.inject(ViewportStore).width.set(1280);
-  TestBed.inject(ViewportStore).height.set(900);
+  resizeWindow(1280, 900);
 }
 
 const session = () => TestBed.inject(ReaderSession);
@@ -83,7 +81,7 @@ describe('ReaderSession', () => {
 
   it('clicar de novo na seção em que a URL já está ainda leva ao início dela', async () => {
     await visit('/ler/a/a-s3');
-    nav().scrollRequest.set(null); // o leitor atendeu o pedido
+    nav().clearScrollRequest(); // o leitor atendeu o pedido
     session().jumpToSection('a-s3');
     await settle();
     expect(nav().scrollRequest()).toEqual({ kind: 'section', sectionId: 'a-s3', smooth: true });

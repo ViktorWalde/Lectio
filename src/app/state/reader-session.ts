@@ -51,7 +51,7 @@ export class ReaderSession {
 
   /** Abre a etapa. Na mesma obra, vira a página (ou rola) até ela; vindo de fora, abre direto. */
   openTrackStep(trackId: string, step: TrackStep): void {
-    this.tracks.activeTrackId.set(trackId);
+    this.tracks.activate(trackId);
     void this.router.navigate(readerCommands(step.workId, step.sectionId), JUMP);
   }
 

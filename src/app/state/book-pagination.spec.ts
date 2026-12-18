@@ -3,10 +3,10 @@ import { TestBed } from '@angular/core/testing';
 import { PageMeasure } from '../core/reader/page-measure';
 import { bookItems } from '../core/reader/pagination';
 import { buildWork, loadWork, provideContent } from '../testing/content-fixtures';
+import { provideMemoryStorage, resizeWindow } from '../testing/platform-fixtures';
 import { BookPagination } from './book-pagination';
 import { BookStore } from './book-store';
 import { PreferencesStore } from './preferences-store';
-import { ViewportStore } from './viewport-store';
 
 const work = buildWork({ paragraphs: 'short' });
 const other = buildWork({ id: 'outra' });
@@ -20,16 +20,14 @@ function uniform(height: number, capacity: number, of = work): PageMeasure {
 describe('BookPagination', () => {
   let pagination: BookPagination;
   let prefs: PreferencesStore;
-  let viewport: ViewportStore;
 
   beforeEach(async () => {
-    localStorage.clear();
-    TestBed.configureTestingModule({ providers: [provideContent([work, other])] });
+    TestBed.configureTestingModule({
+      providers: [provideContent([work, other]), provideMemoryStorage()],
+    });
     pagination = TestBed.inject(BookPagination);
     prefs = TestBed.inject(PreferencesStore);
-    viewport = TestBed.inject(ViewportStore);
-    viewport.width.set(1440);
-    viewport.height.set(900);
+    resizeWindow(1440, 900);
     await loadWork('obra');
   });
 
@@ -43,7 +41,7 @@ describe('BookPagination', () => {
     expect(pageCount(26)).toBe(pageCount(19));
     expect(pageCount(14)).toBeLessThan(pageCount(19));
     // Celular: no máximo 17 px.
-    viewport.width.set(400);
+    resizeWindow(400, 900);
     expect(pageCount(18)).toBe(pageCount(17));
     expect(pageCount(26)).toBe(pageCount(17));
   });

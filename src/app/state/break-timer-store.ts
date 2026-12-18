@@ -17,9 +17,12 @@ export class BreakTimerStore {
   private readonly hud = inject(HudStore);
   private readonly toast = inject(ToastStore);
 
-  readonly running = signal(false);
-  readonly secondsLeft = signal(this.fullCycle());
-  readonly pauseSecondsLeft = signal(EYE_PAUSE_SECONDS);
+  private readonly runningState = signal(false);
+  readonly running = this.runningState.asReadonly();
+  private readonly secondsLeftState = signal(this.fullCycle());
+  readonly secondsLeft = this.secondsLeftState.asReadonly();
+  private readonly pauseSecondsLeftState = signal(EYE_PAUSE_SECONDS);
+  readonly pauseSecondsLeft = this.pauseSecondsLeftState.asReadonly();
   readonly display = computed(() => formatClock(this.secondsLeft()));
 
   private timerId: ReturnType<typeof setInterval> | undefined;
@@ -37,17 +40,17 @@ export class BreakTimerStore {
       this.stopTimer();
       return;
     }
-    this.running.set(true);
+    this.runningState.set(true);
     this.timerId = setInterval(() => this.tick(), TICK_MS);
   }
 
   reset(): void {
     this.stopTimer();
-    this.secondsLeft.set(this.fullCycle());
+    this.secondsLeftState.set(this.fullCycle());
   }
 
   startPause(): void {
-    this.pauseSecondsLeft.set(EYE_PAUSE_SECONDS);
+    this.pauseSecondsLeftState.set(EYE_PAUSE_SECONDS);
     this.hud.open('pause', 'center');
     clearInterval(this.pauseId);
     this.pauseId = setInterval(() => this.pauseTick(), TICK_MS);
@@ -56,7 +59,7 @@ export class BreakTimerStore {
   private tick(): void {
     const next = this.secondsLeft() - 1;
     if (next > 0) {
-      this.secondsLeft.set(next);
+      this.secondsLeftState.set(next);
       return;
     }
     this.reset();
@@ -71,7 +74,7 @@ export class BreakTimerStore {
     }
     const left = this.pauseSecondsLeft() - 1;
     if (left > 0) {
-      this.pauseSecondsLeft.set(left);
+      this.pauseSecondsLeftState.set(left);
       return;
     }
     clearInterval(this.pauseId);
@@ -82,7 +85,7 @@ export class BreakTimerStore {
   private stopTimer(): void {
     clearInterval(this.timerId);
     this.timerId = undefined;
-    this.running.set(false);
+    this.runningState.set(false);
   }
 
   private fullCycle(): number {

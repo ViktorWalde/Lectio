@@ -51,13 +51,14 @@ src/
 │   ├── app.ts / .html / .css   # Shell: compõe HUD, a tela da rota e overlays (sem regra)
 │   ├── app.routes.ts           # Telas por URL: /, /trilhas, /ler/:obra/:secao#bloco
 │   ├── core/                   # TypeScript puro (sem Angular): modelos, regras, dados de demonstração
-│   │   ├── models/ content/ navigation/ data/ preferences/ reader/ tracks/ ergonomics/ storage/ platform/
+│   │   ├── models/ content/ navigation/ data/ preferences/ reader/ tracks/ ergonomics/ storage/ shortcuts/
+│   ├── platform/               # Adaptadores do navegador: armazenamento, área de transferência, janela
 │   ├── state/                  # Stores com signals (um por assunto) + orquestradores da leitura
 │   ├── features/               # Componentes por área
 │   │   ├── shell/ hud/ bubble/ home/ tracks/ overlays/
 │   │   └── reader/             # docs/ (contínuo) · book/ (Livro Aberto, virada) · content/ (blocos)
 │   ├── shared/                 # Apresentacionais: ícone, listagem de código, aviso de situação, eventos de input
-│   └── testing/                # Só para testes: obras sintéticas, roteador com histórico simulado
+│   └── testing/                # Só para testes: obras sintéticas, roteador simulado, armazenamento em memória
 └── styles/                     # Globais: fontes, tokens de paleta, base, primitivos, movimento
 e2e/                            # Playwright: funcional, visual (+ __screenshots__) e apoio
 scripts/                        # Playwright em Docker, orçamento de arquivos
@@ -66,7 +67,7 @@ database/                       # Schema, seed, consultas e testes SQL
 docs/                           # Documentação técnica (abaixo)
 ```
 
-Fronteiras: `core ← state ← features`, `shared` sem estado. O lint garante ([regras](docs/07-regras-de-engenharia.md)).
+Fronteiras: `core ← state ← features`, `shared` sem estado; `core` e `state` não tocam o navegador (`platform` o adapta) e os stores só mudam pelos próprios métodos. O lint garante ([regras](docs/07-regras-de-engenharia.md)).
 
 ## Documentação
 
@@ -83,20 +84,8 @@ Fronteiras: `core ← state ← features`, `shared` sem estado. O lint garante (
 
 ## Atalhos de teclado
 
-Atalhos de tecla única são ignorados quando há Ctrl/Alt/Meta pressionado ou o foco está em um campo de texto.
+Aperte `?` no app (ou o botão de atalhos no HUD) para ver a lista. Ela sai da mesma tabela que o teclado obedece, [`core/shortcuts/shortcuts.ts`](src/app/core/shortcuts/shortcuts.ts), então não fica desatualizada. Para criar um atalho, edite só essa tabela; o compilador cobra a ação correspondente em `features/shell/keyboard-shortcuts.ts`.
 
-| Atalho | Ação |
-| :--- | :--- |
-| `Ctrl+K` ou `/` | Busca de obras e busca no texto atual |
-| `←` / `→` ou `h` / `l` | Página anterior / próxima (Livro Aberto) |
-| `j` / `k` | Rolar (Documentação) |
-| `↑` / `↓` + `Enter` | Navegar e abrir resultados da busca |
-| `m` | Alternar Documentação ↔ Livro Aberto |
-| `f` | Modo Foco |
-| `e` | Centro de Ergonomia |
-| `g` | Caderno de Grifos |
-| `t` | Sumário da obra |
-| `?` | Guia de atalhos |
-| `Esc` | Fecha bolha, glossário ou sai do Modo Foco |
+Na busca, `↑` / `↓` e `Enter` percorrem e abrem os resultados.
 
 No Livro Aberto também dá para **arrastar a página**: com o dedo, em qualquer ponto; com o mouse, a partir das bordas externas. O canto da folha segue o ponteiro e o papel dobra (começar na metade de cima puxa o canto de cima). Passou de 40% da largura do livro (ou soltou com impulso), a página vira; senão, volta.

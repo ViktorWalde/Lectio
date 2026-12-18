@@ -8,14 +8,19 @@ import {
   typographyScore,
 } from '../core/preferences/preferences';
 import { STORAGE_KEYS, readJson, writeJson } from '../core/storage/local-store';
-import { ViewportStore } from './viewport-store';
+import { KEY_VALUE_STORAGE } from '../platform/storage';
+import { ViewportStore } from '../platform/viewport-store';
 
 /** Preferências visuais do leitor, validadas e persistidas a cada mudança. */
 @Injectable({ providedIn: 'root' })
 export class PreferencesStore {
   private readonly viewport = inject(ViewportStore);
+  private readonly storage = inject(KEY_VALUE_STORAGE);
 
-  readonly prefs = signal<VisualPreferences>(readJson(STORAGE_KEYS.prefs, sanitizePreferences));
+  private readonly prefsState = signal<VisualPreferences>(
+    readJson(this.storage, STORAGE_KEYS.prefs, sanitizePreferences),
+  );
+  readonly prefs = this.prefsState.asReadonly();
 
   readonly readingMode = computed(() => this.prefs().readingMode);
   readonly fontStack = computed(() => FONT_STACKS[this.prefs().fontFamily]);
@@ -26,11 +31,11 @@ export class PreferencesStore {
   );
 
   constructor() {
-    effect(() => writeJson(STORAGE_KEYS.prefs, this.prefs()));
+    effect(() => writeJson(this.storage, STORAGE_KEYS.prefs, this.prefs()));
   }
 
   set<K extends keyof VisualPreferences>(key: K, value: VisualPreferences[K]): void {
-    this.prefs.update((prev) => sanitizePreferences({ ...prev, [key]: value }));
+    this.prefsState.update((prev) => sanitizePreferences({ ...prev, [key]: value }));
   }
 
   toggle(key: BooleanPreference): void {
@@ -38,7 +43,7 @@ export class PreferencesStore {
   }
 
   balanceTypography(): void {
-    this.prefs.update((p) => ({ ...p, ...BALANCED_TYPOGRAPHY }));
+    this.prefsState.update((p) => ({ ...p, ...BALANCED_TYPOGRAPHY }));
   }
 }
 

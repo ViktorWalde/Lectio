@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { ReadingProgressRecord } from '../core/models';
 import { spreadForBlock } from '../core/reader/pagination';
 import { buildWork, provideContent, settle } from '../testing/content-fixtures';
+import { provideMemoryStorage, resizeWindow } from '../testing/platform-fixtures';
 import { goBack, history, provideTestRouting, visit } from '../testing/routing-fixtures';
 import { BookStore } from './book-store';
 import { HudStore } from './hud-store';
@@ -12,7 +13,6 @@ import { PreferencesStore } from './preferences-store';
 import { ReaderSession } from './reader-session';
 import { ReadingProgressStore } from './reading-progress-store';
 import { ToastStore } from './toast-store';
-import { ViewportStore } from './viewport-store';
 
 const docA = buildWork({ id: 'a' });
 const docB = buildWork({ id: 'b' });
@@ -33,12 +33,10 @@ describe('ReaderRouting: a URL abre o leitor no trecho', () => {
   let nav: NavigationStore;
 
   beforeEach(() => {
-    localStorage.clear();
     TestBed.configureTestingModule({
-      providers: [provideContent([docA, docB]), provideTestRouting()],
+      providers: [provideContent([docA, docB]), provideTestRouting(), provideMemoryStorage()],
     });
-    TestBed.inject(ViewportStore).width.set(1280);
-    TestBed.inject(ViewportStore).height.set(900);
+    resizeWindow(1280, 900);
     nav = TestBed.inject(NavigationStore);
   });
 
@@ -120,9 +118,8 @@ describe('ReaderRouting: a URL abre o leitor no trecho', () => {
 
 describe('ReaderRouting: trocar de tela', () => {
   beforeEach(() => {
-    localStorage.clear();
     TestBed.configureTestingModule({
-      providers: [provideContent([docA, docB]), provideTestRouting()],
+      providers: [provideContent([docA, docB]), provideTestRouting(), provideMemoryStorage()],
     });
   });
 
@@ -130,7 +127,7 @@ describe('ReaderRouting: trocar de tela', () => {
     await visit('/ler/a');
     const probe = vi.fn();
     TestBed.inject(ReadingProgressStore).registerProbe(probe);
-    TestBed.inject(NavigationStore).sectionId.set('a-s2'); // o leitor passou de seção
+    TestBed.inject(NavigationStore).setSection('a-s2'); // o leitor passou de seção
     await settle();
     expect(TestBed.inject(Router).url).toBe('/ler/a/a-s2');
     expect(probe).not.toHaveBeenCalled();

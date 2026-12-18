@@ -28,10 +28,14 @@ export class NavigationStore {
    * Obra atual: a aberta no leitor, que continua valendo fora dele. Antes de abrir alguma,
    * a última lida (ReaderRouting); null se nada foi lido.
    */
-  readonly workId = signal<string | null>(null);
+  private readonly workIdState = signal<string | null>(null);
+  readonly workId = this.workIdState.asReadonly();
   /** Seção em que o leitor está; null enquanto o texto da obra não chegou. */
-  readonly sectionId = signal<string | null>(null);
-  readonly scrollRequest = signal<ScrollRequest | null>(null);
+  private readonly sectionIdState = signal<string | null>(null);
+  readonly sectionId = this.sectionIdState.asReadonly();
+  /** Rolagem pedida ao leitor em Documentação; ele a atende e a apaga (clearScrollRequest). */
+  private readonly scrollRequestState = signal<ScrollRequest | null>(null);
+  readonly scrollRequest = this.scrollRequestState.asReadonly();
 
   private readonly work = resource({
     params: () => this.workId() ?? undefined,
@@ -55,6 +59,26 @@ export class NavigationStore {
   /** Chamado por ReaderRouting quando uma navegação termina. */
   showView(view: AppView): void {
     this.viewState.set(view);
+  }
+
+  /** Troca a obra atual. Trocar de obra zera a seção até o texto novo chegar. */
+  selectWork(workId: string | null): void {
+    if (workId === this.workId()) return;
+    this.workIdState.set(workId);
+    this.sectionIdState.set(null);
+  }
+
+  /** O leitor chegou a esta seção (rolando, virando a página ou indo a um destino). */
+  setSection(sectionId: string | null): void {
+    this.sectionIdState.set(sectionId);
+  }
+
+  requestScroll(request: ScrollRequest): void {
+    this.scrollRequestState.set(request);
+  }
+
+  clearScrollRequest(): void {
+    this.scrollRequestState.set(null);
   }
 
   retryWork(): void {
