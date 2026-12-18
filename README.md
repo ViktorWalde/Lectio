@@ -4,7 +4,7 @@
 
 Biblioteca digital para **leitura técnica longa com conforto visual**: paletas em tons âmbar sem branco ou preto puros, alternância entre leitura contínua (**Documentação**) e paginação editorial (**Livro Aberto**), grifos e notas (com um caderno de todas as obras), acesso rápido a obras e seções fixadas (teclas `1` a `9`) e recentes, glossário interativo, código colorido por tipo de token, trilhas de estudo guiadas e backup dos seus dados num arquivo.
 
-> **Estado:** frontend funcional (v0.1). O foco agora é indexar **documentação técnica oficial** ([pipeline](docs/09-pipeline-de-conteudo.md)); até lá, o acervo é de demonstração, carregado sob demanda pela mesma interface assíncrona que a fonte real vai usar. O banco PostgreSQL está modelado e validado, ainda sem API ligando os dois. Ver [roadmap](docs/05-roadmap.md).
+> **Estado:** frontend funcional (v0.1). O foco agora é indexar **documentação técnica oficial**, traduzida para o português com o original em inglês como opção ([pipeline](docs/09-pipeline-de-conteudo.md), [política de conteúdo](docs/11-politica-de-conteudo.md)); até lá, o acervo é de demonstração, carregado sob demanda pela mesma interface assíncrona que a fonte real vai usar. O banco PostgreSQL está modelado e validado, ainda sem API ligando os dois. Ver [roadmap](docs/05-roadmap.md).
 
 ## Stack
 
@@ -89,6 +89,7 @@ Fronteiras: `core ← state ← features`, `shared` sem estado; `core` e `state`
 8. [Qualidade e CI](docs/08-qualidade-e-ci.md)
 9. [Pipeline de conteúdo (documentação oficial)](docs/09-pipeline-de-conteudo.md)
 10. [Diagnóstico de arquitetura (dez/2026)](docs/10-diagnostico-arquitetura.md)
+11. [Política de conteúdo: fontes, tradução e obras autorais](docs/11-politica-de-conteudo.md)
 
 ## Atalhos de teclado
 

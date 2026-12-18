@@ -8,7 +8,7 @@ O **Lectiolume** ataca três problemas de plataformas de leitura técnica (PDFs 
 2. **Conteúdo refluível + metáfora de livro físico:** alternância entre leitura contínua (*Documentação*) e paginação editorial (*Livro Aberto*), retomando o bloco onde o leitor parou.
 3. **Estruturação pedagógica:** **Estante** por temas e **Trilhas** guiadas (Linear e Exponencial `1x → 2x → 4x`).
 
-**Foco atual (dez/2026):** exibir **documentação técnica oficial** com esse conforto de leitura. O conteúdo autoral (trilhas próprias) vem depois, sobre a documentação indexada. Ver [09 — Pipeline de conteúdo](09-pipeline-de-conteudo.md).
+**Foco atual (dez/2026):** exibir **documentação técnica oficial** com esse conforto de leitura, traduzida para o português do Brasil, com o original em inglês como opção. O que a licença não deixa republicar vira obra autoral. Ver [09 — Pipeline de conteúdo](09-pipeline-de-conteudo.md) e [11 — Política de conteúdo](11-politica-de-conteudo.md).
 
 ## 2. Paletas
 
@@ -46,9 +46,9 @@ O **Índice de Ergonomia Tipográfica** parte de 100, aplica os descontos e tem 
 
 ## 4. Licenciamento e conformidade
 
-> **Fora do escopo nesta fase** (decisão do produto, dez/2026). O modelo abaixo continua no banco e nos tipos; a política de atribuição para a documentação oficial será definida depois.
+> A política está em [11 — Política de conteúdo](11-politica-de-conteudo.md) (dez/2026): o acervo publica o texto de uma fonte só quando a licença permite, com crédito visível; o resto vira obra autoral. As licenças analisadas e as fontes avaliadas ficam em `core/content/`, com testes.
 
-- Toda obra referencia uma licença SPDX cadastrada (`CC-BY-SA-4.0`, `CC-BY-4.0`, `CC0-1.0`, `MIT`); `works.license_id` é `NOT NULL` com `ON DELETE RESTRICT`.
+- Toda obra referencia uma licença SPDX cadastrada; `works.license_id` é `NOT NULL` com `ON DELETE RESTRICT`. O seed traz `CC-BY-SA-4.0`, `CC-BY-4.0`, `CC0-1.0` e `MIT`; as licenças das fontes reais entram com a ingestão.
 - Campos obrigatórios de origem: `author_name`, `original_source_url`, `attribution_notice`.
 - `visibility = 'private'` isola acervos pessoais do catálogo público.
 

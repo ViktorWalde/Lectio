@@ -30,7 +30,7 @@ O componente raiz (1.124 linhas de estado) virou 15 stores com signals e o orque
 
 ## Fase 3 — Documentação oficial ⏭️ (próxima)
 
-Indexar documentação técnica oficial e exibi-la no leitor. Plano em [09 — Pipeline de conteúdo](09-pipeline-de-conteudo.md).
+Indexar documentação técnica oficial e exibi-la no leitor, traduzida para o português, com o original em inglês como opção. Plano em [09 — Pipeline de conteúdo](09-pipeline-de-conteudo.md); fontes, licenças, tradução e obras autorais em [11 — Política de conteúdo](11-politica-de-conteudo.md).
 
 Antes do pipeline, os pré-requisitos do [diagnóstico de arquitetura](10-diagnostico-arquitetura.md):
 
@@ -40,15 +40,20 @@ Antes do pipeline, os pré-requisitos do [diagnóstico de arquitetura](10-diagno
 - [x] A-13 — Livro paginado pela medida real da página: nada transborda, em qualquer tela.
 - [ ] A-6 — tipos de conteúdo que não aceitam blocos inválidos (o normalizador vai depender deles).
 
-- [ ] Escolher a documentação piloto (pequena, em Markdown, versão fixa).
+- [x] Política de conteúdo e registro das fontes avaliadas, com a licença de cada uma ([11](11-politica-de-conteudo.md)).
+- [x] Escolher a documentação piloto: Google eng-practices (CC BY 3.0, em Markdown, repositório arquivado).
 - [ ] Coleta e normalização para `Work`/`Section`/`ContentBlock`, com ids de bloco estáveis.
 - [ ] `OfficialDocsSource` no token `CONTENT_SOURCE` (sem mudar componentes): manifesto + um arquivo por obra.
 - [x] Carregamento sob demanda por obra (a interface já é assíncrona; ver A-3).
+- [ ] Ícone do tradutor nativo do navegador no leitor ([11 §5, camada 2](11-politica-de-conteudo.md#camada-2-tradutor-nativo-do-navegador-por-um-ícone-no-leitor)).
+- [ ] Tradução automática na importação, por bloco, com rótulo e revisão humana aos poucos ([11 §5, camada 1](11-politica-de-conteudo.md#camada-1-tradução-automática-na-importação)).
+- [ ] Créditos no leitor, seletor de idioma e página "Créditos e licenças" ([11 §7 e §8](11-politica-de-conteudo.md#7-idiomas-no-app)).
+- [ ] Obras autorais para as fontes que só podem ser citadas ([11 §6](11-politica-de-conteudo.md#6-obras-autorais)).
 - [ ] Busca no acervo inteiro com índice gerado pelo pipeline.
 - [ ] Medir a virada de página num celular intermediário (painel Performance) com páginas reais.
 - [ ] Medir a paginação por seção nas obras grandes (hoje o molde mede a obra inteira) e partir parágrafos longos entre páginas.
 
-Fora do escopo agora, por decisão do produto: licenciamento e política de atribuição (os campos já existem no modelo).
+Decisões pendentes: a licença das obras autorais, quem revisa as traduções e o motor da tradução na importação.
 
 ## Fase 4 — Backend e sincronização
 

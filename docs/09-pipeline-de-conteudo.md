@@ -1,8 +1,8 @@
 # 09 — Pipeline de Conteúdo (documentação oficial)
 
-**Foco atual do produto:** o Lectiolume exibe **documentação técnica oficial** com conforto de leitura. Não há conteúdo autoral ainda: as trilhas próprias (por onde começar na área, arquitetura e engenharia de software, cibersegurança…) vêm depois, montadas **sobre** a documentação indexada.
+**Foco atual do produto:** o Lectiolume exibe **documentação técnica oficial** com conforto de leitura, traduzida para o português do Brasil, com o original em inglês como opção. As trilhas próprias (por onde começar na área, arquitetura e engenharia de software, cibersegurança…) são montadas **sobre** a documentação indexada.
 
-> Licenciamento e atribuição ficam fora do escopo nesta fase, por decisão do produto (dez/2026). O modelo já tem os campos (`licenseCode`, `sourceUrl`, `attribution`), que o pipeline preenche com a origem e a versão da fonte. A política vem depois.
+> Quais fontes entram, o que cada licença permite, como a tradução é revisada e quando um tema vira obra autoral está em [11 — Política de conteúdo](11-politica-de-conteudo.md). O modelo já tem os campos de crédito (`licenseCode`, `sourceUrl`, `attribution`), que o pipeline preenche com a origem e a versão da fonte.
 
 ## 1. O contrato que já existe
 
@@ -70,6 +70,7 @@ flowchart LR
 | :--- | :--- | :--- |
 | Coleta | Versão fixa (tag/commit) por fonte, registrada em `versionLabel` | reprodutível; a reindexação da mesma versão gera os mesmos ids |
 | Normalização | Converter para os 4 tipos de bloco que o leitor já renderiza; o que não couber vira `callout` ou é registrado como lacuna | o leitor não precisa saber de onde veio o conteúdo |
+| Tradução | Automática, por bloco, com os mesmos ids do original; sai com o rótulo "tradução automática" até a revisão, e cada bloco guarda o hash do original que traduziu ([11 §5](11-politica-de-conteudo.md#5-tradução-duas-camadas)) | funciona em qualquer aparelho; progresso e grifos valem nas duas edições; versão nova da fonte aponta o que mudou |
 | ids | `<obra>/<caminho-do-arquivo>#<âncora>/<índice>` | grifos e progresso sobrevivem a reindexações |
 | Validação | Reaproveita os testes de integridade de `core/data/catalog.spec.ts` | a mesma garantia do acervo de demonstração |
 | Saída | Manifesto pequeno (lista de obras, temas) + uma obra por arquivo, carregada sob demanda | o bundle não cresce com o acervo |
@@ -83,7 +84,7 @@ flowchart LR
 
 ## 4. Ordem sugerida
 
-1. Escolher **uma** documentação oficial pequena e bem estruturada em Markdown como piloto.
+1. Piloto: **Google eng-practices** (CC BY 3.0, Markdown, repositório arquivado), escolhido pela [política de conteúdo](11-politica-de-conteudo.md#10-ordem). Original e tradução saem como duas edições da mesma obra.
 2. Escrever coleta + normalização para ela, com testes de normalização em `core/`.
 3. `OfficialDocsSource` lendo um JSON gerado: `staticContentSource(() => fetch(...))` já resolve o caso de um arquivo só.
 4. Manifesto + um arquivo por obra quando o acervo crescer; a interface não muda.
