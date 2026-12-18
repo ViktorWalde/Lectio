@@ -1,3 +1,5 @@
+import { SegmentLink } from '../models';
+
 /**
  * Endereços do app. A URL é a fonte da tela, da obra e da seção abertas: dá para compartilhar o
  * link de uma seção, voltar com o botão do navegador e recarregar sem perder o lugar.
@@ -28,4 +30,9 @@ export function matchReaderPath(paths: readonly string[]): ReaderTarget | null {
 /** Comandos do roteador para abrir o leitor na obra (e na seção, se houver). */
 export function readerCommands(workId: string, sectionId?: string | null): string[] {
   return sectionId ? ['/', READER_SEGMENT, workId, sectionId] : ['/', READER_SEGMENT, workId];
+}
+
+/** Comandos do roteador para um link do texto que leva a um trecho do acervo. */
+export function linkCommands(link: SegmentLink): string[] {
+  return readerCommands(link.workId ?? '', link.sectionId);
 }

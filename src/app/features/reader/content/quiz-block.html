@@ -1,0 +1,48 @@
+@let q = quiz();
+@let picked = chosen();
+<div class="quiz" [class.book]="!docs()">
+  <p class="quiz-prompt"><lectio-inline-text [segments]="q.prompt" [allowMark]="false" /></p>
+  @if (q.code) {
+    <div class="quiz-code">
+      <lectio-code-listing [code]="q.code" [language]="q.codeLanguage" [compact]="true" />
+    </div>
+  }
+  <ol class="quiz-options" type="A">
+    @for (option of q.options; track $index) {
+      <li>
+        <button
+          type="button"
+          class="quiz-option"
+          [class.right]="picked !== null && $index === q.answer"
+          [class.wrong]="picked === $index && $index !== q.answer"
+          [attr.aria-pressed]="picked === $index"
+          [attr.aria-disabled]="picked !== null"
+          (click)="choose($index, $event)"
+        >
+          <span class="option-letter" aria-hidden="true">{{ letters[$index] }}</span>
+          <span><lectio-inline-text [segments]="option" [allowMark]="false" /></span>
+        </button>
+      </li>
+    }
+  </ol>
+  <!-- No modo Livro a resposta já ocupa o espaço (escondida): a página foi medida com ela. -->
+  <div class="quiz-feedback" aria-live="polite">
+    @if (picked !== null || !docs()) {
+      <div [class.concealed]="picked === null">
+        <p>
+          <strong>{{
+            picked === q.answer ? 'Certo.' : 'Não é essa.'
+          }}</strong>&ngsp;<lectio-inline-text [segments]="q.explanation" [allowMark]="false" />
+        </p>
+        <div class="quiz-actions">
+          @if (q.review; as review) {
+            <a class="quiz-review" [routerLink]="reviewRoute()" [fragment]="review.link.blockId">
+              {{ review.label }} →
+            </a>
+          }
+          <button type="button" class="quiz-retry" (click)="retry($event)">Tentar de novo</button>
+        </div>
+      </div>
+    }
+  </div>
+</div>

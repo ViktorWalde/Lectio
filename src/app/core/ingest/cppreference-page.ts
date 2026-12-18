@@ -36,6 +36,7 @@ export function normalizePage(doc: Document, spec: PageSpec): NormalizedPage {
   const gaps = new Gaps();
   const sink = new BlockSink(id, gaps, spec.codeLanguage);
   walkBlocks(contentRoot(doc, spec.path), sink);
+  sink.blocks.forEach((block) => markForReader(block, spec.codeLanguage));
   const title = pageTitle(doc, spec.path);
   const section: Section = {
     id,
@@ -46,6 +47,20 @@ export function normalizePage(doc: Document, spec: PageSpec): NormalizedPage {
     sourceUrl: spec.siteBase + spec.path.replace(/\.html$/, ''),
   };
   return { section, gaps: gaps.toRecord() };
+}
+
+/** Partes de consulta, que começam recolhidas no modo Documentação. */
+const FOLDED_HEADINGS = new Set(['References', 'Defect reports', 'External links']);
+
+/**
+ * O que o leitor faz com o bloco: a parte de referências começa recolhida; o exemplo que é um
+ * programa inteiro (tem `main`) pode ser executado no Compiler Explorer.
+ */
+export function markForReader(block: ContentBlock, codeLanguage: string): void {
+  const text = extractBlockText(block);
+  if (block.type === 'heading' && FOLDED_HEADINGS.has(text)) block.collapsed = true;
+  const program = block.language === codeLanguage && /\bmain\s*\(/.test(block.codeContent ?? '');
+  if (block.type === 'code' && program) block.runnable = true;
 }
 
 /**

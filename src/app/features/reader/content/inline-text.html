@@ -1,12 +1,18 @@
 <!-- O espaço entre segmentos vem do próprio texto do conteúdo: nada de quebra de linha em volta
-     das interpolações, senão o Angular a colapsa num espaço extra (ex.: "(WCET) ."). Por isso o
-     botão do glossário escapa do Prettier, que quebraria a linha. -->
+     das interpolações, senão o Angular a colapsa num espaço extra (ex.: "(WCET) ."). Por isso os
+     botões e links escapam do Prettier, que quebraria a linha. -->
 @for (seg of segments() || []; track $index) {
   @if (seg.glossaryTerm) {
     <!-- prettier-ignore -->
     <button type="button" class="glossary-term" (click)="openGlossary(seg.glossaryTerm, $event)">{{ seg.text }}</button>
   } @else if (seg.mark && allowMark()) {
     <mark class="inline-mark">{{ seg.text }}</mark>
+  } @else if (seg.link?.workId) {
+    <!-- prettier-ignore -->
+    <a class="inline-link" [class.inline-code]="seg.code" [routerLink]="route(seg.link)" [fragment]="seg.link?.blockId">{{ seg.text }}</a>
+  } @else if (seg.link?.url) {
+    <!-- prettier-ignore -->
+    <a class="inline-link external" [class.inline-code]="seg.code" [href]="seg.link?.url" target="_blank" rel="noopener" title="Abre em outra aba">{{ seg.text }}</a>
   } @else if (seg.code) {
     <code class="inline-code">{{ seg.text }}</code>
   } @else {

@@ -3,8 +3,10 @@ import { Locator, Page, expect, test } from '@playwright/test';
 import { fontsReady, openHome, openWork } from './support/app';
 import { freezeTurn, openBook, releaseTurn } from './support/book';
 import { seedQuickState } from './support/quick-state';
+import { snap } from './support/snap';
 
 const ISOLATE_OVERLAYS = 'e2e/support/isolate-overlays.css';
+const HIDE_HUD = { stylePath: 'e2e/support/hide-hud.css' };
 
 /*
  * Regressão visual: cada estado estável da interface tem um screenshot de referência
@@ -12,41 +14,6 @@ const ISOLATE_OVERLAYS = 'e2e/support/isolate-overlays.css';
  * (npm run e2e:visual) — fora dela a renderização de fontes muda e tudo "quebra".
  * Mudança visual intencional: npm run e2e:visual:update e revise as imagens no diff.
  */
-
-interface SnapOptions {
-  readonly fullPage?: boolean;
-  /** Animações já congeladas pelo teste (ex.: virada no meio): não adiantar até o fim. */
-  readonly frozen?: boolean;
-}
-
-async function snap(page: Page, name: string, opts: SnapOptions = {}): Promise<void> {
-  await fontsReady(page);
-  await page.mouse.move(0, 0); // nenhum hover acidental no screenshot
-  // Entradas de painel terminadas: no meio da transição o texto fica em meio pixel.
-  if (!opts.frozen) await page.waitForFunction(transitionsDone);
-  // Sempre do topo: a posição de rolagem depende de cliques anteriores, e na página inteira
-  // a janela rolada desloca os elementos fixos (HUD, dock) entre capturas.
-  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
-  await expect(page).toHaveScreenshot(`${name}.png`, {
-    fullPage: opts.fullPage ?? false,
-    ...(opts.frozen ? { animations: 'allow' as const } : {}),
-  });
-}
-
-/**
- * Nenhuma transição rodando. Não contam as animações infinitas (um indicador pulsando) nem as
- * longas, de mais de 2 s (a contagem do glossário): não são entrada de painel.
- */
-function transitionsDone(): boolean {
-  return document.getAnimations().every((a) => {
-    const timing = a.effect?.getComputedTiming();
-    return (
-      a.playState !== 'running' ||
-      timing?.iterations === Infinity ||
-      Number(timing?.duration ?? 0) > 2_000
-    );
-  });
-}
 
 /** Botão visível entre as variantes desktop (ilha) e mobile (dock). */
 function navButton(page: Page, label: string): Locator {
@@ -102,6 +69,28 @@ test.describe('acesso rápido', () => {
     await page.locator('.notebook-scope select').selectOption('all');
     await expect(page.locator('.note-card')).toHaveCount(2);
     await snap(page, 'bubble-notebook-all');
+  });
+});
+
+test.describe('linguagem C: guia do volume', () => {
+  test('apresentação com cartões', async ({ page }) => {
+    await page.goto('/ler/linguagem-c-comandos/apresentacao-comandos');
+    await expect(page.locator('.cards .card')).toHaveCount(11);
+    await snap(page, 'guide-presentation');
+  });
+
+  test('exercício respondido e exemplo com Executar', async ({ page }) => {
+    await page.goto('/ler/linguagem-c-comandos/exercicios-comandos');
+    const quiz = page.locator('lectio-quiz-block').first();
+    await quiz.locator('.quiz-option').nth(1).click(); // errada: mostra a certa e a explicação
+    await fontsReady(page);
+    await expect(quiz).toHaveScreenshot('guide-quiz.png', HIDE_HUD);
+    await page.goto('/ler/linguagem-c-comandos/c-language-for');
+    const runnable = page.locator('#sec-c-language-for lectio-code-block', { hasText: 'Executar' });
+    const code = runnable.last();
+    await expect(code).toBeVisible();
+    await fontsReady(page);
+    await expect(code).toHaveScreenshot('guide-runnable.png', HIDE_HUD);
   });
 });
 

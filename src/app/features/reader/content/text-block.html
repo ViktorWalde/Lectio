@@ -2,11 +2,11 @@
 @if (b.type === 'heading') {
   @if (b.headingLevel === 4) {
     <h4 class="block-heading level-4" [class.book]="!docs()">
-      <lectio-inline-text [segments]="b.segments" [allowMark]="false" />
+      <ng-container [ngTemplateOutlet]="title" />
     </h4>
   } @else {
     <h3 class="block-heading" [class.book]="!docs()">
-      <lectio-inline-text [segments]="b.segments" [allowMark]="false" />
+      <ng-container [ngTemplateOutlet]="title" />
     </h3>
   }
 } @else if (b.listOrdered) {
@@ -22,3 +22,20 @@
     }
   </ul>
 }
+
+<!-- Subtítulo de uma parte recolhível: o título vira o botão (sem links dentro dele). -->
+<ng-template #title>
+  @if (fold(); as f) {
+    <button
+      type="button"
+      class="fold-toggle"
+      [attr.aria-expanded]="f === 'open'"
+      (click)="foldToggle.emit()"
+    >
+      <span class="fold-chevron" aria-hidden="true"></span>
+      <span><lectio-inline-text [segments]="plainTitle()" [allowMark]="false" /></span>
+    </button>
+  } @else {
+    <lectio-inline-text [segments]="b.segments" [allowMark]="false" />
+  }
+</ng-template>

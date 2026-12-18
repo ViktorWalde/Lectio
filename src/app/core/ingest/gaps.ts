@@ -20,7 +20,6 @@ export class Gaps {
 }
 
 export const GAP = {
-  link: 'link (o texto fica, o destino sai)',
   notice: 'aviso editorial do wiki',
   image: 'imagem',
   mergedCells: 'tabela com células mescladas',

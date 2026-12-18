@@ -32,13 +32,18 @@ export class DocsPosition {
     return document.fonts?.status === 'loading';
   }
 
-  /** Rola até o elemento `id`, deixando `gapPx` livres acima. Devolve false se não existe. */
+  /**
+   * Rola até o elemento `id`, deixando `gapPx` livres acima. Devolve false se não existe.
+   * Salto longo vai direto, mesmo se pedido suave: no caminho, as seções que entram na tela
+   * assumem a altura real (content-visibility) e o destino, já calculado, ficaria fora do lugar.
+   */
   scrollTo(id: string, gapPx: number, behavior: ScrollBehavior): boolean {
     const el = this.root.querySelector<HTMLElement>(`#${CSS.escape(id)}`);
     if (!el) return false;
     drawAbove(el);
-    const top = el.getBoundingClientRect().top + window.scrollY - gapPx;
-    window.scrollTo({ top: Math.max(0, top), behavior });
+    const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - gapPx);
+    const far = Math.abs(top - window.scrollY) > window.innerHeight * SMOOTH_MAX_SCREENS;
+    window.scrollTo({ top, behavior: far ? 'instant' : behavior });
     return true;
   }
 
@@ -47,6 +52,9 @@ export class DocsPosition {
     window.scrollTo({ top: Math.round(maxScroll * ratio), behavior: 'instant' });
   }
 }
+
+/** Até quantas telas de distância o salto pode ser suave. */
+const SMOOTH_MAX_SCREENS = 2;
 
 /** O primeiro elemento que ainda não terminou acima da linha; se todos terminaram, o último. */
 function firstBelow(list: NodeListOf<HTMLElement>, lineY: number): HTMLElement | undefined {

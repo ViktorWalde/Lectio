@@ -27,11 +27,11 @@ export function publishedSource(fetchJson: FetchJson): ContentSource {
 
   return {
     async loadCatalog() {
-      const entries = (await manifest()).works;
+      const { works: entries, tracks = [] } = await manifest();
       return {
         works: entries.map(({ file: _file, ...summary }) => summary),
         glossary: {},
-        tracks: [],
+        tracks: [...tracks],
       };
     },
     async loadWork(workId) {

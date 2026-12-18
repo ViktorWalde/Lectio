@@ -4,7 +4,7 @@
 
 Biblioteca digital para **leitura técnica longa com conforto visual**: paletas em tons âmbar sem branco ou preto puros, alternância entre leitura contínua (**Documentação**) e paginação editorial (**Livro Aberto**), grifos e notas (com um caderno de todas as obras), acesso rápido a obras e seções fixadas (teclas `1` a `9`) e recentes, glossário interativo, código colorido por tipo de token, tradução da obra aberta pelo tradutor nativo do navegador (onde ele existe), trilhas de estudo guiadas e backup dos seus dados num arquivo.
 
-> **Estado:** frontend funcional (v0.1). O foco agora é indexar **documentação técnica oficial**, traduzida para o português com o original em inglês como opção ([pipeline](docs/09-pipeline-de-conteudo.md), [política de conteúdo](docs/11-politica-de-conteudo.md)); a referência da linguagem C do cppreference já está na estante, em inglês, e o resto do acervo é de demonstração. O site no ar é uma prévia. O banco PostgreSQL está modelado e validado, ainda sem API ligando os dois. Ver [roadmap](docs/05-roadmap.md).
+> **Estado:** frontend funcional (v0.1). O foco agora é indexar **documentação técnica oficial**, traduzida para o português com o original em inglês como opção ([pipeline](docs/09-pipeline-de-conteudo.md), [política de conteúdo](docs/11-politica-de-conteudo.md)); a referência da linguagem C do cppreference já está na estante, em inglês, dividida em 8 volumes por assunto, com apresentação, links entre as páginas, exemplos executáveis e exercícios em português; o resto do acervo é de demonstração. O site no ar é uma prévia. O banco PostgreSQL está modelado e validado, ainda sem API ligando os dois. Ver [roadmap](docs/05-roadmap.md).
 
 ## Stack
 
@@ -40,10 +40,10 @@ Mudança visual intencional: `npm run e2e:visual:update` e revise as imagens no 
 ### Conteúdo
 
 ```bash
-npm run ingest -- cppreference-c   # linguagem C do cppreference → public/content/cppreference-c/en.json e manifest.json
+npm run ingest -- cppreference-c   # linguagem C do cppreference → 8 volumes em public/content/cppreference-c/ e manifest.json
 ```
 
-Baixa a versão fixada da fonte (e confere o hash), converte nos blocos do leitor, valida licença, crédito e ids, e grava a edição. Detalhes em [09 — Pipeline de conteúdo](docs/09-pipeline-de-conteudo.md).
+Baixa a versão fixada da fonte (e confere o hash), converte nos blocos do leitor, divide em volumes por assunto, resolve os links, junta o guia em português (`core/ingest/c-guide/`), valida licença, crédito, ids e links, e grava a edição. Detalhes em [09 — Pipeline de conteúdo](docs/09-pipeline-de-conteudo.md).
 
 ### Publicação (GitHub Pages)
 

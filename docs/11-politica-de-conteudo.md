@@ -101,6 +101,7 @@ flowchart LR
 - Passam por revisão técnica antes de publicar.
 - Usam o mesmo pipeline: Markdown normalizado nos mesmos tipos de bloco que o leitor já desenha.
 - **A definir:** a licença das obras autorais.
+- **Guia em volta de uma obra traduzível** (a apresentação, os cartões e os exercícios de cada volume da linguagem C): é texto nosso, mas publicado junto com o texto da fonte, como parte da adaptação. Por isso segue a licença da obra (a CC BY-SA 3.0 exige isso da adaptação), e o crédito no fim do volume diz o que foi escrito para o Lectiolume. Passa pela mesma revisão técnica das obras autorais; os exercícios, principalmente, antes do lançamento.
 
 ## 7. Idiomas no app
 
@@ -125,7 +126,8 @@ src/app/core/content/
   licenses.ts                    licenças analisadas: o que permitem e o que exigem
   sources.ts                     regra de uso (traduzir ou só citar)
   source-catalog.ts              fontes avaliadas, com a evidência da licença
-src/app/core/ingest/             normalização: HTML da fonte → seções e blocos, validação
+src/app/core/ingest/             normalização: HTML da fonte → seções e blocos, volumes, links, validação
+  c-guide/                       guia da linguagem C: apresentação, cartões e exercícios, um arquivo por volume
 content/                         (a criar com a tradução)
   translations/<fonte>/pt-BR/    tradução por bloco: texto, estado e hash do original
   authored/<obra>/               obras autorais em Markdown
@@ -139,7 +141,7 @@ public/content/                  saída gerada: o manifesto e um arquivo por edi
 **Até o lançamento**
 
 1. ✅ **Ícone do tradutor nativo no leitor** (camada 2). Não depende do pipeline: já traduz o acervo de demonstração para o inglês.
-2. **Piloto: linguagem C do cppreference.** ✅ Versão fixada: o arquivo offline oficial de 9 fev. 2025. ✅ Original importado pelo pipeline: 106 seções ([09 §4](09-pipeline-de-conteudo.md#4-piloto-linguagem-c-do-cppreference)). Falta a tradução automática (camada 1); o motor é escolhido comparando opções numa amostra desse piloto.
+2. **Piloto: linguagem C do cppreference.** ✅ Versão fixada: o arquivo offline oficial de 9 fev. 2025. ✅ Original importado pelo pipeline e dividido em 8 volumes por assunto, com links entre as páginas, partes recolhíveis, botão de executar os exemplos e um guia em português (apresentação e exercícios) em cada volume ([09 §4](09-pipeline-de-conteudo.md#4-piloto-linguagem-c-do-cppreference)). Falta a revisão técnica do guia. Falta a tradução automática (camada 1); o motor é escolhido comparando opções numa amostra desse piloto.
 3. **Com o piloto:** ✅ a obra na estante, com os créditos na abertura e no fim ([09 §5](09-pipeline-de-conteudo.md#5-ordem-sugerida)). Falta o seletor de idioma e a página "Créditos e licenças". O acervo de demonstração sai do site.
 4. **Linguagem C++ do cppreference.**
 5. **Lançamento:** publicar à mão pelo workflow do Pages ([08](08-qualidade-e-ci.md#publicação-no-github-pages)).
@@ -152,4 +154,4 @@ public/content/                  saída gerada: o manifesto e um arquivo por edi
 9. **Obras autorais:** boas práticas de C++ moderno (Core Guidelines e norma como referência), Java (enquanto a licença do dev.java não for confirmada) e engenharia de software (Software Engineering at Google como referência).
 10. **GNU C manual,** por último.
 
-Decisões pendentes: a licença das obras autorais, quem revisa as traduções e o motor da tradução na importação.
+Decisões pendentes: a licença das obras autorais, quem revisa as traduções e o guia da linguagem C, e o motor da tradução na importação.

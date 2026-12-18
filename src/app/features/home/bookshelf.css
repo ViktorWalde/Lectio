@@ -109,3 +109,20 @@
   background: linear-gradient(180deg, var(--bg-surface), var(--border-strong));
   box-shadow: 0 8px 18px rgba(40, 28, 16, 0.16);
 }
+
+/* Nome da série acima dos volumes dela (os da linguagem C) */
+.shelf-series {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin: 8px 12px 14px;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+}
+.shelf-series-count {
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 500;
+}

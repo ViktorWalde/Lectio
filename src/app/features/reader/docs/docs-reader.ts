@@ -21,6 +21,7 @@ import { TranslationNote } from '../translation-note';
 import { WorkCredits } from '../work-credits';
 import { DocsPosition } from './docs-position';
 import { keepReadingPlace } from './section-anchoring';
+import { SectionFolds } from './section-folds';
 
 /** Margem extra abaixo do HUD ao posicionar um trecho no topo. */
 const RESTORE_GAP_PX = 12;
@@ -40,7 +41,7 @@ const PULSE_MS = 1300;
 @Component({
   selector: 'lectio-docs-reader',
   imports: [ContentBlockView, TranslationNote, WorkCredits],
-  providers: [BlockSelection],
+  providers: [BlockSelection, SectionFolds],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './docs-reader.html',
   styleUrl: './docs-reader.css',
@@ -50,6 +51,7 @@ export class DocsReader {
   protected readonly prefs = inject(PreferencesStore);
   /** Texto exibido: o da obra ou o traduzido pelo navegador. */
   protected readonly translation = inject(ReaderTranslation);
+  protected readonly folds = inject(SectionFolds);
   private readonly progress = inject(ReadingProgressStore);
   private readonly hud = inject(HudStore);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
@@ -69,7 +71,8 @@ export class DocsReader {
 
     afterRenderEffect(() => {
       const request = this.nav.scrollRequest();
-      if (!request) return;
+      this.folds.hidden(); // abrir a parte do destino redesenha e traz o pedido de volta
+      if (!request || untracked(() => this.revealTarget(request))) return;
       untracked(() => this.nav.clearScrollRequest());
       this.apply(request);
       // Medir o destino calcula o layout, e é aí que as fontes do texto começam a carregar.
@@ -124,6 +127,14 @@ export class DocsReader {
       scrollRatio: ratio,
       updatedAt: Date.now(),
     });
+  }
+
+  /** O destino está numa parte fechada: abre, e o pedido é atendido no próximo desenho. */
+  private revealTarget(request: ScrollRequest): boolean {
+    const workId = this.nav.workId();
+    const saved = request.kind === 'restore' && workId ? this.progress.get(workId) : undefined;
+    const blockId = request.kind === 'block' ? request.blockId : saved?.lastBlockId;
+    return !!blockId && this.folds.reveal(blockId);
   }
 
   private apply(request: ScrollRequest): void {

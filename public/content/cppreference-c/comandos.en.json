@@ -1,0 +1,6820 @@
+{
+ "id": "linguagem-c-comandos",
+ "slug": "linguagem-c-comandos",
+ "title": "Comandos em C",
+ "subtitle": "Linguagem C · volume 3 de 8",
+ "author": "Colaboradores do cppreference.com",
+ "format": "documentation",
+ "versionLabel": "cppreference, arquivo de 2025-02-09",
+ "language": "en",
+ "spineColor": "#34495E",
+ "spineAccent": "#A9C3D6",
+ "topics": [
+  "C",
+  "Linguagem"
+ ],
+ "summary": "if, switch, os laços for, while e do-while, break, continue, goto e return. Referência em inglês, com apresentação e exercícios em português.",
+ "licenseCode": "CC-BY-SA-3.0",
+ "sourceUrl": "https://en.cppreference.com/w/c/language",
+ "attribution": "\"C language\", do cppreference.com, pelos colaboradores do site, sob a licença CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Original: https://en.cppreference.com/w/c/language, arquivo offline de 2025-02-09. Adaptado para o Lectiolume: o texto foi dividido em volumes por assunto e convertido para os blocos do leitor; a navegação do site e os avisos editoriais foram retirados; os links levam à página no Lectiolume ou no site; o botão de execução dos exemplos abre o Compiler Explorer. A apresentação e os exercícios de cada volume foram escritos para o Lectiolume e seguem a mesma licença.",
+ "series": {
+  "id": "linguagem-c",
+  "title": "Linguagem C",
+  "volume": 3,
+  "volumes": 8
+ },
+ "sections": [
+  {
+   "id": "apresentacao-comandos",
+   "order": 1,
+   "title": "Apresentação",
+   "estimatedMin": 2,
+   "blocks": [
+    {
+     "id": "apresentacao-comandos.intro.0",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Comandos são os passos de uma função, executados em sequência. A "
+      },
+      {
+       "text": "visão geral",
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-statements"
+       }
+      },
+      {
+       "text": " mostra as famílias: o bloco entre chaves, a expressão terminada em "
+      },
+      {
+       "text": ";",
+       "code": true
+      },
+      {
+       "text": ", a seleção ("
+      },
+      {
+       "text": "if",
+       "code": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "switch",
+       "code": true
+      },
+      {
+       "text": "), a repetição ("
+      },
+      {
+       "text": "for",
+       "code": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "while",
+       "code": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "do",
+       "code": true
+      },
+      {
+       "text": ") e o salto ("
+      },
+      {
+       "text": "break",
+       "code": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "continue",
+       "code": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "goto",
+       "code": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "return",
+       "code": true
+      },
+      {
+       "text": "), além dos rótulos."
+      }
+     ]
+    },
+    {
+     "id": "apresentacao-comandos.intro.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "As páginas são curtas, e quase todas terminam num exemplo que dá para executar. Atenção ao "
+      },
+      {
+       "text": "switch",
+       "code": true,
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-switch"
+       }
+      },
+      {
+       "text": ": sem "
+      },
+      {
+       "text": "break",
+       "code": true
+      },
+      {
+       "text": ", a execução segue para o "
+      },
+      {
+       "text": "case",
+       "code": true
+      },
+      {
+       "text": " seguinte, e o atributo "
+      },
+      {
+       "text": "[[fallthrough]]",
+       "code": true,
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-attributes-fallthrough"
+       }
+      },
+      {
+       "text": " existe para dizer que isso foi de propósito."
+      }
+     ]
+    },
+    {
+     "id": "apresentacao-comandos.intro.2",
+     "type": "callout",
+     "calloutKind": "tip",
+     "calloutTitle": "Como ler",
+     "segments": [
+      {
+       "text": "Os cartões levam a cada página, na ordem sugerida. O texto das páginas é o da referência do cppreference.com, em inglês; esta apresentação, a linha de cada cartão e os exercícios foram escritos para o Lectiolume. Os subtítulos abrem e fecham com um toque, e as partes de consulta (referências à norma, relatórios de defeito) já começam fechadas. Exemplos completos têm o botão Executar, que abre o código no Compiler Explorer."
+      }
+     ]
+    },
+    {
+     "id": "apresentacao-comandos.paginas.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Páginas"
+      }
+     ]
+    },
+    {
+     "id": "apresentacao-comandos.paginas.1",
+     "type": "cards",
+     "cards": [
+      {
+       "title": "Statements",
+       "text": [
+        {
+         "text": "As famílias de comandos, os rótulos e o bloco entre chaves."
+        }
+       ],
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-statements"
+       }
+      },
+      {
+       "title": "if statement",
+       "text": [
+        {
+         "text": "if",
+         "code": true
+        },
+        {
+         "text": " e "
+        },
+        {
+         "text": "else",
+         "code": true
+        },
+        {
+         "text": ", e a qual "
+        },
+        {
+         "text": "if",
+         "code": true
+        },
+        {
+         "text": " pertence um "
+        },
+        {
+         "text": "else",
+         "code": true
+        },
+        {
+         "text": " quando há dois."
+        }
+       ],
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-if"
+       }
+      },
+      {
+       "title": "switch statement",
+       "text": [
+        {
+         "text": "Escolha por valor inteiro com "
+        },
+        {
+         "text": "case",
+         "code": true
+        },
+        {
+         "text": " e "
+        },
+        {
+         "text": "default",
+         "code": true
+        },
+        {
+         "text": ", e a passagem de um "
+        },
+        {
+         "text": "case",
+         "code": true
+        },
+        {
+         "text": " para o seguinte."
+        }
+       ],
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-switch"
+       }
+      },
+      {
+       "title": "for loop",
+       "text": [
+        {
+         "text": "O laço com inicialização, condição e passo, e a variável declarada no próprio "
+        },
+        {
+         "text": "for",
+         "code": true
+        },
+        {
+         "text": "."
+        }
+       ],
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-for"
+       }
+      },
+      {
+       "title": "while loop",
+       "text": [
+        {
+         "text": "O laço que testa a condição antes de cada volta."
+        }
+       ],
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-while"
+       }
+      },
+      {
+       "title": "do-while loop",
+       "text": [
+        {
+         "text": "O laço que testa depois: o corpo roda pelo menos uma vez."
+        }
+       ],
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-do"
+       }
+      },
+      {
+       "title": "continue statement",
+       "text": [
+        {
+         "text": "Pula o resto da volta atual e vai para o teste seguinte do laço."
+        }
+       ],
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-continue"
+       }
+      },
+      {
+       "title": "break statement",
+       "text": [
+        {
+         "text": "Sai do laço ou do "
+        },
+        {
+         "text": "switch",
+         "code": true
+        },
+        {
+         "text": " mais interno."
+        }
+       ],
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-break"
+       }
+      },
+      {
+       "title": "C attribute: fallthrough (since C23)",
+       "text": [
+        {
+         "text": "[[fallthrough]]",
+         "code": true
+        },
+        {
+         "text": ", do C23: avisa que a passagem para o próximo "
+        },
+        {
+         "text": "case",
+         "code": true
+        },
+        {
+         "text": " é intencional."
+        }
+       ],
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-attributes-fallthrough"
+       }
+      },
+      {
+       "title": "goto statement",
+       "text": [
+        {
+         "text": "Salto para um rótulo da mesma função, e os usos aceitos: sair de laços aninhados e liberar recursos."
+        }
+       ],
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-goto"
+       }
+      },
+      {
+       "title": "return statement",
+       "text": [
+        {
+         "text": "Encerra a função e devolve o valor a quem chamou."
+        }
+       ],
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-return"
+       }
+      }
+     ]
+    },
+    {
+     "id": "apresentacao-comandos.depois.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Depois"
+      }
+     ]
+    },
+    {
+     "id": "apresentacao-comandos.depois.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "No fim do volume, os "
+      },
+      {
+       "text": "exercícios",
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "exercicios-comandos"
+       }
+      },
+      {
+       "text": " conferem o que ficou."
+      },
+      {
+       "text": " Em seguida: "
+      },
+      {
+       "text": "Declarações em C",
+       "link": {
+        "workId": "linguagem-c-declaracoes",
+        "sectionId": "apresentacao-declaracoes"
+       }
+      },
+      {
+       "text": "."
+      }
+     ]
+    }
+   ],
+   "language": "pt-BR"
+  },
+  {
+   "id": "c-language-statements",
+   "order": 2,
+   "title": "Statements",
+   "estimatedMin": 4,
+   "blocks": [
+    {
+     "id": "c-language-statements.intro.0",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Statements are fragments of the C program that are executed in sequence. The body of any function is a compound statement, which, in turn is a sequence of statements and declarations:"
+      }
+     ]
+    },
+    {
+     "id": "c-language-statements.intro.1",
+     "type": "code",
+     "language": "c",
+     "codeContent": "int main(void)\n{ // start of a compound statement\n    int n = 1; // declaration (not a statement)\n    n = n+1; // expression statement\n    printf(\"n = %d\\n\", n); // expression statement\n    return 0; // return statement\n} // end of compound statement, end of function body",
+     "runnable": true
+    },
+    {
+     "id": "c-language-statements.intro.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "There are five types of statements:"
+      }
+     ]
+    },
+    {
+     "id": "c-language-statements.intro.3",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "1) "
+      },
+      {
+       "text": "compound statements",
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-statements",
+        "blockId": "c-language-statements.Compound_statements.0"
+       }
+      }
+     ]
+    },
+    {
+     "id": "c-language-statements.intro.4",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "2) "
+      },
+      {
+       "text": "expression statements",
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-statements",
+        "blockId": "c-language-statements.Expression_statements.0"
+       }
+      }
+     ]
+    },
+    {
+     "id": "c-language-statements.intro.5",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "3) "
+      },
+      {
+       "text": "selection statements",
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-statements",
+        "blockId": "c-language-statements.Selection_statements.0"
+       }
+      }
+     ]
+    },
+    {
+     "id": "c-language-statements.intro.6",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "4) "
+      },
+      {
+       "text": "iteration statements",
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-statements",
+        "blockId": "c-language-statements.Iteration_statements.0"
+       }
+      }
+     ]
+    },
+    {
+     "id": "c-language-statements.intro.7",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "5) "
+      },
+      {
+       "text": "jump statements",
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-statements",
+        "blockId": "c-language-statements.Jump_statements.0"
+       }
+      }
+     ]
+    },
+    {
+     "id": "c-language-statements.intro.8",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "An "
+      },
+      {
+       "text": "attribute specifier sequence",
+       "link": {
+        "workId": "linguagem-c-declaracoes",
+        "sectionId": "c-language-attributes"
+       }
+      },
+      {
+       "text": " ("
+      },
+      {
+       "text": "attr-spec-seq",
+       "code": true
+      },
+      {
+       "text": ") can be applied to an unlabeled statement, in which case (except for an expression statement) the attributes are applied to the respective statement. (since C23)"
+      }
+     ]
+    },
+    {
+     "id": "c-language-statements.Labels.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Labels"
+      }
+     ]
+    },
+    {
+     "id": "c-language-statements.Labels.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Any statement can be labeled, by providing a name followed by a colon before the statement itself."
+      }
+     ]
+    },
+    {
+     "id": "c-language-statements.Labels.2",
+     "type": "code",
+     "language": "c",
+     "codeContent": "attr-spec-seq(optional)(since C23) identifier :   (1)\nattr-spec-seq(optional)(since C23) case constant-expression :   (2)\nattr-spec-seq(optional)(since C23) default :   (3)"
+    },
+    {
+     "id": "c-language-statements.Labels.3",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "1) Target for "
+      },
+      {
+       "text": "goto",
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-goto"
+       }
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "id": "c-language-statements.Labels.4",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "2) Case label in a "
+      },
+      {
+       "text": "switch",
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-switch"
+       }
+      },
+      {
+       "text": " statement."
+      }
+     ]
+    },
+    {
+     "id": "c-language-statements.Labels.5",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "3) Default label in a "
+      },
+      {
+       "text": "switch",
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-switch"
+       }
+      },
+      {
+       "text": " statement."
+      }
+     ]
+    },
+    {
+     "id": "c-language-statements.Labels.6",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Any statement (but not a declaration) may be preceded by any number of labels, each of which declares "
+      },
+      {
+       "text": "identifier",
+       "code": true
+      },
+      {
+       "text": " to be a label name, which must be unique within the enclosing function (in other words, label names have "
+      },
+      {
+       "text": "function scope",
+       "link": {
+        "workId": "linguagem-c-basicos",
+        "sectionId": "c-language-scope"
+       }
+      },
+      {
+       "text": ")."
+      }
+     ]
+    },
+    {
+     "id": "c-language-statements.Labels.7",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Label declaration has no effect on its own, does not alter the flow of control, or modify the behavior of the statement that follows in any way."
+      }
+     ]
+    },
+    {
+     "id": "c-language-statements.Labels.8",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "A label shall be followed by a statement. (until C23)"
+      }
+     ]
+    },
+    {
+     "id": "c-language-statements.Labels.9",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "A label can appear without its following statement. If a label appears alone in a block, it behaves as if it is followed by a "
+      },
+      {
+       "text": "null statement",
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-statements",
+        "blockId": "c-language-statements.Expression_statements.0"
+       }
+      },
+      {
+       "text": ". (since C23)"
+      }
+     ]
+    },
+    {
+     "id": "c-language-statements.Labels.10",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "The optional "
+      },
+      {
+       "text": "attr-spec-seq",
+       "code": true,
+       "link": {
+        "workId": "linguagem-c-declaracoes",
+        "sectionId": "c-language-attributes"
+       }
+      },
+      {
+       "text": " is applied to the label."
+      }
+     ]
+    },
+    {
+     "id": "c-language-statements.Compound_statements.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Compound statements"
+      }
+     ]
+    },
+    {
+     "id": "c-language-statements.Compound_statements.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "A compound statement, or block, is a brace-enclosed sequence of statements and declarations."
+      }
+     ]
+    },
+    {
+     "id": "c-language-statements.Compound_statements.2",
+     "type": "code",
+     "language": "c",
+     "codeContent": "{ statement | declaration...(optional) }   (until C23)\nattr-spec-seq(optional) { unlabeled-statement | label | declaration...(optional) }   (since C23)"
+    },
+    {
+     "id": "c-language-statements.Compound_statements.3",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "The compound statement allows a set of declarations and statements to be grouped into one unit that can be used anywhere a single statement is expected (for example, in an "
+      },
+      {
+       "text": "if",
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-if"
+       }
+      },
+      {
+       "text": " statement or an iteration statement):"
+      }
+     ]
+    },
+    {
+     "id": "c-language-statements.Compound_statements.4",
+     "type": "code",
+     "language": "c",
+     "codeContent": "if (expr) // start of if-statement\n{ // start of block\n  int n = 1; // declaration\n  printf(\"%d\\n\", n); // expression statement\n} // end of block, end of if-statement"
+    },
+    {
+     "id": "c-language-statements.Compound_statements.5",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Each compound statement introduces its own "
+      },
+      {
+       "text": "block scope",
+       "link": {
+        "workId": "linguagem-c-basicos",
+        "sectionId": "c-language-scope"
+       }
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "id": "c-language-statements.Compound_statements.6",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "The initializers of the variables with automatic "
+      },
+      {
+       "text": "storage duration",
+       "link": {
+        "workId": "linguagem-c-declaracoes",
+        "sectionId": "c-language-storage_duration"
+       }
+      },
+      {
+       "text": " declared inside a block and the VLA declarators are executed when flow of control passes over these declarations in order, as if they were statements:"
+      }
+     ]
+    },
+    {
+     "id": "c-language-statements.Compound_statements.7",
+     "type": "code",
+     "language": "c",
+     "codeContent": "int main(void)\n{ // start of block\n  { // start of block\n       puts(\"hello\"); // expression statement\n       int n = printf(\"abc\\n\"); // declaration, prints \"abc\", stores 4 in n\n       int a[n*printf(\"1\\n\")]; // declaration, prints \"1\", allocates 8*sizeof(int)\n       printf(\"%zu\\n\", sizeof(a)); // expression statement\n  } // end of block, scope of n and a ends\n  int n = 7; // n can be reused\n}",
+     "runnable": true
+    },
+    {
+     "id": "c-language-statements.Expression_statements.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Expression statements"
+      }
+     ]
+    },
+    {
+     "id": "c-language-statements.Expression_statements.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "An expression followed by a semicolon is a statement."
+      }
+     ]
+    },
+    {
+     "id": "c-language-statements.Expression_statements.2",
+     "type": "code",
+     "language": "c",
+     "codeContent": "expression(optional) ;   (1)\nattr-spec-seq expression ;   (2) (since C23)"
+    },
+    {
+     "id": "c-language-statements.Expression_statements.3",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Most statements in a typical C program are expression statements, such as assignments or function calls."
+      }
+     ]
+    },
+    {
+     "id": "c-language-statements.Expression_statements.4",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "An expression statement without an expression is called a null statement. It is often used to provide an empty body to a "
+      },
+      {
+       "text": "for",
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-for"
+       }
+      },
+      {
+       "text": " or "
+      },
+      {
+       "text": "while",
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-while"
+       }
+      },
+      {
+       "text": " loop. It can also be used to carry a label in the end of a compound statement or before a declaration:"
+      }
+     ]
+    },
+    {
+     "id": "c-language-statements.Expression_statements.5",
+     "type": "code",
+     "language": "c",
+     "codeContent": "puts(\"hello\"); // expression statement\nchar *s;\nwhile (*s++ != '\\0')\n    ; // null statement"
+    },
+    {
+     "id": "c-language-statements.Expression_statements.6",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "The optional "
+      },
+      {
+       "text": "attr-spec-seq",
+       "code": true,
+       "link": {
+        "workId": "linguagem-c-declaracoes",
+        "sectionId": "c-language-attributes"
+       }
+      },
+      {
+       "text": " is applied to the expression. (since C23)"
+      }
+     ]
+    },
+    {
+     "id": "c-language-statements.Expression_statements.7",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "An "
+      },
+      {
+       "text": "attr-spec-seq",
+       "code": true
+      },
+      {
+       "text": " followed by "
+      },
+      {
+       "text": ";",
+       "code": true
+      },
+      {
+       "text": " does not form an expression statement. It forms an "
+      },
+      {
+       "text": "attribute declaration",
+       "link": {
+        "workId": "linguagem-c-declaracoes",
+        "sectionId": "c-language-declarations"
+       }
+      },
+      {
+       "text": " instead."
+      }
+     ]
+    },
+    {
+     "id": "c-language-statements.Selection_statements.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Selection statements"
+      }
+     ]
+    },
+    {
+     "id": "c-language-statements.Selection_statements.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "The selection statements choose between one of several statements depending on the value of an expression."
+      }
+     ]
+    },
+    {
+     "id": "c-language-statements.Selection_statements.2",
+     "type": "code",
+     "language": "c",
+     "codeContent": "attr-spec-seq(optional)(since C23) if ( expression ) statement   (1)\nattr-spec-seq(optional)(since C23) if ( expression ) statement else statement   (2)\nattr-spec-seq(optional)(since C23) switch ( expression ) statement   (3)"
+    },
+    {
+     "id": "c-language-statements.Selection_statements.3",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "1) "
+      },
+      {
+       "text": "if",
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-if"
+       }
+      },
+      {
+       "text": " statement"
+      }
+     ]
+    },
+    {
+     "id": "c-language-statements.Selection_statements.4",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "2) "
+      },
+      {
+       "text": "if",
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-if"
+       }
+      },
+      {
+       "text": " statement with an else clause"
+      }
+     ]
+    },
+    {
+     "id": "c-language-statements.Selection_statements.5",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "3) "
+      },
+      {
+       "text": "switch",
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-switch"
+       }
+      },
+      {
+       "text": " statement"
+      }
+     ]
+    },
+    {
+     "id": "c-language-statements.Iteration_statements.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Iteration statements"
+      }
+     ]
+    },
+    {
+     "id": "c-language-statements.Iteration_statements.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "The iteration statements repeatedly execute a statement."
+      }
+     ]
+    },
+    {
+     "id": "c-language-statements.Iteration_statements.2",
+     "type": "code",
+     "language": "c",
+     "codeContent": "attr-spec-seq(optional)(since C23) while ( expression ) statement   (1)\nattr-spec-seq(optional)(since C23) do statement while ( expression ) ;   (2)\nattr-spec-seq(optional)(since C23) for ( init-clause ; expression(optional) ; expression(optional) ) statement   (3)"
+    },
+    {
+     "id": "c-language-statements.Iteration_statements.3",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "1) "
+      },
+      {
+       "text": "while",
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-while"
+       }
+      },
+      {
+       "text": " loop"
+      }
+     ]
+    },
+    {
+     "id": "c-language-statements.Iteration_statements.4",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "2) "
+      },
+      {
+       "text": "do-while",
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-do"
+       }
+      },
+      {
+       "text": " loop"
+      }
+     ]
+    },
+    {
+     "id": "c-language-statements.Iteration_statements.5",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "3) "
+      },
+      {
+       "text": "for",
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-for"
+       }
+      },
+      {
+       "text": " loop"
+      }
+     ]
+    },
+    {
+     "id": "c-language-statements.Jump_statements.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Jump statements"
+      }
+     ]
+    },
+    {
+     "id": "c-language-statements.Jump_statements.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "The jump statements unconditionally transfer flow control."
+      }
+     ]
+    },
+    {
+     "id": "c-language-statements.Jump_statements.2",
+     "type": "code",
+     "language": "c",
+     "codeContent": "attr-spec-seq(optional)(since C23) break ;   (1)\nattr-spec-seq(optional)(since C23) continue ;   (2)\nattr-spec-seq(optional)(since C23) return expression(optional) ;   (3)\nattr-spec-seq(optional)(since C23) goto identifier ;   (4)"
+    },
+    {
+     "id": "c-language-statements.Jump_statements.3",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "1) "
+      },
+      {
+       "text": "break",
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-break"
+       }
+      },
+      {
+       "text": " statement"
+      }
+     ]
+    },
+    {
+     "id": "c-language-statements.Jump_statements.4",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "2) "
+      },
+      {
+       "text": "continue",
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-continue"
+       }
+      },
+      {
+       "text": " statement"
+      }
+     ]
+    },
+    {
+     "id": "c-language-statements.Jump_statements.5",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "3) "
+      },
+      {
+       "text": "return",
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-return"
+       }
+      },
+      {
+       "text": " statement with an optional expression"
+      }
+     ]
+    },
+    {
+     "id": "c-language-statements.Jump_statements.6",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "4) "
+      },
+      {
+       "text": "goto",
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-goto"
+       }
+      },
+      {
+       "text": " statement"
+      }
+     ]
+    },
+    {
+     "id": "c-language-statements.References.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "References"
+      }
+     ],
+     "collapsed": true
+    },
+    {
+     "id": "c-language-statements.References.1",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "C23 standard (ISO/IEC 9899:2024):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-statements.References.2",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.8 Statements and blocks (p: TBD)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-statements.References.3",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "C17 standard (ISO/IEC 9899:2018):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-statements.References.4",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.8 Statements and blocks (p: 106-112)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-statements.References.5",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "C11 standard (ISO/IEC 9899:2011):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-statements.References.6",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.8 Statements and blocks (p: 146-154)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-statements.References.7",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "C99 standard (ISO/IEC 9899:1999):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-statements.References.8",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.8 Statements and blocks (p: 131-139)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-statements.References.9",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "C89/C90 standard (ISO/IEC 9899:1990):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-statements.References.10",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "3.6 STATEMENTS"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-statements.See_also.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "See also"
+      }
+     ]
+    },
+    {
+     "id": "c-language-statements.See_also.1",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "C++ documentation",
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/language/statements"
+        }
+       },
+       {
+        "text": " for Statements"
+       }
+      ]
+     ]
+    }
+   ],
+   "sourceUrl": "https://en.cppreference.com/w/c/language/statements"
+  },
+  {
+   "id": "c-language-if",
+   "order": 3,
+   "title": "if statement",
+   "estimatedMin": 2,
+   "blocks": [
+    {
+     "id": "c-language-if.intro.0",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Conditionally executes code."
+      }
+     ]
+    },
+    {
+     "id": "c-language-if.intro.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Used where code needs to be executed only if some condition is true."
+      }
+     ]
+    },
+    {
+     "id": "c-language-if.Syntax.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Syntax"
+      }
+     ]
+    },
+    {
+     "id": "c-language-if.Syntax.1",
+     "type": "code",
+     "language": "c",
+     "codeContent": "attr-spec-seq(optional) if ( expression ) statement-true   (1)\nattr-spec-seq(optional) if ( expression ) statement-true else statement-false   (2)"
+    },
+    {
+     "id": "c-language-if.Syntax.2",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "attr-spec-seq",
+        "code": true
+       },
+       {
+        "text": " – (C23)optional list of "
+       },
+       {
+        "text": "attributes",
+        "link": {
+         "workId": "linguagem-c-declaracoes",
+         "sectionId": "c-language-attributes"
+        }
+       },
+       {
+        "text": ", applied to the "
+       },
+       {
+        "text": "if",
+        "code": true
+       },
+       {
+        "text": " statement"
+       }
+      ],
+      [
+       {
+        "text": "expression",
+        "code": true
+       },
+       {
+        "text": " – an "
+       },
+       {
+        "text": "expression",
+        "link": {
+         "workId": "linguagem-c-expressoes",
+         "sectionId": "c-language-expressions"
+        }
+       },
+       {
+        "text": " of any scalar type"
+       }
+      ],
+      [
+       {
+        "text": "statement-true",
+        "code": true
+       },
+       {
+        "text": " – any "
+       },
+       {
+        "text": "statement",
+        "link": {
+         "workId": "linguagem-c-comandos",
+         "sectionId": "c-language-statements"
+        }
+       },
+       {
+        "text": " (often a compound statement), which is executed if "
+       },
+       {
+        "text": "expression",
+        "code": true
+       },
+       {
+        "text": " compares not equal to "
+       },
+       {
+        "text": "0",
+        "code": true
+       }
+      ],
+      [
+       {
+        "text": "statement-false",
+        "code": true
+       },
+       {
+        "text": " – any "
+       },
+       {
+        "text": "statement",
+        "link": {
+         "workId": "linguagem-c-comandos",
+         "sectionId": "c-language-statements"
+        }
+       },
+       {
+        "text": " (often a compound statement), which is executed if "
+       },
+       {
+        "text": "expression",
+        "code": true
+       },
+       {
+        "text": " compares equal to "
+       },
+       {
+        "text": "0",
+        "code": true
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-if.Explanation.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Explanation"
+      }
+     ]
+    },
+    {
+     "id": "c-language-if.Explanation.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "expression",
+       "code": true
+      },
+      {
+       "text": " must be an expression of any "
+      },
+      {
+       "text": "scalar type",
+       "link": {
+        "workId": "linguagem-c-basicos",
+        "sectionId": "c-language-type",
+        "blockId": "c-language-type.Type_groups.0"
+       }
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "id": "c-language-if.Explanation.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "If "
+      },
+      {
+       "text": "expression",
+       "code": true
+      },
+      {
+       "text": " compares not equal to the integer zero, "
+      },
+      {
+       "text": "statement-true",
+       "code": true
+      },
+      {
+       "text": " is executed."
+      }
+     ]
+    },
+    {
+     "id": "c-language-if.Explanation.3",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "In the form "
+      },
+      {
+       "text": "(2)",
+       "code": true
+      },
+      {
+       "text": ", if "
+      },
+      {
+       "text": "expression",
+       "code": true
+      },
+      {
+       "text": " compares equal to the integer zero, "
+      },
+      {
+       "text": "statement_false",
+       "code": true
+      },
+      {
+       "text": " is executed."
+      }
+     ]
+    },
+    {
+     "id": "c-language-if.Explanation.4",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "As with all other selection and iteration statements, the entire if-statement has its own block scope: (since C99)"
+      }
+     ]
+    },
+    {
+     "id": "c-language-if.Explanation.5",
+     "type": "code",
+     "language": "c",
+     "codeContent": "enum {a, b};\nint different(void)\n{\n    if (sizeof(enum {b, a}) != sizeof(int))\n        return a; // a == 1\n    return b; // b == 0 in C89, b == 1 in C99\n}"
+    },
+    {
+     "id": "c-language-if.Notes.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Notes"
+      }
+     ]
+    },
+    {
+     "id": "c-language-if.Notes.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "The "
+      },
+      {
+       "text": "else",
+       "code": true
+      },
+      {
+       "text": " is always associated with the closest preceding "
+      },
+      {
+       "text": "if",
+       "code": true
+      },
+      {
+       "text": " (in other words, if "
+      },
+      {
+       "text": "statement-true",
+       "code": true
+      },
+      {
+       "text": " is also an if statement, then that inner if statement must contain an "
+      },
+      {
+       "text": "else",
+       "code": true
+      },
+      {
+       "text": " part as well):"
+      }
+     ]
+    },
+    {
+     "id": "c-language-if.Notes.2",
+     "type": "code",
+     "language": "c",
+     "codeContent": "int j = 1;\nif (i > 1)\n   if(j > 2)\n       printf(\"%d > 1 and %d > 2\\n\", i, j);\n    else // this else is part of if(j>2), not part of if(i>1)\n       printf(\"%d > 1 and %d <= 2\\n\", i, j);"
+    },
+    {
+     "id": "c-language-if.Notes.3",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "If "
+      },
+      {
+       "text": "statement-true",
+       "code": true
+      },
+      {
+       "text": " is entered through a "
+      },
+      {
+       "text": "goto",
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-goto"
+       }
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "statement-false",
+       "code": true
+      },
+      {
+       "text": " is not executed."
+      }
+     ]
+    },
+    {
+     "id": "c-language-if.Keywords.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Keywords"
+      }
+     ]
+    },
+    {
+     "id": "c-language-if.Keywords.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "if",
+       "code": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "else",
+       "code": true
+      }
+     ]
+    },
+    {
+     "id": "c-language-if.Example.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Example"
+      }
+     ]
+    },
+    {
+     "id": "c-language-if.Example.1",
+     "type": "code",
+     "language": "c",
+     "codeContent": "#include <stdio.h>\n\nint main(void)\n{\n    int i = 2;\n    if (i > 2) {\n        printf(\"first is true\\n\");\n    } else {\n        printf(\"first is false\\n\");\n    }\n\n    i = 3;\n    if (i == 3) printf(\"i == 3\\n\");\n\n    if (i != 3) printf(\"i != 3 is true\\n\");\n    else        printf(\"i != 3 is false\\n\");\n}",
+     "runnable": true
+    },
+    {
+     "id": "c-language-if.Example.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Output:"
+      }
+     ]
+    },
+    {
+     "id": "c-language-if.Example.3",
+     "type": "code",
+     "language": "text",
+     "codeContent": "first is false\ni == 3\ni != 3 is false"
+    },
+    {
+     "id": "c-language-if.References.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "References"
+      }
+     ],
+     "collapsed": true
+    },
+    {
+     "id": "c-language-if.References.1",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "C17 standard (ISO/IEC 9899:2018):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-if.References.2",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.8.4.1 The if statement (p: 108-109)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-if.References.3",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "C11 standard (ISO/IEC 9899:2011):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-if.References.4",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.8.4.1 The if statement (p: 148-149)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-if.References.5",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "C99 standard (ISO/IEC 9899:1999):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-if.References.6",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.8.4.1 The if statement (p: 133-134)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-if.References.7",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "C89/C90 standard (ISO/IEC 9899:1990):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-if.References.8",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "3.6.4.1 The if statement"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-if.See_also.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "See also"
+      }
+     ]
+    },
+    {
+     "id": "c-language-if.See_also.1",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "C++ documentation",
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/language/if"
+        }
+       },
+       {
+        "text": " for "
+       },
+       {
+        "text": "if",
+        "code": true
+       },
+       {
+        "text": " statement"
+       }
+      ]
+     ]
+    }
+   ],
+   "sourceUrl": "https://en.cppreference.com/w/c/language/if"
+  },
+  {
+   "id": "c-language-switch",
+   "order": 4,
+   "title": "switch statement",
+   "estimatedMin": 3,
+   "blocks": [
+    {
+     "id": "c-language-switch.intro.0",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Executes code according to the value of an integral argument."
+      }
+     ]
+    },
+    {
+     "id": "c-language-switch.intro.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Used where one or several out of many branches of code need to be executed according to an integral value."
+      }
+     ]
+    },
+    {
+     "id": "c-language-switch.Syntax.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Syntax"
+      }
+     ]
+    },
+    {
+     "id": "c-language-switch.Syntax.1",
+     "type": "code",
+     "language": "c",
+     "codeContent": "attr-spec-seq(optional) switch ( expression ) statement"
+    },
+    {
+     "id": "c-language-switch.Syntax.2",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "attr-spec-seq",
+        "code": true
+       },
+       {
+        "text": " – (C23)optional list of "
+       },
+       {
+        "text": "attributes",
+        "link": {
+         "workId": "linguagem-c-declaracoes",
+         "sectionId": "c-language-attributes"
+        }
+       },
+       {
+        "text": ", applied to the "
+       },
+       {
+        "text": "switch",
+        "code": true
+       },
+       {
+        "text": " statement"
+       }
+      ],
+      [
+       {
+        "text": "expression",
+        "code": true
+       },
+       {
+        "text": " – any "
+       },
+       {
+        "text": "expression",
+        "link": {
+         "workId": "linguagem-c-expressoes",
+         "sectionId": "c-language-expressions"
+        }
+       },
+       {
+        "text": " of "
+       },
+       {
+        "text": "integer type",
+        "link": {
+         "workId": "linguagem-c-basicos",
+         "sectionId": "c-language-type",
+         "blockId": "c-language-type.Type_groups.0"
+        }
+       },
+       {
+        "text": " (char, signed or unsigned integer, or enumeration)"
+       }
+      ],
+      [
+       {
+        "text": "statement",
+        "code": true
+       },
+       {
+        "text": " – any "
+       },
+       {
+        "text": "statement",
+        "link": {
+         "workId": "linguagem-c-comandos",
+         "sectionId": "c-language-statements"
+        }
+       },
+       {
+        "text": " (typically a compound statement). "
+       },
+       {
+        "text": "case:",
+        "code": true
+       },
+       {
+        "text": " and "
+       },
+       {
+        "text": "default:",
+        "code": true
+       },
+       {
+        "text": " labels are permitted in "
+       },
+       {
+        "text": "statement",
+        "code": true
+       },
+       {
+        "text": ", and "
+       },
+       {
+        "text": "break;",
+        "code": true
+       },
+       {
+        "text": " statement has special meaning."
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-switch.Syntax.3",
+     "type": "code",
+     "language": "c",
+     "codeContent": "case constant-expression : statement   (1) (until C23)\nattr-spec-seq(optional) case constant-expression : statement(optional)   (1) (since C23)\ndefault : statement   (2) (until C23)\nattr-spec-seq(optional) default : statement(optional)   (2) (since C23)"
+    },
+    {
+     "id": "c-language-switch.Syntax.4",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "constant-expression",
+        "code": true
+       },
+       {
+        "text": " – any integer "
+       },
+       {
+        "text": "constant expression",
+        "link": {
+         "workId": "linguagem-c-expressoes",
+         "sectionId": "c-language-constant_expression"
+        }
+       }
+      ],
+      [
+       {
+        "text": "attr-spec-seq",
+        "code": true
+       },
+       {
+        "text": " – (C23)optional list of "
+       },
+       {
+        "text": "attributes",
+        "link": {
+         "workId": "linguagem-c-declaracoes",
+         "sectionId": "c-language-attributes"
+        }
+       },
+       {
+        "text": ", applied to the label"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-switch.Explanation.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Explanation"
+      }
+     ]
+    },
+    {
+     "id": "c-language-switch.Explanation.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "The body of a switch statement may have an arbitrary number of "
+      },
+      {
+       "text": "case:",
+       "code": true
+      },
+      {
+       "text": " labels, as long as the values of all "
+      },
+      {
+       "text": "constant-expressions",
+       "code": true
+      },
+      {
+       "text": " are unique (after "
+      },
+      {
+       "text": "conversion",
+       "link": {
+        "workId": "linguagem-c-expressoes",
+        "sectionId": "c-language-conversion"
+       }
+      },
+      {
+       "text": " to the "
+      },
+      {
+       "text": "promoted type",
+       "link": {
+        "workId": "linguagem-c-expressoes",
+        "sectionId": "c-language-conversion",
+        "blockId": "c-language-conversion.Integer_promotions.0"
+       }
+      },
+      {
+       "text": " of "
+      },
+      {
+       "text": "expression",
+       "code": true
+      },
+      {
+       "text": "). At most one "
+      },
+      {
+       "text": "default:",
+       "code": true
+      },
+      {
+       "text": " label may be present (although nested switch statements may use their own "
+      },
+      {
+       "text": "default:",
+       "code": true
+      },
+      {
+       "text": " labels or have "
+      },
+      {
+       "text": "case:",
+       "code": true
+      },
+      {
+       "text": " labels whose constants are identical to the ones used in the enclosing switch)."
+      }
+     ]
+    },
+    {
+     "id": "c-language-switch.Explanation.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "If "
+      },
+      {
+       "text": "expression",
+       "code": true
+      },
+      {
+       "text": " evaluates to the value that is equal to the value of one of "
+      },
+      {
+       "text": "constant-expression",
+       "code": true
+      },
+      {
+       "text": "s after conversion to the promoted type of "
+      },
+      {
+       "text": "expression",
+       "code": true
+      },
+      {
+       "text": ", then control is transferred to the statement that is labeled with that "
+      },
+      {
+       "text": "constant-expression",
+       "code": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "id": "c-language-switch.Explanation.3",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "If "
+      },
+      {
+       "text": "expression",
+       "code": true
+      },
+      {
+       "text": " evaluates to a value that doesn't match any of the "
+      },
+      {
+       "text": "case:",
+       "code": true
+      },
+      {
+       "text": " labels, and the "
+      },
+      {
+       "text": "default:",
+       "code": true
+      },
+      {
+       "text": " label is present, control is transferred to the statement labeled with the "
+      },
+      {
+       "text": "default:",
+       "code": true
+      },
+      {
+       "text": " label."
+      }
+     ]
+    },
+    {
+     "id": "c-language-switch.Explanation.4",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "If "
+      },
+      {
+       "text": "expression",
+       "code": true
+      },
+      {
+       "text": " evaluates to a value that doesn't match any of the "
+      },
+      {
+       "text": "case:",
+       "code": true
+      },
+      {
+       "text": " labels, and the "
+      },
+      {
+       "text": "default:",
+       "code": true
+      },
+      {
+       "text": " label is not present, none of the switch body is executed."
+      }
+     ]
+    },
+    {
+     "id": "c-language-switch.Explanation.5",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "The "
+      },
+      {
+       "text": "break",
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-break"
+       }
+      },
+      {
+       "text": " statement, when encountered anywhere in "
+      },
+      {
+       "text": "statement",
+       "code": true
+      },
+      {
+       "text": ", exits the switch statement:"
+      }
+     ]
+    },
+    {
+     "id": "c-language-switch.Explanation.6",
+     "type": "code",
+     "language": "c",
+     "codeContent": "switch(1) {\n    case 1 : puts(\"1\"); // prints \"1\",\n    case 2 : puts(\"2\"); // then prints \"2\" (\"fall-through\")\n}"
+    },
+    {
+     "id": "c-language-switch.Explanation.7",
+     "type": "code",
+     "language": "c",
+     "codeContent": "switch(1) {\n    case 1 : puts(\"1\"); // prints \"1\"\n             break;     // and exits the switch\n    case 2 : puts(\"2\");\n             break;\n}"
+    },
+    {
+     "id": "c-language-switch.Explanation.8",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "As with all other selection and iteration statements, the switch statement establishes "
+      },
+      {
+       "text": "block scope",
+       "link": {
+        "workId": "linguagem-c-basicos",
+        "sectionId": "c-language-scope"
+       }
+      },
+      {
+       "text": ": any identifier introduced in the "
+      },
+      {
+       "text": "expression",
+       "code": true
+      },
+      {
+       "text": " goes out of scope after the "
+      },
+      {
+       "text": "statement",
+       "code": true
+      },
+      {
+       "text": ". (since C99)"
+      }
+     ]
+    },
+    {
+     "id": "c-language-switch.Explanation.9",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "If a VLA or another identifier with variably-modified type has a "
+      },
+      {
+       "text": "case:",
+       "code": true
+      },
+      {
+       "text": " or a "
+      },
+      {
+       "text": "default:",
+       "code": true
+      },
+      {
+       "text": " label within its scope, the entire switch statement must be in its scope (in other words, a VLA must be declared either before the entire switch or after the last label):"
+      }
+     ]
+    },
+    {
+     "id": "c-language-switch.Explanation.10",
+     "type": "code",
+     "language": "c",
+     "codeContent": "switch (expr)\n{\n        int i = 4; // not a VLA; OK to declare here\n        f(i); // never called\n//      int a[i]; // error: VLA cannot be declared here\n    case 0:\n        i = 17;\n    default:\n        int a[i]; // OK to declare VLA here\n        printf(\"%d\\n\", i); // prints 17 if expr == 0, prints indeterminate value otherwise\n}"
+    },
+    {
+     "id": "c-language-switch.Keywords.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Keywords"
+      }
+     ]
+    },
+    {
+     "id": "c-language-switch.Keywords.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "switch",
+       "code": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "case",
+       "code": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "default",
+       "code": true
+      }
+     ]
+    },
+    {
+     "id": "c-language-switch.Example.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Example"
+      }
+     ]
+    },
+    {
+     "id": "c-language-switch.Example.1",
+     "type": "code",
+     "language": "c",
+     "codeContent": "#include <stdio.h>\n\nvoid func(int x)\n{\n   printf(\"func(%d): \", x);\n   switch(x)\n   {\n      case 1: printf(\"case 1, \");\n      case 2: printf(\"case 2, \");\n      case 3: printf(\"case 3.\\n\"); break;\n      case 4: printf(\"case 4, \");\n      case 5:\n      case 6: printf(\"case 5 or case 6, \");\n      default: printf(\"default.\\n\");\n   }\n}\n\nint main(void)\n{\n   for(int i = 1; i < 9; ++i) func(i);\n}",
+     "runnable": true
+    },
+    {
+     "id": "c-language-switch.Example.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Output:"
+      }
+     ]
+    },
+    {
+     "id": "c-language-switch.Example.3",
+     "type": "code",
+     "language": "text",
+     "codeContent": "func(1): case 1, case 2, case 3.\nfunc(2): case 2, case 3.\nfunc(3): case 3.\nfunc(4): case 4, case 5 or case 6, default.\nfunc(5): case 5 or case 6, default.\nfunc(6): case 5 or case 6, default.\nfunc(7): default.\nfunc(8): default."
+    },
+    {
+     "id": "c-language-switch.References.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "References"
+      }
+     ],
+     "collapsed": true
+    },
+    {
+     "id": "c-language-switch.References.1",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "C17 standard (ISO/IEC 9899:2018):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-switch.References.2",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.8.4.2 The switch statement (p: 108-109)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-switch.References.3",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "C11 standard (ISO/IEC 9899:2011):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-switch.References.4",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.8.4.2 The switch statement (p: 149-150)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-switch.References.5",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "C99 standard (ISO/IEC 9899:1999):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-switch.References.6",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.8.4.2 The switch statement (p: 134-135)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-switch.References.7",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "C89/C90 standard (ISO/IEC 9899:1990):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-switch.References.8",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "3.6.4.2 The switch statement"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-switch.See_also.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "See also"
+      }
+     ]
+    },
+    {
+     "id": "c-language-switch.See_also.1",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "C++ documentation",
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/language/switch"
+        }
+       },
+       {
+        "text": " for "
+       },
+       {
+        "text": "switch",
+        "code": true
+       },
+       {
+        "text": " statement"
+       }
+      ]
+     ]
+    }
+   ],
+   "sourceUrl": "https://en.cppreference.com/w/c/language/switch"
+  },
+  {
+   "id": "c-language-for",
+   "order": 5,
+   "title": "for loop",
+   "estimatedMin": 3,
+   "blocks": [
+    {
+     "id": "c-language-for.intro.0",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Executes a loop."
+      }
+     ]
+    },
+    {
+     "id": "c-language-for.intro.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Used as a shorter equivalent of "
+      },
+      {
+       "text": "while loop",
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-while"
+       }
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "id": "c-language-for.Syntax.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Syntax"
+      }
+     ]
+    },
+    {
+     "id": "c-language-for.Syntax.1",
+     "type": "code",
+     "language": "c",
+     "codeContent": "attr-spec-seq(since C23)(optional) for ( init-clause ; cond-expression ; iteration-expression ) loop-statement"
+    },
+    {
+     "id": "c-language-for.Explanation.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Explanation"
+      }
+     ]
+    },
+    {
+     "id": "c-language-for.Explanation.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Behaves as follows:"
+      }
+     ]
+    },
+    {
+     "id": "c-language-for.Explanation.2",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "init-clause",
+        "code": true
+       },
+       {
+        "text": " may be an expression or a declaration(since C99)."
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-for.Explanation.3",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "An "
+       },
+       {
+        "text": "init-clause",
+        "code": true
+       },
+       {
+        "text": ", which is an expression, is evaluated once, before the first evaluation of "
+       },
+       {
+        "text": "cond-expression",
+        "code": true
+       },
+       {
+        "text": " and its result is discarded."
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-for.Explanation.5",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "(since C99)"
+      }
+     ]
+    },
+    {
+     "id": "c-language-for.Explanation.4",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "An "
+       },
+       {
+        "text": "init-clause",
+        "code": true
+       },
+       {
+        "text": ", which is a declaration, is in scope in the entire loop body, including the remainder of "
+       },
+       {
+        "text": "init-clause",
+        "code": true
+       },
+       {
+        "text": ", the entire "
+       },
+       {
+        "text": "cond-expression",
+        "code": true
+       },
+       {
+        "text": ", the entire "
+       },
+       {
+        "text": "iteration-expression",
+        "code": true
+       },
+       {
+        "text": " and the entire "
+       },
+       {
+        "text": "loop-statement",
+        "code": true
+       },
+       {
+        "text": ". Only "
+       },
+       {
+        "text": "auto",
+        "code": true
+       },
+       {
+        "text": " and "
+       },
+       {
+        "text": "register",
+        "code": true
+       },
+       {
+        "text": " "
+       },
+       {
+        "text": "storage class specifiers",
+        "link": {
+         "workId": "linguagem-c-declaracoes",
+         "sectionId": "c-language-storage_duration"
+        }
+       },
+       {
+        "text": " are allowed for the variables declared in this declaration."
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-for.Explanation.6",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "cond-expression",
+        "code": true
+       },
+       {
+        "text": " is evaluated before the loop body. If the result of the expression is zero, the loop statement is exited immediately."
+       }
+      ],
+      [
+       {
+        "text": "iteration-expression",
+        "code": true
+       },
+       {
+        "text": " is evaluated after the loop body and its result is discarded. After evaluating "
+       },
+       {
+        "text": "iteration-expression",
+        "code": true
+       },
+       {
+        "text": ", control is transferred to "
+       },
+       {
+        "text": "cond-expression",
+        "code": true
+       },
+       {
+        "text": "."
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-for.Explanation.7",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "init-clause",
+       "code": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "cond-expression",
+       "code": true
+      },
+      {
+       "text": ", and "
+      },
+      {
+       "text": "iteration-expression",
+       "code": true
+      },
+      {
+       "text": " are all optional. If "
+      },
+      {
+       "text": "cond-expression",
+       "code": true
+      },
+      {
+       "text": " is omitted, it is replaced with a non-zero integer constant, which makes the loop endless:"
+      }
+     ]
+    },
+    {
+     "id": "c-language-for.Explanation.8",
+     "type": "code",
+     "language": "c",
+     "codeContent": "for(;;) {\n   printf(\"endless loop!\");\n}"
+    },
+    {
+     "id": "c-language-for.Explanation.9",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "loop-statement",
+       "code": true
+      },
+      {
+       "text": " is not optional, but it may be a null statement:"
+      }
+     ]
+    },
+    {
+     "id": "c-language-for.Explanation.10",
+     "type": "code",
+     "language": "c",
+     "codeContent": "for(int n = 0; n < 10; ++n, printf(\"%d\\n\", n))\n    ; // null statement"
+    },
+    {
+     "id": "c-language-for.Explanation.11",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "If the execution of the loop needs to be terminated at some point, a "
+      },
+      {
+       "text": "break statement",
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-break"
+       }
+      },
+      {
+       "text": " can be used anywhere within the "
+      },
+      {
+       "text": "loop-statement",
+       "code": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "id": "c-language-for.Explanation.12",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "The "
+      },
+      {
+       "text": "continue statement",
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-continue"
+       }
+      },
+      {
+       "text": " used anywhere within the "
+      },
+      {
+       "text": "loop-statement",
+       "code": true
+      },
+      {
+       "text": " transfers control to "
+      },
+      {
+       "text": "iteration-expression",
+       "code": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "id": "c-language-for.Explanation.13",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "A program with an endless loop has undefined behavior if the loop has no observable behavior (I/O, volatile accesses, atomic or synchronization operation) in any part of its "
+      },
+      {
+       "text": "cond-expression",
+       "code": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "iteration-expression",
+       "code": true
+      },
+      {
+       "text": " or "
+      },
+      {
+       "text": "loop-statement",
+       "code": true
+      },
+      {
+       "text": ". This allows the compilers to optimize out all unobservable loops without proving that they terminate. The only exceptions are the loops where "
+      },
+      {
+       "text": "cond-expression",
+       "code": true
+      },
+      {
+       "text": " is omitted or is a constant expression; "
+      },
+      {
+       "text": "for(;;)",
+       "code": true
+      },
+      {
+       "text": " is always an endless loop."
+      }
+     ]
+    },
+    {
+     "id": "c-language-for.Explanation.14",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "As with all other selection and iteration statements, the for statement establishes "
+      },
+      {
+       "text": "block scope",
+       "link": {
+        "workId": "linguagem-c-basicos",
+        "sectionId": "c-language-scope"
+       }
+      },
+      {
+       "text": ": any identifier introduced in the "
+      },
+      {
+       "text": "init-clause",
+       "code": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "cond-expression",
+       "code": true
+      },
+      {
+       "text": ", or "
+      },
+      {
+       "text": "iteration-expression",
+       "code": true
+      },
+      {
+       "text": " goes out of scope after the "
+      },
+      {
+       "text": "loop-statement",
+       "code": true
+      },
+      {
+       "text": ". (since C99)"
+      }
+     ]
+    },
+    {
+     "id": "c-language-for.Explanation.15",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "attr-spec-seq",
+       "code": true
+      },
+      {
+       "text": " is an optional list of "
+      },
+      {
+       "text": "attributes",
+       "link": {
+        "workId": "linguagem-c-declaracoes",
+        "sectionId": "c-language-attributes"
+       }
+      },
+      {
+       "text": ", applied to the "
+      },
+      {
+       "text": "for",
+       "code": true
+      },
+      {
+       "text": " statement. (since C23)"
+      }
+     ]
+    },
+    {
+     "id": "c-language-for.Keywords.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Keywords"
+      }
+     ]
+    },
+    {
+     "id": "c-language-for.Keywords.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "for",
+       "code": true
+      }
+     ]
+    },
+    {
+     "id": "c-language-for.Notes.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Notes"
+      }
+     ]
+    },
+    {
+     "id": "c-language-for.Notes.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "The expression statement used as "
+      },
+      {
+       "text": "loop-statement",
+       "code": true
+      },
+      {
+       "text": " establishes its own block scope, distinct from the scope of "
+      },
+      {
+       "text": "init-clause",
+       "code": true
+      },
+      {
+       "text": ", unlike in C++:"
+      }
+     ]
+    },
+    {
+     "id": "c-language-for.Notes.2",
+     "type": "code",
+     "language": "c",
+     "codeContent": "for (int i = 0; ; ) {\n    long i = 1;   // valid C, invalid C++\n    // ...\n}"
+    },
+    {
+     "id": "c-language-for.Notes.3",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "It is possible to enter the body of a loop using "
+      },
+      {
+       "text": "goto",
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-goto"
+       }
+      },
+      {
+       "text": ". When entering a loop in this manner, "
+      },
+      {
+       "text": "init-clause",
+       "code": true
+      },
+      {
+       "text": " and "
+      },
+      {
+       "text": "cond-expression",
+       "code": true
+      },
+      {
+       "text": " are not executed. (If control then reaches the end of the loop body, repetition may occur including execution of "
+      },
+      {
+       "text": "cond-expression",
+       "code": true
+      },
+      {
+       "text": ".)"
+      }
+     ]
+    },
+    {
+     "id": "c-language-for.Example.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Example"
+      }
+     ]
+    },
+    {
+     "id": "c-language-for.Example.1",
+     "type": "code",
+     "language": "c",
+     "codeContent": "#include <stdio.h>\n#include <stdlib.h>\nenum { SIZE = 8 };\nint main(void)\n{\n    int array[SIZE];\n    for(size_t i = 0 ; i < SIZE; ++i)\n        array [i] = rand() % 2;\n    printf(\"Array filled!\\n\");\n    for (size_t i = 0; i < SIZE; ++i)\n        printf(\"%d \", array[i]);\n    putchar('\\n');\n}",
+     "runnable": true
+    },
+    {
+     "id": "c-language-for.Example.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Possible output:"
+      }
+     ]
+    },
+    {
+     "id": "c-language-for.Example.3",
+     "type": "code",
+     "language": "text",
+     "codeContent": "Array filled!\n1 0 1 1 1 1 0 0"
+    },
+    {
+     "id": "c-language-for.References.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "References"
+      }
+     ],
+     "collapsed": true
+    },
+    {
+     "id": "c-language-for.References.1",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "C17 standard (ISO/IEC 9899:2018):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-for.References.2",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.8.5.3 The for statement (p: 110)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-for.References.3",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "C11 standard (ISO/IEC 9899:2011):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-for.References.4",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.8.5.3 The for statement (p: 151)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-for.References.5",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "C99 standard (ISO/IEC 9899:1999):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-for.References.6",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.8.5.3 The for statement (p: 136)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-for.References.7",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "C89/C90 standard (ISO/IEC 9899:1990):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-for.References.8",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "3.6.5.3 The for statement"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-for.See_also.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "See also"
+      }
+     ]
+    },
+    {
+     "id": "c-language-for.See_also.1",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "C++ documentation",
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/language/for"
+        }
+       },
+       {
+        "text": " for "
+       },
+       {
+        "text": "for",
+        "code": true
+       },
+       {
+        "text": " loop"
+       }
+      ]
+     ]
+    }
+   ],
+   "sourceUrl": "https://en.cppreference.com/w/c/language/for"
+  },
+  {
+   "id": "c-language-while",
+   "order": 6,
+   "title": "while loop",
+   "estimatedMin": 3,
+   "blocks": [
+    {
+     "id": "c-language-while.intro.0",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Executes a "
+      },
+      {
+       "text": "statement",
+       "code": true
+      },
+      {
+       "text": " repeatedly, until the value of "
+      },
+      {
+       "text": "expression",
+       "code": true
+      },
+      {
+       "text": " becomes equal to zero. The test takes place before each iteration."
+      }
+     ]
+    },
+    {
+     "id": "c-language-while.Syntax.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Syntax"
+      }
+     ]
+    },
+    {
+     "id": "c-language-while.Syntax.1",
+     "type": "code",
+     "language": "c",
+     "codeContent": "attr-spec-seq(optional) while ( expression ) statement"
+    },
+    {
+     "id": "c-language-while.Syntax.2",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "expression",
+        "code": true
+       },
+       {
+        "text": " – any "
+       },
+       {
+        "text": "expression",
+        "link": {
+         "workId": "linguagem-c-expressoes",
+         "sectionId": "c-language-expressions"
+        }
+       },
+       {
+        "text": " of "
+       },
+       {
+        "text": "scalar type",
+        "link": {
+         "workId": "linguagem-c-basicos",
+         "sectionId": "c-language-type",
+         "blockId": "c-language-type.Type_groups.0"
+        }
+       },
+       {
+        "text": ". This expression is evaluated before each iteration, and if it compares equal to zero, the loop is exited."
+       }
+      ],
+      [
+       {
+        "text": "statement",
+        "code": true
+       },
+       {
+        "text": " – any "
+       },
+       {
+        "text": "statement",
+        "link": {
+         "workId": "linguagem-c-comandos",
+         "sectionId": "c-language-statements"
+        }
+       },
+       {
+        "text": ", typically a compound statement, which serves as the body of the loop"
+       }
+      ],
+      [
+       {
+        "text": "attr-spec-seq",
+        "code": true
+       },
+       {
+        "text": " – (C23)optional list of "
+       },
+       {
+        "text": "attributes",
+        "link": {
+         "workId": "linguagem-c-declaracoes",
+         "sectionId": "c-language-attributes"
+        }
+       },
+       {
+        "text": ", applied to the loop statement"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-while.Explanation.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Explanation"
+      }
+     ]
+    },
+    {
+     "id": "c-language-while.Explanation.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "A "
+      },
+      {
+       "text": "while",
+       "code": true
+      },
+      {
+       "text": " statement causes the "
+      },
+      {
+       "text": "statement",
+       "code": true
+      },
+      {
+       "text": " (also called the loop body) to be executed repeatedly until the "
+      },
+      {
+       "text": "expression",
+       "code": true
+      },
+      {
+       "text": " (also called controlling expression) compares equal to zero. The repetition occurs regardless of whether the loop body is entered normally or by a "
+      },
+      {
+       "text": "goto",
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-goto"
+       }
+      },
+      {
+       "text": " into the middle of "
+      },
+      {
+       "text": "statement",
+       "code": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "id": "c-language-while.Explanation.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "The evaluation of "
+      },
+      {
+       "text": "expression",
+       "code": true
+      },
+      {
+       "text": " takes place before each execution of "
+      },
+      {
+       "text": "statement",
+       "code": true
+      },
+      {
+       "text": " (unless entered by a goto). If the controlling expression needs to be evaluated after the loop body, the "
+      },
+      {
+       "text": "do-while loop",
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-do"
+       }
+      },
+      {
+       "text": " may be used."
+      }
+     ]
+    },
+    {
+     "id": "c-language-while.Explanation.3",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "If the execution of the loop needs to be terminated at some point, "
+      },
+      {
+       "text": "break statement",
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-break"
+       }
+      },
+      {
+       "text": " can be used as a terminating statement."
+      }
+     ]
+    },
+    {
+     "id": "c-language-while.Explanation.4",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "If the execution of the loop needs to be continued at the end of the loop body, "
+      },
+      {
+       "text": "continue statement",
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-continue"
+       }
+      },
+      {
+       "text": " can be used as a shortcut."
+      }
+     ]
+    },
+    {
+     "id": "c-language-while.Explanation.5",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "A program with an endless loop has undefined behavior if the loop has no observable behavior (I/O, volatile accesses, atomic or synchronization operation) in any part of its "
+      },
+      {
+       "text": "statement",
+       "code": true
+      },
+      {
+       "text": " or "
+      },
+      {
+       "text": "expression",
+       "code": true
+      },
+      {
+       "text": ". This allows the compilers to optimize out all unobservable loops without proving that they terminate. The only exceptions are the loops where "
+      },
+      {
+       "text": "expression",
+       "code": true
+      },
+      {
+       "text": " is a constant expression; "
+      },
+      {
+       "text": "while(true)",
+       "code": true
+      },
+      {
+       "text": " is always an endless loop."
+      }
+     ]
+    },
+    {
+     "id": "c-language-while.Explanation.6",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "As with all other selection and iteration statements, the while statement establishes "
+      },
+      {
+       "text": "block scope",
+       "link": {
+        "workId": "linguagem-c-basicos",
+        "sectionId": "c-language-scope"
+       }
+      },
+      {
+       "text": ": any identifier introduced in the "
+      },
+      {
+       "text": "expression",
+       "code": true
+      },
+      {
+       "text": " goes out of scope after the "
+      },
+      {
+       "text": "statement",
+       "code": true
+      },
+      {
+       "text": ". (since C99)"
+      }
+     ]
+    },
+    {
+     "id": "c-language-while.Notes.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Notes"
+      }
+     ]
+    },
+    {
+     "id": "c-language-while.Notes.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Boolean and pointer expressions are often used as loop controlling expressions. The boolean value "
+      },
+      {
+       "text": "false",
+       "code": true
+      },
+      {
+       "text": " and the null pointer value of any pointer type compare equal to zero."
+      }
+     ]
+    },
+    {
+     "id": "c-language-while.Keywords.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Keywords"
+      }
+     ]
+    },
+    {
+     "id": "c-language-while.Keywords.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "while",
+       "code": true
+      }
+     ]
+    },
+    {
+     "id": "c-language-while.Example.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Example"
+      }
+     ]
+    },
+    {
+     "id": "c-language-while.Example.1",
+     "type": "code",
+     "language": "c",
+     "codeContent": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\nenum { SIZE = 8 };\nint main(void)\n{\n    // trivial example\n    int array[SIZE], n = 0;\n    while(n < SIZE) array[n++] = rand() % 2;\n    puts(\"Array filled!\");\n    n = 0;\n    while(n < SIZE) printf(\"%d \", array[n++]);\n    printf(\"\\n\");\n\n    // classic strcpy() implementation\n    // (copies a null-terminated string from src to dst)\n    char src[] = \"Hello, world\", dst[sizeof src], *p = dst, *q = src;\n    while((*p++ = *q++)) // double parentheses (that are not strictly necessary)\n                         // used to suppress warnings, ensuring that this is an\n                         // assignment (as opposed to a comparison) by intention,\n                         // whose result is used as a truth value\n        ; // null statement\n    puts(dst);\n}",
+     "runnable": true
+    },
+    {
+     "id": "c-language-while.Example.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Output:"
+      }
+     ]
+    },
+    {
+     "id": "c-language-while.Example.3",
+     "type": "code",
+     "language": "text",
+     "codeContent": "Array filled!\n1 0 1 1 1 1 0 0\nHello, world"
+    },
+    {
+     "id": "c-language-while.References.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "References"
+      }
+     ],
+     "collapsed": true
+    },
+    {
+     "id": "c-language-while.References.1",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "C17 standard (ISO/IEC 9899:2018):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-while.References.2",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.8.5.1 The while statement (p: 109)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-while.References.3",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "C11 standard (ISO/IEC 9899:2011):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-while.References.4",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.8.5.1 The while statement (p: 151)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-while.References.5",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "C99 standard (ISO/IEC 9899:1999):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-while.References.6",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.8.5.1 The while statement (p: 136)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-while.References.7",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "C89/C90 standard (ISO/IEC 9899:1990):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-while.References.8",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "3.6.5.1 The while statement"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-while.See_also.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "See also"
+      }
+     ]
+    },
+    {
+     "id": "c-language-while.See_also.1",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "C++ documentation",
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/language/while"
+        }
+       },
+       {
+        "text": " for "
+       },
+       {
+        "text": "while",
+        "code": true
+       },
+       {
+        "text": " loop"
+       }
+      ]
+     ]
+    }
+   ],
+   "sourceUrl": "https://en.cppreference.com/w/c/language/while"
+  },
+  {
+   "id": "c-language-do",
+   "order": 7,
+   "title": "do-while loop",
+   "estimatedMin": 3,
+   "blocks": [
+    {
+     "id": "c-language-do.intro.0",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Executes a "
+      },
+      {
+       "text": "statement",
+       "code": true
+      },
+      {
+       "text": " repeatedly until the value of the condition "
+      },
+      {
+       "text": "expression",
+       "code": true
+      },
+      {
+       "text": " becomes false. The test takes place after each iteration."
+      }
+     ]
+    },
+    {
+     "id": "c-language-do.Syntax.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Syntax"
+      }
+     ]
+    },
+    {
+     "id": "c-language-do.Syntax.1",
+     "type": "code",
+     "language": "c",
+     "codeContent": "attr-spec-seq(optional) do statement while ( expression ) ;"
+    },
+    {
+     "id": "c-language-do.Syntax.2",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "expression",
+        "code": true
+       },
+       {
+        "text": " – any "
+       },
+       {
+        "text": "expression",
+        "link": {
+         "workId": "linguagem-c-expressoes",
+         "sectionId": "c-language-expressions"
+        }
+       },
+       {
+        "text": " of "
+       },
+       {
+        "text": "scalar type",
+        "link": {
+         "workId": "linguagem-c-basicos",
+         "sectionId": "c-language-type",
+         "blockId": "c-language-type.Type_groups.0"
+        }
+       },
+       {
+        "text": ". This expression is evaluated after each iteration, and if it compares equal to zero, the loop is exited."
+       }
+      ],
+      [
+       {
+        "text": "statement",
+        "code": true
+       },
+       {
+        "text": " – any "
+       },
+       {
+        "text": "statement",
+        "link": {
+         "workId": "linguagem-c-comandos",
+         "sectionId": "c-language-statements"
+        }
+       },
+       {
+        "text": ", typically a compound statement, which is the body of the loop"
+       }
+      ],
+      [
+       {
+        "text": "attr-spec-seq",
+        "code": true
+       },
+       {
+        "text": " – (C23)optional list of "
+       },
+       {
+        "text": "attributes",
+        "link": {
+         "workId": "linguagem-c-declaracoes",
+         "sectionId": "c-language-attributes"
+        }
+       },
+       {
+        "text": ", applied to the loop statement"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-do.Explanation.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Explanation"
+      }
+     ]
+    },
+    {
+     "id": "c-language-do.Explanation.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "A "
+      },
+      {
+       "text": "do-while",
+       "code": true
+      },
+      {
+       "text": " statement causes the "
+      },
+      {
+       "text": "statement",
+       "code": true
+      },
+      {
+       "text": " (also called the loop body) to be executed repeatedly until the "
+      },
+      {
+       "text": "expression",
+       "code": true
+      },
+      {
+       "text": " (also called controlling expression) compares equal to 0. The repetition occurs regardless of whether the loop body is entered normally or by a "
+      },
+      {
+       "text": "goto",
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-goto"
+       }
+      },
+      {
+       "text": " into the middle of "
+      },
+      {
+       "text": "statement",
+       "code": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "id": "c-language-do.Explanation.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "The evaluation of "
+      },
+      {
+       "text": "expression",
+       "code": true
+      },
+      {
+       "text": " takes place after each execution of "
+      },
+      {
+       "text": "statement",
+       "code": true
+      },
+      {
+       "text": " (whether entered normally or by a goto). If the controlling expression needs to be evaluated before the loop body, the "
+      },
+      {
+       "text": "while loop",
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-while"
+       }
+      },
+      {
+       "text": " or the "
+      },
+      {
+       "text": "for loop",
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-for"
+       }
+      },
+      {
+       "text": " may be used."
+      }
+     ]
+    },
+    {
+     "id": "c-language-do.Explanation.3",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "If the execution of the loop needs to be terminated at some point, "
+      },
+      {
+       "text": "break statement",
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-break"
+       }
+      },
+      {
+       "text": " can be used as terminating statement."
+      }
+     ]
+    },
+    {
+     "id": "c-language-do.Explanation.4",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "If the execution of the loop needs to be continued at the end of the loop body, "
+      },
+      {
+       "text": "continue statement",
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-continue"
+       }
+      },
+      {
+       "text": " can be used as a shortcut."
+      }
+     ]
+    },
+    {
+     "id": "c-language-do.Explanation.5",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "A program with an endless loop has undefined behavior if the loop has no observable behavior (I/O, volatile accesses, atomic or synchronization operation) in any part of its "
+      },
+      {
+       "text": "statement",
+       "code": true
+      },
+      {
+       "text": " or "
+      },
+      {
+       "text": "expression",
+       "code": true
+      },
+      {
+       "text": ". This allows the compilers to optimize out all unobservable loops without proving that they terminate. The only exceptions are the loops where "
+      },
+      {
+       "text": "expression",
+       "code": true
+      },
+      {
+       "text": " is a constant expression; "
+      },
+      {
+       "text": "do {...} while(true);",
+       "code": true
+      },
+      {
+       "text": " is always an endless loop."
+      }
+     ]
+    },
+    {
+     "id": "c-language-do.Explanation.6",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "As with all other selection and iteration statements, the do-while statement establishes "
+      },
+      {
+       "text": "block scope",
+       "link": {
+        "workId": "linguagem-c-basicos",
+        "sectionId": "c-language-scope"
+       }
+      },
+      {
+       "text": ": any identifier introduced in the "
+      },
+      {
+       "text": "expression",
+       "code": true
+      },
+      {
+       "text": " goes out of scope after the statement. (since C99)"
+      }
+     ]
+    },
+    {
+     "id": "c-language-do.Notes.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Notes"
+      }
+     ]
+    },
+    {
+     "id": "c-language-do.Notes.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Boolean and pointer expressions are often used as loop controlling expressions. The boolean value "
+      },
+      {
+       "text": "false",
+       "code": true
+      },
+      {
+       "text": " and the null pointer value of any pointer type compare equal to zero."
+      }
+     ]
+    },
+    {
+     "id": "c-language-do.Keywords.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Keywords"
+      }
+     ]
+    },
+    {
+     "id": "c-language-do.Keywords.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "do",
+       "code": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "while",
+       "code": true,
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-while"
+       }
+      }
+     ]
+    },
+    {
+     "id": "c-language-do.Example.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Example"
+      }
+     ]
+    },
+    {
+     "id": "c-language-do.Example.1",
+     "type": "code",
+     "language": "c",
+     "codeContent": "#include <stdio.h>\n#include <stdlib.h>\nenum { SIZE = 8 };\nint main(void)\n{\n    // trivial example\n    int array[SIZE], n = 0;\n    do array[n++] = rand() % 2; // the loop body is a single expression statement\n    while(n < SIZE);\n    puts(\"Array filled!\");\n    n = 0;\n    do { // the loop body is a compound statement\n        printf(\"%d \", array[n]);\n        ++n;\n    } while (n < SIZE);\n    printf(\"\\n\");\n\n    // the loop from K&R itoa(). The do-while loop is used\n    // because there is always at least one digit to generate\n    int num = 1234, i=0;\n    char s[10];\n    do s[i++] = num % 10 + '0'; // get next digit in reverse order\n    while ((num /= 10) > 0);\n    s[i] = '\\0';\n    puts(s);\n}",
+     "runnable": true
+    },
+    {
+     "id": "c-language-do.Example.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Possible output:"
+      }
+     ]
+    },
+    {
+     "id": "c-language-do.Example.3",
+     "type": "code",
+     "language": "text",
+     "codeContent": "Array filled!\n1 0 1 1 1 1 0 0\n4321"
+    },
+    {
+     "id": "c-language-do.References.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "References"
+      }
+     ],
+     "collapsed": true
+    },
+    {
+     "id": "c-language-do.References.1",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "C17 standard (ISO/IEC 9899:2018):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-do.References.2",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.8.5.2 The do statement (p: 109)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-do.References.3",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "C11 standard (ISO/IEC 9899:2011):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-do.References.4",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.8.5.2 The do statement (p: 151)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-do.References.5",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "C99 standard (ISO/IEC 9899:1999):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-do.References.6",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.8.5.2 The do statement (p: 136)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-do.References.7",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "C89/C90 standard (ISO/IEC 9899:1990):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-do.References.8",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "3.6.5.2 The do statement"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-do.See_also.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "See also"
+      }
+     ]
+    },
+    {
+     "id": "c-language-do.See_also.1",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "C++ documentation",
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/language/do"
+        }
+       },
+       {
+        "text": " for "
+       },
+       {
+        "text": "do",
+        "code": true
+       },
+       {
+        "text": "-"
+       },
+       {
+        "text": "while",
+        "code": true
+       },
+       {
+        "text": " loop"
+       }
+      ]
+     ]
+    }
+   ],
+   "sourceUrl": "https://en.cppreference.com/w/c/language/do"
+  },
+  {
+   "id": "c-language-continue",
+   "order": 8,
+   "title": "continue statement",
+   "estimatedMin": 1,
+   "blocks": [
+    {
+     "id": "c-language-continue.intro.0",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Causes the remaining portion of the enclosing "
+      },
+      {
+       "text": "for",
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-for"
+       }
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "while",
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-while"
+       }
+      },
+      {
+       "text": " or "
+      },
+      {
+       "text": "do-while",
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-do"
+       }
+      },
+      {
+       "text": " loop body to be skipped."
+      }
+     ]
+    },
+    {
+     "id": "c-language-continue.intro.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Used when it is otherwise awkward to ignore the remaining portion of the loop using conditional statements."
+      }
+     ]
+    },
+    {
+     "id": "c-language-continue.Syntax.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Syntax"
+      }
+     ]
+    },
+    {
+     "id": "c-language-continue.Syntax.1",
+     "type": "code",
+     "language": "c",
+     "codeContent": "attr-spec-seq(optional) continue ;"
+    },
+    {
+     "id": "c-language-continue.Syntax.2",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "attr-spec-seq",
+        "code": true
+       },
+       {
+        "text": " – (C23)optional list of "
+       },
+       {
+        "text": "attributes",
+        "link": {
+         "workId": "linguagem-c-declaracoes",
+         "sectionId": "c-language-attributes"
+        }
+       },
+       {
+        "text": ", applied to the "
+       },
+       {
+        "text": "continue",
+        "code": true
+       },
+       {
+        "text": " statement"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-continue.Explanation.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Explanation"
+      }
+     ]
+    },
+    {
+     "id": "c-language-continue.Explanation.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "The "
+      },
+      {
+       "text": "continue",
+       "code": true
+      },
+      {
+       "text": " statement causes a jump, as if by "
+      },
+      {
+       "text": "goto",
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-goto"
+       }
+      },
+      {
+       "text": ", to the end of the loop body (it may only appear within the loop body of "
+      },
+      {
+       "text": "for",
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-for"
+       }
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "while",
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-while"
+       }
+      },
+      {
+       "text": ", and "
+      },
+      {
+       "text": "do-while",
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-do"
+       }
+      },
+      {
+       "text": " loops)."
+      }
+     ]
+    },
+    {
+     "id": "c-language-continue.Explanation.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "For "
+      },
+      {
+       "text": "while",
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-while"
+       }
+      },
+      {
+       "text": " loop, it acts as"
+      }
+     ]
+    },
+    {
+     "id": "c-language-continue.Explanation.3",
+     "type": "code",
+     "language": "c",
+     "codeContent": "while (/* ... */) {\n   // ...\n   continue; // acts as goto contin;\n   // ...\n   contin:;\n}"
+    },
+    {
+     "id": "c-language-continue.Explanation.4",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "For "
+      },
+      {
+       "text": "do-while",
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-do"
+       }
+      },
+      {
+       "text": " loop, it acts as:"
+      }
+     ]
+    },
+    {
+     "id": "c-language-continue.Explanation.5",
+     "type": "code",
+     "language": "c",
+     "codeContent": "do {\n    // ...\n    continue; // acts as goto contin;\n    // ...\n    contin:;\n} while (/* ... */);"
+    },
+    {
+     "id": "c-language-continue.Explanation.6",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "For "
+      },
+      {
+       "text": "for",
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-for"
+       }
+      },
+      {
+       "text": " loop, it acts as:"
+      }
+     ]
+    },
+    {
+     "id": "c-language-continue.Explanation.7",
+     "type": "code",
+     "language": "c",
+     "codeContent": "for (/* ... */) {\n    // ...\n    continue; // acts as goto contin;\n    // ...\n    contin:;\n}"
+    },
+    {
+     "id": "c-language-continue.Keywords.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Keywords"
+      }
+     ]
+    },
+    {
+     "id": "c-language-continue.Keywords.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "continue",
+       "code": true
+      }
+     ]
+    },
+    {
+     "id": "c-language-continue.Example.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Example"
+      }
+     ]
+    },
+    {
+     "id": "c-language-continue.Example.1",
+     "type": "code",
+     "language": "c",
+     "codeContent": "#include <stdio.h>\n\nint main(void)\n{\n    for (int i = 0; i < 10; i++) {\n        if (i != 5) continue;\n        printf(\"%d \", i);             // this statement is skipped each time i != 5\n    }\n\n    printf(\"\\n\");\n\n    for (int j = 0; j < 2; j++) {\n        for (int k = 0; k < 5; k++) { // only this loop is affected by continue\n            if (k == 3) continue;\n            printf(\"%d%d \", j, k);    // this statement is skipped each time k == 3\n        }\n    }\n}",
+     "runnable": true
+    },
+    {
+     "id": "c-language-continue.Example.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Output:"
+      }
+     ]
+    },
+    {
+     "id": "c-language-continue.Example.3",
+     "type": "code",
+     "language": "text",
+     "codeContent": "5\n00 01 02 04 10 11 12 14"
+    },
+    {
+     "id": "c-language-continue.References.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "References"
+      }
+     ],
+     "collapsed": true
+    },
+    {
+     "id": "c-language-continue.References.1",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "C17 standard (ISO/IEC 9899:2018):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-continue.References.2",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.8.6.2 The continue statement (p: 111)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-continue.References.3",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "C11 standard (ISO/IEC 9899:2011):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-continue.References.4",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.8.6.2 The continue statement (p: 153)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-continue.References.5",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "C99 standard (ISO/IEC 9899:1999):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-continue.References.6",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.8.6.2 The continue statement (p: 138)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-continue.References.7",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "C89/C90 standard (ISO/IEC 9899:1990):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-continue.References.8",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "3.6.6.2 The continue statement"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-continue.See_also.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "See also"
+      }
+     ]
+    },
+    {
+     "id": "c-language-continue.See_also.1",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "C++ documentation",
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/language/continue"
+        }
+       },
+       {
+        "text": " for "
+       },
+       {
+        "text": "continue",
+        "code": true
+       },
+       {
+        "text": " statement"
+       }
+      ]
+     ]
+    }
+   ],
+   "sourceUrl": "https://en.cppreference.com/w/c/language/continue"
+  },
+  {
+   "id": "c-language-break",
+   "order": 9,
+   "title": "break statement",
+   "estimatedMin": 2,
+   "blocks": [
+    {
+     "id": "c-language-break.intro.0",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Causes the enclosing "
+      },
+      {
+       "text": "for",
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-for"
+       }
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "while",
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-while"
+       }
+      },
+      {
+       "text": " or "
+      },
+      {
+       "text": "do-while",
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-do"
+       }
+      },
+      {
+       "text": " loop or "
+      },
+      {
+       "text": "switch statement",
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-switch"
+       }
+      },
+      {
+       "text": " to terminate."
+      }
+     ]
+    },
+    {
+     "id": "c-language-break.intro.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Used when it is otherwise awkward to terminate the loop using the condition expression and conditional statements."
+      }
+     ]
+    },
+    {
+     "id": "c-language-break.Syntax.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Syntax"
+      }
+     ]
+    },
+    {
+     "id": "c-language-break.Syntax.1",
+     "type": "code",
+     "language": "c",
+     "codeContent": "attr-spec-seq (optional) break ;"
+    },
+    {
+     "id": "c-language-break.Syntax.2",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "attr-spec-seq",
+        "code": true
+       },
+       {
+        "text": " – (C23) optional list of "
+       },
+       {
+        "text": "attributes",
+        "link": {
+         "workId": "linguagem-c-declaracoes",
+         "sectionId": "c-language-attributes"
+        }
+       },
+       {
+        "text": ", applied to the "
+       },
+       {
+        "text": "break",
+        "code": true
+       },
+       {
+        "text": " statement"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-break.Syntax.3",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Appears only within the "
+      },
+      {
+       "text": "statement",
+       "code": true
+      },
+      {
+       "text": " of a loop body ("
+      },
+      {
+       "text": "while",
+       "code": true,
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-while"
+       }
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "do-while",
+       "code": true,
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-do"
+       }
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "for",
+       "code": true,
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-for"
+       }
+      },
+      {
+       "text": ") or within the "
+      },
+      {
+       "text": "statement",
+       "code": true
+      },
+      {
+       "text": " of a "
+      },
+      {
+       "text": "switch",
+       "code": true,
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-switch"
+       }
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "id": "c-language-break.Explanation.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Explanation"
+      }
+     ]
+    },
+    {
+     "id": "c-language-break.Explanation.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "After this statement the control is transferred to the statement or declaration immediately following the enclosing loop or switch, as if by "
+      },
+      {
+       "text": "goto",
+       "code": true,
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-goto"
+       }
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "id": "c-language-break.Keywords.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Keywords"
+      }
+     ]
+    },
+    {
+     "id": "c-language-break.Keywords.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "break",
+       "code": true
+      }
+     ]
+    },
+    {
+     "id": "c-language-break.Notes.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Notes"
+      }
+     ]
+    },
+    {
+     "id": "c-language-break.Notes.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "A break statement cannot be used to break out of multiple nested loops. The "
+      },
+      {
+       "text": "goto",
+       "code": true,
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-goto"
+       }
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": "statement",
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-goto"
+       }
+      },
+      {
+       "text": " may be used for this purpose."
+      }
+     ]
+    },
+    {
+     "id": "c-language-break.Example.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Example"
+      }
+     ]
+    },
+    {
+     "id": "c-language-break.Example.1",
+     "type": "code",
+     "language": "c",
+     "codeContent": "#include <stdio.h>\n\nint main(void)\n{\n    int i = 2;\n    switch (i)\n    {\n        case 1: printf(\"1\");\n        case 2: printf(\"2\");   // i==2, so execution starts at this case label\n        case 3: printf(\"3\");\n        case 4:\n        case 5: printf(\"45\");\n                break;         // execution of subsequent cases is terminated\n        case 6: printf(\"6\");\n    }\n    printf(\"\\n\");\n\n    // Compare outputs from these two nested for loops.\n    for (int j = 0; j < 2; j++)\n        for (int k = 0; k < 5; k++)\n            printf(\"%d%d \", j,k);\n    printf(\"\\n\");\n\n    for (int j = 0; j < 2; j++)\n    {\n        for (int k = 0; k < 5; k++) // only this loop is exited by break\n        {\n            if (k == 2)\n                break;\n            printf(\"%d%d \", j,k);\n        }\n    }\n}",
+     "runnable": true
+    },
+    {
+     "id": "c-language-break.Example.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Possible output:"
+      }
+     ]
+    },
+    {
+     "id": "c-language-break.Example.3",
+     "type": "code",
+     "language": "text",
+     "codeContent": "2345\n00 01 02 03 04 10 11 12 13 14\n00 01 10 11"
+    },
+    {
+     "id": "c-language-break.References.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "References"
+      }
+     ],
+     "collapsed": true
+    },
+    {
+     "id": "c-language-break.References.1",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "C17 standard (ISO/IEC 9899:2018):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-break.References.2",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.8.6.3 The break statement (p: 111)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-break.References.3",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "C11 standard (ISO/IEC 9899:2011):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-break.References.4",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.8.6.3 The break statement (p: 153)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-break.References.5",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "C99 standard (ISO/IEC 9899:1999):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-break.References.6",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.8.6.3 The break statement (p: 138)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-break.References.7",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "C89/C90 standard (ISO/IEC 9899:1990):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-break.References.8",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "3.6.6.3 The break statement"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-break.See_also.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "See also"
+      }
+     ]
+    },
+    {
+     "id": "c-language-break.See_also.1",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "[[fallthrough]]",
+        "code": true,
+        "link": {
+         "workId": "linguagem-c-comandos",
+         "sectionId": "c-language-attributes-fallthrough"
+        }
+       },
+       {
+        "text": "(C23) – indicates that the fall through from the previous case label is intentional and should not be diagnosed by a compiler that warns on fall-through (attribute specifier)"
+       }
+      ],
+      [
+       {
+        "text": "C++ documentation",
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/language/break"
+        }
+       },
+       {
+        "text": " for "
+       },
+       {
+        "text": "break",
+        "code": true
+       },
+       {
+        "text": " statement"
+       }
+      ]
+     ]
+    }
+   ],
+   "sourceUrl": "https://en.cppreference.com/w/c/language/break"
+  },
+  {
+   "id": "c-language-attributes-fallthrough",
+   "order": 10,
+   "title": "C attribute: fallthrough (since C23)",
+   "estimatedMin": 1,
+   "blocks": [
+    {
+     "id": "c-language-attributes-fallthrough.intro.0",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Indicates that the fall through from the previous case label is intentional and should not be diagnosed by a compiler that warns on fallthrough."
+      }
+     ]
+    },
+    {
+     "id": "c-language-attributes-fallthrough.Syntax.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Syntax"
+      }
+     ]
+    },
+    {
+     "id": "c-language-attributes-fallthrough.Syntax.1",
+     "type": "code",
+     "language": "c",
+     "codeContent": "[[ fallthrough ]] [[ __fallthrough__ ]]"
+    },
+    {
+     "id": "c-language-attributes-fallthrough.Explanation.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Explanation"
+      }
+     ]
+    },
+    {
+     "id": "c-language-attributes-fallthrough.Explanation.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "May only be used in an "
+      },
+      {
+       "text": "attribute declaration",
+       "link": {
+        "workId": "linguagem-c-declaracoes",
+        "sectionId": "c-language-declarations"
+       }
+      },
+      {
+       "text": " to create a fallthrough declaration ("
+      },
+      {
+       "text": "[[fallthrough]];",
+       "code": true
+      },
+      {
+       "text": ")."
+      }
+     ]
+    },
+    {
+     "id": "c-language-attributes-fallthrough.Explanation.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "A fallthrough declaration may only be used in a "
+      },
+      {
+       "text": "switch",
+       "code": true,
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-switch"
+       }
+      },
+      {
+       "text": " statement, where the next block item (statement, declaration, or label) to be encounted is a statement with a "
+      },
+      {
+       "text": "case",
+       "code": true
+      },
+      {
+       "text": " or "
+      },
+      {
+       "text": "default",
+       "code": true
+      },
+      {
+       "text": " label for that switch statement."
+      }
+     ]
+    },
+    {
+     "id": "c-language-attributes-fallthrough.Explanation.3",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Indicates that the fall through from the previous case label is intentional and should not be diagnosed by a compiler that warns on fallthrough."
+      }
+     ]
+    },
+    {
+     "id": "c-language-attributes-fallthrough.Example.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Example"
+      }
+     ]
+    },
+    {
+     "id": "c-language-attributes-fallthrough.Example.1",
+     "type": "code",
+     "language": "c",
+     "codeContent": "#include <stdbool.h>\n\nvoid g(void) {}\nvoid h(void) {}\nvoid i(void) {}\n\nvoid f(int n) {\n  switch (n) {\n    case 1:\n    case 2:\n      g();\n     [[fallthrough]];\n    case 3: // no warning on fallthrough\n      h();\n    case 4: // compiler may warn on fallthrough\n      if(n < 3) {\n          i();\n          [[fallthrough]]; // OK\n      }\n      else {\n          return;\n      }\n    case 5:\n      while (false) {\n        [[fallthrough]]; // ill-formed: no subsequent case or default label\n      }\n    case 6:\n      [[fallthrough]]; // ill-formed: no subsequent case or default label\n  }\n}\n\nint main(void) {}",
+     "runnable": true
+    },
+    {
+     "id": "c-language-attributes-fallthrough.See_also.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "See also"
+      }
+     ]
+    },
+    {
+     "id": "c-language-attributes-fallthrough.See_also.1",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "C++ documentation",
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/language/attributes/fallthrough"
+        }
+       },
+       {
+        "text": " for "
+       },
+       {
+        "text": "fallthrough",
+        "code": true
+       }
+      ]
+     ]
+    }
+   ],
+   "sourceUrl": "https://en.cppreference.com/w/c/language/attributes/fallthrough"
+  },
+  {
+   "id": "c-language-goto",
+   "order": 11,
+   "title": "goto statement",
+   "estimatedMin": 2,
+   "blocks": [
+    {
+     "id": "c-language-goto.intro.0",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Transfers control unconditionally to the desired location."
+      }
+     ]
+    },
+    {
+     "id": "c-language-goto.intro.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Used when it is otherwise impossible to transfer control to the desired location using conventional constructs."
+      }
+     ]
+    },
+    {
+     "id": "c-language-goto.Syntax.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Syntax"
+      }
+     ]
+    },
+    {
+     "id": "c-language-goto.Syntax.1",
+     "type": "code",
+     "language": "c",
+     "codeContent": "attr-spec-seq(optional) goto label ;"
+    },
+    {
+     "id": "c-language-goto.Syntax.2",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "label",
+        "code": true
+       },
+       {
+        "text": " – target "
+       },
+       {
+        "text": "label",
+        "link": {
+         "workId": "linguagem-c-comandos",
+         "sectionId": "c-language-statements",
+         "blockId": "c-language-statements.Labels.0"
+        }
+       },
+       {
+        "text": " for the "
+       },
+       {
+        "text": "goto",
+        "code": true
+       },
+       {
+        "text": " statement"
+       }
+      ],
+      [
+       {
+        "text": "attr-spec-seq",
+        "code": true
+       },
+       {
+        "text": " – (C23)optional list of "
+       },
+       {
+        "text": "attributes",
+        "link": {
+         "workId": "linguagem-c-declaracoes",
+         "sectionId": "c-language-attributes"
+        }
+       },
+       {
+        "text": ", applied to the "
+       },
+       {
+        "text": "goto",
+        "code": true
+       },
+       {
+        "text": " statement"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-goto.Explanation.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Explanation"
+      }
+     ]
+    },
+    {
+     "id": "c-language-goto.Explanation.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "The "
+      },
+      {
+       "text": "goto",
+       "code": true
+      },
+      {
+       "text": " statement causes an unconditional jump (transfer of control) to the statement prefixed by the named "
+      },
+      {
+       "text": "label",
+       "code": true
+      },
+      {
+       "text": " (which must appear in the same function as the goto statement), except when this jump would enter the scope of a "
+      },
+      {
+       "text": "variable-length array",
+       "link": {
+        "workId": "linguagem-c-declaracoes",
+        "sectionId": "c-language-array"
+       }
+      },
+      {
+       "text": " or another "
+      },
+      {
+       "text": "variably-modified type",
+       "link": {
+        "workId": "linguagem-c-declaracoes",
+        "sectionId": "c-language-declarations"
+       }
+      },
+      {
+       "text": ".(since C99)"
+      }
+     ]
+    },
+    {
+     "id": "c-language-goto.Explanation.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "A "
+      },
+      {
+       "text": "label",
+       "code": true
+      },
+      {
+       "text": " is an identifier followed by a colon ("
+      },
+      {
+       "text": ":",
+       "code": true
+      },
+      {
+       "text": ") and a statement(until C23). Labels are the only identifiers that have function scope: they can be used (in a goto statement) anywhere in the same function in which they appear. There may be multiple labels before any statement."
+      }
+     ]
+    },
+    {
+     "id": "c-language-goto.Explanation.3",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Entering the scope of a non-variably modified variable is permitted: (since C99)"
+      }
+     ]
+    },
+    {
+     "id": "c-language-goto.Explanation.4",
+     "type": "code",
+     "language": "c",
+     "codeContent": "goto lab1; // OK: going into the scope of a regular variable\n    int n = 5;\nlab1:; // Note, n is uninitialized, as if declared by int n;\n\n//   goto lab2;   // Error: going into the scope of two VM types\n     double a[n]; // a VLA\n     int (*p)[n]; // a VM pointer\nlab2:"
+    },
+    {
+     "id": "c-language-goto.Explanation.5",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "If "
+      },
+      {
+       "text": "goto",
+       "code": true
+      },
+      {
+       "text": " leaves the scope of a VLA, it is deallocated (and may be reallocated if its initialization is executed again):"
+      }
+     ]
+    },
+    {
+     "id": "c-language-goto.Explanation.6",
+     "type": "code",
+     "language": "c",
+     "codeContent": "{\n   int n = 1;\nlabel:;\n   int a[n]; // re-allocated 10 times, each with a different size\n   if (n++ < 10) goto label; // leaving the scope of a VM\n}"
+    },
+    {
+     "id": "c-language-goto.Keywords.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Keywords"
+      }
+     ]
+    },
+    {
+     "id": "c-language-goto.Keywords.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "goto",
+       "code": true
+      }
+     ]
+    },
+    {
+     "id": "c-language-goto.Notes.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Notes"
+      }
+     ]
+    },
+    {
+     "id": "c-language-goto.Notes.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Because declarations are not statements, a label before a declaration must use a null statement (a semicolon immediately after the colon). Same applies to a label before the end of a block. (until C23)"
+      }
+     ]
+    },
+    {
+     "id": "c-language-goto.Notes.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "C++ imposes additional limitations on the "
+      },
+      {
+       "text": "goto",
+       "code": true
+      },
+      {
+       "text": " statement, but allows labels before declarations (which are statements in C++)."
+      }
+     ]
+    },
+    {
+     "id": "c-language-goto.Example.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Example"
+      }
+     ]
+    },
+    {
+     "id": "c-language-goto.Example.1",
+     "type": "code",
+     "language": "c",
+     "codeContent": "#include <stdio.h>\n\nint main(void)\n{\n    // goto can be used to leave a multi-level loop easily\n    for (int x = 0; x < 3; x++) {\n        for (int y = 0; y < 3; y++) {\n            printf(\"(%d;%d)\\n\",x,y);\n            if (x + y >= 3) goto endloop;\n        }\n    }\nendloop:;\n}",
+     "runnable": true
+    },
+    {
+     "id": "c-language-goto.Example.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Output:"
+      }
+     ]
+    },
+    {
+     "id": "c-language-goto.Example.3",
+     "type": "code",
+     "language": "text",
+     "codeContent": "(0;0)\n(0;1)\n(0;2)\n(1;0)\n(1;1)\n(1;2)"
+    },
+    {
+     "id": "c-language-goto.References.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "References"
+      }
+     ],
+     "collapsed": true
+    },
+    {
+     "id": "c-language-goto.References.1",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "C17 standard (ISO/IEC 9899:2018):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-goto.References.2",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.8.6.1 The goto statement (p: 110-111)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-goto.References.3",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "C11 standard (ISO/IEC 9899:2011):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-goto.References.4",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.8.6.1 The goto statement (p: 152-153)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-goto.References.5",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "C99 standard (ISO/IEC 9899:1999):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-goto.References.6",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.8.6.1 The goto statement (p: 137-138)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-goto.References.7",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "C89/C90 standard (ISO/IEC 9899:1990):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-goto.References.8",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "3.6.6.1 The goto statement"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-goto.See_also.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "See also"
+      }
+     ]
+    },
+    {
+     "id": "c-language-goto.See_also.1",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "C++ documentation",
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/language/goto"
+        }
+       },
+       {
+        "text": " for "
+       },
+       {
+        "text": "goto",
+        "code": true
+       },
+       {
+        "text": " statement"
+       }
+      ]
+     ]
+    }
+   ],
+   "sourceUrl": "https://en.cppreference.com/w/c/language/goto"
+  },
+  {
+   "id": "c-language-return",
+   "order": 12,
+   "title": "return statement",
+   "estimatedMin": 2,
+   "blocks": [
+    {
+     "id": "c-language-return.intro.0",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Terminates current function and returns specified value to the caller function."
+      }
+     ]
+    },
+    {
+     "id": "c-language-return.Syntax.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Syntax"
+      }
+     ]
+    },
+    {
+     "id": "c-language-return.Syntax.1",
+     "type": "code",
+     "language": "c",
+     "codeContent": "attr-spec-seq(optional) return expression ;   (1)\nattr-spec-seq(optional) return ;   (2)"
+    },
+    {
+     "id": "c-language-return.Syntax.2",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "expression",
+        "code": true
+       },
+       {
+        "text": " – expression used for initializing the return value of the function"
+       }
+      ],
+      [
+       {
+        "text": "attr-spec-seq",
+        "code": true
+       },
+       {
+        "text": " – (C23)optional list of "
+       },
+       {
+        "text": "attributes",
+        "link": {
+         "workId": "linguagem-c-declaracoes",
+         "sectionId": "c-language-attributes"
+        }
+       },
+       {
+        "text": ", applied to the "
+       },
+       {
+        "text": "return",
+        "code": true
+       },
+       {
+        "text": " statement"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-return.Explanation.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Explanation"
+      }
+     ]
+    },
+    {
+     "id": "c-language-return.Explanation.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "1) Evaluates the "
+      },
+      {
+       "text": "expression",
+       "code": true
+      },
+      {
+       "text": ", terminates the current function and returns the result of the "
+      },
+      {
+       "text": "expression",
+       "code": true
+      },
+      {
+       "text": " to the caller (the value returned becomes the value of the function call expression). Only valid if the function return type is not "
+      },
+      {
+       "text": "void",
+       "code": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "id": "c-language-return.Explanation.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "2) Terminates the current function. Only valid if the function return type is "
+      },
+      {
+       "text": "void",
+       "code": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "id": "c-language-return.Explanation.3",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "If the type of the "
+      },
+      {
+       "text": "expression",
+       "code": true
+      },
+      {
+       "text": " is different from the return type of the function, its value is "
+      },
+      {
+       "text": "converted",
+       "link": {
+        "workId": "linguagem-c-expressoes",
+        "sectionId": "c-language-conversion"
+       }
+      },
+      {
+       "text": " as if by assignment to an object whose type is the return type of the function, except that overlap between object representations is permitted:"
+      }
+     ]
+    },
+    {
+     "id": "c-language-return.Explanation.4",
+     "type": "code",
+     "language": "c",
+     "codeContent": "struct s { double i; } f(void); // function returning struct s\nunion { struct { int f1; struct s f2; } u1;\n        struct { struct s f3; int f4; } u2; } g;\nstruct s f(void)\n{\n    return g.u1.f2;\n}\nint main(void)\n{\n// g.u2.f3 = g.u1.f2; // undefined behavior (overlap in assignment)\n   g.u2.f3 = f();     // well-defined\n}",
+     "runnable": true
+    },
+    {
+     "id": "c-language-return.Explanation.5",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "If the return type is a real floating type, the result may be represented in "
+      },
+      {
+       "text": "greater range and precision",
+       "link": {
+        "url": "https://en.cppreference.com/w/c/types/limits/FLT_EVAL_METHOD"
+       }
+      },
+      {
+       "text": " than implied by the new type."
+      }
+     ]
+    },
+    {
+     "id": "c-language-return.Explanation.6",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Reaching the end of a function returning "
+      },
+      {
+       "text": "void",
+       "code": true
+      },
+      {
+       "text": " is equivalent to "
+      },
+      {
+       "text": "return;",
+       "code": true
+      },
+      {
+       "text": ". Reaching the end of any other value-returning function is undefined behavior if the result of the function is used in an expression (it is allowed to discard such return value). For "
+      },
+      {
+       "text": "main",
+       "code": true
+      },
+      {
+       "text": ", see "
+      },
+      {
+       "text": "main",
+       "code": true,
+       "link": {
+        "workId": "linguagem-c-basicos",
+        "sectionId": "c-language-main_function"
+       }
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": "function",
+       "link": {
+        "workId": "linguagem-c-basicos",
+        "sectionId": "c-language-main_function"
+       }
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "id": "c-language-return.Explanation.7",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Executing the "
+      },
+      {
+       "text": "return",
+       "code": true
+      },
+      {
+       "text": " statement in a "
+      },
+      {
+       "text": "no-return function",
+       "link": {
+        "workId": "linguagem-c-funcoes",
+        "sectionId": "c-language-_Noreturn"
+       }
+      },
+      {
+       "text": " is undefined behavior. (since C11)"
+      }
+     ]
+    },
+    {
+     "id": "c-language-return.Keywords.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Keywords"
+      }
+     ]
+    },
+    {
+     "id": "c-language-return.Keywords.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "return",
+       "code": true
+      }
+     ]
+    },
+    {
+     "id": "c-language-return.Example.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Example"
+      }
+     ]
+    },
+    {
+     "id": "c-language-return.Example.1",
+     "type": "code",
+     "language": "c",
+     "codeContent": "#include <stdio.h>\n\nvoid fa(int i)\n{\n    if (i == 2)\n       return;\n    printf(\"fa():   %d\\n\", i);\n} // implied return;\n\nint fb(int i)\n{\n    if (i > 4)\n       return 4;\n    printf(\"fb():   %d\\n\", i);\n    return 2;\n}\n\nint main(void)\n{\n    fa(2);\n    fa(1);\n    int i = fb(5);   // the return value 4 used to initializes i\n    i = fb(i);       // the return value 2 used as rhs of assignment\n    printf(\"main(): %d\\n\", i);\n}",
+     "runnable": true
+    },
+    {
+     "id": "c-language-return.Example.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Output:"
+      }
+     ]
+    },
+    {
+     "id": "c-language-return.Example.3",
+     "type": "code",
+     "language": "text",
+     "codeContent": "fa():   1\nfb():   4\nmain(): 2"
+    },
+    {
+     "id": "c-language-return.References.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "References"
+      }
+     ],
+     "collapsed": true
+    },
+    {
+     "id": "c-language-return.References.1",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "C17 standard (ISO/IEC 9899:2018):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-return.References.2",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.8.6.4 The return statement (p: 111-112)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-return.References.3",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "C11 standard (ISO/IEC 9899:2011):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-return.References.4",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.8.6.4 The return statement (p: 154)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-return.References.5",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "C99 standard (ISO/IEC 9899:1999):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-return.References.6",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.8.6.4 The return statement (p: 139)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-return.References.7",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "C89/C90 standard (ISO/IEC 9899:1990):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-return.References.8",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "3.6.6.4 The return statement"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-return.See_also.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "See also"
+      }
+     ]
+    },
+    {
+     "id": "c-language-return.See_also.1",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "C++ documentation",
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/language/return"
+        }
+       },
+       {
+        "text": " for "
+       },
+       {
+        "text": "return",
+        "code": true
+       },
+       {
+        "text": " statement"
+       }
+      ]
+     ]
+    }
+   ],
+   "sourceUrl": "https://en.cppreference.com/w/c/language/return"
+  },
+  {
+   "id": "exercicios-comandos",
+   "order": 13,
+   "title": "Exercícios",
+   "estimatedMin": 1,
+   "blocks": [
+    {
+     "id": "exercicios-comandos.intro.0",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Escolha uma alternativa para ver a resposta e a explicação. Nada é guardado: dá para refazer quando quiser."
+      }
+     ]
+    },
+    {
+     "id": "exercicios-comandos.perguntas.0",
+     "type": "quiz",
+     "quiz": {
+      "prompt": [
+       {
+        "text": "O que é impresso?"
+       }
+      ],
+      "options": [
+       [
+        {
+         "text": "dois",
+         "code": true
+        }
+       ],
+       [
+        {
+         "text": "dois",
+         "code": true
+        },
+        {
+         "text": " e "
+        },
+        {
+         "text": "três",
+         "code": true
+        }
+       ],
+       [
+        {
+         "text": "dois",
+         "code": true
+        },
+        {
+         "text": ", "
+        },
+        {
+         "text": "três",
+         "code": true
+        },
+        {
+         "text": " e "
+        },
+        {
+         "text": "outro",
+         "code": true
+        }
+       ],
+       [
+        {
+         "text": "Nada"
+        }
+       ]
+      ],
+      "answer": 2,
+      "explanation": [
+       {
+        "text": "O "
+       },
+       {
+        "text": "switch",
+        "code": true
+       },
+       {
+        "text": " salta para "
+       },
+       {
+        "text": "case 2",
+        "code": true
+       },
+       {
+        "text": " e, sem "
+       },
+       {
+        "text": "break",
+        "code": true
+       },
+       {
+        "text": ", continua pelos "
+       },
+       {
+        "text": "case",
+        "code": true
+       },
+       {
+        "text": " seguintes até o fim do bloco."
+       }
+      ],
+      "review": {
+       "label": "Rever o assunto",
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-switch"
+       }
+      },
+      "code": "int x = 2;\nswitch (x) {\ncase 1: puts(\"um\");\ncase 2: puts(\"dois\");\ncase 3: puts(\"três\");\ndefault: puts(\"outro\");\n}",
+      "codeLanguage": "c"
+     }
+    },
+    {
+     "id": "exercicios-comandos.perguntas.1",
+     "type": "quiz",
+     "quiz": {
+      "prompt": [
+       {
+        "text": "Quantas vezes o corpo de "
+       },
+       {
+        "text": "do { ... } while (0);",
+        "code": true
+       },
+       {
+        "text": " executa?"
+       }
+      ],
+      "options": [
+       [
+        {
+         "text": "Nenhuma"
+        }
+       ],
+       [
+        {
+         "text": "Uma"
+        }
+       ],
+       [
+        {
+         "text": "Infinitas"
+        }
+       ],
+       [
+        {
+         "text": "Depende do compilador"
+        }
+       ]
+      ],
+      "answer": 1,
+      "explanation": [
+       {
+        "text": "O "
+       },
+       {
+        "text": "do-while",
+        "code": true
+       },
+       {
+        "text": " testa a condição depois de cada volta, então o corpo roda uma vez antes do primeiro teste. É por isso que macros com vários comandos costumam vir dentro de "
+       },
+       {
+        "text": "do { ... } while (0)",
+        "code": true
+       },
+       {
+        "text": "."
+       }
+      ],
+      "review": {
+       "label": "Rever o assunto",
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-do"
+       }
+      }
+     }
+    },
+    {
+     "id": "exercicios-comandos.perguntas.2",
+     "type": "quiz",
+     "quiz": {
+      "prompt": [
+       {
+        "text": "O que é impresso?"
+       }
+      ],
+      "options": [
+       [
+        {
+         "text": "0 1 2 3",
+         "code": true
+        }
+       ],
+       [
+        {
+         "text": "0 1 3",
+         "code": true
+        }
+       ],
+       [
+        {
+         "text": "0 1",
+         "code": true
+        }
+       ],
+       [
+        {
+         "text": "0 1 3 4",
+         "code": true
+        }
+       ]
+      ],
+      "answer": 1,
+      "explanation": [
+       {
+        "text": "Com "
+       },
+       {
+        "text": "i == 2",
+        "code": true
+       },
+       {
+        "text": ", o "
+       },
+       {
+        "text": "continue",
+        "code": true
+       },
+       {
+        "text": " pula o "
+       },
+       {
+        "text": "printf",
+        "code": true
+       },
+       {
+        "text": " e vai para o "
+       },
+       {
+        "text": "i++",
+        "code": true
+       },
+       {
+        "text": ". Com "
+       },
+       {
+        "text": "i == 4",
+        "code": true
+       },
+       {
+        "text": ", o "
+       },
+       {
+        "text": "break",
+        "code": true
+       },
+       {
+        "text": " sai do laço antes de imprimir."
+       }
+      ],
+      "review": {
+       "label": "Rever o assunto",
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-continue"
+       }
+      },
+      "code": "for (int i = 0; i < 5; i++) {\n    if (i == 2) continue;\n    if (i == 4) break;\n    printf(\"%d \", i);\n}",
+      "codeLanguage": "c"
+     }
+    },
+    {
+     "id": "exercicios-comandos.perguntas.3",
+     "type": "quiz",
+     "quiz": {
+      "prompt": [
+       {
+        "text": "A qual "
+       },
+       {
+        "text": "if",
+        "code": true
+       },
+       {
+        "text": " pertence o "
+       },
+       {
+        "text": "else",
+        "code": true
+       },
+       {
+        "text": "?"
+       }
+      ],
+      "options": [
+       [
+        {
+         "text": "Ao "
+        },
+        {
+         "text": "if (a)",
+         "code": true
+        },
+        {
+         "text": ", como a indentação sugere"
+        }
+       ],
+       [
+        {
+         "text": "Ao "
+        },
+        {
+         "text": "if (b)",
+         "code": true
+        },
+        {
+         "text": ", o mais próximo que ainda não tem "
+        },
+        {
+         "text": "else",
+         "code": true
+        }
+       ],
+       [
+        {
+         "text": "A nenhum: é erro de compilação"
+        }
+       ],
+       [
+        {
+         "text": "Depende do compilador"
+        }
+       ]
+      ],
+      "answer": 1,
+      "explanation": [
+       {
+        "text": "O "
+       },
+       {
+        "text": "else",
+        "code": true
+       },
+       {
+        "text": " pertence ao "
+       },
+       {
+        "text": "if",
+        "code": true
+       },
+       {
+        "text": " mais próximo que ainda não tem "
+       },
+       {
+        "text": "else",
+        "code": true
+       },
+       {
+        "text": ", sem olhar a indentação. Para ligá-lo ao "
+       },
+       {
+        "text": "if (a)",
+        "code": true
+       },
+       {
+        "text": ", ponha chaves em volta do "
+       },
+       {
+        "text": "if (b)",
+        "code": true
+       },
+       {
+        "text": "."
+       }
+      ],
+      "review": {
+       "label": "Rever o assunto",
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-if"
+       }
+      },
+      "code": "if (a)\n    if (b) puts(\"x\");\nelse\n    puts(\"y\");",
+      "codeLanguage": "c"
+     }
+    },
+    {
+     "id": "exercicios-comandos.perguntas.4",
+     "type": "quiz",
+     "quiz": {
+      "prompt": [
+       {
+        "text": "Uma função "
+       },
+       {
+        "text": "int f(void)",
+        "code": true
+       },
+       {
+        "text": " chega ao "
+       },
+       {
+        "text": "}",
+        "code": true
+       },
+       {
+        "text": " final sem passar por "
+       },
+       {
+        "text": "return",
+        "code": true
+       },
+       {
+        "text": ", e quem chamou usa o valor. O que acontece?"
+       }
+      ],
+      "options": [
+       [
+        {
+         "text": "Ela devolve 0"
+        }
+       ],
+       [
+        {
+         "text": "Comportamento indefinido"
+        }
+       ],
+       [
+        {
+         "text": "Erro de compilação, sempre"
+        }
+       ],
+       [
+        {
+         "text": "Ela devolve o último valor calculado"
+        }
+       ]
+      ],
+      "answer": 1,
+      "explanation": [
+       {
+        "text": "Chegar ao fim de uma função que devolve valor sem passar por "
+       },
+       {
+        "text": "return",
+        "code": true
+       },
+       {
+        "text": " só é problema se o valor for usado, e aí o comportamento é indefinido. A exceção é "
+       },
+       {
+        "text": "main",
+        "code": true
+       },
+       {
+        "text": ": chegar ao fim dela equivale a "
+       },
+       {
+        "text": "return 0",
+        "code": true
+       },
+       {
+        "text": "."
+       }
+      ],
+      "review": {
+       "label": "Rever o assunto",
+       "link": {
+        "workId": "linguagem-c-comandos",
+        "sectionId": "c-language-return"
+       }
+      }
+     }
+    }
+   ],
+   "language": "pt-BR"
+  }
+ ]
+}

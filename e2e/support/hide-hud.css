@@ -1,0 +1,6 @@
+/* Injetado só nas capturas de um bloco do leitor: o HUD fixo não cobre nem muda o recorte. */
+lectio-desktop-hud,
+lectio-mobile-hud,
+lectio-mobile-dock {
+  visibility: hidden !important;
+}

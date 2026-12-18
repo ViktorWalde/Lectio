@@ -7,6 +7,7 @@ import {
   addRevisions,
   addSyntax,
   addTable,
+  isLineTable,
 } from './cppreference-tables';
 import { hasClass, tagOf } from './dom';
 import { GAP } from './gaps';
@@ -34,6 +35,7 @@ const HANDLERS: readonly Handler[] = [
   [(el) => hasClass(el, 't-rev-begin'), addRevisions],
   [(el) => hasClass(el, 'mainpagediv'), addLineList],
   [(el) => tagOf(el) === 'table' && !!el.querySelector('.mainpagediv'), addLayoutTable],
+  [(el) => tagOf(el) === 'table' && isLineTable(el), addLineList],
   [(el) => tagOf(el) === 'table', addTable],
   [(el) => tagOf(el) === 'hr', ignore],
   [() => true, walkChildren],

@@ -91,8 +91,11 @@ describe('página do cppreference → seção', () => {
       [{ text: 'name', code: true }, { text: ' – the name of the struct' }],
     ]);
     expect(seeAlso.listItems).toEqual([
-      [{ text: 'alignas', code: true }, { text: ' (C11) – sets alignment' }],
-      [{ text: 'C++ documentation for Pointer' }],
+      [
+        { text: 'alignas', code: true, link: { url: 'x.html' } },
+        { text: ' (C11) – sets alignment' },
+      ],
+      [{ text: 'C++ documentation', link: { url: 'y.html' } }, { text: ' for Pointer' }],
     ]);
   });
 
@@ -153,6 +156,32 @@ describe('página do cppreference → seção', () => {
     expect(blocks.map((b) => (b.listItems ? b.listItems.map(text) : text(b.segments)))).toEqual([
       'Basic concepts',
       ['Comments', 'Identifier - Scope'],
+    ]);
+  });
+
+  it('tabela que só arruma uma lista em colunas vira uma lista só, com os links', () => {
+    const [list] = blocksOf(`<table class="wikitable"><tbody><tr>
+      <td><p><a href="../keyword/auto.html"><code>auto</code></a><br><a href="../keyword/if.html"><code>if</code></a> (C23)<br></p></td>
+      <td><p><a href="../keyword/int.html"><code>int</code></a><br></p></td></tr></tbody></table>`);
+    expect(list.type).toBe('list');
+    expect(list.listItems?.map(text)).toEqual(['auto', 'if (C23)', 'int']);
+    expect(list.listItems?.[0][0]).toEqual({
+      text: 'auto',
+      code: true,
+      link: { url: '../keyword/auto.html' },
+    });
+  });
+
+  it('referências começam recolhidas; exemplo com main pode ser executado', () => {
+    const blocks = blocksOf(`<h3><span class="mw-headline" id="Example">Example</span></h3>
+      <div class="mw-geshi"><div class="c source-c"><pre>int main(void) { return 0; }</pre></div></div>
+      <div class="mw-geshi"><div class="c source-c"><pre>int x;</pre></div></div>
+      <h3><span class="mw-headline" id="References">References</span></h3>`);
+    expect(blocks.map((b) => [b.type, !!b.collapsed, !!b.runnable])).toEqual([
+      ['heading', false, false],
+      ['code', false, true],
+      ['code', false, false],
+      ['heading', true, false],
     ]);
   });
 

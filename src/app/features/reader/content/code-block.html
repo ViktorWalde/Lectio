@@ -1,0 +1,42 @@
+@let b = block();
+<div [class.code-card]="docs()" [class.book-code-card]="!docs()">
+  <lectio-code-toolbar [title]="title()">
+    @if (runUrl(); as url) {
+      <a
+        class="code-btn"
+        [href]="url"
+        target="_blank"
+        rel="noopener"
+        title="Abre o exemplo no Compiler Explorer (godbolt.org), que compila e executa o código"
+        (click)="$event.stopPropagation()"
+        >Executar ↗</a
+      >
+    }
+    <button type="button" class="code-btn" (click)="$event.stopPropagation(); code.toggleWrap()">
+      @if (docs()) {
+        Quebra: {{ code.wrap() ? 'ON' : 'OFF' }}
+      } @else {
+        {{ code.wrap() ? 'Wrap ON' : 'Wrap OFF' }}
+      }
+    </button>
+    <button type="button" class="code-btn" (click)="$event.stopPropagation(); copy()">
+      {{ code.copiedBlockId() === b.id ? 'Copiado ✓' : 'Copiar' }}
+    </button>
+    @if (!docs()) {
+      <button
+        type="button"
+        class="code-btn"
+        (click)="$event.stopPropagation(); code.expand(b)"
+        title="Expandir código em largura total"
+      >
+        Expandir ⤢
+      </button>
+    }
+  </lectio-code-toolbar>
+  <lectio-code-listing
+    [code]="b.codeContent"
+    [language]="b.language"
+    [wrap]="code.wrap()"
+    [compact]="!docs()"
+  />
+</div>

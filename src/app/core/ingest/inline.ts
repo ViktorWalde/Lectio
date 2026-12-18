@@ -1,4 +1,4 @@
-import { TextSegment } from '../models';
+import { SegmentLink, TextSegment } from '../models';
 import { collapseSpaces, hasClass, isBlockTag, isElement, isText, tagOf } from './dom';
 import { GAP, Gaps } from './gaps';
 
@@ -21,7 +21,8 @@ const isCode = (el: Element): boolean => CODE_TAGS.has(tagOf(el)) || hasClass(el
 
 /**
  * Texto corrido de um trecho de HTML em segmentos: código no meio do texto vira segmento de
- * código e o resto vira texto. Negrito, itálico e links ficam só com o texto.
+ * código e o resto vira texto. Negrito e itálico ficam só com o texto. O link guarda o `href`
+ * como está no arquivo, em `link.url`: resolveLinks() o troca pelo destino no acervo ou no site.
  */
 export function inlineSegments(nodes: Iterable<Node>, gaps: Gaps): TextSegment[] {
   const raw: TextSegment[] = [];
@@ -36,40 +37,80 @@ function collect(node: Node, out: TextSegment[], gaps: Gaps): void {
   }
   if (!isElement(node) || hasClass(node, ...SKIPPED_CLASSES)) return;
   if (isCode(node)) {
-    out.push({ text: collapseSpaces(node.textContent ?? ''), code: true });
+    out.push(codeSegment(node));
     return;
   }
-  countDropped(node, gaps);
+  if (tagOf(node) === 'img') gaps.count(GAP.image);
   const gap = tagOf(node) === 'br' || isBlockTag(node) ? [{ text: ' ' }] : [];
   out.push(...gap);
+  const start = out.length;
   for (const child of node.childNodes) collect(child, out, gaps);
+  linkFrom(start, out, rawLink(node));
   out.push(...gap);
 }
 
-/** O texto do link e da legenda fica; o destino do link e a imagem saem, e o relatório conta. */
-function countDropped(el: Element, gaps: Gaps): void {
-  const tag = tagOf(el);
-  if (tag === 'img') gaps.count(GAP.image);
-  if (tag === 'a') gaps.count(GAP.link);
+/** O link vale para o que o elemento produziu; o de dentro vale mais (código com link). */
+function linkFrom(start: number, out: TextSegment[], link: SegmentLink | undefined): void {
+  if (link) for (let i = start; i < out.length; i++) out[i].link ??= link;
+}
+
+/** Código no meio do texto; `<span class="t-lc"><a>printf</a></span>` leva o link junto. */
+export function codeSegment(el: Element): TextSegment {
+  const anchor = tagOf(el) === 'a' ? el : el.querySelector('a[href]');
+  const link = anchor ? rawLink(anchor) : undefined;
+  const text = collapseSpaces(el.textContent ?? '');
+  return link ? { text, code: true, link } : { text, code: true };
 }
 
 /**
- * Junta vizinhos do mesmo tipo, tira espaços repetidos e os das pontas. O espaço em volta de
- * um trecho de código fica no texto vizinho, para o código sair limpo.
+ * O `href` de um link do wiki, ainda relativo à página. Link para página que não existe
+ * (classe `new`, o "link vermelho" do MediaWiki) não conta.
+ */
+export function rawLink(el: Element): SegmentLink | undefined {
+  if (tagOf(el) !== 'a' || hasClass(el, 'new')) return undefined;
+  const href = el.getAttribute('href');
+  return href ? { url: href } : undefined;
+}
+
+/**
+ * Junta vizinhos do mesmo tipo e do mesmo link, tira espaços repetidos e os das pontas. O
+ * espaço em volta de um trecho de código ou de um link fica no texto vizinho, para o código e
+ * o sublinhado do link saírem limpos.
  */
 export function tidy(raw: readonly TextSegment[]): TextSegment[] {
   const out: TextSegment[] = [];
-  for (const seg of raw) {
+  for (const seg of raw.flatMap(unpadLink)) {
     const text = seg.code ? seg.text.trim() : seg.text;
     if (!text) continue;
     const last = out.at(-1);
-    if (last && !!last.code === !!seg.code) last.text += text;
-    else out.push(seg.code ? { text, code: true } : { text });
+    if (last && !!last.code === !!seg.code && sameLink(last.link, seg.link)) last.text += text;
+    else out.push(plain(seg, text));
   }
   for (const seg of out) if (!seg.code) seg.text = seg.text.replace(/ {2,}/g, ' ');
   trimEdges(out);
   return out.filter((seg) => seg.text !== '');
 }
+
+function plain(seg: TextSegment, text: string): TextSegment {
+  const out: TextSegment = seg.code ? { text, code: true } : { text };
+  if (seg.link) out.link = { ...seg.link };
+  return out;
+}
+
+/** " Comments" com link vira " " sem link e "Comments" com link. */
+function unpadLink(seg: TextSegment): TextSegment[] {
+  if (!seg.link || seg.code) return [seg];
+  const core = seg.text.trim();
+  if (!core) return [{ text: seg.text }];
+  const lead = seg.text.slice(0, seg.text.indexOf(core));
+  const trail = seg.text.slice(lead.length + core.length);
+  return [{ text: lead }, { ...seg, text: core }, { text: trail }];
+}
+
+const linkKey = (link?: SegmentLink): string =>
+  link ? [link.url, link.workId, link.sectionId, link.blockId].join('|') : '';
+
+export const sameLink = (a?: SegmentLink, b?: SegmentLink): boolean => linkKey(a) === linkKey(b);
 
 function trimEdges(segments: TextSegment[]): void {
   const first = segments[0];

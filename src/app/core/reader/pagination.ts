@@ -23,21 +23,24 @@ export function blockWeight(item: Pick<BookPageItem, 'block' | 'isSectionStart'>
   return (item.isSectionStart ? SECTION_HEADING_WEIGHT : 0) + bodyWeight(item.block);
 }
 
-function bodyWeight(block: BookPageItem['block']): number {
+type Block = BookPageItem['block'];
+
+/** Peso por tipo de bloco, a partir do tamanho do texto; o que não está aqui é texto corrido. */
+const WEIGHTS: Partial<Record<Block['type'], (block: Block, textLen: number) => number>> = {
+  code: (_, len) => 240 + Math.min(360, len * 0.55),
+  table: () => 260,
+  heading: () => 80,
+  // Cada item começa numa linha nova: conta a linha que sobra no fim de cada um.
+  list: (b, len) => Math.max(100, len * 1.05 + (b.listItems?.length ?? 0) * 40),
+  // Um cartão por linha no modo Livro: título e uma linha de texto.
+  cards: (b) => 60 + (b.cards?.length ?? 0) * 90,
+  // Alternativas em botões e a explicação, que já ocupa o espaço antes da resposta.
+  quiz: (b, len) => 220 + len * 1.2 + (b.quiz?.options.length ?? 0) * 40,
+};
+
+function bodyWeight(block: Block): number {
   const textLen = extractBlockText(block).length;
-  switch (block.type) {
-    case 'code':
-      return 240 + Math.min(360, textLen * 0.55);
-    case 'table':
-      return 260;
-    case 'heading':
-      return 80;
-    case 'list':
-      // Cada item começa numa linha nova: conta a linha que sobra no fim de cada um.
-      return Math.max(100, textLen * 1.05 + (block.listItems?.length ?? 0) * 40);
-    default:
-      return Math.max(100, textLen * 1.05);
-  }
+  return WEIGHTS[block.type]?.(block, textLen) ?? Math.max(100, textLen * 1.05);
 }
 
 export function pageCapacity(m: PaginationMetrics): number {

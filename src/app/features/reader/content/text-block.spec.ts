@@ -43,4 +43,23 @@ describe('TextBlock', () => {
     const ol = await render({ id: 'o', type: 'list', listOrdered: true, listItems: items }, false);
     expect(ol.querySelectorAll('ol.book > li').length).toBe(2);
   });
+
+  it('subtítulo de parte recolhível vira botão, sem links dentro, e avisa o toque', async () => {
+    const fixture = TestBed.createComponent(TextBlock);
+    fixture.componentRef.setInput('block', {
+      id: 'h',
+      type: 'heading',
+      headingLevel: 3,
+      segments: [{ text: 'References', link: { url: 'x' } }],
+    });
+    fixture.componentRef.setInput('fold', 'closed');
+    let toggles = 0;
+    fixture.componentInstance.foldToggle.subscribe(() => toggles++);
+    await fixture.whenStable();
+    const button = (fixture.nativeElement as HTMLElement).querySelector('h3 > button');
+    expect(button?.getAttribute('aria-expanded')).toBe('false');
+    expect(button?.querySelector('a')).toBeNull();
+    (button as HTMLButtonElement).click();
+    expect(toggles).toBe(1);
+  });
 });

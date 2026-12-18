@@ -1,10 +1,12 @@
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 
 import { TextSegment } from '../../../core/models';
 import { InlineText } from './inline-text';
 
 describe('InlineText', () => {
   async function render(segments: TextSegment[], allowMark = true): Promise<HTMLElement> {
+    TestBed.configureTestingModule({ providers: [provideRouter([])] });
     const fixture = TestBed.createComponent(InlineText);
     fixture.componentRef.setInput('segments', segments);
     fixture.componentRef.setInput('allowMark', allowMark);
@@ -32,5 +34,23 @@ describe('InlineText', () => {
     const el = await render([{ text: 'ver ' }, { text: 'isto', mark: true }, { text: '!' }], false);
     expect(el.querySelector('mark')).toBeNull();
     expect(visible(el)).toBe('ver isto!');
+  });
+
+  it('link do acervo abre no leitor (com o endereço do trecho); o de fora, em outra aba', async () => {
+    const el = await render([
+      { text: 'Veja ' },
+      { text: 'ponteiros', link: { workId: 'w', sectionId: 's', blockId: 's.Null.0' } },
+      { text: ' e ' },
+      { text: 'strlen', code: true, link: { url: 'https://site/strlen' } },
+      { text: '.' },
+    ]);
+    expect(visible(el)).toBe('Veja ponteiros e strlen.');
+    const [inner, outer] = [...el.querySelectorAll('a')];
+    expect(inner.getAttribute('href')).toBe('/ler/w/s#s.Null.0');
+    expect(inner.target).toBe('');
+    expect(outer.getAttribute('href')).toBe('https://site/strlen');
+    expect(outer.target).toBe('_blank');
+    expect(outer.rel).toBe('noopener');
+    expect(outer.classList).toContain('inline-code');
   });
 });

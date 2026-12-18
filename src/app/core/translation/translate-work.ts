@@ -1,4 +1,5 @@
 import { ContentBlock, Section, TextSegment, Work } from '../models';
+import { relink, translatedLinks } from './relink';
 
 /** Traduz um texto; no app, o tradutor nativo do navegador; nos testes, um falso. */
 export type TranslateText = (text: string) => Promise<string>;
@@ -19,13 +20,16 @@ export function translationPair(language: string): TranslationPair | null {
   return null;
 }
 
-/** Ordem de tradução: a seção aberta primeiro, depois as seguintes e, por fim, as anteriores. */
+/**
+ * Ordem de tradução: a seção aberta primeiro, depois as seguintes e, por fim, as anteriores.
+ * Seção com idioma próprio (o guia em português de uma obra em inglês) fica como está.
+ */
 export function translationOrder(sections: readonly Section[], openId: string | null): Section[] {
   const open = Math.max(
     0,
     sections.findIndex((s) => s.id === openId),
   );
-  return [...sections.slice(open), ...sections.slice(0, open)];
+  return [...sections.slice(open), ...sections.slice(0, open)].filter((s) => !s.language);
 }
 
 /** A obra com as seções já traduzidas no lugar das originais (mesmos ids). */
@@ -67,14 +71,16 @@ export async function translateSection(
   return { section: { ...section, title, blocks }, failed };
 }
 
+/** Blocos que não passam pelo tradutor: código e os do guia escrito em português. */
+const UNTRANSLATED = new Set<ContentBlock['type']>(['code', 'cards', 'quiz']);
+
 /** Traduz o texto de um bloco. Código, código no meio do texto e termos do glossário não mudam. */
 export async function translateBlock(
   block: ContentBlock,
   translate: TranslateText,
 ): Promise<ContentBlock> {
+  if (UNTRANSLATED.has(block.type)) return block;
   switch (block.type) {
-    case 'code':
-      return block;
     case 'table':
       return {
         ...block,
@@ -98,8 +104,9 @@ export async function translateBlock(
 const kept = (segment: TextSegment): boolean => !!segment.code || !!segment.glossaryTerm;
 
 /**
- * Traduz o parágrafo inteiro, para a frase sair natural, e recoloca nele os trechos mantidos.
- * Se o tradutor mexeu em algum deles, traduz pedaço por pedaço entre os trechos mantidos.
+ * Traduz o parágrafo inteiro, para a frase sair natural, e recoloca nele os trechos mantidos e
+ * os links (relink). Se o tradutor mexeu num trecho mantido, traduz pedaço por pedaço entre
+ * eles; cada pedaço guarda o próprio link.
  */
 export async function translateSegments(
   segments: readonly TextSegment[],
@@ -108,7 +115,7 @@ export async function translateSegments(
   if (!segments.some((s) => !kept(s) && s.text.trim())) return [...segments];
   const whole = await translate(segments.map((s) => s.text).join(''));
   const resplit = keepSegments(whole, segments);
-  if (resplit) return resplit;
+  if (resplit) return relink(resplit, await translatedLinks(segments, translate));
   const pieces: TextSegment[] = [];
   for (const s of segments) {
     pieces.push(kept(s) ? s : { ...s, text: await translatePiece(s.text, translate) });

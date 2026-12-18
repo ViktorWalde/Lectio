@@ -1,10 +1,10 @@
 {
  "works": [
   {
-   "id": "cppreference-c",
-   "slug": "cppreference-c",
-   "title": "C language",
-   "subtitle": "Referência da linguagem C · cppreference.com",
+   "id": "linguagem-c-basicos",
+   "slug": "linguagem-c-basicos",
+   "title": "Conceitos básicos de C",
+   "subtitle": "Linguagem C · volume 1 de 8",
    "author": "Colaboradores do cppreference.com",
    "format": "documentation",
    "versionLabel": "cppreference, arquivo de 2025-02-09",
@@ -15,12 +15,289 @@
     "C",
     "Linguagem"
    ],
-   "summary": "A referência da linguagem C do cppreference.com: conceitos básicos, palavras-chave, pré-processador, comandos, expressões, inicialização, declarações e funções, em inglês.",
+   "summary": "Como o código vira programa, nomes, escopo, tempo de vida, tipos, objetos, a função main e comportamento indefinido. Referência em inglês, com apresentação e exercícios em português.",
    "licenseCode": "CC-BY-SA-3.0",
    "sourceUrl": "https://en.cppreference.com/w/c/language",
-   "attribution": "\"C language\", do cppreference.com, pelos colaboradores do site, sob a licença CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Original: https://en.cppreference.com/w/c/language, arquivo offline de 2025-02-09. Adaptado para o Lectiolume: a navegação do site, os avisos editoriais, os links e os botões de execução dos exemplos foram retirados, e o texto foi convertido para os blocos do leitor.",
-   "estimatedMin": 435,
-   "file": "cppreference-c/en.json"
+   "attribution": "\"C language\", do cppreference.com, pelos colaboradores do site, sob a licença CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Original: https://en.cppreference.com/w/c/language, arquivo offline de 2025-02-09. Adaptado para o Lectiolume: o texto foi dividido em volumes por assunto e convertido para os blocos do leitor; a navegação do site e os avisos editoriais foram retirados; os links levam à página no Lectiolume ou no site; o botão de execução dos exemplos abre o Compiler Explorer. A apresentação e os exercícios de cada volume foram escritos para o Lectiolume e seguem a mesma licença.",
+   "series": {
+    "id": "linguagem-c",
+    "title": "Linguagem C",
+    "volume": 1,
+    "volumes": 8
+   },
+   "estimatedMin": 93,
+   "file": "cppreference-c/basicos.en.json"
+  },
+  {
+   "id": "linguagem-c-expressoes",
+   "slug": "linguagem-c-expressoes",
+   "title": "Expressões em C",
+   "subtitle": "Linguagem C · volume 2 de 8",
+   "author": "Colaboradores do cppreference.com",
+   "format": "documentation",
+   "versionLabel": "cppreference, arquivo de 2025-02-09",
+   "language": "en",
+   "spineColor": "#34495E",
+   "spineAccent": "#A9C3D6",
+   "topics": [
+    "C",
+    "Linguagem"
+   ],
+   "summary": "Operadores, constantes, literais, conversões implícitas, ordem de avaliação e precedência. Referência em inglês, com apresentação e exercícios em português.",
+   "licenseCode": "CC-BY-SA-3.0",
+   "sourceUrl": "https://en.cppreference.com/w/c/language",
+   "attribution": "\"C language\", do cppreference.com, pelos colaboradores do site, sob a licença CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Original: https://en.cppreference.com/w/c/language, arquivo offline de 2025-02-09. Adaptado para o Lectiolume: o texto foi dividido em volumes por assunto e convertido para os blocos do leitor; a navegação do site e os avisos editoriais foram retirados; os links levam à página no Lectiolume ou no site; o botão de execução dos exemplos abre o Compiler Explorer. A apresentação e os exercícios de cada volume foram escritos para o Lectiolume e seguem a mesma licença.",
+   "series": {
+    "id": "linguagem-c",
+    "title": "Linguagem C",
+    "volume": 2,
+    "volumes": 8
+   },
+   "estimatedMin": 139,
+   "file": "cppreference-c/expressoes.en.json"
+  },
+  {
+   "id": "linguagem-c-comandos",
+   "slug": "linguagem-c-comandos",
+   "title": "Comandos em C",
+   "subtitle": "Linguagem C · volume 3 de 8",
+   "author": "Colaboradores do cppreference.com",
+   "format": "documentation",
+   "versionLabel": "cppreference, arquivo de 2025-02-09",
+   "language": "en",
+   "spineColor": "#34495E",
+   "spineAccent": "#A9C3D6",
+   "topics": [
+    "C",
+    "Linguagem"
+   ],
+   "summary": "if, switch, os laços for, while e do-while, break, continue, goto e return. Referência em inglês, com apresentação e exercícios em português.",
+   "licenseCode": "CC-BY-SA-3.0",
+   "sourceUrl": "https://en.cppreference.com/w/c/language",
+   "attribution": "\"C language\", do cppreference.com, pelos colaboradores do site, sob a licença CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Original: https://en.cppreference.com/w/c/language, arquivo offline de 2025-02-09. Adaptado para o Lectiolume: o texto foi dividido em volumes por assunto e convertido para os blocos do leitor; a navegação do site e os avisos editoriais foram retirados; os links levam à página no Lectiolume ou no site; o botão de execução dos exemplos abre o Compiler Explorer. A apresentação e os exercícios de cada volume foram escritos para o Lectiolume e seguem a mesma licença.",
+   "series": {
+    "id": "linguagem-c",
+    "title": "Linguagem C",
+    "volume": 3,
+    "volumes": 8
+   },
+   "estimatedMin": 29,
+   "file": "cppreference-c/comandos.en.json"
+  },
+  {
+   "id": "linguagem-c-declaracoes",
+   "slug": "linguagem-c-declaracoes",
+   "title": "Declarações em C",
+   "subtitle": "Linguagem C · volume 4 de 8",
+   "author": "Colaboradores do cppreference.com",
+   "format": "documentation",
+   "versionLabel": "cppreference, arquivo de 2025-02-09",
+   "language": "en",
+   "spineColor": "#34495E",
+   "spineAccent": "#A9C3D6",
+   "topics": [
+    "C",
+    "Linguagem"
+   ],
+   "summary": "Ponteiros, arrays, structs, unions, enums, qualificadores, classes de armazenamento, typedef e atributos. Referência em inglês, com apresentação e exercícios em português.",
+   "licenseCode": "CC-BY-SA-3.0",
+   "sourceUrl": "https://en.cppreference.com/w/c/language",
+   "attribution": "\"C language\", do cppreference.com, pelos colaboradores do site, sob a licença CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Original: https://en.cppreference.com/w/c/language, arquivo offline de 2025-02-09. Adaptado para o Lectiolume: o texto foi dividido em volumes por assunto e convertido para os blocos do leitor; a navegação do site e os avisos editoriais foram retirados; os links levam à página no Lectiolume ou no site; o botão de execução dos exemplos abre o Compiler Explorer. A apresentação e os exercícios de cada volume foram escritos para o Lectiolume e seguem a mesma licença.",
+   "series": {
+    "id": "linguagem-c",
+    "title": "Linguagem C",
+    "volume": 4,
+    "volumes": 8
+   },
+   "estimatedMin": 106,
+   "file": "cppreference-c/declaracoes.en.json"
+  },
+  {
+   "id": "linguagem-c-inicializacao",
+   "slug": "linguagem-c-inicializacao",
+   "title": "Inicialização em C",
+   "subtitle": "Linguagem C · volume 5 de 8",
+   "author": "Colaboradores do cppreference.com",
+   "format": "documentation",
+   "versionLabel": "cppreference, arquivo de 2025-02-09",
+   "language": "en",
+   "spineColor": "#34495E",
+   "spineAccent": "#A9C3D6",
+   "topics": [
+    "C",
+    "Linguagem"
+   ],
+   "summary": "Como dar valor inicial a escalares, arrays, structs e unions, com inicializadores designados e a regra do zero. Referência em inglês, com apresentação e exercícios em português.",
+   "licenseCode": "CC-BY-SA-3.0",
+   "sourceUrl": "https://en.cppreference.com/w/c/language",
+   "attribution": "\"C language\", do cppreference.com, pelos colaboradores do site, sob a licença CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Original: https://en.cppreference.com/w/c/language, arquivo offline de 2025-02-09. Adaptado para o Lectiolume: o texto foi dividido em volumes por assunto e convertido para os blocos do leitor; a navegação do site e os avisos editoriais foram retirados; os links levam à página no Lectiolume ou no site; o botão de execução dos exemplos abre o Compiler Explorer. A apresentação e os exercícios de cada volume foram escritos para o Lectiolume e seguem a mesma licença.",
+   "series": {
+    "id": "linguagem-c",
+    "title": "Linguagem C",
+    "volume": 5,
+    "volumes": 8
+   },
+   "estimatedMin": 20,
+   "file": "cppreference-c/inicializacao.en.json"
+  },
+  {
+   "id": "linguagem-c-funcoes",
+   "slug": "linguagem-c-funcoes",
+   "title": "Funções em C",
+   "subtitle": "Linguagem C · volume 6 de 8",
+   "author": "Colaboradores do cppreference.com",
+   "format": "documentation",
+   "versionLabel": "cppreference, arquivo de 2025-02-09",
+   "language": "en",
+   "spineColor": "#34495E",
+   "spineAccent": "#A9C3D6",
+   "topics": [
+    "C",
+    "Linguagem"
+   ],
+   "summary": "Declaração e definição de funções, protótipos, passagem por valor, inline, _Noreturn e argumentos variáveis. Referência em inglês, com apresentação e exercícios em português.",
+   "licenseCode": "CC-BY-SA-3.0",
+   "sourceUrl": "https://en.cppreference.com/w/c/language",
+   "attribution": "\"C language\", do cppreference.com, pelos colaboradores do site, sob a licença CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Original: https://en.cppreference.com/w/c/language, arquivo offline de 2025-02-09. Adaptado para o Lectiolume: o texto foi dividido em volumes por assunto e convertido para os blocos do leitor; a navegação do site e os avisos editoriais foram retirados; os links levam à página no Lectiolume ou no site; o botão de execução dos exemplos abre o Compiler Explorer. A apresentação e os exercícios de cada volume foram escritos para o Lectiolume e seguem a mesma licença.",
+   "series": {
+    "id": "linguagem-c",
+    "title": "Linguagem C",
+    "volume": 6,
+    "volumes": 8
+   },
+   "estimatedMin": 22,
+   "file": "cppreference-c/funcoes.en.json"
+  },
+  {
+   "id": "linguagem-c-preprocessador",
+   "slug": "linguagem-c-preprocessador",
+   "title": "O pré-processador de C",
+   "subtitle": "Linguagem C · volume 7 de 8",
+   "author": "Colaboradores do cppreference.com",
+   "format": "documentation",
+   "versionLabel": "cppreference, arquivo de 2025-02-09",
+   "language": "en",
+   "spineColor": "#34495E",
+   "spineAccent": "#A9C3D6",
+   "topics": [
+    "C",
+    "Linguagem"
+   ],
+   "summary": "#include, #define, macros com parâmetros, compilação condicional, #pragma, #error e #embed. Referência em inglês, com apresentação e exercícios em português.",
+   "licenseCode": "CC-BY-SA-3.0",
+   "sourceUrl": "https://en.cppreference.com/w/c/language",
+   "attribution": "\"C language\", do cppreference.com, pelos colaboradores do site, sob a licença CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Original: https://en.cppreference.com/w/c/language, arquivo offline de 2025-02-09. Adaptado para o Lectiolume: o texto foi dividido em volumes por assunto e convertido para os blocos do leitor; a navegação do site e os avisos editoriais foram retirados; os links levam à página no Lectiolume ou no site; o botão de execução dos exemplos abre o Compiler Explorer. A apresentação e os exercícios de cada volume foram escritos para o Lectiolume e seguem a mesma licença.",
+   "series": {
+    "id": "linguagem-c",
+    "title": "Linguagem C",
+    "volume": 7,
+    "volumes": 8
+   },
+   "estimatedMin": 36,
+   "file": "cppreference-c/preprocessador.en.json"
+  },
+  {
+   "id": "linguagem-c-diversos",
+   "slug": "linguagem-c-diversos",
+   "title": "Tópicos diversos de C",
+   "subtitle": "Linguagem C · volume 8 de 8",
+   "author": "Colaboradores do cppreference.com",
+   "format": "documentation",
+   "versionLabel": "cppreference, arquivo de 2025-02-09",
+   "language": "en",
+   "spineColor": "#34495E",
+   "spineAccent": "#A9C3D6",
+   "topics": [
+    "C",
+    "Linguagem"
+   ],
+   "summary": "A história das versões de C, do K&R ao C23, conformidade com a norma, assembly embutido e analisabilidade. Referência em inglês, com apresentação e exercícios em português.",
+   "licenseCode": "CC-BY-SA-3.0",
+   "sourceUrl": "https://en.cppreference.com/w/c/language",
+   "attribution": "\"C language\", do cppreference.com, pelos colaboradores do site, sob a licença CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Original: https://en.cppreference.com/w/c/language, arquivo offline de 2025-02-09. Adaptado para o Lectiolume: o texto foi dividido em volumes por assunto e convertido para os blocos do leitor; a navegação do site e os avisos editoriais foram retirados; os links levam à página no Lectiolume ou no site; o botão de execução dos exemplos abre o Compiler Explorer. A apresentação e os exercícios de cada volume foram escritos para o Lectiolume e seguem a mesma licença.",
+   "series": {
+    "id": "linguagem-c",
+    "title": "Linguagem C",
+    "volume": 8,
+    "volumes": 8
+   },
+   "estimatedMin": 13,
+   "file": "cppreference-c/diversos.en.json"
+  }
+ ],
+ "tracks": [
+  {
+   "id": "trilha-linguagem-c",
+   "title": "Linguagem C",
+   "subtitle": "Da base da linguagem ao pré-processador, um assunto por volume",
+   "level": "Iniciante → Avançado",
+   "accent": "sage",
+   "steps": [
+    {
+     "workId": "linguagem-c-basicos",
+     "sectionId": "apresentacao-basicos",
+     "linearOrder": 1,
+     "tier": "1x",
+     "label": "Volume 1: Conceitos básicos de C",
+     "objective": "Entender como um programa em C é traduzido e o que são escopo, tempo de vida, tipo e objeto."
+    },
+    {
+     "workId": "linguagem-c-expressoes",
+     "sectionId": "apresentacao-expressoes",
+     "linearOrder": 2,
+     "tier": "1x",
+     "label": "Volume 2: Expressões em C",
+     "objective": "Ler qualquer expressão de C: precedência, conversões implícitas e o que a ordem de avaliação não garante."
+    },
+    {
+     "workId": "linguagem-c-comandos",
+     "sectionId": "apresentacao-comandos",
+     "linearOrder": 3,
+     "tier": "1x",
+     "label": "Volume 3: Comandos em C",
+     "objective": "Controlar o fluxo de um programa (decisões, laços e saltos) e conhecer as armadilhas de cada um."
+    },
+    {
+     "workId": "linguagem-c-declaracoes",
+     "sectionId": "apresentacao-declaracoes",
+     "linearOrder": 4,
+     "tier": "2x",
+     "label": "Volume 4: Declarações em C",
+     "objective": "Ler e escrever declarações de C: ponteiros, arrays, structs, qualificadores e classes de armazenamento."
+    },
+    {
+     "workId": "linguagem-c-inicializacao",
+     "sectionId": "apresentacao-inicializacao",
+     "linearOrder": 5,
+     "tier": "2x",
+     "label": "Volume 5: Inicialização em C",
+     "objective": "Inicializar escalares, arrays e structs, e saber o que vale um objeto que não tem inicializador."
+    },
+    {
+     "workId": "linguagem-c-funcoes",
+     "sectionId": "apresentacao-funcoes",
+     "linearOrder": 6,
+     "tier": "2x",
+     "label": "Volume 6: Funções em C",
+     "objective": "Declarar, definir e chamar funções, e entender protótipos, passagem por valor e funções variádicas."
+    },
+    {
+     "workId": "linguagem-c-preprocessador",
+     "sectionId": "apresentacao-preprocessador",
+     "linearOrder": 7,
+     "tier": "4x",
+     "label": "Volume 7: O pré-processador de C",
+     "objective": "Usar o pré-processador com segurança: inclusão de arquivos, macros, compilação condicional e diagnósticos."
+    },
+    {
+     "workId": "linguagem-c-diversos",
+     "sectionId": "apresentacao-diversos",
+     "linearOrder": 8,
+     "tier": "4x",
+     "label": "Volume 8: Tópicos diversos de C",
+     "objective": "Situar as versões de C e saber o que a norma exige de compiladores e programas."
+    }
+   ]
   }
  ]
 }

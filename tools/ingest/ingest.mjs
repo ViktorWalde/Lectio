@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
  * Ingestão de conteúdo (docs/09): coleta uma fonte numa versão fixa, converte nos blocos do
- * leitor, valida e grava a edição em public/content/. Uso: npm run ingest -- cppreference-c
+ * leitor, divide em volumes por assunto com o guia, resolve os links, valida e grava a edição
+ * em public/content/ (um arquivo por volume). Uso: npm run ingest -- cppreference-c
  *
  * A conversão fica em src/app/core/ingest (TypeScript puro, com testes). Este script faz só o
  * que precisa de rede, disco e jsdom. Os downloads ficam em node_modules/.cache/lectio-ingest.
@@ -9,11 +10,13 @@
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { basename, dirname, join } from 'node:path';
+import { basename, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 import { build } from 'esbuild';
 import { JSDOM } from 'jsdom';
+
+import { report, writeReport, writeSeries } from './output.mjs';
 
 const ROOT = process.cwd();
 const CACHE = join(ROOT, 'node_modules/.cache/lectio-ingest');
@@ -88,7 +91,7 @@ function pageCatalog(core, base) {
 
 function convertPages(core, base, plan, order) {
   const gaps = new core.Gaps();
-  const sections = [];
+  const pages = [];
   const duplicates = [];
   const seen = new Map();
   for (const path of order) {
@@ -99,12 +102,29 @@ function convertPages(core, base, plan, order) {
       continue;
     }
     seen.set(hash, path);
-    const spec = { path, order: sections.length + 1, ...pick(plan, 'codeLanguage', 'siteBase') };
+    const spec = { path, order: pages.length + 1, ...pick(plan, 'codeLanguage', 'siteBase') };
     const page = core.normalizePage(doc, spec);
-    sections.push(page.section);
+    pages.push({ path, section: page.section });
     gaps.merge(page.gaps);
   }
-  return { sections, gaps: gaps.toRecord(), duplicates };
+  return { pages, gaps: gaps.toRecord(), duplicates };
+}
+
+/**
+ * Página de palavra-chave (fora do recorte) que só aponta para a página que explica o uso:
+ * o link vai direto para essa página. null se não é dessas ou não aponta para o recorte.
+ */
+function aliasFinder(core, base, plan, canonical, include) {
+  const found = new Map();
+  return (path) => {
+    if (!plan.series.aliasDirs?.some((dir) => path.startsWith(dir))) return null;
+    if (!existsSync(join(base, path))) return null;
+    if (!found.has(path)) {
+      const links = core.pageLinks(core.contentRoot(parse(base, path), path), path);
+      found.set(path, links.map(canonical).find((p) => p && include(p)) ?? null);
+    }
+    return found.get(path);
+  };
 }
 
 const pick = (obj, ...keys) => Object.fromEntries(keys.map((k) => [k, obj[k]]));
@@ -117,21 +137,6 @@ function unreached(base, plan, order, canonical) {
     .flatMap((dir) => readdirSync(join(base, dir), { recursive: true }).map((f) => dir + f))
     .filter((p) => p.endsWith('.html') && !taken.has(canonical(p)))
     .sort();
-}
-
-function report(work, result, extra) {
-  const blocks = work.sections.flatMap((s) => s.blocks);
-  const byType = {};
-  for (const b of blocks) byType[b.type] = (byType[b.type] ?? 0) + 1;
-  return { sections: work.sections.length, blocks: blocks.length, byType, ...result, ...extra };
-}
-
-/** Põe a ficha da obra no manifesto que a estante lê na partida (core/content/manifest.ts). */
-function writeManifest(core, work, file) {
-  const path = join(OUT, core.MANIFEST_FILE);
-  const current = existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : undefined;
-  const manifest = core.upsertManifest(current, work, file);
-  writeFileSync(path, `${JSON.stringify(manifest, null, 1)}\n`);
 }
 
 async function main(name) {
@@ -150,24 +155,42 @@ async function main(name) {
       .filter(include)
       .map(canonical)
       .filter((p) => p && include(p));
-  const order = core.readingOrder(canonical(plan.start), linksOf, include);
-  const { sections, gaps, duplicates } = convertPages(core, base, plan, order);
-  const work = { ...plan.work, sections };
+  const read = core.readingOrder(canonical(plan.start), linksOf, include);
+  const order = core.placeAfter(read, plan.series.follows);
+  const { pages, gaps, duplicates } = convertPages(core, base, plan, order);
 
-  const problems = core.validateWork(work, source);
-  const summary = report(
-    work,
-    { gaps, duplicates },
-    { missing: [...missing].sort(), unreached: unreached(base, plan, order, canonical) },
-  );
-  writeFileSync(join(CACHE, `${name}.report.json`), `${JSON.stringify(summary, null, 2)}\n`);
+  const official = (path) => canonical(path) ?? path;
+  const index = core.contentRoot(parse(base, plan.start), plan.start);
+  const categories = core.indexCategories(index, plan.start);
+  const assigned = core.assignVolumes(order, categories, plan.series, official);
+  const { codeLanguage } = plan;
+  const input = {
+    spec: plan.series,
+    guides: plan.guides,
+    meta: plan.work,
+    pages,
+    assigned,
+    codeLanguage,
+  };
+  const alias = aliasFinder(core, base, plan, canonical, include);
+  const built = core.buildSeries(input, { canonical: official, alias, siteBase: plan.siteBase });
+
+  const problems = [...built.problems, ...built.works.flatMap((w) => core.validateWork(w, source))];
+  const summary = report(built.works, {
+    gaps,
+    links: built.links,
+    duplicates,
+    missing: [...missing].sort(),
+    unreached: unreached(base, plan, order, canonical),
+  });
+  writeReport(join(CACHE, `${name}.report.json`), summary);
   if (problems.length > 0) throw new Error(`obra inválida:\n- ${problems.join('\n- ')}`);
 
-  const out = join(OUT, plan.output);
-  mkdirSync(dirname(out), { recursive: true });
-  writeFileSync(out, `${JSON.stringify(work, null, 1)}\n`);
-  writeManifest(core, work, plan.output);
-  say(`${work.title}: ${summary.sections} seções, ${summary.blocks} blocos → ${out}`);
+  writeSeries(core, plan, built, OUT);
+  say(
+    `${plan.series.title}: ${built.works.length} volumes, ${summary.sections} seções, ${summary.blocks} blocos`,
+  );
+  say(`Links: ${built.links.internal} no acervo, ${built.links.external} no site da fonte`);
   say(`Relatório: ${join(CACHE, `${name}.report.json`)}`);
 }
 

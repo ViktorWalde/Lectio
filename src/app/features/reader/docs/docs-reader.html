@@ -26,12 +26,16 @@
       <section class="doc-section" [id]="'sec-' + sec.id">
         <h2 class="doc-section-title">{{ sec.title }}</h2>
         @for (block of sec.blocks; track block.id) {
-          <lectio-content-block
-            [block]="block"
-            [sectionId]="sec.id"
-            variant="docs"
-            [pulse]="pulsing() === block.id"
-          />
+          @if (!folds.hidden().has(block.id)) {
+            <lectio-content-block
+              [block]="block"
+              [sectionId]="sec.id"
+              variant="docs"
+              [pulse]="pulsing() === block.id"
+              [fold]="block.type === 'heading' ? folds.state(block.id) : null"
+              (foldToggle)="folds.toggle(block.id)"
+            />
+          }
         }
       </section>
     }

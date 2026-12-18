@@ -25,3 +25,43 @@
 .block-list.book {
   text-align: left;
 }
+
+/* Parte recolhível: o título inteiro é o botão, com a seta à esquerda. */
+.fold-toggle {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5em;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.fold-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+.fold-chevron {
+  flex: none;
+  width: 0.45em;
+  height: 0.45em;
+  border-right: 2px solid var(--text-muted);
+  border-bottom: 2px solid var(--text-muted);
+  transform: translateY(-0.2em) rotate(45deg);
+  transition: transform 0.15s ease;
+}
+.fold-toggle[aria-expanded='false'] .fold-chevron {
+  transform: translateY(-0.05em) rotate(-45deg);
+}
+.fold-toggle[aria-expanded='false'] {
+  color: var(--text-muted);
+}
+@media (prefers-reduced-motion: reduce) {
+  .fold-chevron {
+    transition: none;
+  }
+}

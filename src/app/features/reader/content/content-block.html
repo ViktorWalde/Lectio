@@ -49,7 +49,12 @@
     }
 
     @case ('heading') {
-      <lectio-text-block [block]="b" [docs]="docs()" />
+      <lectio-text-block
+        [block]="b"
+        [docs]="docs()"
+        [fold]="fold()"
+        (foldToggle)="foldToggle.emit()"
+      />
     }
 
     @case ('list') {
@@ -68,36 +73,17 @@
     }
 
     @case ('code') {
-      <div [class.code-card]="docs()" [class.book-code-card]="!docs()">
-        <lectio-code-toolbar [title]="codeTitle()">
-          <button type="button" class="code-btn" (click)="toggleWrap($event)">
-            @if (docs()) {
-              Quebra: {{ code.wrap() ? 'ON' : 'OFF' }}
-            } @else {
-              {{ code.wrap() ? 'Wrap ON' : 'Wrap OFF' }}
-            }
-          </button>
-          <button type="button" class="code-btn" (click)="copy($event)">
-            {{ code.copiedBlockId() === b.id ? 'Copiado ✓' : 'Copiar' }}
-          </button>
-          @if (!docs()) {
-            <button
-              type="button"
-              class="code-btn"
-              (click)="expand($event)"
-              title="Expandir código em largura total"
-            >
-              Expandir ⤢
-            </button>
-          }
-        </lectio-code-toolbar>
-        <lectio-code-listing
-          [code]="b.codeContent"
-          [language]="b.language"
-          [wrap]="code.wrap()"
-          [compact]="!docs()"
-        />
-      </div>
+      <lectio-code-block [block]="b" [docs]="docs()" />
+    }
+
+    @case ('cards') {
+      <lectio-cards-block [cards]="b.cards ?? []" [docs]="docs()" />
+    }
+
+    @case ('quiz') {
+      @if (b.quiz; as quiz) {
+        <lectio-quiz-block [quiz]="quiz" [docs]="docs()" />
+      }
     }
 
     @case ('table') {
