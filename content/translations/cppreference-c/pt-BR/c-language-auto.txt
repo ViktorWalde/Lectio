@@ -1,0 +1,2 @@
+[c-language-auto.intro.0] 1c4bb9c125
+A palavra-chave auto pode ser usada como [storage-class specifier](1) ou para inferência de tipo (desde C23).

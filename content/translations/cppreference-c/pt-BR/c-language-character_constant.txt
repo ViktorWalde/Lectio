@@ -1,0 +1,66 @@
+[title] 171ba43e88
+Character constant
+
+[c-language-character_constant.Syntax.3] 10e2a05188
+- `c-char` é
+
+[c-language-character_constant.Syntax.4] 007202f6b3
+- um caractere do basic source character set, menos o apóstrofo (`'`), a barra invertida (`\`) ou o caractere de nova linha;
+- uma escape sequence: um dos escapes de caractere especial `\'` `\"` `\?` `\\` `\a` `\b` `\f` `\n` `\r` `\t` `\v`, escapes hexadecimais `\x...` ou escapes octais `\...`, como definido em [escape sequences](1).
+
+[c-language-character_constant.Syntax.5] 14370fc717
+- um universal character name, `\u...` ou `\U...`, como definido em [escape sequences](1). (desde C99)
+
+[c-language-character_constant.Syntax.6] 1b1bc1dc7a
+- `c-char-sequence` é uma sequência de dois ou mais `c-char`s.
+
+[c-language-character_constant.Syntax.7] 03bf71dd62
+1) character constant inteira de um byte, por exemplo, `'a'` ou `'\n'` ou `'\13'`. Essa constante tem tipo `int` e valor igual à representação de `c-char` no execution character set como valor de tipo `char` mapeado para `int`. Se `c-char` não pode ser representado como um único byte no execution character set, o valor é implementation-defined.
+
+[c-language-character_constant.Syntax.8] 1c76c097a0
+2) character constant UTF-8, por exemplo, `u8'a'`. Essa constante tem tipo `char8_t` e valor igual ao code point ISO 10646 de `c-char`, desde que o code point possa ser representado com uma única code unit UTF-8 (isto é, `c-char` está no intervalo 0x0-0x7F, inclusive). Se `c-char` não pode ser representado com uma única code unit UTF-8, o programa é ill-formed.
+
+[c-language-character_constant.Syntax.9] 130134c1d7
+3) character constant larga de 16 bits, por exemplo, `u'貓'`, mas não `u'🍌'` (`u'\U0001f34c'`). Essa constante tem tipo `char16_t` e valor igual ao valor de `c-char` na codificação de 16 bits produzida por [`mbrtoc16`](1) (normalmente UTF-16). Se `c-char` não pode ser representado ou é mapeado para mais de um caractere de 16 bits, o valor é implementation-defined. (até C23)
+
+[c-language-character_constant.Syntax.10] 1210490d85
+4) character constant larga de 32 bits, por exemplo, `U'貓'` ou `U'🍌'`. Essa constante tem tipo `char32_t` e valor igual ao valor de `c-char` na codificação de 32 bits produzida por [`mbrtoc32`](1) (normalmente UTF-32). Se `c-char` não pode ser representado ou é mapeado para mais de um caractere de 32 bits, o valor é implementation-defined.
+
+[c-language-character_constant.Syntax.11] 0f68b13287
+3) character constant UTF-16, por exemplo, `u'貓'`, mas não `u'🍌'` (`u'\U0001f34c'`). Essa constante tem tipo `char16_t` e valor igual ao code point ISO 10646 de `c-char`, desde que o code point possa ser representado com uma única code unit UTF-16 (isto é, `c-char` está no intervalo 0x0-0xD7FF ou 0xE000-0xFFFF, inclusive). Se `c-char` não pode ser representado com uma única code unit UTF-16, o programa é ill-formed. (desde C23)
+
+[c-language-character_constant.Syntax.12] 0246d0738a
+4) character constant UTF-32, por exemplo, `U'貓'` ou `U'🍌'`. Essa constante tem tipo `char32_t` e valor igual ao code point ISO 10646 de `c-char`, desde que o code point possa ser representado com uma única code unit UTF-32 (isto é, `c-char` está no intervalo 0x0-0xD7FF ou 0xE000-0x10FFFF, inclusive). Se `c-char` não pode ser representado com uma única code unit UTF-32, o programa é ill-formed.
+
+[c-language-character_constant.Syntax.13] 1a3594f55f
+5) character constant larga, por exemplo, `L'β'` ou `L'貓`. Essa constante tem tipo `wchar_t` e valor igual ao valor de `c-char` no execution wide character set (isto é, o valor que seria produzido por [`mbtowc`](1)). Se `c-char` não pode ser representado ou é mapeado para mais de um caractere largo (por exemplo, um valor fora do BMP no Windows, onde `wchar_t` tem 16 bits), o valor é implementation-defined.
+
+[c-language-character_constant.Syntax.14] 0f7b181552
+6) constante de vários caracteres, por exemplo, `'AB'`, tem tipo `int` e valor implementation-defined.
+
+[c-language-character_constant.Syntax.15] 02c52cb730
+7) constante larga de vários caracteres, por exemplo, `L'AB'`, tem tipo `wchar_t` e valor implementation-defined.
+
+[c-language-character_constant.Syntax.16] 18c4821a55
+8) constante de vários caracteres de 16 bits, por exemplo, `u'CD'`, tem tipo `char16_t` e valor implementation-defined.
+
+[c-language-character_constant.Syntax.17] 1cb478dc38
+9) constante de vários caracteres de 32 bits, por exemplo, `U'XY'`, tem tipo `char32_t` e valor implementation-defined.
+
+[c-language-character_constant.Notes.1] 0295bf93dc
+C herdou as constantes de vários caracteres da linguagem de programação B. Embora a norma de C não as especifique, a maioria dos compiladores (o MSVC é uma exceção notável) implementa as constantes de vários caracteres como especificado em B: os valores de cada char da constante inicializam bytes sucessivos do inteiro resultante, em ordem big-endian, alinhados à direita e completados com zeros; por exemplo, o valor de `'\1'` é `0x00000001`, e o valor de `'\1\2\3\4'` é `0x01020304`.
+
+[c-language-character_constant.Notes.2] 040c618ee1
+Em C++, os character literals comuns codificáveis têm tipo `char`, e não `int`.
+
+[c-language-character_constant.Notes.3] 01e5ebd295
+Ao contrário das [integer constants](1), uma character constant pode ter valor negativo se `char` tem sinal: nessas implementações, `'\xFF'` é um `int` com o valor `-1`.
+
+[c-language-character_constant.Notes.4] 09d77d245a
+Quando usadas na expressão de controle de [`#if`](1) ou [`#elif`](1), as character constants podem ser interpretadas segundo o source character set, o execution character set ou algum outro character set implementation-defined.
+
+[c-language-character_constant.Notes.5] 1b7671e78a
+As constantes de vários caracteres de 16/32 bits não têm suporte amplo e foram removidas no C23. Algumas implementações comuns (por exemplo, o clang) não as aceitam de jeito nenhum.
+
+[c-language-character_constant.See_also.1] 1dcd6bf8d6
+- [Documentação de C++](1) sobre character literals

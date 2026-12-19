@@ -1,0 +1,90 @@
+[title] 19a9ebd4ae
+Value categories
+
+[c-language-value_category.intro.0] 1ca895af2d
+Cada [expressão](1) em C (um operador com os argumentos dele, uma chamada de função, uma constante, um nome de variável etc.) é caracterizada por duas propriedades independentes: um [tipo](2) e uma [value category](3).
+
+[c-language-value_category.intro.1] 01d796f969
+Toda expressão pertence a uma de três value categories: lvalue, objeto que não é lvalue (rvalue) e function designator.
+
+[c-language-value_category.Lvalue_expressions.0] 0f403cace0
+Expressões lvalue
+
+[c-language-value_category.Lvalue_expressions.1] 0c5c1ca55c
+Uma expressão lvalue é qualquer expressão de [tipo de objeto](1) que não seja o tipo `void` e que potencialmente designa um [objeto](2) (o comportamento é indefinido se um lvalue não designa de fato um objeto quando é avaliado). Em outras palavras, uma expressão lvalue resulta na identidade do objeto. O nome dessa value category ("left value", valor da esquerda) é histórico e reflete o uso das expressões lvalue como operando da esquerda do operador de atribuição na linguagem de programação CPL.
+
+[c-language-value_category.Lvalue_expressions.2] 1903c0146d
+As expressões lvalue podem ser usadas nos seguintes contextos de lvalue:
+
+[c-language-value_category.Lvalue_expressions.3] 14bd985e0b
+- como operando do [operador de endereço](1) (exceto se o lvalue designa um [bit-field](2) ou foi declarado [register](3)).
+- como operando dos [operadores de incremento e decremento](4) pré e pós-fixos.
+- como operando da esquerda do operador de [acesso a membro](1) (ponto).
+- como operando da esquerda dos operadores de [atribuição e atribuição composta](5).
+
+[c-language-value_category.Lvalue_expressions.4] 0a33a49eb6
+Se uma expressão lvalue é usada em qualquer contexto que não seja [`sizeof`](1), [`_Alignof`](2) ou os operadores listados acima, os lvalues que não são array, de qualquer tipo completo, passam pela [lvalue conversion](3), que modela a leitura do valor do objeto na memória a partir da posição dele. Do mesmo modo, os lvalues array passam pela [conversão de array para ponteiro](3) quando usados em qualquer contexto que não seja `sizeof`, `_Alignof`, o operador de endereço ou a inicialização de array a partir de uma string literal.
+
+[c-language-value_category.Lvalue_expressions.5] 05830df172
+A semântica dos qualifiers [`const`](1)/[`volatile`](2)/[`restrict`](3) e dos tipos [atômicos](4) só se aplica a lvalues (a lvalue conversion tira os qualifiers e remove a atomicidade).
+
+[c-language-value_category.Lvalue_expressions.6] 0411131f91
+As seguintes expressões são lvalues:
+
+[c-language-value_category.Lvalue_expressions.7] 121d8815e3
+- identificadores, incluindo os parâmetros nomeados de função, desde que declarados como designando objetos (e não funções nem enumeration constants)
+- [string literals](1)
+- (C99) [compound literals](2)
+- uma expressão entre parênteses, se a expressão sem parênteses é um lvalue
+- o resultado do operador de acesso a membro (ponto), se o argumento da esquerda é lvalue
+- o resultado do operador de acesso a membro por ponteiro `->`
+- o resultado do operador de indireção (`*` unário) aplicado a um ponteiro para objeto
+- o resultado do operador de subscript (`[]`)
+
+[c-language-value_category.Modifiable_lvalue_expressions.0] 02d0bac731
+Expressões lvalue modificáveis
+
+[c-language-value_category.Modifiable_lvalue_expressions.1] 0a4c4594ec
+Um lvalue modificável é qualquer expressão lvalue de tipo completo, que não seja array, que não seja qualificada com [const](1) e, se for uma struct/union, que não tenha membros qualificados com [const](1), recursivamente.
+
+[c-language-value_category.Modifiable_lvalue_expressions.2] 028acd096d
+Só expressões lvalue modificáveis podem ser usadas como argumentos de incremento/decremento e como argumentos da esquerda dos operadores de atribuição e de atribuição composta.
+
+[c-language-value_category.Non-lvalue_object_expressions.0] 0ab6f52ddc
+Expressões de objeto que não são lvalue
+
+[c-language-value_category.Non-lvalue_object_expressions.1] 1c04c4283f
+Chamadas de rvalues, as expressões de objeto que não são lvalue são as expressões de tipos de objeto que não designam objetos, e sim valores sem identidade de objeto nem posição de armazenamento. Não se pode tomar o endereço de uma expressão de objeto que não é lvalue.
+
+[c-language-value_category.Non-lvalue_object_expressions.2] 1a26e81466
+As seguintes expressões são expressões de objeto que não são lvalue:
+
+[c-language-value_category.Non-lvalue_object_expressions.3] 1fc14e932e
+- integer constants, character constants e floating constants
+- todos os operadores que não são especificados como devolvendo lvalues, incluindo
+
+[c-language-value_category.Non-lvalue_object_expressions.4] 0acebe1bc1
+- qualquer expressão de chamada de função
+- qualquer expressão de cast (note que os compound literals, que são parecidos, são lvalues)
+- o operador de acesso a membro (ponto) aplicado a uma struct/union que não é lvalue: `f().x`, `(x,s1).a`, `(s1=s2).m`
+- os resultados de todos os operadores aritméticos, relacionais, lógicos e bitwise
+- os resultados dos operadores de incremento e decremento (observação: as formas prefixas são lvalues em C++)
+- os resultados dos operadores de atribuição (observação: também são lvalues em C++)
+- o operador condicional (observação: é lvalue em C++ se o segundo e o terceiro operandos são lvalues do mesmo tipo)
+- o operador vírgula (observação: é lvalue em C++ se o segundo operando é)
+- o operador de endereço, mesmo quando neutralizado pela aplicação ao resultado do operador `*` unário
+
+[c-language-value_category.Non-lvalue_object_expressions.5] 13bc886392
+Como caso especial, as expressões de tipo `void` são consideradas expressões de objeto que não são lvalue e que produzem um valor sem representação, que não exige armazenamento.
+
+[c-language-value_category.Non-lvalue_object_expressions.6] 0270f642b2
+Note que um rvalue struct/union que tem um membro (possivelmente aninhado) de tipo array na verdade designa um objeto com [temporary lifetime](1). Esse objeto pode ser acessado por expressões lvalue formadas pela indexação do membro array ou pela indireção do ponteiro obtido na conversão de array para ponteiro do membro array.
+
+[c-language-value_category.Function_designator_expression.0] 105e1fc289
+Expressão function designator
+
+[c-language-value_category.Function_designator_expression.1] 0286d0d826
+Um function designator (o identificador introduzido por uma [declaração de função](1)) é uma expressão de tipo função. Quando usado em qualquer contexto que não seja o operador de endereço, [`sizeof`](2) e [`_Alignof`](3) (os dois últimos geram erros de compilação quando aplicados a funções), o function designator é sempre convertido num ponteiro para função que não é lvalue. Note que o operador de chamada de função é definido para ponteiros para funções, e não para os próprios function designators.
+
+[c-language-value_category.See_also.1] 177513da9b
+- [Documentação de C++](1) sobre value categories

@@ -52,6 +52,13 @@ export interface QuizQuestion {
   review?: { label: string; link: SegmentLink };
 }
 
+/** Compilador e opções de um exemplo executável (ex.: um exemplo de antes do C23, `-std=c17`). */
+export interface RunSettings {
+  compiler?: 'gcc' | 'clang';
+  /** Opções somadas às de sempre (`-O2 -Wall`). */
+  options?: string;
+}
+
 export interface ContentBlock {
   id: string;
   type: ContentBlockType;
@@ -66,12 +73,22 @@ export interface ContentBlock {
   language?: string;
   codeTitle?: string;
   codeContent?: string;
+  /** Legenda da tabela. */
+  tableCaption?: string;
   tableHeaders?: string[];
+  /** Células em texto; `\n` separa as linhas de uma célula. */
   tableRows?: string[][];
+  /**
+   * Recuo do bloco, em níveis: o texto que a fonte recua sob o anterior (a classificação dos
+   * tipos, em que "signed integer types" fica sob "basic types").
+   */
+  indent?: number;
   /** Subtítulo cuja parte começa recolhida no modo Documentação (ex.: referências à norma). */
   collapsed?: boolean;
   /** Código que é um programa completo: o leitor oferece executá-lo no Compiler Explorer. */
   runnable?: boolean;
+  /** Como executar este exemplo, quando não é com o compilador e as opções de sempre. */
+  runWith?: RunSettings;
   cards?: ContentCard[];
   quiz?: QuizQuestion;
 }
@@ -89,6 +106,17 @@ export interface Section {
    * português numa obra em inglês. O tradutor do navegador não mexe nela.
    */
   language?: string;
+}
+
+/**
+ * Edição de uma obra (docs/11 §7): o original, no idioma da fonte, ou a tradução. As edições
+ * têm as mesmas seções e os mesmos blocos, com os mesmos ids.
+ */
+export interface WorkEdition {
+  language: string;
+  kind: 'original' | 'translation';
+  /** Arquivo da edição, no manifesto do acervo publicado. */
+  file?: string;
 }
 
 /** Obra que é um volume de uma série (a linguagem C, dividida por assunto). */
@@ -126,6 +154,11 @@ export interface WorkMeta {
   /** Crédito exibido no fim da obra. */
   attribution: string;
   series?: WorkSeries;
+  /**
+   * As edições da obra, a padrão primeiro; esta é a de `language`. Só existe quando há mais de
+   * uma: o leitor troca entre elas.
+   */
+  editions?: WorkEdition[];
 }
 
 /** Ficha da obra no manifesto do acervo: estante, busca e "Continuar Lendo" não precisam do texto. */

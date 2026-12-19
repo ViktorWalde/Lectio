@@ -84,6 +84,7 @@ export async function translateBlock(
     case 'table':
       return {
         ...block,
+        tableCaption: block.tableCaption && (await translatePiece(block.tableCaption, translate)),
         tableHeaders: block.tableHeaders && (await translateCells(block.tableHeaders, translate)),
         tableRows: block.tableRows && (await translateRows(block.tableRows, translate)),
       };
@@ -165,10 +166,15 @@ async function translateRows(rows: string[][], translate: TranslateText): Promis
   return out;
 }
 
+/** Célula a célula e, dentro dela, linha a linha: o tradutor juntaria as linhas numa só. */
 async function translateCells(cells: string[], translate: TranslateText): Promise<string[]> {
   const out: string[] = [];
   for (const cell of cells) {
-    out.push(looksLikeCode(cell) ? cell : await translatePiece(cell, translate));
+    const lines: string[] = [];
+    for (const line of cell.split('\n')) {
+      lines.push(looksLikeCode(line) ? line : await translatePiece(line, translate));
+    }
+    out.push(lines.join('\n'));
   }
   return out;
 }

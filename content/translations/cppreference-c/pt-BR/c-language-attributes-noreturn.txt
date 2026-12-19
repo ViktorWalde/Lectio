@@ -1,0 +1,21 @@
+[title] 15433aa15a
+Attribute de C: noreturn, _Noreturn (desde C23)
+
+[c-language-attributes-noreturn.intro.0] 126852fe1a
+Indica que a função não retorna.
+
+[c-language-attributes-noreturn.Explanation.1] 126852fe1a
+Indica que a função não retorna.
+
+[c-language-attributes-noreturn.Explanation.2] 0c2d404f0d
+Esse attribute se aplica ao nome da função e especifica que a função não retorna executando o return statement nem chegando ao fim do corpo da função (ela pode retornar executando [`longjmp`](1)). O comportamento é indefinido se a função com esse attribute de fato retorna. Recomenda-se um diagnóstico do compilador se isso puder ser detectado.
+
+[c-language-attributes-noreturn.Explanation.3] 1f3280fd4a
+Antes, isso era indicado pela palavra-chave [`_Noreturn`](1), até ela ficar obsoleta no C23 e ser substituída por esse attribute.
+
+[c-language-attributes-noreturn.Standard_library.1] 08d1ded4c4
+As seguintes funções padrão são declaradas com o attribute `noreturn` (até o C23, elas eram declaradas com o specifier [`_Noreturn`](1)):
+
+[c-language-attributes-noreturn.See_also.1] 18187352cf
+- [Documentação de C](1) sobre `_Noreturn`
+- [Documentação de C++](2) sobre `[[noreturn]]`

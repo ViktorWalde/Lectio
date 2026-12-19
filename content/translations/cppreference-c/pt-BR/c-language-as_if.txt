@@ -1,0 +1,33 @@
+[title] 04222b30b7
+Regra as-if
+
+[c-language-as_if.intro.0] 1adbb2aa08
+Permite toda e qualquer transformação do código que não mude o comportamento observável do programa.
+
+[c-language-as_if.Explanation.1] 038c3fd61b
+O compilador C pode fazer quaisquer mudanças no programa, desde que o seguinte continue valendo:
+
+[c-language-as_if.Explanation.2] 00e7b068c7
+1) Em cada [sequence point](1), os valores de todos os objetos [volatile](2) estão estáveis (as avaliações anteriores terminaram, e as novas não começaram). (até C11)
+
+[c-language-as_if.Explanation.3] 09a620ea70
+1) Os acessos (leituras e escritas) a objetos [volatile](1) acontecem estritamente segundo a semântica das expressões em que aparecem. Em particular, eles [não são reordenados](2) em relação a outros acessos volatile na mesma thread. (desde C11)
+
+[c-language-as_if.Explanation.4] 1f616f9f26
+2) No término do programa, os dados escritos em arquivos são exatamente como se o programa tivesse sido executado como foi escrito.
+
+[c-language-as_if.Explanation.5] 191b8e0786
+3) O texto de pedido enviado a dispositivos interativos é mostrado antes de o programa esperar pela entrada.
+
+[c-language-as_if.Explanation.6] 142cbba517
+4) Se o pragma [`#pragma STDC FENV_ACCESS`](1) é suportado e está em `ON`, as mudanças no [ambiente de ponto flutuante](2) (exceções de ponto flutuante e modos de arredondamento) com certeza são observadas pelos operadores aritméticos de ponto flutuante e pelas chamadas de função como se executados como foram escritos, exceto que (desde C99)
+
+[c-language-as_if.Explanation.7] 1c9a1515eb
+- o resultado de qualquer expressão de ponto flutuante que não seja cast ou atribuição pode ter o alcance e a precisão de um tipo de ponto flutuante diferente do tipo da expressão (veja [`FLT_EVAL_METHOD`](1)),
+- apesar do que foi dito acima, os resultados intermediários de qualquer expressão de ponto flutuante podem ser calculados como se tivessem alcance e precisão infinitos (a não ser que [`#pragma STDC FP_CONTRACT`](2) esteja em `OFF`).
+
+[c-language-as_if.See_also.1] 05b0528e5e
+- [Ordem de avaliação](1)
+
+[c-language-as_if.See_also.2] 009908f6bf
+- [Documentação de C++](1) sobre a regra as-if

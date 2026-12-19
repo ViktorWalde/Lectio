@@ -1,0 +1,97 @@
+[title] 0df027bd3e
+Inclusão de recursos binários (desde C23)
+
+[c-preprocessor-embed.intro.0] 10ae6d9658
+`#embed` é uma diretiva do pré-processador que inclui recursos (binários) na compilação, onde um recurso é uma fonte de dados acessível a partir do ambiente de tradução.
+
+[c-preprocessor-embed.Syntax.2] 1045a2e072
+1) Procura um recurso identificado de forma única por `h-char-sequence` e troca a diretiva por uma lista de inteiros separados por vírgula, correspondentes aos dados do recurso.
+
+[c-preprocessor-embed.Syntax.3] 0bfed236bd
+2) Procura um recurso identificado por `q-char-sequence` e troca a diretiva por uma lista de inteiros correspondentes aos dados do recurso. Se não achar, pode recorrer a `(1)`.
+
+[c-preprocessor-embed.Syntax.4] 0349ab84e2
+3) Se nem `(1)` nem `(2)` corresponderem, `pp-tokens` passa pela substituição de macros. Tenta-se de novo fazer a diretiva, depois da substituição, corresponder a `(1)` ou `(2)`.
+
+[c-preprocessor-embed.Syntax.5] 012d21210e
+4) Verifica se um recurso está disponível para ser embutido, se ele está vazio ou não e se os parâmetros passados são aceitos pela implementação.
+
+[c-preprocessor-embed.Syntax.6] 142712fc7e
+5) Se `(4)` não corresponder, `h-pp-tokens` e `pp-balanced-token-sequence` passam pela substituição de macros. Tenta-se de novo fazer a diretiva, depois da substituição, corresponder a `(4)`.
+
+[c-preprocessor-embed.Syntax.7] 00179ecdca
+- `new-line` – O caractere de nova linha
+- `h-char-sequence` – Uma sequência de um ou mais `h-char`s, em que o aparecimento de qualquer um destes causa undefined behavior: o caractere `'` o caractere `"` o caractere `\` a sequência de caracteres `//` a sequência de caracteres `/*`
+- `h-char` – Qualquer membro do [source character set](1), exceto a nova linha e `>`
+- `q-char-sequence` – Uma sequência de um ou mais `q-char`s, em que o aparecimento de qualquer um destes causa undefined behavior: o caractere `'` o caractere `\` a sequência de caracteres `//` a sequência de caracteres `/*`
+- `q-char` – Qualquer membro do [source character set](1), exceto a nova linha e `"`
+- `pp-tokens` – Uma sequência de um ou mais [preprocessing tokens](2)
+- `string-literal` – Uma [string literal](3)
+- `h-pp-tokens` – Uma sequência de um ou mais [preprocessing tokens](2), exceto `>`
+- `embed-parameter-sequence` – Uma sequência de um ou mais `pp-parameter` s. Note que, ao contrário de uma `attribute-list`, essa sequência não é separada por vírgulas.
+- `pp-parameter` – Um `attribute-token` (veja [attributes](4)), mas formado por preprocessing tokens em vez de tokens.
+- `pp-balanced-token-sequence` – Uma `balanced-token-sequence` (veja [attributes](4)), mas formada por preprocessing tokens em vez de tokens
+
+[c-preprocessor-embed.Explanation.1] 0bb90d00b2
+1) Procura o recurso identificado por `h-char-sequence` de um modo implementation-defined.
+
+[c-preprocessor-embed.Explanation.2] 08d4139317
+2) Procura o recurso identificado por `q-char-sequence` de um modo implementation-defined. Em `(1,2)`, as implementações costumam usar um mecanismo parecido com os caminhos de busca implementation-defined usados na [inclusão de arquivo-fonte](1), mas distinto deles. A construção `__has_embed(__FILE__ ...` aparece num dos exemplos da norma, o que sugere, pelo menos no caso `(2)`, que se espera a busca no diretório em que está o arquivo atual.
+
+[c-preprocessor-embed.Explanation.3] 08c5380d05
+3) Os preprocessing tokens depois de `embed` na diretiva são processados como no texto comum (isto é, cada identificador definido no momento como nome de macro é trocado pela lista de substituição de preprocessing tokens dele). A diretiva que resulta depois de todas as substituições deve corresponder a uma das duas formas anteriores. O modo como uma sequência de preprocessing tokens entre o par de preprocessing tokens `<` e `>`, ou entre um par de caracteres `"`, é combinada num único preprocessing token de nome de header é implementation-defined.
+
+[c-preprocessor-embed.Explanation.4] 0d63aef064
+4) O recurso identificado por `h-char-sequence` ou `q-char-sequence` é procurado como se essa sequência de preprocessing tokens fosse o `pp-tokens` da sintaxe `(3)`, exceto que não há nenhuma expansão de macro adicional. Se uma diretiva assim não satisfizer as exigências sintáticas de uma diretiva `#embed`, o programa é ill-formed. A expressão `__has__embed` vale `__STDC_EMBED_FOUND__` se a busca pelo recurso der certo, o recurso não estiver vazio e todos os parâmetros forem aceitos; `__STDC_EMBED_EMPTY__` se o recurso estiver vazio e todos os parâmetros forem aceitos; e `__STDC_EMBED_NOT_FOUND__` se a busca falhar ou se algum dos parâmetros passados não for aceito pela implementação.
+
+[c-preprocessor-embed.Explanation.5] 021b817a50
+5) Essa forma só é considerada se a sintaxe `(4)` não corresponder; nesse caso, os preprocessing tokens são processados como no texto comum.
+
+[c-preprocessor-embed.Explanation.6] 16fc8484e9
+Se o recurso não for encontrado ou se algum dos parâmetros não for aceito pela implementação, o programa é ill-formed.
+
+[c-preprocessor-embed.Explanation.7] 1ded426a35
+`__has_embed` pode ser expandido na expressão de [`#if`](1) e [`#elif`](1). Ele é tratado como macro definida por [`#ifdef`](1), [`#ifndef`](1), [`#elifdef`](1), [`#elifndef`](1) e [`defined`](1), mas não pode ser usado em nenhum outro lugar.
+
+[c-preprocessor-embed.Explanation.8] 0f6dde7895
+Um recurso tem uma implementation resource width, que é o tamanho em bits, implementation-defined, do recurso encontrado. A resource width dele é a implementation resource width, a não ser que um parâmetro `limit` a modifique. Se a resource width é 0, o recurso é considerado vazio. A embed element width é igual a [`CHAR_BIT`](1), a não ser que um parâmetro implementation-defined a modifique. A resource width deve ser divisível pela embed element width.
+
+[c-preprocessor-embed.Explanation.9] 0559ff08ac
+A expansão de uma diretiva #embed é uma sequência de tokens formada a partir da lista de [constant expressions](1) inteiras descrita abaixo. Na sequência de tokens, o grupo de tokens de cada constant expression inteira da lista é separado do grupo de tokens da constant expression inteira anterior por uma vírgula. A sequência não começa nem termina com vírgula. Se a lista de constant expressions inteiras é vazia, a sequência de tokens é vazia. A diretiva é trocada pela expansão dela e, na presença de certos parâmetros de embed, por sequências de tokens adicionais ou substitutas.
+
+[c-preprocessor-embed.Explanation.10] 08af39fba7
+Os valores das constant expressions inteiras na sequência expandida são determinados por um mapeamento, implementation-defined, dos dados do recurso. O valor de cada constant expression inteira está no intervalo `[`0`,`2^(embed element width)`)`. Se:
+
+[c-preprocessor-embed.Explanation.11] 0e653abd17
+- a lista de constant expressions inteiras é usada para inicializar um array de um tipo compatível com `unsigned char`, ou compatível com `char` se `char` não pode guardar valores negativos, e
+- a embed element width é igual a [`CHAR_BIT`](1),
+
+[c-preprocessor-embed.Explanation.12] 05351008cf
+então o conteúdo dos elementos inicializados do array é como se os dados binários do recurso fossem lidos por [`fread`](1) para o array no momento da tradução.
+
+[c-preprocessor-embed.Explanation.13] 0a95916bf3
+Recomenda-se que as implementações levem em conta a ordem de bits e de bytes do momento da tradução e a do momento da execução, para representar de forma mais adequada os dados binários do recurso a partir da diretiva. Isso aumenta a chance de que, se o recurso referenciado na tradução pela diretiva `#embed` for o mesmo acessado na execução, os dados lidos, por exemplo, por [`fread`](1) ou algo parecido para uma área contígua de armazenamento sejam iguais, bit a bit, a um array de tipo caractere inicializado com o conteúdo expandido de uma diretiva `#embed`.
+
+[c-preprocessor-embed.Parameters.1] 18e6585753
+A norma define os parâmetros `limit`, `prefix`, `suffix` e `if_empty`. Qualquer outro parâmetro que apareça na diretiva deve ser implementation-defined; senão, o programa é ill-formed. Parâmetros de embed implementation-defined podem mudar a semântica da diretiva.
+
+[c-preprocessor-embed.limit.0] 02d742d720
+limit
+
+[c-preprocessor-embed.limit.2] 1fef3f59fd
+O parâmetro de embed `limit` pode aparecer no máximo uma vez na sequência de parâmetros de embed. Ele deve ter um argumento, que deve ser uma [constant expression](1) inteira (do pré-processador) que resulte num número não negativo e não contenha o token `defined`. A resource width passa a ser o menor valor entre a constant expression inteira multiplicada pela embed element width e a implementation resource width.
+
+[c-preprocessor-embed.suffix.0] 0bbe350d69
+suffix
+
+[c-preprocessor-embed.suffix.2] 14a54da2c7
+O parâmetro de embed `suffix` pode aparecer no máximo uma vez na sequência de parâmetros de embed. Ele deve ter uma cláusula de argumento do pré-processador (possivelmente vazia). Se o recurso não está vazio, o conteúdo da cláusula do parâmetro é posto logo depois da expansão da diretiva. Caso contrário, ele não tem efeito.
+
+[c-preprocessor-embed.prefix.0] 1c380d146e
+prefix
+
+[c-preprocessor-embed.prefix.2] 1c8b4ccd06
+O parâmetro de embed `prefix` pode aparecer no máximo uma vez na sequência de parâmetros de embed. Ele deve ter uma cláusula de argumento do pré-processador (possivelmente vazia). Se o recurso não está vazio, o conteúdo da cláusula do parâmetro é posto logo antes da expansão da diretiva. Caso contrário, ele não tem efeito.
+
+[c-preprocessor-embed.if_empty.2] 0299c4f87a
+O parâmetro de embed `if_empty` pode aparecer no máximo uma vez na sequência de parâmetros de embed. Ele deve ter uma cláusula de argumento do pré-processador (possivelmente vazia). Se o recurso está vazio, o conteúdo da cláusula do parâmetro substitui a diretiva. Caso contrário, ele não tem efeito.

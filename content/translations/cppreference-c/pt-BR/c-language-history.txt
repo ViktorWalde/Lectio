@@ -1,0 +1,177 @@
+[title] 07ab573886
+História de C
+
+[c-language-history.Early_C.0] 0a3fa1e42b
+O C dos primeiros anos
+
+[c-language-history.Early_C.1] 12e924c28c
+- 1969: criação do B, baseado no BCPL, para substituir o assembler do PDP-7 como linguagem de programação de sistema do Unix
+
+[c-language-history.Early_C.2] 08025bb8e6
+- acrescentou os operadores `++`, `--` e a atribuição composta; continuou uma linguagem sem tipos, como o BCPL
+
+[c-language-history.Early_C.3] 0f0924a45a
+- 1971: criação do NB ("new B") ao portar o B para o PDP-11
+
+[c-language-history.Early_C.4] 01bd287779
+- tipos (`int`, `char`, arrays e ponteiros), conversão de array para ponteiro, compilação para código de máquina
+
+[c-language-history.Early_C.5] 100c688392
+- 1972: a linguagem passa a se chamar C
+
+[c-language-history.Early_C.6] 1f9d86f195
+- `struct`, operadores `&&` e `||`, pré-processador, E/S portável
+
+[c-language-history.Early_C.7] 040a460a9e
+- 1973: o Unix é reescrito em C
+
+[c-language-history.Early_C.8] 05a188005b
+- `unsigned`, `long`, `union`, enumerations, mais segurança de tipos
+
+[c-language-history.Early_C.9] 07045ea7a6
+- 1978: The C Programming Language, 1ª edição
+
+[c-language-history.Standard_C.0] 18e557eb8b
+O C padronizado
+
+[c-language-history.Standard_C.1] 04399c5c6c
+- 1983: a ANSI cria o comitê X3J11
+- 1988: The C Programming Language, 2ª edição
+- 1989: publicação do C89, a norma ANSI C
+
+[c-language-history.Standard_C.2] 043e090a03
+- codificou as práticas existentes
+- novos recursos: `volatile`, `enum`, `signed`, `void`, locales
+- do C++: `const`, prototypes de função
+
+[c-language-history.Standard_C.3] 1026ad1e13
+- 1990: C90, a norma ANSI C aceita como ISO/IEC 9899:1990
+- 1994: Technical corrigendum 1 (ISO/IEC 9899:1990/Cor.1:1994)
+
+[c-language-history.Standard_C.4] 18c7787959
+- [44 pequenas mudanças](1)
+
+[c-language-history.Standard_C.5] 0bc88579f4
+- 1995: C95 (ISO/IEC 9899:1990/Amd.1:1995) ([loja online](1))
+
+[c-language-history.Standard_C.6] 05d0e3bd72
+- suporte muito ampliado a caracteres largos e multibyte ([`<wctype.h>`](1), [`<wchar.h>`](1), acréscimos e mudanças na E/S por streams etc.)
+- digraphs, [`<iso646.h>`](2),
+
+[c-language-history.Standard_C.7] 116a2cae35
+- 1996: Technical corrigendum 2 (ISO/IEC 9899:1990/Cor.2:1996)
+
+[c-language-history.Standard_C.8] 17092b9e02
+- [24 pequenas mudanças](1)
+
+[c-language-history.Standard_C.10] 1aeeb0ea2f
+- novos recursos: `bool`, `long long`, [`<stdint.h>`](1), [`<inttypes.h>`](1), `restrict`, compound literals, variable length arrays, flexible array members, designated initializers, [`<fenv.h>`](2), macros variadic, números complexos, `__func__`, formato hexadecimal de ponto flutuante (`%a`), formatação monetária em [`lconv`](3), [`isblank`](4), concatenação de string literals estreitas e largas, vírgula no fim de enumerations, argumentos vazios em function-like macros, pragmas `STDC_*`, `va_copy`, retorno nulo de [`tmpnam`](5), null pointer em [`setvbuf`](6), modificadores de tamanho `hh` e `ll` em [`printf`](7), [`snprintf`](7), [`_Exit`](8), [`<tgmath.h>`](9), specifiers de [`strftime`](10) como os do POSIX
+- do C++: `inline`, declarações misturadas com código, declarações na init-clause do loop for, comentários `//`, universal character names no código-fonte
+- removidos as funções implícitas e o `int` implícito
+
+[c-language-history.Standard_C.11] 08eb0a4ef7
+- 2001: Technical corrigendum 1 (ISO/IEC 9899:1999/Cor.1:2001)
+
+[c-language-history.Standard_C.12] 075252e373
+- [11 defeitos corrigidos](1)
+
+[c-language-history.Standard_C.13] 1e2c427f32
+- 2004: Technical corrigendum 2 (ISO/IEC 9899:1999/Cor.2:2004)
+- 2004: Unicode TR (ISO/IEC TR 19769:2004) ([loja da ISO](1)) ([N1040](2), rascunho de 7 de novembro de 2003)
+- 2007: Technical corrigendum 3 (ISO/IEC 9899:1999/Cor.3:2007) ([N1256](3), rascunho de 7 de setembro de 2007)
+
+[c-language-history.Standard_C.14] 0be7101516
+- [`gets`](1) declarada obsoleta
+
+[c-language-history.Standard_C.15] 1b84abad43
+- 2007: Bounds-checking interfaces TR (ISO/IEC TR 24731-1:2007) ([loja da ISO](1)) ([N1225](2), rascunho de 28 de março de 2007)
+- 2008: Embedded TR (ISO/IEC TR 18037:2008) ([loja da ISO](3)) ([N1021](4), rascunho de 24 de setembro de 2003)
+- 2009: Decimal floating-point TR (ISO/IEC TR 24732:2009) ([loja da ISO](5)) ([N1241](6), rascunho de 5 de julho de 2007)
+- 2009: Mathematical special functions TR (ISO/IEC TR 24747:2009) ([loja da ISO](7)) ([N1182](8), rascunho de 2 de agosto de 2006)
+- 2010: Dynamic allocations functions TR (ISO/IEC TR 24731-2:2010) ([loja da ISO](9)) ([N1388](10), rascunho de 1º de junho de 2009)
+- 2011: C11 (ISO/IEC 9899:2011) ([loja da ISO](11)) ([loja da ANSI](12)) ([N1570](13), rascunho de 12 de abril de 2011)
+
+[c-language-history.Standard_C.16] 105877a6f4
+- memory model ciente de threads, [`<stdatomic.h>`](1), [`<threads.h>`](2), funções type-generic, `alignas`/`alignof`, `noreturn`, `static_assert`, extensões de analisabilidade, extensões dos tipos complexos e imaginários, structs e unions anônimas, modo exclusivo de abertura de arquivo, [`quick_exit`](3)
+- removida [`gets`](4)
+- do Bounds-checking interfaces TR: as bounds-checking interfaces,
+- do Unicode TR: `char16_t`, `char32_t` e [`<uchar.h>`](5)
+
+[c-language-history.Standard_C.17] 0f72e0e106
+- 2012: Technical corrigendum 1 (ISO/IEC 9899:2011/Cor 1:2012) ([loja da ISO](1))
+
+[c-language-history.Standard_C.18] 073f138284
+- Corrige o [DR 411](1)
+
+[c-language-history.Standard_C.19] 1835227041
+- 2013: Secure Coding Rules TS (ISO/IEC TS 17961:2013) ([loja da ISO](1)) ([N1718](2), 30 de maio de 2013)
+- 2014: FP TS parte 1: Binary floating-point arithmetic (ISO/IEC TS 18661-1:2014) ([loja da ISO](3)) ([N1778](4), rascunho de 2013)
+
+[c-language-history.Standard_C.20] 04e883ce09
+- traz mudanças ao C11 (a maioria no Annex F) que cobrem todos os requisitos básicos e algumas recomendações da IEC 60559:2011 (o C11 se baseava na IEC 60559:1989)
+
+[c-language-history.Standard_C.21] 033a26938b
+- 2015: FP TS parte 2: Decimal floating-point arithmetic (ISO/IEC TS 18661-2:2015) ([loja da ISO](1)) ([N1912](2), rascunho de 2015)
+
+[c-language-history.Standard_C.22] 1df8138a84
+- traz mudanças ao C11 para atender a todos os requisitos, e a algumas recomendações básicas, da IEC 60559:2011 para aritmética decimal de ponto flutuante. Substitui a ISO/IEC TR 24732:2009.
+
+[c-language-history.Standard_C.23] 01dbfd3ef6
+- 2015: FP TS parte 3: Interchange and extended types (ISO/IEC TS 18661-3:2015) ([loja da ISO](1)) ([N1945](2), rascunho de 2015)
+
+[c-language-history.Standard_C.24] 02b45aecb7
+- traz mudanças ao C11 para atender às recomendações da IEC 60559:2011 para os formatos estendidos de ponto flutuante e os formatos de intercâmbio, tanto aritméticos quanto não aritméticos.
+
+[c-language-history.Standard_C.25] 12603d4f2f
+- 2015: FP TS parte 4: Supplementary functions (ISO/IEC TS 18661-4:2015) ([loja da ISO](1)) ([N1950](2), rascunho de 2015)
+
+[c-language-history.Standard_C.26] 08f9a63a9c
+- traz mudanças ao C11 para atender a todas as operações matemáticas recomendadas pela IEC 60559:2011, incluindo trigonometria em unidades de π, raiz quadrada inversa, juros compostos etc.
+
+[c-language-history.Standard_C.27] 131c26dfbd
+- 2016: FP TS parte 5: Supplementary attributes (ISO/IEC TS 18661-5:2016) ([loja da ISO](1)) ([N2004](2), rascunho de 2016)
+
+[c-language-history.Standard_C.28] 0cac5c4525
+- traz mudanças ao C11 para atender a todos os attributes suplementares (modelo de avaliação, tratamento de exceções, reprodutibilidade etc.) recomendados pela IEC 60559:2011
+
+[c-language-history.Standard_C.29] 01d79d597c
+- 2018: C17 (ISO/IEC 9899:2018) ([loja da ISO](1)) ([rascunho final](2))
+
+[c-language-history.Standard_C.30] 0e859de18f
+[Artigo principal: C17](1)
+
+[c-language-history.Standard_C.31] 1fb7efd2f3
+Defect Reports fixed in C17 (54 defects) => Defect reports corrigidos no C17 (54 defeitos)
+
+[c-language-history.Standard_C.32] 1bc3855fcd
+- 2023: C23 (ISO/IEC 9899:2024). O C23 é a revisão atual da norma de C.
+
+[c-language-history.Standard_C.33] 1ab3ab10d1
+[Artigo principal: C23](1)
+
+[c-language-history.Standard_C.34] 023f7690b2
+Defect Reports fixed in C23 (? defects) => Defect reports corrigidos no C23 (? defeitos)
+
+[c-language-history.Future_development.0] 0f9a1d98c4
+O que vem pela frente
+
+[c-language-history.Future_development.1] 092d1f4f78
+- Parallelism TS (rascunho [N2017](1), 2016-03-10)
+- Transactional Memory TS (rascunho [N1961](2), 2015-09-23)
+- C (último rascunho, [n3435](3), 2025-01-03)
+
+[c-language-history.Future_development.2] 1c1e674051
+- Lista das questões que não receberam o status de DR: ([N2556](1), 2020-08-02)
+
+[c-language-history.Future_development.3] 07ca26077c
+Artigo principal: C29 ?
+
+[c-language-history.Future_development.4] 0a17f77223
+Próxima grande revisão da norma da linguagem C
+
+[c-language-history.See_also.1] 08f7fec720
+- [Documentação de C++](1) sobre a história do C++
+
+[c-language-history.External_links.1] 0be43cd844
+The Development of the C Language by Dennis M. Ritchie => The Development of the C Language, de Dennis M. Ritchie
+Rationale for the C99 standard => Rationale da norma C99

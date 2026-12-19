@@ -1,0 +1,62 @@
+[title] 13497c93a4
+Lookup e name spaces
+
+[c-language-name_space.intro.0] 0e923a7c0c
+Quando um [identificador](1) é encontrado num programa C, faz-se um lookup para localizar a [declaração](2) que introduziu esse identificador e que está [em scope](3) no momento. C permite que mais de uma declaração do mesmo identificador esteja em scope ao mesmo tempo, se esses identificadores pertencem a categorias diferentes, chamadas name spaces:
+
+[c-language-name_space.intro.1] 1d13242195
+1) Name space de labels: todos os identificadores declarados como [labels](1).
+
+[c-language-name_space.intro.2] 00b2ef7700
+2) Nomes de tag: todos os identificadores declarados como nomes de [structs](1), [unions](2) e [enumerated types](3). Note que os três tipos de tag dividem um único name space.
+
+[c-language-name_space.intro.3] 0c552c30bf
+3) Nomes de membros: todos os identificadores declarados como membros de uma [struct](1) ou [union](2). Cada struct e union introduz seu próprio name space desse tipo.
+
+[c-language-name_space.intro.4] 08bfdcf4a1
+4) Name space global de attributes: [attribute tokens](1) definidos pela norma ou prefixos de attribute implementation-defined. (desde C23)
+
+[c-language-name_space.intro.5] 13e0b69075
+5) Nomes de attributes fora da norma: nomes de attribute que vêm depois de prefixos de attribute. Cada prefixo de attribute tem um name space separado para os attributes implementation-defined que introduz.
+
+[c-language-name_space.intro.6] 097fa78d66
+6) Todos os outros identificadores, chamados identificadores comuns para distingui-los de `(1-5)` (nomes de função, nomes de objeto, nomes de typedef, enumeration constants).
+
+[c-language-name_space.intro.7] 10df2abcbe
+No ponto do lookup, o name space de um identificador é determinado pelo modo como ele é usado:
+
+[c-language-name_space.intro.8] 05094aaa67
+1) um identificador que aparece como operando de um [goto statement](1) é procurado no name space de labels.
+
+[c-language-name_space.intro.9] 129a184f2e
+2) um identificador que vem depois da palavra-chave `struct`, `union` ou `enum` é procurado no name space de tags.
+
+[c-language-name_space.intro.10] 11b0535868
+3) um identificador que vem depois do operador de [acesso a membro](1) ou de acesso a membro por ponteiro é procurado no name space de membros do tipo determinado pelo operando da esquerda do operador de acesso a membro.
+
+[c-language-name_space.intro.11] 11eb512b68
+4) um identificador que aparece diretamente num attribute specifier (`[[...]]`) é procurado no name space global de attributes. (desde C23)
+
+[c-language-name_space.intro.12] 174401acff
+5) um identificador que vem depois do token `::` que segue um prefixo de attribute é procurado no name space introduzido pelo prefixo de attribute.
+
+[c-language-name_space.intro.13] 1c8007f74f
+6) todos os outros identificadores são procurados no name space dos identificadores comuns.
+
+[c-language-name_space.Notes.1] 19f5dec17d
+Os nomes de [macros](1) não fazem parte de nenhum name space, porque são substituídos pelo pré-processador antes da análise semântica.
+
+[c-language-name_space.Notes.2] 06ddcc3e53
+É prática comum levar os nomes de struct/union/enum para o name space dos identificadores comuns com uma declaração [typedef](1):
+
+[c-language-name_space.Notes.4] 158ed5e1e8
+Um exemplo conhecido do mesmo identificador usado em dois name spaces é o identificador `stat`, do header POSIX `sys/stat.h`. Ele [dá nome a uma função](1) quando usado como identificador comum e [indica uma struct](2) quando usado como tag.
+
+[c-language-name_space.Notes.5] 13ec6930df
+Ao contrário do C++, as enumeration constants não são membros de struct: o name space delas é o dos identificadores comuns e, como não existe struct scope em C, o scope delas é o scope em que a declaração da struct aparece:
+
+[c-language-name_space.Notes.7] 15b3cd373b
+Se um attribute padrão, um prefixo de attribute ou um nome de attribute fora da norma não é suportado, o próprio attribute inválido é ignorado, sem causar erro. (desde C23)
+
+[c-language-name_space.See_also.1] 01dfa7c54f
+- [Documentação de C++](1) sobre o lookup de nomes

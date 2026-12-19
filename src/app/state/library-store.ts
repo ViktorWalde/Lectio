@@ -50,9 +50,9 @@ export class LibraryStore {
     return this.value()?.glossary[term];
   }
 
-  /** Texto completo da obra (a NavigationStore guarda a que está aberta). */
-  loadWork(id: string): Promise<Work> {
-    return this.source.loadWork(id);
+  /** Texto completo da obra, na edição pedida, se houver (a NavigationStore guarda a aberta). */
+  loadWork(id: string, language?: string): Promise<Work> {
+    return this.source.loadWork(id, language);
   }
 
   reload(): void {

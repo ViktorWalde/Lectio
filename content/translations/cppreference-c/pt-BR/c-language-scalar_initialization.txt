@@ -1,0 +1,29 @@
+[title] 10c919edcb
+Inicialização de escalares
+
+[c-language-scalar_initialization.intro.0] 1449603222
+Ao [inicializar](1) um objeto de [tipo escalar](2), o initializer deve ser uma única expressão
+
+[c-language-scalar_initialization.intro.1] 020a224a76
+O initializer de um escalar (um objeto de tipo inteiro, incluindo booleanos e enumerated types; de tipo de ponto flutuante, incluindo complexos e imaginários; ou de tipo ponteiro, incluindo ponteiro para função) deve ser uma única expressão, opcionalmente entre chaves, ou um initializer vazio (desde C23):
+
+[c-language-scalar_initialization.intro.3] 18d64e625d
+1,2) A expressão é avaliada, e o valor dela, depois da [conversão como se por atribuição](1) para o tipo do objeto, passa a ser o valor inicial do objeto inicializado.
+
+[c-language-scalar_initialization.intro.4] 09cb710bc6
+3) O objeto recebe [empty initialization](1), isto é, é inicializado com o zero numérico, num objeto de tipo aritmético ou enumeration, ou com o valor de null pointer, num objeto de tipo ponteiro.
+
+[c-language-scalar_initialization.Notes.1] 1744cd61aa
+Por causa das regras que valem para as conversões como se por atribuição, os qualifiers [`const`](1) e [`volatile`](2) do tipo declarado são ignorados ao determinar para qual tipo converter a `expression`.
+
+[c-language-scalar_initialization.Notes.2] 1ebdc07e94
+Veja [inicialização](1) para as regras que valem quando não se usa initializer.
+
+[c-language-scalar_initialization.Notes.3] 04774a5b0f
+Como em todas as outras inicializações, `expression` deve ser uma [constant expression](1) ao inicializar objetos com static ou thread-local [storage duration](2).
+
+[c-language-scalar_initialization.Notes.4] 1f0b7c8674
+A `expression` não pode ser um [operador vírgula](1) (a não ser entre parênteses), porque a vírgula no nível mais alto seria interpretada como o começo do declarator seguinte.
+
+[c-language-scalar_initialization.Notes.5] 12d78485f1
+Ao inicializar objetos de tipo de ponto flutuante, todos os cálculos dos objetos com automatic [storage duration](1) são feitos como se na execução e são afetados pelo [arredondamento atual](2); os erros de ponto flutuante são informados como especificado em [`math_errhandling`](3). Nos objetos com static e thread-local storage duration, os cálculos são feitos como se na compilação, e nenhuma exceção é gerada:

@@ -1,4 +1,5 @@
 import { LearningTrack, Work } from '../models';
+import { isAuthored } from './guide';
 import {
   addStats,
   emptyLinkStats,
@@ -47,7 +48,7 @@ export function buildSeries(input: SeriesInput, site: SiteLinks): BuiltSeries {
   }
   const draft = draftSeries(input);
   for (const work of draft.works) {
-    for (const section of work.sections.filter((s) => s.language)) {
+    for (const section of work.sections.filter(isAuthored)) {
       addStats(links, resolveSectionLinks(section, work.id, '', ctx));
     }
   }

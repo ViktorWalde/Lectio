@@ -1,7 +1,7 @@
-import { Injectable, computed, inject, resource, signal } from '@angular/core';
+import { Injectable, computed, inject, linkedSignal, resource, signal } from '@angular/core';
 
 import { WorkNotFoundError } from '../core/content/content-source';
-import { AppView } from '../core/models';
+import { AppView, Work } from '../core/models';
 import { LibraryStore } from './library-store';
 
 /** Pedido de rolagem para o leitor em Modo Documentação, atendido após o próximo render. */
@@ -37,12 +37,59 @@ export class NavigationStore {
   private readonly scrollRequestState = signal<ScrollRequest | null>(null);
   readonly scrollRequest = this.scrollRequestState.asReadonly();
 
+  /**
+   * Idioma escolhido para as obras com edições (a tradução e o original), enquanto o app está
+   * aberto: vale para o volume seguinte da série também. null: a edição padrão de cada obra.
+   */
+  private readonly editionState = signal<string | null>(null);
+  readonly edition = this.editionState.asReadonly();
+
+  /** O que carregar: a obra atual e, se ela tem uma edição no idioma escolhido, esse idioma. */
+  private readonly workRequest = computed(
+    () => {
+      const id = this.workId();
+      if (!id) return undefined;
+      const language = this.editionState();
+      const editions = this.library.findWork(id)?.editions ?? [];
+      return language && editions.some((e) => e.language === language) ? { id, language } : { id };
+    },
+    { equal: (a, b) => a?.id === b?.id && a?.language === b?.language },
+  );
   private readonly work = resource({
-    params: () => this.workId() ?? undefined,
-    loader: ({ params }) => this.library.loadWork(params),
+    params: () => this.workRequest(),
+    loader: ({ params }) => this.library.loadWork(params.id, params.language),
+  });
+  /**
+   * Ao trocar de edição, a anterior fica na tela até a nova chegar, e fica também se a nova
+   * não chegar: o leitor não some nem perde a rolagem. Trocar de obra não guarda nada.
+   */
+  private readonly shownWork = linkedSignal<
+    { readonly id: string | null; readonly waiting: boolean; readonly work: Work | undefined },
+    Work | undefined
+  >({
+    source: () => ({
+      id: this.workId(),
+      waiting: this.work.isLoading() || this.work.status() === 'error',
+      work: this.work.hasValue() ? this.work.value() : undefined,
+    }),
+    computation: ({ id, waiting, work }, previous) =>
+      work ?? (waiting && previous?.value?.id === id ? previous.value : undefined),
   });
   /** Texto da obra aberta; undefined enquanto carrega, se falhou ou se nenhuma foi aberta. */
-  readonly currentWork = computed(() => (this.work.hasValue() ? this.work.value() : undefined));
+  readonly currentWork = this.shownWork.asReadonly();
+  /** Uma edição nova está a caminho; a tela mostra a anterior. */
+  readonly editionLoading = computed(() => this.work.isLoading() && !!this.currentWork());
+  /**
+   * A edição pedida não chegou (rede, arquivo): a tela segue com a anterior, e o idioma pedido
+   * fica aqui até ReaderTranslation avisar e voltar a escolha para a edição da tela.
+   */
+  readonly editionFailed = computed(() => {
+    const shown = this.currentWork();
+    const asked = this.workRequest()?.language;
+    return this.work.status() === 'error' && shown && asked && asked !== shown.language
+      ? asked
+      : null;
+  });
   readonly workStatus = computed<WorkStatus>(() => {
     if (this.currentWork()) return 'ready';
     const status = this.work.status();
@@ -66,6 +113,11 @@ export class NavigationStore {
     if (workId === this.workId()) return;
     this.workIdState.set(workId);
     this.sectionIdState.set(null);
+  }
+
+  /** Escolhe o idioma das obras com edições; null volta à edição padrão. */
+  chooseEdition(language: string | null): void {
+    this.editionState.set(language);
   }
 
   /** O leitor chegou a esta seção (rolando, virando a página ou indo a um destino). */

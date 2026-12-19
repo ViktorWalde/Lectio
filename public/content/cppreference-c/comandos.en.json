@@ -1,25 +1,25 @@
 {
  "id": "linguagem-c-comandos",
  "slug": "linguagem-c-comandos",
- "title": "Comandos em C",
- "subtitle": "Linguagem C · volume 3 de 8",
- "author": "Colaboradores do cppreference.com",
+ "title": "C statements",
+ "subtitle": "C language · volume 3 of 8",
+ "author": "cppreference.com contributors",
  "format": "documentation",
- "versionLabel": "cppreference, arquivo de 2025-02-09",
+ "versionLabel": "cppreference, archive of 2025-02-09",
  "language": "en",
  "spineColor": "#34495E",
  "spineAccent": "#A9C3D6",
  "topics": [
   "C",
-  "Linguagem"
+  "Language"
  ],
- "summary": "if, switch, os laços for, while e do-while, break, continue, goto e return. Referência em inglês, com apresentação e exercícios em português.",
+ "summary": "if, switch, the for, while and do-while loops, break, continue, goto and return.",
  "licenseCode": "CC-BY-SA-3.0",
  "sourceUrl": "https://en.cppreference.com/w/c/language",
- "attribution": "\"C language\", do cppreference.com, pelos colaboradores do site, sob a licença CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Original: https://en.cppreference.com/w/c/language, arquivo offline de 2025-02-09. Adaptado para o Lectiolume: o texto foi dividido em volumes por assunto e convertido para os blocos do leitor; a navegação do site e os avisos editoriais foram retirados; os links levam à página no Lectiolume ou no site; o botão de execução dos exemplos abre o Compiler Explorer. A apresentação e os exercícios de cada volume foram escritos para o Lectiolume e seguem a mesma licença.",
+ "attribution": "\"C language\", from cppreference.com, by the site's contributors, under the CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/) license. Original: https://en.cppreference.com/w/c/language, offline archive of 2025-02-09. Adapted for Lectiolume: the text was split into volumes by topic and converted to the reader's blocks; the site navigation and editorial notices were removed; links lead to the page in Lectiolume or on the site; the Run button opens the examples in Compiler Explorer. The overview, the exercises and the Lectiolume notes were written for Lectiolume and are under the same license.",
  "series": {
   "id": "linguagem-c",
-  "title": "Linguagem C",
+  "title": "C language",
   "volume": 3,
   "volumes": 8
  },
@@ -27,7 +27,7 @@
   {
    "id": "apresentacao-comandos",
    "order": 1,
-   "title": "Apresentação",
+   "title": "Overview",
    "estimatedMin": 2,
    "blocks": [
     {
@@ -35,24 +35,24 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Comandos são os passos de uma função, executados em sequência. A "
+       "text": "Statements are the steps of a function, executed in sequence. The "
       },
       {
-       "text": "visão geral",
+       "text": "overview",
        "link": {
         "workId": "linguagem-c-comandos",
         "sectionId": "c-language-statements"
        }
       },
       {
-       "text": " mostra as famílias: o bloco entre chaves, a expressão terminada em "
+       "text": " shows the families: the compound statement (the block in braces), the expression statement (an expression ended by "
       },
       {
        "text": ";",
        "code": true
       },
       {
-       "text": ", a seleção ("
+       "text": "), selection ("
       },
       {
        "text": "if",
@@ -66,7 +66,7 @@
        "code": true
       },
       {
-       "text": "), a repetição ("
+       "text": "), iteration ("
       },
       {
        "text": "for",
@@ -87,7 +87,7 @@
        "code": true
       },
       {
-       "text": ") e o salto ("
+       "text": ") and jumps ("
       },
       {
        "text": "break",
@@ -115,7 +115,7 @@
        "code": true
       },
       {
-       "text": "), além dos rótulos."
+       "text": "), plus labels."
       }
      ]
     },
@@ -124,7 +124,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "As páginas são curtas, e quase todas terminam num exemplo que dá para executar. Atenção ao "
+       "text": "The pages are short, and most have an example you can run. Watch out for "
       },
       {
        "text": "switch",
@@ -135,21 +135,21 @@
        }
       },
       {
-       "text": ": sem "
+       "text": ": without "
       },
       {
        "text": "break",
        "code": true
       },
       {
-       "text": ", a execução segue para o "
+       "text": ", execution falls through to the next "
       },
       {
        "text": "case",
        "code": true
       },
       {
-       "text": " seguinte, e o atributo "
+       "text": ", and the "
       },
       {
        "text": "[[fallthrough]]",
@@ -160,7 +160,7 @@
        }
       },
       {
-       "text": " existe para dizer que isso foi de propósito."
+       "text": " attribute exists to say that this is on purpose."
       }
      ]
     },
@@ -168,10 +168,10 @@
      "id": "apresentacao-comandos.intro.2",
      "type": "callout",
      "calloutKind": "tip",
-     "calloutTitle": "Como ler",
+     "calloutTitle": "How to read",
      "segments": [
       {
-       "text": "Os cartões levam a cada página, na ordem sugerida. O texto das páginas é o da referência do cppreference.com, em inglês; esta apresentação, a linha de cada cartão e os exercícios foram escritos para o Lectiolume. Os subtítulos abrem e fecham com um toque, e as partes de consulta (referências à norma, relatórios de defeito) já começam fechadas. Exemplos completos têm o botão Executar, que abre o código no Compiler Explorer."
+       "text": "The cards lead to each page, in the suggested order. The pages are the cppreference.com reference; this overview, the line on each card and the exercises were written for Lectiolume. Headings open and close with a tap, and the reference parts (citations of the standard, defect reports) start closed. Complete examples have the Run button, which opens the code in Compiler Explorer."
       }
      ]
     },
@@ -181,7 +181,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Páginas"
+       "text": "Pages"
       }
      ]
     },
@@ -193,7 +193,7 @@
        "title": "Statements",
        "text": [
         {
-         "text": "As famílias de comandos, os rótulos e o bloco entre chaves."
+         "text": "The families of statements, labels and the compound statement in braces."
         }
        ],
        "link": {
@@ -209,28 +209,28 @@
          "code": true
         },
         {
-         "text": " e "
+         "text": " and "
         },
         {
          "text": "else",
          "code": true
         },
         {
-         "text": ", e a qual "
+         "text": ", and which "
         },
         {
          "text": "if",
          "code": true
         },
         {
-         "text": " pertence um "
+         "text": " an "
         },
         {
          "text": "else",
          "code": true
         },
         {
-         "text": " quando há dois."
+         "text": " belongs to when there are two."
         }
        ],
        "link": {
@@ -242,28 +242,28 @@
        "title": "switch statement",
        "text": [
         {
-         "text": "Escolha por valor inteiro com "
+         "text": "Choosing by integer value with "
         },
         {
          "text": "case",
          "code": true
         },
         {
-         "text": " e "
+         "text": " and "
         },
         {
          "text": "default",
          "code": true
         },
         {
-         "text": ", e a passagem de um "
+         "text": ", and falling through from one "
         },
         {
          "text": "case",
          "code": true
         },
         {
-         "text": " para o seguinte."
+         "text": " to the next."
         }
        ],
        "link": {
@@ -275,14 +275,14 @@
        "title": "for loop",
        "text": [
         {
-         "text": "O laço com inicialização, condição e passo, e a variável declarada no próprio "
+         "text": "The loop with initialization, condition and step, and the variable declared in the "
         },
         {
          "text": "for",
          "code": true
         },
         {
-         "text": "."
+         "text": " itself."
         }
        ],
        "link": {
@@ -294,7 +294,7 @@
        "title": "while loop",
        "text": [
         {
-         "text": "O laço que testa a condição antes de cada volta."
+         "text": "The loop that tests the condition before each iteration."
         }
        ],
        "link": {
@@ -306,7 +306,7 @@
        "title": "do-while loop",
        "text": [
         {
-         "text": "O laço que testa depois: o corpo roda pelo menos uma vez."
+         "text": "The loop that tests afterwards: the body runs at least once."
         }
        ],
        "link": {
@@ -318,7 +318,28 @@
        "title": "continue statement",
        "text": [
         {
-         "text": "Pula o resto da volta atual e vai para o teste seguinte do laço."
+         "text": "Skips the rest of the current iteration: in a "
+        },
+        {
+         "text": "for",
+         "code": true
+        },
+        {
+         "text": ", it goes on to the step and then the test; in "
+        },
+        {
+         "text": "while",
+         "code": true
+        },
+        {
+         "text": " and "
+        },
+        {
+         "text": "do",
+         "code": true
+        },
+        {
+         "text": ", straight to the test."
         }
        ],
        "link": {
@@ -330,14 +351,14 @@
        "title": "break statement",
        "text": [
         {
-         "text": "Sai do laço ou do "
+         "text": "Leaves the innermost loop or "
         },
         {
          "text": "switch",
          "code": true
         },
         {
-         "text": " mais interno."
+         "text": "."
         }
        ],
        "link": {
@@ -353,14 +374,14 @@
          "code": true
         },
         {
-         "text": ", do C23: avisa que a passagem para o próximo "
+         "text": ", from C23: says that falling through to the next "
         },
         {
          "text": "case",
          "code": true
         },
         {
-         "text": " é intencional."
+         "text": " is intentional."
         }
        ],
        "link": {
@@ -372,7 +393,7 @@
        "title": "goto statement",
        "text": [
         {
-         "text": "Salto para um rótulo da mesma função, e os usos aceitos: sair de laços aninhados e liberar recursos."
+         "text": "A jump to a label in the same function, what it cannot jump over (the declaration of a VLA) and the typical use: leaving nested loops."
         }
        ],
        "link": {
@@ -384,7 +405,7 @@
        "title": "return statement",
        "text": [
         {
-         "text": "Encerra a função e devolve o valor a quem chamou."
+         "text": "Ends the function and hands the value back to the caller."
         }
        ],
        "link": {
@@ -400,7 +421,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Depois"
+       "text": "Next"
       }
      ]
     },
@@ -409,23 +430,23 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "No fim do volume, os "
+       "text": "At the end of the volume, the "
       },
       {
-       "text": "exercícios",
+       "text": "exercises",
        "link": {
         "workId": "linguagem-c-comandos",
         "sectionId": "exercicios-comandos"
        }
       },
       {
-       "text": " conferem o que ficou."
+       "text": " check what stuck."
       },
       {
-       "text": " Em seguida: "
+       "text": " Next up: "
       },
       {
-       "text": "Declarações em C",
+       "text": "C declarations",
        "link": {
         "workId": "linguagem-c-declaracoes",
         "sectionId": "apresentacao-declaracoes"
@@ -436,8 +457,7 @@
       }
      ]
     }
-   ],
-   "language": "pt-BR"
+   ]
   },
   {
    "id": "c-language-statements",
@@ -458,8 +478,7 @@
      "id": "c-language-statements.intro.1",
      "type": "code",
      "language": "c",
-     "codeContent": "int main(void)\n{ // start of a compound statement\n    int n = 1; // declaration (not a statement)\n    n = n+1; // expression statement\n    printf(\"n = %d\\n\", n); // expression statement\n    return 0; // return statement\n} // end of compound statement, end of function body",
-     "runnable": true
+     "codeContent": "int main(void)\n{ // start of a compound statement\n    int n = 1; // declaration (not a statement)\n    n = n+1; // expression statement\n    printf(\"n = %d\\n\", n); // expression statement\n    return 0; // return statement\n} // end of compound statement, end of function body"
     },
     {
      "id": "c-language-statements.intro.2",
@@ -604,7 +623,7 @@
      "id": "c-language-statements.Labels.2",
      "type": "code",
      "language": "c",
-     "codeContent": "attr-spec-seq(optional)(since C23) identifier :   (1)\nattr-spec-seq(optional)(since C23) case constant-expression :   (2)\nattr-spec-seq(optional)(since C23) default :   (3)"
+     "codeContent": "attr-spec-seq(optional) (since C23) identifier :   (1)\nattr-spec-seq(optional) (since C23) case constant-expression :   (2)\nattr-spec-seq(optional) (since C23) default :   (3)"
     },
     {
      "id": "c-language-statements.Labels.3",
@@ -839,8 +858,7 @@
      "id": "c-language-statements.Compound_statements.7",
      "type": "code",
      "language": "c",
-     "codeContent": "int main(void)\n{ // start of block\n  { // start of block\n       puts(\"hello\"); // expression statement\n       int n = printf(\"abc\\n\"); // declaration, prints \"abc\", stores 4 in n\n       int a[n*printf(\"1\\n\")]; // declaration, prints \"1\", allocates 8*sizeof(int)\n       printf(\"%zu\\n\", sizeof(a)); // expression statement\n  } // end of block, scope of n and a ends\n  int n = 7; // n can be reused\n}",
-     "runnable": true
+     "codeContent": "int main(void)\n{ // start of block\n  { // start of block\n       puts(\"hello\"); // expression statement\n       int n = printf(\"abc\\n\"); // declaration, prints \"abc\", stores 4 in n\n       int a[n*printf(\"1\\n\")]; // declaration, prints \"1\", allocates 8*sizeof(int)\n       printf(\"%zu\\n\", sizeof(a)); // expression statement\n  } // end of block, scope of n and a ends\n  int n = 7; // n can be reused\n}"
     },
     {
      "id": "c-language-statements.Expression_statements.0",
@@ -987,7 +1005,7 @@
      "id": "c-language-statements.Selection_statements.2",
      "type": "code",
      "language": "c",
-     "codeContent": "attr-spec-seq(optional)(since C23) if ( expression ) statement   (1)\nattr-spec-seq(optional)(since C23) if ( expression ) statement else statement   (2)\nattr-spec-seq(optional)(since C23) switch ( expression ) statement   (3)"
+     "codeContent": "attr-spec-seq(optional) (since C23) if ( expression ) statement   (1)\nattr-spec-seq(optional) (since C23) if ( expression ) statement else statement   (2)\nattr-spec-seq(optional) (since C23) switch ( expression ) statement   (3)"
     },
     {
      "id": "c-language-statements.Selection_statements.3",
@@ -1069,7 +1087,7 @@
      "id": "c-language-statements.Iteration_statements.2",
      "type": "code",
      "language": "c",
-     "codeContent": "attr-spec-seq(optional)(since C23) while ( expression ) statement   (1)\nattr-spec-seq(optional)(since C23) do statement while ( expression ) ;   (2)\nattr-spec-seq(optional)(since C23) for ( init-clause ; expression(optional) ; expression(optional) ) statement   (3)"
+     "codeContent": "attr-spec-seq(optional) (since C23) while ( expression ) statement   (1)\nattr-spec-seq(optional) (since C23) do statement while ( expression ) ;   (2)\nattr-spec-seq(optional) (since C23) for ( init-clause ; expression(optional) ; expression(optional) ) statement   (3)"
     },
     {
      "id": "c-language-statements.Iteration_statements.3",
@@ -1151,7 +1169,7 @@
      "id": "c-language-statements.Jump_statements.2",
      "type": "code",
      "language": "c",
-     "codeContent": "attr-spec-seq(optional)(since C23) break ;   (1)\nattr-spec-seq(optional)(since C23) continue ;   (2)\nattr-spec-seq(optional)(since C23) return expression(optional) ;   (3)\nattr-spec-seq(optional)(since C23) goto identifier ;   (4)"
+     "codeContent": "attr-spec-seq(optional) (since C23) break ;   (1)\nattr-spec-seq(optional) (since C23) continue ;   (2)\nattr-spec-seq(optional) (since C23) return expression(optional) ;   (3)\nattr-spec-seq(optional) (since C23) goto identifier ;   (4)"
     },
     {
      "id": "c-language-statements.Jump_statements.3",
@@ -1260,7 +1278,8 @@
         "text": "6.8 Statements and blocks (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-statements.References.3",
@@ -1282,7 +1301,8 @@
         "text": "6.8 Statements and blocks (p: 106-112)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-statements.References.5",
@@ -1304,7 +1324,8 @@
         "text": "6.8 Statements and blocks (p: 146-154)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-statements.References.7",
@@ -1326,7 +1347,8 @@
         "text": "6.8 Statements and blocks (p: 131-139)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-statements.References.9",
@@ -1348,7 +1370,8 @@
         "text": "3.6 STATEMENTS"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-statements.See_also.0",
@@ -1430,7 +1453,7 @@
         "code": true
        },
        {
-        "text": " – (C23)optional list of "
+        "text": " – (C23) optional list of "
        },
        {
         "text": "attributes",
@@ -1809,7 +1832,8 @@
         "text": "6.8.4.1 The if statement (p: 108-109)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-if.References.3",
@@ -1831,7 +1855,8 @@
         "text": "6.8.4.1 The if statement (p: 148-149)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-if.References.5",
@@ -1853,7 +1878,8 @@
         "text": "6.8.4.1 The if statement (p: 133-134)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-if.References.7",
@@ -1875,7 +1901,8 @@
         "text": "3.6.4.1 The if statement"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-if.See_also.0",
@@ -1964,7 +1991,7 @@
         "code": true
        },
        {
-        "text": " – (C23)optional list of "
+        "text": " – (C23) optional list of "
        },
        {
         "text": "attributes",
@@ -2095,7 +2122,7 @@
         "code": true
        },
        {
-        "text": " – (C23)optional list of "
+        "text": " – (C23) optional list of "
        },
        {
         "text": "attributes",
@@ -2493,7 +2520,8 @@
         "text": "6.8.4.2 The switch statement (p: 108-109)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-switch.References.3",
@@ -2515,7 +2543,8 @@
         "text": "6.8.4.2 The switch statement (p: 149-150)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-switch.References.5",
@@ -2537,7 +2566,8 @@
         "text": "6.8.4.2 The switch statement (p: 134-135)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-switch.References.7",
@@ -2559,7 +2589,8 @@
         "text": "3.6.4.2 The switch statement"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-switch.See_also.0",
@@ -2646,7 +2677,7 @@
      "id": "c-language-for.Syntax.1",
      "type": "code",
      "language": "c",
-     "codeContent": "attr-spec-seq(since C23)(optional) for ( init-clause ; cond-expression ; iteration-expression ) loop-statement"
+     "codeContent": "attr-spec-seq (since C23) (optional) for ( init-clause ; cond-expression ; iteration-expression ) loop-statement"
     },
     {
      "id": "c-language-for.Explanation.0",
@@ -2677,7 +2708,7 @@
         "code": true
        },
        {
-        "text": " may be an expression or a declaration(since C99)."
+        "text": " may be an expression or a declaration (since C99)."
        }
       ]
      ]
@@ -2705,16 +2736,8 @@
         "text": " and its result is discarded."
        }
       ]
-     ]
-    },
-    {
-     "id": "c-language-for.Explanation.5",
-     "type": "paragraph",
-     "segments": [
-      {
-       "text": "(since C99)"
-      }
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-for.Explanation.4",
@@ -2781,13 +2804,14 @@
         }
        },
        {
-        "text": " are allowed for the variables declared in this declaration."
+        "text": " are allowed for the variables declared in this declaration. (since C99)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
-     "id": "c-language-for.Explanation.6",
+     "id": "c-language-for.Explanation.5",
      "type": "list",
      "listItems": [
       [
@@ -2825,7 +2849,7 @@
      ]
     },
     {
-     "id": "c-language-for.Explanation.7",
+     "id": "c-language-for.Explanation.6",
      "type": "paragraph",
      "segments": [
       {
@@ -2859,13 +2883,13 @@
      ]
     },
     {
-     "id": "c-language-for.Explanation.8",
+     "id": "c-language-for.Explanation.7",
      "type": "code",
      "language": "c",
      "codeContent": "for(;;) {\n   printf(\"endless loop!\");\n}"
     },
     {
-     "id": "c-language-for.Explanation.9",
+     "id": "c-language-for.Explanation.8",
      "type": "paragraph",
      "segments": [
       {
@@ -2878,13 +2902,13 @@
      ]
     },
     {
-     "id": "c-language-for.Explanation.10",
+     "id": "c-language-for.Explanation.9",
      "type": "code",
      "language": "c",
      "codeContent": "for(int n = 0; n < 10; ++n, printf(\"%d\\n\", n))\n    ; // null statement"
     },
     {
-     "id": "c-language-for.Explanation.11",
+     "id": "c-language-for.Explanation.10",
      "type": "paragraph",
      "segments": [
       {
@@ -2910,7 +2934,7 @@
      ]
     },
     {
-     "id": "c-language-for.Explanation.12",
+     "id": "c-language-for.Explanation.11",
      "type": "paragraph",
      "segments": [
       {
@@ -2943,7 +2967,7 @@
      ]
     },
     {
-     "id": "c-language-for.Explanation.13",
+     "id": "c-language-for.Explanation.12",
      "type": "paragraph",
      "segments": [
       {
@@ -2987,7 +3011,7 @@
      ]
     },
     {
-     "id": "c-language-for.Explanation.14",
+     "id": "c-language-for.Explanation.13",
      "type": "paragraph",
      "segments": [
       {
@@ -3034,7 +3058,7 @@
      ]
     },
     {
-     "id": "c-language-for.Explanation.15",
+     "id": "c-language-for.Explanation.14",
      "type": "paragraph",
      "segments": [
       {
@@ -3225,7 +3249,8 @@
         "text": "6.8.5.3 The for statement (p: 110)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-for.References.3",
@@ -3247,7 +3272,8 @@
         "text": "6.8.5.3 The for statement (p: 151)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-for.References.5",
@@ -3269,7 +3295,8 @@
         "text": "6.8.5.3 The for statement (p: 136)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-for.References.7",
@@ -3291,7 +3318,8 @@
         "text": "3.6.5.3 The for statement"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-for.See_also.0",
@@ -3434,7 +3462,7 @@
         "code": true
        },
        {
-        "text": " – (C23)optional list of "
+        "text": " – (C23) optional list of "
        },
        {
         "text": "attributes",
@@ -3756,7 +3784,8 @@
         "text": "6.8.5.1 The while statement (p: 109)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-while.References.3",
@@ -3778,7 +3807,8 @@
         "text": "6.8.5.1 The while statement (p: 151)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-while.References.5",
@@ -3800,7 +3830,8 @@
         "text": "6.8.5.1 The while statement (p: 136)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-while.References.7",
@@ -3822,7 +3853,8 @@
         "text": "3.6.5.1 The while statement"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-while.See_also.0",
@@ -3965,7 +3997,7 @@
         "code": true
        },
        {
-        "text": " – (C23)optional list of "
+        "text": " – (C23) optional list of "
        },
        {
         "text": "attributes",
@@ -4301,7 +4333,8 @@
         "text": "6.8.5.2 The do statement (p: 109)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-do.References.3",
@@ -4323,7 +4356,8 @@
         "text": "6.8.5.2 The do statement (p: 151)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-do.References.5",
@@ -4345,7 +4379,8 @@
         "text": "6.8.5.2 The do statement (p: 136)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-do.References.7",
@@ -4367,7 +4402,8 @@
         "text": "3.6.5.2 The do statement"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-do.See_also.0",
@@ -4493,7 +4529,7 @@
         "code": true
        },
        {
-        "text": " – (C23)optional list of "
+        "text": " – (C23) optional list of "
        },
        {
         "text": "attributes",
@@ -4739,7 +4775,8 @@
         "text": "6.8.6.2 The continue statement (p: 111)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-continue.References.3",
@@ -4761,7 +4798,8 @@
         "text": "6.8.6.2 The continue statement (p: 153)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-continue.References.5",
@@ -4783,7 +4821,8 @@
         "text": "6.8.6.2 The continue statement (p: 138)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-continue.References.7",
@@ -4805,7 +4844,8 @@
         "text": "3.6.6.2 The continue statement"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-continue.See_also.0",
@@ -5176,7 +5216,8 @@
         "text": "6.8.6.3 The break statement (p: 111)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-break.References.3",
@@ -5198,7 +5239,8 @@
         "text": "6.8.6.3 The break statement (p: 153)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-break.References.5",
@@ -5220,7 +5262,8 @@
         "text": "6.8.6.3 The break statement (p: 138)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-break.References.7",
@@ -5242,7 +5285,8 @@
         "text": "3.6.6.3 The break statement"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-break.See_also.0",
@@ -5268,7 +5312,7 @@
         }
        },
        {
-        "text": "(C23) – indicates that the fall through from the previous case label is intentional and should not be diagnosed by a compiler that warns on fall-through (attribute specifier)"
+        "text": " (C23) – indicates that the fall through from the previous case label is intentional and should not be diagnosed by a compiler that warns on fall-through (attribute specifier)"
        }
       ],
       [
@@ -5532,7 +5576,7 @@
         "code": true
        },
        {
-        "text": " – (C23)optional list of "
+        "text": " – (C23) optional list of "
        },
        {
         "text": "attributes",
@@ -5603,7 +5647,7 @@
        }
       },
       {
-       "text": ".(since C99)"
+       "text": ". (since C99)"
       }
      ]
     },
@@ -5626,7 +5670,7 @@
        "code": true
       },
       {
-       "text": ") and a statement(until C23). Labels are the only identifiers that have function scope: they can be used (in a goto statement) anywhere in the same function in which they appear. There may be multiple labels before any statement."
+       "text": ") and a statement (until C23). Labels are the only identifiers that have function scope: they can be used (in a goto statement) anywhere in the same function in which they appear. There may be multiple labels before any statement."
       }
      ]
     },
@@ -5785,7 +5829,8 @@
         "text": "6.8.6.1 The goto statement (p: 110-111)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-goto.References.3",
@@ -5807,7 +5852,8 @@
         "text": "6.8.6.1 The goto statement (p: 152-153)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-goto.References.5",
@@ -5829,7 +5875,8 @@
         "text": "6.8.6.1 The goto statement (p: 137-138)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-goto.References.7",
@@ -5851,7 +5898,8 @@
         "text": "3.6.6.1 The goto statement"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-goto.See_also.0",
@@ -5940,7 +5988,7 @@
         "code": true
        },
        {
-        "text": " – (C23)optional list of "
+        "text": " – (C23) optional list of "
        },
        {
         "text": "attributes",
@@ -6229,7 +6277,8 @@
         "text": "6.8.6.4 The return statement (p: 111-112)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-return.References.3",
@@ -6251,7 +6300,8 @@
         "text": "6.8.6.4 The return statement (p: 154)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-return.References.5",
@@ -6273,7 +6323,8 @@
         "text": "6.8.6.4 The return statement (p: 139)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-return.References.7",
@@ -6295,7 +6346,8 @@
         "text": "3.6.6.4 The return statement"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-return.See_also.0",
@@ -6337,7 +6389,7 @@
   {
    "id": "exercicios-comandos",
    "order": 13,
-   "title": "Exercícios",
+   "title": "Exercises",
    "estimatedMin": 1,
    "blocks": [
     {
@@ -6345,7 +6397,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Escolha uma alternativa para ver a resposta e a explicação. Nada é guardado: dá para refazer quando quiser."
+       "text": "Pick an answer to see whether it is right and why. Nothing is saved: you can try again whenever you like."
       }
      ]
     },
@@ -6355,97 +6407,90 @@
      "quiz": {
       "prompt": [
        {
-        "text": "O que é impresso?"
+        "text": "What is printed?"
        }
       ],
       "options": [
        [
         {
-         "text": "dois",
+         "text": "two",
          "code": true
         }
        ],
        [
         {
-         "text": "dois",
+         "text": "two",
          "code": true
         },
         {
-         "text": " e "
+         "text": " and "
         },
         {
-         "text": "três",
+         "text": "three",
          "code": true
         }
        ],
        [
         {
-         "text": "dois",
+         "text": "two",
          "code": true
         },
         {
          "text": ", "
         },
         {
-         "text": "três",
+         "text": "three",
          "code": true
         },
         {
-         "text": " e "
+         "text": " and "
         },
         {
-         "text": "outro",
+         "text": "other",
          "code": true
         }
        ],
        [
         {
-         "text": "Nada"
+         "text": "Nothing"
         }
        ]
       ],
       "answer": 2,
       "explanation": [
        {
-        "text": "O "
+        "text": "The "
        },
        {
         "text": "switch",
         "code": true
        },
        {
-        "text": " salta para "
+        "text": " jumps to "
        },
        {
         "text": "case 2",
         "code": true
        },
        {
-        "text": " e, sem "
+        "text": " and, without "
        },
        {
         "text": "break",
         "code": true
        },
        {
-        "text": ", continua pelos "
-       },
-       {
-        "text": "case",
-        "code": true
-       },
-       {
-        "text": " seguintes até o fim do bloco."
+        "text": ", carries on through the following cases to the end of the block."
        }
       ],
       "review": {
-       "label": "Rever o assunto",
+       "label": "Review the topic",
        "link": {
         "workId": "linguagem-c-comandos",
         "sectionId": "c-language-switch"
        }
       },
-      "code": "int x = 2;\nswitch (x) {\ncase 1: puts(\"um\");\ncase 2: puts(\"dois\");\ncase 3: puts(\"três\");\ndefault: puts(\"outro\");\n}",
+      "code": "int x = 2;\nswitch (x) {\ncase 1: puts(\"one\");\ncase 2: puts(\"two\");\ncase 3: puts(\"three\");\ndefault: puts(\"other\");\n}",
       "codeLanguage": "c"
      }
     },
@@ -6455,49 +6500,46 @@
      "quiz": {
       "prompt": [
        {
-        "text": "Quantas vezes o corpo de "
+        "text": "How many times does the body of "
        },
        {
         "text": "do { ... } while (0);",
         "code": true
        },
        {
-        "text": " executa?"
+        "text": " run?"
        }
       ],
       "options": [
        [
         {
-         "text": "Nenhuma"
+         "text": "Never"
         }
        ],
        [
         {
-         "text": "Uma"
+         "text": "Once"
         }
        ],
        [
         {
-         "text": "Infinitas"
+         "text": "Forever"
         }
        ],
        [
         {
-         "text": "Depende do compilador"
+         "text": "It depends on the compiler"
         }
        ]
       ],
       "answer": 1,
       "explanation": [
        {
-        "text": "O "
-       },
-       {
         "text": "do-while",
         "code": true
        },
        {
-        "text": " testa a condição depois de cada volta, então o corpo roda uma vez antes do primeiro teste. É por isso que macros com vários comandos costumam vir dentro de "
+        "text": " tests the condition after each iteration, so the body runs once before the first test. That is why macros with several statements are often wrapped in "
        },
        {
         "text": "do { ... } while (0)",
@@ -6508,7 +6550,7 @@
        }
       ],
       "review": {
-       "label": "Rever o assunto",
+       "label": "Review the topic",
        "link": {
         "workId": "linguagem-c-comandos",
         "sectionId": "c-language-do"
@@ -6522,7 +6564,7 @@
      "quiz": {
       "prompt": [
        {
-        "text": "O que é impresso?"
+        "text": "What is printed?"
        }
       ],
       "options": [
@@ -6554,53 +6596,53 @@
       "answer": 1,
       "explanation": [
        {
-        "text": "Com "
+        "text": "When "
        },
        {
         "text": "i == 2",
         "code": true
        },
        {
-        "text": ", o "
+        "text": ", "
        },
        {
         "text": "continue",
         "code": true
        },
        {
-        "text": " pula o "
+        "text": " skips the "
        },
        {
         "text": "printf",
         "code": true
        },
        {
-        "text": " e vai para o "
+        "text": " and goes to "
        },
        {
         "text": "i++",
         "code": true
        },
        {
-        "text": ". Com "
+        "text": ". When "
        },
        {
         "text": "i == 4",
         "code": true
        },
        {
-        "text": ", o "
+        "text": ", "
        },
        {
         "text": "break",
         "code": true
        },
        {
-        "text": " sai do laço antes de imprimir."
+        "text": " leaves the loop before printing."
        }
       ],
       "review": {
-       "label": "Rever o assunto",
+       "label": "Review the topic",
        "link": {
         "workId": "linguagem-c-comandos",
         "sectionId": "c-language-continue"
@@ -6616,95 +6658,98 @@
      "quiz": {
       "prompt": [
        {
-        "text": "A qual "
+        "text": "Which "
        },
        {
         "text": "if",
         "code": true
        },
        {
-        "text": " pertence o "
+        "text": " does the "
        },
        {
         "text": "else",
         "code": true
        },
        {
-        "text": "?"
+        "text": " belong to?"
        }
       ],
       "options": [
        [
         {
-         "text": "Ao "
+         "text": "To "
         },
         {
          "text": "if (a)",
          "code": true
         },
         {
-         "text": ", como a indentação sugere"
+         "text": ", as the indentation suggests"
         }
        ],
        [
         {
-         "text": "Ao "
+         "text": "To "
         },
         {
          "text": "if (b)",
          "code": true
         },
         {
-         "text": ", o mais próximo que ainda não tem "
+         "text": ", the nearest one that has no "
         },
         {
          "text": "else",
          "code": true
+        },
+        {
+         "text": " yet"
         }
        ],
        [
         {
-         "text": "A nenhum: é erro de compilação"
+         "text": "To neither: it is a compile error"
         }
        ],
        [
         {
-         "text": "Depende do compilador"
+         "text": "It depends on the compiler"
         }
        ]
       ],
       "answer": 1,
       "explanation": [
        {
-        "text": "O "
+        "text": "An "
        },
        {
         "text": "else",
         "code": true
        },
        {
-        "text": " pertence ao "
+        "text": " belongs to the nearest "
        },
        {
         "text": "if",
         "code": true
        },
        {
-        "text": " mais próximo que ainda não tem "
+        "text": " that has no "
        },
        {
         "text": "else",
         "code": true
        },
        {
-        "text": ", sem olhar a indentação. Para ligá-lo ao "
+        "text": " yet, regardless of indentation. To attach it to "
        },
        {
         "text": "if (a)",
         "code": true
        },
        {
-        "text": ", ponha chaves em volta do "
+        "text": ", put braces around "
        },
        {
         "text": "if (b)",
@@ -6715,7 +6760,7 @@
        }
       ],
       "review": {
-       "label": "Rever o assunto",
+       "label": "Review the topic",
        "link": {
         "workId": "linguagem-c-comandos",
         "sectionId": "c-language-if"
@@ -6731,70 +6776,70 @@
      "quiz": {
       "prompt": [
        {
-        "text": "Uma função "
+        "text": "A function "
        },
        {
         "text": "int f(void)",
         "code": true
        },
        {
-        "text": " chega ao "
+        "text": " reaches its closing "
        },
        {
         "text": "}",
         "code": true
        },
        {
-        "text": " final sem passar por "
+        "text": " without a "
        },
        {
         "text": "return",
         "code": true
        },
        {
-        "text": ", e quem chamou usa o valor. O que acontece?"
+        "text": ", and the caller uses the value. What happens?"
        }
       ],
       "options": [
        [
         {
-         "text": "Ela devolve 0"
+         "text": "It returns 0"
         }
        ],
        [
         {
-         "text": "Comportamento indefinido"
+         "text": "Undefined behavior"
         }
        ],
        [
         {
-         "text": "Erro de compilação, sempre"
+         "text": "A compile error, always"
         }
        ],
        [
         {
-         "text": "Ela devolve o último valor calculado"
+         "text": "It returns the last value computed"
         }
        ]
       ],
       "answer": 1,
       "explanation": [
        {
-        "text": "Chegar ao fim de uma função que devolve valor sem passar por "
+        "text": "Reaching the end of a value-returning function without a "
        },
        {
         "text": "return",
         "code": true
        },
        {
-        "text": " só é problema se o valor for usado, e aí o comportamento é indefinido. A exceção é "
+        "text": " is only a problem if the value is used, and then the behavior is undefined. The exception is "
        },
        {
         "text": "main",
         "code": true
        },
        {
-        "text": ": chegar ao fim dela equivale a "
+        "text": ": reaching its end is the same as "
        },
        {
         "text": "return 0",
@@ -6805,7 +6850,7 @@
        }
       ],
       "review": {
-       "label": "Rever o assunto",
+       "label": "Review the topic",
        "link": {
         "workId": "linguagem-c-comandos",
         "sectionId": "c-language-return"
@@ -6813,8 +6858,19 @@
       }
      }
     }
-   ],
-   "language": "pt-BR"
+   ]
+  }
+ ],
+ "editions": [
+  {
+   "language": "pt-BR",
+   "kind": "translation",
+   "file": "cppreference-c/comandos.pt-BR.json"
+  },
+  {
+   "language": "en",
+   "kind": "original",
+   "file": "cppreference-c/comandos.en.json"
   }
  ]
 }

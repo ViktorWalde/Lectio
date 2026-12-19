@@ -1,0 +1,14 @@
+[title] 093caeaa8f
+Constantes booleanas predefinidas (desde C23)
+
+[c-language-bool_constant.Explanation.1] 15c21cf267
+As palavras-chave `true` e `false` representam constantes predefinidas. Elas são [não lvalues](1) de tipo [`bool`](2).
+
+[c-language-bool_constant.Notes.1] 0861dba6ef
+Veja [conversões inteiras](1) para as conversões implícitas de `bool` para outros tipos e [conversões booleanas](2) para as conversões implícitas de outros tipos para `bool`.
+
+[c-language-bool_constant.Notes.2] 144e7af3f7
+Até o C23, `true` e `false` eram implementadas como macros oferecidas em [`<stdbool.h>`](1). Uma implementação também pode definir `bool`, `true` e `false` como macros predefinidas no C23, por compatibilidade.
+
+[c-language-bool_constant.See_also.1] 1dc5563d86
+- [Documentação de C++](1) sobre os literais booleanos

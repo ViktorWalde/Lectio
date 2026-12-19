@@ -1,0 +1,67 @@
+[title] 1c0088191a
+Declaração de struct
+
+[c-language-struct.intro.0] 095fff8d26
+Uma struct é um tipo formado por uma sequência de membros cujo armazenamento é alocado numa sequência ordenada (ao contrário da union, que é um tipo formado por uma sequência de membros cujo armazenamento se sobrepõe).
+
+[c-language-struct.intro.1] 0a318a6aa3
+O [type specifier](1) de uma struct é idêntico ao type specifier [`union`](2), exceto pela palavra-chave usada:
+
+[c-language-struct.Syntax.2] 18391b3232
+1) Definição de struct: introduz o novo tipo struct `name` e define o significado dele
+
+[c-language-struct.Syntax.3] 15c010855d
+2) Se usada sozinha numa linha, como em `struct` `name` `;`, declara mas não define a struct `name` (veja declaração antecipada abaixo). Em outros contextos, dá nome à struct declarada antes, e `attr-spec-seq` não é permitida.
+
+[c-language-struct.Syntax.4] 04d5bdcee7
+- `name` – o nome da struct que está sendo definida
+- `struct-declaration-list` – qualquer número de declarações de variáveis, de [bit-fields](1) e de [static assert](2). Membros de incomplete type e membros de tipo função não são permitidos (exceto o flexible array member descrito abaixo)
+- `attr-spec-seq` – (C23) lista opcional de [attributes](3), aplicados ao tipo struct
+
+[c-language-struct.Explanation.1] 009bbc8a79
+Dentro de um objeto struct, os endereços dos elementos (e os endereços das unidades de alocação dos bit-fields) crescem na ordem em que os membros foram definidos. Um ponteiro para uma struct pode passar por um cast para ponteiro para o primeiro membro dela (ou, se o membro é um bit-field, para a unidade de alocação dele). Do mesmo modo, um ponteiro para o primeiro membro de uma struct pode passar por um cast para ponteiro para a struct que o contém. Pode haver padding sem nome entre dois membros quaisquer de uma struct ou depois do último membro, mas não antes do primeiro. O tamanho de uma struct é pelo menos a soma dos tamanhos dos membros dela.
+
+[c-language-struct.Explanation.2] 194141d34f
+Se uma struct define pelo menos um membro com nome, ela pode, além disso, declarar o último membro com incomplete array type. Quando se acessa um elemento do flexible array member (numa expressão que usa o operador `.` ou `->` com o nome do flexible array member como operando da direita), a struct se comporta como se o membro array tivesse o maior tamanho que cabe na memória alocada para esse objeto. Se nenhum armazenamento adicional foi alocado, ela se comporta como um array de 1 elemento, exceto que o comportamento é indefinido se esse elemento for acessado ou se for produzido um ponteiro uma posição depois desse elemento. A inicialização e o operador de atribuição ignoram o flexible array member. `sizeof` o omite, mas pode ter mais padding no fim do que a omissão faria supor. Structs com flexible array members (ou unions que tenham, possivelmente de forma recursiva, um membro struct com flexible array member) não podem aparecer como elementos de array nem como membros de outras estruturas. (desde C99)
+
+[c-language-struct.Explanation.4] 0e1e40c4e4
+Como na union, um membro sem nome de uma struct cujo tipo é uma struct sem `name` é chamado de anonymous struct. Cada membro de uma anonymous struct é considerado membro da struct ou union que a contém, mantendo o layout de estrutura. Isso vale recursivamente se a struct ou union que a contém também é anônima. (desde C11)
+
+[c-language-struct.Explanation.6] 17186e78b2
+Como na union, o comportamento do programa é indefinido se a struct é definida sem nenhum membro com nome (incluindo os obtidos por structs ou unions anônimas aninhadas).
+
+[c-language-struct.Forward_declaration.0] 18a7c3e1d8
+Declaração antecipada
+
+[c-language-struct.Forward_declaration.1] 009a9481be
+Uma declaração da forma
+
+[c-language-struct.Forward_declaration.3] 0f66c934c6
+esconde qualquer significado declarado antes para o nome `name` no name space das tags e declara `name` como um novo nome de struct no scope atual, que será definido depois. Até a definição aparecer, esse nome de struct tem [incomplete type](1).
+
+[c-language-struct.Forward_declaration.4] 0d1b09e9e7
+Isso permite structs que se referem umas às outras:
+
+[c-language-struct.Forward_declaration.6] 07969e0460
+Note que um novo nome de struct também pode ser introduzido só pelo uso de uma tag de struct dentro de outra declaração, mas, se já existe uma struct declarada antes com o mesmo nome no [name space](1) das tags, a tag se refere a esse nome
+
+[c-language-struct.Notes.1] 1bd71dd174
+Veja [inicialização de structs](1) para as regras sobre os initializers de structs.
+
+[c-language-struct.Notes.2] 1bc186eb59
+Como membros de incomplete type não são permitidos, e um tipo struct só fica completo no fim da definição, uma struct não pode ter um membro do próprio tipo. Um ponteiro para o próprio tipo é permitido e costuma ser usado para implementar nós de listas ligadas ou árvores.
+
+[c-language-struct.Notes.3] 146a71b117
+Como uma declaração de struct não estabelece [scope](1), os tipos aninhados, as enumerations e os enumerators introduzidos por declarações dentro de `struct-declaration-list` ficam visíveis no scope em volta, onde a struct é definida.
+
+[c-language-struct.Defect_reports.2] 080130a044
+members of anonymous structs/unions were considered members of the enclosing struct/union => os membros de structs/unions anônimas eram considerados membros da struct/union que as contém
+they retain their memory layout => eles mantêm o layout de memória
+
+[c-language-struct.See_also.1] 149ee2a647
+- [acesso a membros de struct e union](1)
+- [bit-field](2)
+- [inicialização de structs](3)
+
+[c-language-struct.See_also.2] 0023cd65a7
+- [Documentação de C++](1) sobre a declaração de classes

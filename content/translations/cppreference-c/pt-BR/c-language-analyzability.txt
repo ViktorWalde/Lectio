@@ -1,0 +1,61 @@
+[title] 006833126e
+Analisabilidade
+
+[c-language-analyzability.intro.0] 01fc614261
+Esta extensão opcional da linguagem C limita os resultados possíveis da execução de algumas formas de undefined behavior, o que torna mais eficaz a análise estática desses programas. A analisabilidade só está garantidamente ativa se o compilador define a [macro constante predefinida](1) `__STDC_ANALYZABLE__` (C11).
+
+[c-language-analyzability.intro.1] 0fea171d53
+Se o compilador tem analisabilidade, toda construção da linguagem ou da biblioteca cujo comportamento é indefinido é classificada ainda entre critical e bounded undefined behavior, e o comportamento de todos os casos de bounded UB fica limitado como especificado abaixo.
+
+[c-language-analyzability.Critical_undefined_behavior.0] 0d32f81b29
+Critical undefined behavior
+
+[c-language-analyzability.Critical_undefined_behavior.1] 0295891f29
+Critical UB é o undefined behavior que pode fazer uma escrita na memória, ou uma leitura volatile da memória, fora dos limites de qualquer objeto. Um programa com critical undefined behavior pode ser vulnerável a explorações de segurança.
+
+[c-language-analyzability.Critical_undefined_behavior.2] 03ccabed76
+Só estes undefined behaviors são critical:
+
+[c-language-analyzability.Critical_undefined_behavior.3] 0a432080b3
+- acesso a um objeto fora do [lifetime](1) dele (por exemplo, por um dangling pointer)
+- escrita num objeto cujas declarações não são [compatíveis](2)
+- chamada de função por um ponteiro para função cujo tipo não é [compatível](2) com o tipo da função apontada
+- uma [expressão lvalue](3) é avaliada, mas não designa um objeto
+- tentativa de modificar uma [string literal](4)
+- [desreferenciar](5) um ponteiro inválido (nulo, indeterminado etc.) ou [past-the-end](6)
+- modificação de um [objeto const](7) por um ponteiro não const
+- chamada de uma função ou macro da biblioteca padrão com um argumento inválido
+- chamada de uma função variadic da biblioteca padrão com um argumento de tipo inesperado (por exemplo, chamar [`printf`](8) com um argumento cujo tipo não corresponde ao conversion specifier)
+- [`longjmp`](9) sem um [`setjmp`](10) acima no scope de chamada, entre threads ou de dentro do scope de um tipo VM.
+- qualquer uso do ponteiro que foi desalocado por [`free`](11) ou [`realloc`](12)
+- qualquer função de biblioteca de [string](13) ou de [wide string](14) que acessa um array fora dos limites
+
+[c-language-analyzability.Bounded_undefined_behavior.0] 0371f0243f
+Bounded undefined behavior
+
+[c-language-analyzability.Bounded_undefined_behavior.1] 1080091af1
+Bounded UB é o undefined behavior que não pode fazer uma escrita ilegal na memória, embora possa provocar um trap e produzir ou guardar valores indeterminados.
+
+[c-language-analyzability.Bounded_undefined_behavior.2] 1b28309fc5
+- Todo undefined behavior que não está na lista dos critical é bounded, incluindo
+
+[c-language-analyzability.Bounded_undefined_behavior.3] 1d2a1aab94
+- data races entre threads
+- uso de [valores indeterminados](1) com automatic storage duration
+- violações de [strict aliasing](2)
+- acesso a objeto [desalinhado](3)
+- overflow de inteiro com sinal
+- [side effects unsequenced](4) que modificam o mesmo escalar, ou que modificam e leem o mesmo escalar
+- overflow na [conversão](5) de ponto flutuante para inteiro ou de ponteiro para inteiro
+- [deslocamento de bits](6) por uma quantidade negativa ou grande demais
+- [divisão inteira](6) por zero
+- uso de uma expressão void
+- [atribuição](7) direta ou [`memcpy`](8) de objetos com sobreposição inexata
+- violações de [restrict](9)
+- etc.: TODO undefined behavior que não está na lista dos critical.
+
+[c-language-analyzability.Notes.1] 078b53f72f
+O bounded undefined behavior desativa certas otimizações: compilar com a analisabilidade ativa preserva a causalidade do código-fonte, que, fora isso, o undefined behavior [pode violar](1).
+
+[c-language-analyzability.Notes.2] 106a7b0364
+A extensão de analisabilidade permite, como uma forma de implementation-defined behavior, que o [runtime constraint handler](1) seja chamado quando ocorre um trap.

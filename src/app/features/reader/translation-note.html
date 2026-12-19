@@ -1,5 +1,26 @@
-@if (translation.active()) {
-  <p class="translation-note" role="status">
+@if (translation.edition(); as edition) {
+  <p class="translation-note" role="note" lang="pt-BR">
+    <lectio-icon name="translate" [size]="16" />
+    <span class="translation-note-text">
+      @if (edition.kind === 'translation') {
+        As páginas da referência são tradução automática do original em
+        {{ translation.originalName() }}, ainda sem revisão.
+      } @else {
+        As páginas da referência estão no original em {{ translation.originalName() }}, como a fonte
+        as publicou.
+      }
+    </span>
+    <button
+      type="button"
+      class="action-pill action-pill-sm"
+      [disabled]="translation.working()"
+      (click)="translation.toggle()"
+    >
+      {{ edition.kind === 'translation' ? 'Ver original' : 'Ver tradução' }}
+    </button>
+  </p>
+} @else if (translation.active()) {
+  <p class="translation-note" role="status" lang="pt-BR">
     <lectio-icon name="translate" [size]="16" />
     <span class="translation-note-text">
       @if (translation.phase() === 'on') {

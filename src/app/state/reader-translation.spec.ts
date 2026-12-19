@@ -1,44 +1,12 @@
 import { TestBed } from '@angular/core/testing';
 
+import { NATIVE_TRANSLATOR, NativeTranslator } from '../platform/native-translator';
 import { buildWork, loadWork, provideContent, settle } from '../testing/content-fixtures';
 import { provideMemoryStorage } from '../testing/platform-fixtures';
-import {
-  NATIVE_TRANSLATOR,
-  NativeTranslator,
-  TranslatorAvailability,
-} from '../platform/native-translator';
+import { fakeEngine } from '../testing/translator-fixtures';
 import { NavigationStore } from './navigation-store';
 import { ReaderTranslation } from './reader-translation';
 import { ToastStore } from './toast-store';
-
-/** Tradutor do navegador falso: o modelo "baixa" quando o teste manda, e a tradução marca o texto. */
-function fakeEngine(availability: TranslatorAvailability = 'downloadable') {
-  const calls: string[] = [];
-  let finishDownload: () => void = () => undefined;
-  let progress: (loaded: number) => void = () => undefined;
-  const engine: NativeTranslator = {
-    availability: async () => availability,
-    create: (_source, _target, onProgress) => {
-      progress = onProgress;
-      return new Promise((resolve) => {
-        finishDownload = () =>
-          resolve({
-            translate: async (text) => {
-              calls.push(text);
-              return `EN[${text}]`;
-            },
-            destroy: () => undefined,
-          });
-      });
-    },
-  };
-  return {
-    engine,
-    calls,
-    download: (loaded: number) => progress(loaded),
-    finish: () => finishDownload(),
-  };
-}
 
 function setUp(engine: NativeTranslator | null) {
   const works = [

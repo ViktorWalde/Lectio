@@ -22,16 +22,28 @@ export function writeReport(file, summary) {
 }
 
 /**
- * Grava os volumes em `out`, apaga da pasta da edição os arquivos que sobraram de antes e põe
- * as fichas e a trilha no manifesto que a estante lê na partida (core/content/manifest.ts).
+ * Grava as edições de cada volume em `out` (a padrão, a tradução, primeiro), apaga da pasta os
+ * arquivos que sobraram de antes e põe as fichas da edição padrão e a trilha no manifesto que a
+ * estante lê na partida (core/content/manifest.ts). Cada obra lista as próprias edições.
  */
 export function writeSeries(core, plan, built, out) {
   const dir = join(out, plan.outputDir);
   mkdirSync(dir, { recursive: true });
-  const files = built.works.map((work) => ({
-    work,
-    file: `${plan.outputDir}${work.id.replace(`${plan.series.id}-`, '')}.${work.language}.json`,
-  }));
+  const [standard] = core.GUIDE_LANGUAGES;
+  const fileOf = (work) =>
+    `${plan.outputDir}${work.id.replace(`${plan.series.id}-`, '')}.${work.language}.json`;
+  const editionsOf = (id) =>
+    core.GUIDE_LANGUAGES.map((language) => {
+      const work = built[language].works.find((w) => w.id === id);
+      const kind = language === plan.work.en.language ? 'original' : 'translation';
+      return { language, kind, file: fileOf(work) };
+    });
+  const files = core.GUIDE_LANGUAGES.flatMap((language) =>
+    built[language].works.map((work) => ({
+      work: { ...work, editions: editionsOf(work.id) },
+      file: fileOf(work),
+    })),
+  );
   const kept = new Set(files.map(({ file }) => basename(file)));
   for (const old of readdirSync(dir).filter((f) => f.endsWith('.json') && !kept.has(f))) {
     rmSync(join(dir, old));
@@ -41,8 +53,7 @@ export function writeSeries(core, plan, built, out) {
   const path = join(out, core.MANIFEST_FILE);
   const current = existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : undefined;
   const replaces = (entry) => entry.file.startsWith(plan.outputDir);
-  writeFileSync(
-    path,
-    json(core.updateManifest(current, { works: files, tracks: [built.track], replaces })),
-  );
+  const shelf = files.filter(({ work }) => work.language === standard);
+  const tracks = [built[standard].track];
+  writeFileSync(path, json(core.updateManifest(current, { works: shelf, tracks, replaces })));
 }

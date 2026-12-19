@@ -1,0 +1,34 @@
+[title] 0942beb9b1
+Assembly embutido
+
+[c-language-asm.intro.0] 005d8217a5
+O assembly embutido (em geral introduzido pela palavra-chave `asm`) permite embutir código-fonte em linguagem assembly dentro de um programa em C.
+
+[c-language-asm.intro.1] 164bfa895f
+Ao contrário do C++, em C o assembly embutido é tratado como extensão. Ele tem suporte condicional e é implementation-defined: pode não existir e, mesmo quando a implementação o oferece, não tem um significado fixo.
+
+[c-language-asm.Explanation.1] 0f7abc4bd1
+Esse tipo de sintaxe de assembly embutido é aceito pela norma do C++ e, em C++, se chama asm-declaration. A `string_literal` costuma ser um programa curto escrito em linguagem assembly, executado sempre que essa declaração é executada. Compiladores de C diferentes têm regras muito diferentes para asm-declarations, e convenções diferentes para a interação com o código C em volta.
+
+[c-language-asm.Explanation.2] 1e47946b20
+A asm-declaration pode aparecer dentro de um bloco (o corpo de uma função ou outro compound statement) e, como todas as outras declarações, também pode aparecer fora de um bloco.
+
+[c-language-asm.Notes.1] 1b72894e57
+O MSVC não aceita assembly embutido nos processadores ARM e x64, e nos processadores x86 só aceita a forma introduzida por `__asm`.
+
+[c-language-asm.Notes.2] 0d115d8710
+Ao compilar no modo ISO C com o GCC ou o Clang (por exemplo, com a opção `-std=c11`), deve-se usar `__asm__` no lugar de `asm`.
+
+[c-language-asm.Examples.1] 0c949f9cf1
+Mostra dois tipos de sintaxe de assembly embutido oferecidos pelo compilador GCC. Este programa só funciona corretamente na plataforma x86-64 com Linux. Note que o "assembly embutido padrão" também é tratado como extensão na norma de C.
+
+[c-language-asm.See_also.1] 0c963bae1c
+- [Documentação de C++](1) sobre a declaração `asm`
+
+[c-language-asm.External_links.1] 058176acf3
+GCC Inline Assembly HOWTO => GCC Inline Assembly HOWTO
+IBM XL C/C++ Inline Assembly => IBM XL C/C++ Inline Assembly
+Intel C++ Inline Assembly => Intel C++ Inline Assembly
+Visual Studio Inline Assembler => Visual Studio Inline Assembler
+Sun Studio 12 Asm Statements => Sun Studio 12 Asm Statements
+Inline assembly for Itanium-based HP-UX => Inline assembly for Itanium-based HP-UX

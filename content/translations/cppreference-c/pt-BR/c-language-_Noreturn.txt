@@ -1,0 +1,27 @@
+[title] 16c1a59a59
+Specifier de função _Noreturn (desde C11) (obsoleto no C23)
+
+[c-language-_Noreturn.intro.0] 04564d315e
+Indica que a função não volta ao ponto em que foi chamada.
+
+[c-language-_Noreturn.Explanation.1] 1737f4ed06
+A palavra-chave `_Noreturn` aparece numa declaração de função e indica que a função não retorna executando o statement return nem chegando ao fim do corpo da função (ela pode retornar executando [`longjmp`](1)). Se a função declarada `_Noreturn` retornar, o comportamento é indefinido. Recomenda-se que o compilador emita um diagnóstico se puder detectar isso.
+
+[c-language-_Noreturn.Explanation.2] 1cc8043f73
+O specifier `_Noreturn` pode aparecer mais de uma vez na mesma declaração de função; o comportamento é o mesmo que se aparecesse uma vez.
+
+[c-language-_Noreturn.Explanation.3] 17d928ef3e
+Esse specifier costuma ser usado pela macro de conveniência [`noreturn`](1), fornecida no header `<stdnoreturn.h>`.
+
+[c-language-_Noreturn.Explanation.4] 10e726e82e
+O specifier de função `_Noreturn` está obsoleto. Deve-se usar o attribute [`[[noreturn]]`](1) no lugar dele. (desde C23)
+
+[c-language-_Noreturn.Explanation.5] 03bbc3e2f3
+A macro `noreturn` também está obsoleta.
+
+[c-language-_Noreturn.Standard_library.1] 1a8540381c
+As funções a seguir são `noreturn` na biblioteca padrão:
+
+[c-language-_Noreturn.See_also.1] 18bf2fce4c
+- [`[[noreturn]]`](1) (C23) [`[[_Noreturn]]`](1) (C23) (obsoleto) – indica que a função não retorna (attribute specifier)
+- [Documentação de C++](2) sobre `[[noreturn]]`

@@ -1,0 +1,60 @@
+[title] 16a0ccf99e
+Tipos atômicos
+
+[c-language-atomic.Syntax.2] 0bd5e53a0c
+1) Uso como type specifier; designa um novo tipo atômico
+
+[c-language-atomic.Syntax.3] 185e6f4d9e
+2) Uso como type qualifier; designa a versão atômica de `type-name`. Nesse papel, pode ser combinado com [`const`](1), [`volatile`](2) e [`restrict`](3), embora, ao contrário dos outros qualifiers, a versão atômica de `type-name` possa ter tamanho, alignment e object representation diferentes.
+
+[c-language-atomic.Syntax.4] 158e2a5a97
+- `type-name` – qualquer tipo que não seja array nem função. Em `(1)`, `type-name` também não pode ser atômico nem cvr-qualified
+
+[c-language-atomic.Syntax.5] 126ff5b20d
+O header [`<stdatomic.h>`](1) define [vários aliases de tipo práticos](1), de [`atomic_bool`](1) a [`atomic_uintmax_t`](1), que simplificam o uso dessa palavra-chave com tipos embutidos e da biblioteca.
+
+[c-language-atomic.Syntax.7] 11b21913ca
+Se o compilador define a macro constante `__STDC_NO_ATOMICS__`, a palavra-chave `_Atomic` não é oferecida.
+
+[c-language-atomic.Explanation.1] 0dcc7b9d05
+Objetos de tipos atômicos são os únicos objetos livres de [data races](1); isto é, podem ser modificados por duas threads ao mesmo tempo, ou modificados por uma e lidos por outra.
+
+[c-language-atomic.Explanation.2] 1c8086fb30
+Cada objeto atômico tem uma ordem de modificação própria, que é uma ordem total das modificações feitas nesse objeto. Se, do ponto de vista de alguma thread, a modificação `A` de algum atômico `M` [happens-before](1) a modificação `B` do mesmo atômico `M`, então, na ordem de modificação de `M`, `A` acontece antes de `B`.
+
+[c-language-atomic.Explanation.3] 0897071ba2
+Note que, embora cada objeto atômico tenha sua própria ordem de modificação, não existe uma única ordem total: threads diferentes podem observar modificações em objetos atômicos diferentes em ordens diferentes.
+
+[c-language-atomic.Explanation.4] 1be1daca10
+Há quatro tipos de coerência garantidos para todas as operações atômicas:
+
+[c-language-atomic.Explanation.5] 180c3a4186
+- coerência escrita-escrita: se uma operação `A` que modifica um objeto atômico `M` happens-before uma operação `B` que modifica `M`, então `A` aparece antes de `B` na ordem de modificação de `M`.
+- coerência leitura-leitura: se uma value computation `A` de um objeto atômico `M` happens-before uma value computation `B` de `M`, e `A` tira seu valor de um side effect `X` sobre `M`, então o valor calculado por `B` é o valor guardado por `X` ou o valor guardado por um side effect `Y` sobre `M`, em que `Y` aparece depois de `X` na ordem de modificação de `M`.
+- coerência leitura-escrita: se uma value computation `A` de um objeto atômico `M` happens-before uma operação `B` sobre `M`, então `A` tira seu valor de um side effect `X` sobre `M`, em que `X` aparece antes de `B` na ordem de modificação de `M`.
+- coerência escrita-leitura: se um side effect `X` sobre um objeto atômico `M` happens-before uma value computation `B` de `M`, então a avaliação `B` tira seu valor de `X` ou de um side effect `Y` que aparece depois de `X` na ordem de modificação de `M`.
+
+[c-language-atomic.Explanation.6] 1c292f5ade
+Algumas operações atômicas também são operações de sincronização; elas podem ter semântica release, semântica acquire ou semântica sequencialmente consistente adicionais. Veja [`memory_order`](1).
+
+[c-language-atomic.Explanation.7] 0108ccd7ac
+Os [operadores de incremento e decremento](1) embutidos e a [atribuição composta](2) são operações atômicas de leitura-modificação-escrita com ordenação total sequencialmente consistente (como se usassem [`memory_order_seq_cst`](3)). Se for desejada uma semântica de sincronização menos estrita, podem-se usar as [funções da biblioteca padrão](4).
+
+[c-language-atomic.Explanation.8] 08d038d4c1
+As propriedades atômicas só fazem sentido para [expressões lvalue](1). A conversão de lvalue para rvalue (que modela uma leitura de memória de uma posição atômica para um registrador da CPU) remove a atomicidade junto com os outros qualifiers.
+
+[c-language-atomic.Notes.1] 1127c48a89
+Acessar um membro de uma struct/union atômica é undefined behavior.
+
+[c-language-atomic.Notes.2] 090ba85a76
+O tipo da biblioteca [`sig_atomic_t`](1) não oferece sincronização entre threads nem ordenação de memória, só atomicidade.
+
+[c-language-atomic.Notes.3] 14c4324fc0
+Os tipos [`volatile`](1) não oferecem sincronização entre threads, ordenação de memória nem atomicidade.
+
+[c-language-atomic.Notes.4] 0639227595
+Recomenda-se que as implementações garantam que a representação de `_Atomic(T)` em C seja a mesma de `std::atomic<T>` em C++ para todo tipo `T` possível. Os mecanismos usados para garantir a atomicidade e a ordenação de memória devem ser compatíveis.
+
+[c-language-atomic.See_also.1] 026749be05
+- [Biblioteca de suporte a concorrência](1)
+- [Documentação de C++](2) sobre `atomic`

@@ -1,0 +1,53 @@
+[title] 1e5cb4cba8
+Comentários
+
+[c-comment.intro.0] 02d8f9a0c9
+Os comentários servem como uma espécie de documentação dentro do código. Quando inseridos num programa, são na prática ignorados pelo compilador; servem só como anotações para as pessoas que leem o código-fonte.
+
+[c-comment.Syntax.2] 02e7acc983
+1) Costumam ser chamados de comentários "estilo C" ou "de várias linhas".
+
+[c-comment.Syntax.3] 1d93eb6e51
+2) Costumam ser chamados de comentários "estilo C++" ou "de uma linha".
+
+[c-comment.Syntax.4] 07c580a797
+Todos os comentários são removidos do programa na [translation phase 3](1), com cada comentário trocado por um único caractere de espaço.
+
+[c-comment.C-style.0] 1316874f52
+Estilo C
+
+[c-comment.C-style.1] 126d089c89
+Os comentários estilo C costumam ser usados para comentar grandes blocos de texto ou pequenos trechos de código; mas também podem comentar uma só linha. Para inserir um texto como comentário estilo C, basta pôr o texto entre `/*` e `*/`. Os comentários estilo C dizem ao compilador para ignorar todo o conteúdo entre `/*` e `*/`. Embora não faça parte da norma de C, `/**` e `**/` costumam ser usados para indicar blocos de documentação; isso é válido porque o segundo asterisco é simplesmente tratado como parte do comentário.
+
+[c-comment.C-style.2] 109be15580
+Exceto dentro de uma [character constant](1), de uma [string literal](2) ou de um comentário, os caracteres `/*` iniciam um comentário. O conteúdo desse comentário só é examinado para identificar caracteres multibyte e encontrar os caracteres `*/` que terminam o comentário. Comentários estilo C não podem ser aninhados.
+
+[c-comment.C.2B.2B-style.0] 0d8ee1c459
+Estilo C++
+
+[c-comment.C.2B.2B-style.1] 1203a9f305
+Os comentários estilo C++ costumam ser usados para comentar uma só linha de texto ou de código; mas podem ser postos um depois do outro para formar comentários de várias linhas. Para inserir um texto como comentário estilo C++, basta pôr `//` antes do texto e o caractere de nova linha depois dele. Os comentários estilo C++ dizem ao compilador para ignorar todo o conteúdo entre `//` e uma nova linha.
+
+[c-comment.C.2B.2B-style.2] 153a98cfe9
+Exceto dentro de uma [character constant](1), de uma [string literal](2) ou de um comentário, os caracteres `//` iniciam um comentário que inclui todos os caracteres multibyte até o próximo caractere de nova linha, sem incluí-lo. O conteúdo desse comentário só é examinado para identificar caracteres multibyte e encontrar o caractere de nova linha que termina o comentário. Comentários estilo C++ podem ser aninhados:
+
+[c-comment.C.2B.2B-style.4] 1e306d0734
+Um comentário estilo C pode aparecer dentro de um comentário estilo C++:
+
+[c-comment.C.2B.2B-style.6] 188be835a0
+Um comentário estilo C++ pode aparecer dentro de um comentário estilo C; esse é um jeito de excluir um pequeno bloco de código-fonte:
+
+[c-comment.Notes.1] 03963fc1da
+Como os comentários [são removidos](1) antes da etapa do pré-processador, uma macro não pode ser usada para formar um comentário, e um comentário estilo C não terminado não se estende para fora de um arquivo incluído por #include.
+
+[c-comment.Notes.3] 086c89522c
+Além de comentar, outros mecanismos usados para excluir código-fonte são:
+
+[c-comment.Notes.5] 0237e52728
+e
+
+[c-comment.Notes.7] 04e43cd95b
+A introdução dos comentários // no C99 quebrou a compatibilidade em algumas situações raras:
+
+[c-comment.See_also.1] 17de8fce9c
+- [Documentação de C++](1) sobre comentários

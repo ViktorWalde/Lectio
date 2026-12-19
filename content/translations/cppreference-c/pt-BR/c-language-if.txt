@@ -1,0 +1,35 @@
+[title] 1bc9f9052d
+Statement if
+
+[c-language-if.intro.0] 03523edf13
+Executa código sob uma condição.
+
+[c-language-if.intro.1] 043c4a4125
+Usado quando um código precisa ser executado só se alguma condição for verdadeira.
+
+[c-language-if.Syntax.2] 08aaf6643a
+- `attr-spec-seq` – (C23) lista opcional de [attributes](1), aplicados ao statement `if`
+- `expression` – uma [expressão](2) de qualquer tipo escalar
+- `statement-true` – qualquer [statement](3) (em geral, um compound statement), executado se `expression` for diferente de `0`
+- `statement-false` – qualquer [statement](3) (em geral, um compound statement), executado se `expression` for igual a `0`
+
+[c-language-if.Explanation.1] 10d027a076
+`expression` deve ser uma expressão de qualquer [tipo escalar](1).
+
+[c-language-if.Explanation.2] 129e68ecc7
+Se `expression` for diferente do inteiro zero, `statement-true` é executado.
+
+[c-language-if.Explanation.3] 13f0e1aca6
+Na forma `(2)`, se `expression` for igual ao inteiro zero, `statement_false` é executado.
+
+[c-language-if.Explanation.4] 0cc2eb6b22
+Como todos os outros selection statements e iteration statements, o statement if inteiro tem o próprio block scope: (desde C99)
+
+[c-language-if.Notes.1] 140fd28bd0
+O `else` sempre se associa ao `if` anterior mais próximo (em outras palavras, se `statement-true` também é um statement if, esse if interno precisa ter também uma parte `else`):
+
+[c-language-if.Notes.3] 1a80f74914
+Se a execução entra em `statement-true` por um [goto](1), `statement-false` não é executado.
+
+[c-language-if.See_also.1] 0518dd9b48
+- [Documentação de C++](1) sobre o statement `if`

@@ -12,6 +12,7 @@ export class BlockSink {
   readonly blocks: ContentBlock[] = [];
   private anchor = 'intro';
   private index = 0;
+  private depth = 0;
   private readonly usedAnchors = new Set(['intro']);
 
   constructor(
@@ -34,13 +35,29 @@ export class BlockSink {
     this.index = 0;
   }
 
+  /** Os blocos que `convert` gerar saem um nível mais recuados (o `<dd>` do HTML). */
+  indented(convert: () => void): void {
+    this.depth++;
+    try {
+      convert();
+    } finally {
+      this.depth--;
+    }
+  }
+
   add(block: NewBlock): ContentBlock {
     return this.insert(this.blocks.length, block);
   }
 
   /** Põe o bloco numa posição anterior; o id segue a contagem, sem renumerar os outros. */
   insert(position: number, block: NewBlock): ContentBlock {
-    const full: ContentBlock = { id: `${this.sectionId}.${this.anchor}.${this.index++}`, ...block };
+    const depth = block.indent ?? this.depth;
+    const indent = depth > 0 && block.type !== 'heading' ? { indent: depth } : {};
+    const full: ContentBlock = {
+      id: `${this.sectionId}.${this.anchor}.${this.index++}`,
+      ...block,
+      ...indent,
+    };
     this.blocks.splice(position, 0, full);
     return full;
   }

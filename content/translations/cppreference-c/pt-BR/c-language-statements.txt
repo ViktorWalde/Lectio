@@ -1,0 +1,140 @@
+[title] 0289f5125b
+Statements
+
+[c-language-statements.intro.0] 17c8b2e33e
+Statements são fragmentos do programa em C executados em sequência. O corpo de qualquer função é um compound statement, que, por sua vez, é uma sequência de statements e declarações:
+
+[c-language-statements.intro.2] 024e61bd92
+Há cinco tipos de statements:
+
+[c-language-statements.intro.3] 059f3a4e64
+1) [compound statements](1)
+
+[c-language-statements.intro.4] 10a4943939
+2) [expression statements](1)
+
+[c-language-statements.intro.5] 13c936f8d7
+3) [selection statements](1)
+
+[c-language-statements.intro.6] 1c69a1cb14
+4) [iteration statements](1)
+
+[c-language-statements.intro.7] 171839d312
+5) [jump statements](1)
+
+[c-language-statements.intro.8] 1bcc1b13f4
+Uma [attribute specifier sequence](1) (`attr-spec-seq`) pode ser aplicada a um statement sem label; nesse caso (exceto num expression statement), os attributes se aplicam a esse statement. (desde C23)
+
+[c-language-statements.Labels.0] 109c58d8fb
+Labels
+
+[c-language-statements.Labels.1] 19812e3b63
+Qualquer statement pode receber um label: um nome seguido de dois-pontos antes do próprio statement.
+
+[c-language-statements.Labels.3] 089e4f1ccb
+1) Destino de um [goto](1).
+
+[c-language-statements.Labels.4] 13500f917d
+2) Label case num statement [switch](1).
+
+[c-language-statements.Labels.5] 16fe1462d1
+3) Label default num statement [switch](1).
+
+[c-language-statements.Labels.6] 03b05f6611
+Qualquer statement (mas não uma declaração) pode ser precedido de qualquer número de labels; cada um declara `identifier` como nome de label, que deve ser único dentro da função que o contém (em outras palavras, nomes de label têm [function scope](1)).
+
+[c-language-statements.Labels.7] 11dad40211
+A declaração de um label não tem efeito por si só: não altera o fluxo de controle nem modifica de forma alguma o comportamento do statement que vem depois.
+
+[c-language-statements.Labels.8] 1034462a74
+Um label deve ser seguido de um statement. (até C23)
+
+[c-language-statements.Labels.9] 14ddae289d
+Um label pode aparecer sem o statement seguinte. Se um label aparece sozinho num bloco, ele se comporta como se fosse seguido de um [null statement](1). (desde C23)
+
+[c-language-statements.Labels.10] 11e6692f42
+A [`attr-spec-seq`](1) opcional se aplica ao label.
+
+[c-language-statements.Compound_statements.0] 063145f0a9
+Compound statements
+
+[c-language-statements.Compound_statements.1] 18f327ad26
+Um compound statement, ou bloco, é uma sequência de statements e declarações entre chaves.
+
+[c-language-statements.Compound_statements.3] 11b7063bd5
+O compound statement permite agrupar um conjunto de declarações e statements numa unidade que pode ser usada em qualquer lugar onde se espera um único statement (por exemplo, num statement [if](1) ou num iteration statement):
+
+[c-language-statements.Compound_statements.5] 0274b3c057
+Cada compound statement introduz o próprio [block scope](1).
+
+[c-language-statements.Compound_statements.6] 19787bfa16
+Os initializers das variáveis com automatic [storage duration](1) declaradas dentro de um bloco e os declarators de VLA são executados quando o fluxo de controle passa por essas declarações, em ordem, como se fossem statements:
+
+[c-language-statements.Expression_statements.0] 078efddb88
+Expression statements
+
+[c-language-statements.Expression_statements.1] 09858943c9
+Uma expressão seguida de ponto e vírgula é um statement.
+
+[c-language-statements.Expression_statements.3] 1c2632187c
+A maioria dos statements de um programa em C típico são expression statements, como atribuições ou chamadas de função.
+
+[c-language-statements.Expression_statements.4] 19f359adfe
+Um expression statement sem expressão se chama null statement. Ele costuma ser usado para dar um corpo vazio a um loop [for](1) ou [while](2). Também pode servir para carregar um label no fim de um compound statement ou antes de uma declaração:
+
+[c-language-statements.Expression_statements.6] 113a5e8656
+A [`attr-spec-seq`](1) opcional se aplica à expressão. (desde C23)
+
+[c-language-statements.Expression_statements.7] 13913a662a
+Uma `attr-spec-seq` seguida de `;` não forma um expression statement. Em vez disso, forma uma [attribute declaration](1).
+
+[c-language-statements.Selection_statements.0] 14a9a50ac7
+Selection statements
+
+[c-language-statements.Selection_statements.1] 19e4475572
+Os selection statements escolhem um entre vários statements conforme o valor de uma expressão.
+
+[c-language-statements.Selection_statements.3] 0bd957bb0e
+1) statement [if](1)
+
+[c-language-statements.Selection_statements.4] 0e23ae5c6f
+2) statement [if](1) com cláusula else
+
+[c-language-statements.Selection_statements.5] 059f5f4241
+3) statement [switch](1)
+
+[c-language-statements.Iteration_statements.0] 0c9048c0f9
+Iteration statements
+
+[c-language-statements.Iteration_statements.1] 05df3b74d0
+Os iteration statements executam um statement repetidas vezes.
+
+[c-language-statements.Iteration_statements.3] 15bfa3d0c6
+1) loop [while](1)
+
+[c-language-statements.Iteration_statements.4] 0150bde0af
+2) loop [do-while](1)
+
+[c-language-statements.Iteration_statements.5] 13f3e7ccb9
+3) loop [for](1)
+
+[c-language-statements.Jump_statements.0] 169216a530
+Jump statements
+
+[c-language-statements.Jump_statements.1] 023b2771a6
+Os jump statements transferem o fluxo de controle incondicionalmente.
+
+[c-language-statements.Jump_statements.3] 091e10b938
+1) statement [break](1)
+
+[c-language-statements.Jump_statements.4] 146bd39235
+2) statement [continue](1)
+
+[c-language-statements.Jump_statements.5] 087f95a28b
+3) statement [return](1), com uma expressão opcional
+
+[c-language-statements.Jump_statements.6] 0e0715044c
+4) statement [goto](1)
+
+[c-language-statements.See_also.1] 17d28511a6
+- [Documentação de C++](1) sobre statements

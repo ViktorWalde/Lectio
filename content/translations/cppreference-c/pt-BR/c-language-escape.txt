@@ -1,0 +1,83 @@
+[title] 0bc94bf90a
+Escape sequences
+
+[c-language-escape.intro.0] 11ffd6075f
+As escape sequences servem para representar certos caracteres especiais dentro de [string literals](1) e [character constants](2).
+
+[c-language-escape.intro.1] 19bace2249
+As seguintes escape sequences estão disponíveis. O ISO C exige um diagnóstico se a barra invertida é seguida de qualquer caractere que não esteja nesta lista:
+
+[c-language-escape.intro.2] 1f52896e23
+Escape => Escape
+sequence · Simple escape sequences => sequence · Escape sequences simples
+Description · Simple escape sequences => Descrição · Escape sequences simples
+Representation · Simple escape sequences => Representação · Escape sequences simples
+single quote => apóstrofo
+byte 0x27 in ASCII encoding => byte 0x27 na codificação ASCII
+double quote => aspas
+byte 0x22 in ASCII encoding => byte 0x22 na codificação ASCII
+question mark => ponto de interrogação
+byte 0x3f in ASCII encoding => byte 0x3f na codificação ASCII
+backslash => barra invertida
+byte 0x5c in ASCII encoding => byte 0x5c na codificação ASCII
+audible bell => sinal sonoro
+byte 0x07 in ASCII encoding => byte 0x07 na codificação ASCII
+backspace => retrocesso
+byte 0x08 in ASCII encoding => byte 0x08 na codificação ASCII
+form feed - new page => avanço de formulário - nova página
+byte 0x0c in ASCII encoding => byte 0x0c na codificação ASCII
+line feed - new line => avanço de linha - nova linha
+byte 0x0a in ASCII encoding => byte 0x0a na codificação ASCII
+carriage return => retorno de carro
+byte 0x0d in ASCII encoding => byte 0x0d na codificação ASCII
+horizontal tab => tabulação horizontal
+byte 0x09 in ASCII encoding => byte 0x09 na codificação ASCII
+vertical tab => tabulação vertical
+byte 0x0b in ASCII encoding => byte 0x0b na codificação ASCII
+Numeric escape sequences => Escape sequences numéricas
+\nnn => \nnn
+arbitrary octal value => valor octal arbitrário
+code unit nnn => code unit nnn
+\xn... => \xn...
+arbitrary hexadecimal value => valor hexadecimal arbitrário
+code unit n... (arbitrary number of hexadecimal digits) => code unit n... (número arbitrário de dígitos hexadecimais)
+Universal character names => Universal character names
+\unnnn (since C99) => \unnnn (desde C99)
+Unicode value in allowed range; => valor Unicode no intervalo permitido;
+may result in several code units => pode resultar em várias code units
+code point U+nnnn => code point U+nnnn
+\Unnnnnnnn (since C99) => \Unnnnnnnn (desde C99)
+code point U+nnnnnnnn => code point U+nnnnnnnn
+
+[c-language-escape.Range_of_universal_character_names.0] 02f31d73a1
+Intervalo dos universal character names
+
+[c-language-escape.Range_of_universal_character_names.1] 1032d39704
+Se um universal character name corresponde a um code point que não é `0x24` (`'$'`), `0x40` (`'@'`) nem `0x60` (``'`'``) e é menor que `0xA0`, ou a um code point surrogate (o intervalo `0xD800-0xDFFF`, inclusive), ou maior que `0x10FFFF`, isto é, que não é um code point Unicode (desde C23), o programa é ill-formed. Em outras palavras, os membros do [basic source character set](1) e os caracteres de controle (nos intervalos `0x0-0x1F` e `0x7F-0x9F`) não podem ser expressos com universal character names.
+
+[c-language-escape.Notes.1] 0225d0d19a
+`\0` é a escape sequence octal mais usada, porque representa o caractere nulo que termina as strings terminadas em nulo.
+
+[c-language-escape.Notes.2] 046ae95c0a
+O caractere de nova linha `\n` tem significado especial quando usado em [E/S em modo texto](1): ele é convertido no byte ou na sequência de bytes de nova linha específica do sistema operacional.
+
+[c-language-escape.Notes.3] 03bccaa8b9
+As escape sequences octais têm um limite de três dígitos octais, mas terminam antes, no primeiro caractere que não é um dígito octal válido, se ele aparecer antes.
+
+[c-language-escape.Notes.4] 1e9e22f705
+As escape sequences hexadecimais não têm limite de comprimento e terminam no primeiro caractere que não é um dígito hexadecimal válido. Se o valor representado por uma única escape sequence hexadecimal não cabe no intervalo de valores representado pelo tipo caractere usado nessa string literal ou character constant (`char`, `char8_t` (desde C23), `char16_t`, `char32_t` (desde C11) ou `wchar_t`), o resultado não é especificado.
+
+[c-language-escape.Notes.5] 0695277c05
+Um universal character name numa string literal estreita ou numa string literal de 16 bits (desde C11) pode ser mapeado para mais de uma code unit; por exemplo, `\U0001f34c` são 4 code units `char` em UTF-8 (`\xF0\x9F\x8D\x8C`) e 2 code units `char16_t` em UTF-16 (`\xD83C\xDF4C`) (desde C11). (desde C99)
+
+[c-language-escape.Notes.6] 1b13a9d63d
+Um universal character name correspondente a um code point maior que `0x10FFFF` (que é indefinido na ISO/ISC 10646) pode ser usado em [character constants](1) e [string literals](2). Esse uso não é permitido no C++20. (desde C99) (até C23)
+
+[c-language-escape.Notes.7] 0be7b6a210
+A escape sequence do ponto de interrogação, `\?`, serve para impedir que [trigraphs](1) sejam interpretados dentro de string literals: uma string como `"??/"` é compilada como `"\"`, mas, se o segundo ponto de interrogação é escapado, como em `"?\?/"`, ela vira `"??/"` (até C23)
+
+[c-language-escape.See_also.1] 06863357cf
+- [Tabela ASCII](1)
+
+[c-language-escape.See_also.2] 0fe000ef17
+- [Documentação de C++](1) sobre escape sequences

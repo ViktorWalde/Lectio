@@ -1,0 +1,40 @@
+[title] 131938dfa7
+Compound literals (desde C99)
+
+[c-language-compound_literal.intro.0] 0bb8d50bec
+Constrói ali mesmo um objeto sem nome do tipo especificado (que pode ser struct, union ou até tipo array).
+
+[c-language-compound_literal.Syntax.3] 08eff05bfd
+- `storage-class-specifiers` – (desde C23) Uma lista de [storage-class specifiers](1) que só pode conter `constexpr`, `static`, `register` ou [`thread_local`](2)
+- `type` – um [nome de tipo](3) que especifica qualquer tipo de objeto completo ou um array de tamanho desconhecido, mas não um VLA
+- `initializer-list` – lista de initializers adequada para a [inicialização](4) de um objeto de tipo `type`
+
+[c-language-compound_literal.Explanation.1] 0aed690be7
+A expressão compound literal constrói um objeto sem nome do tipo especificado por `type` e o inicializa como especificado por `initializer-list`. [Designated initializers](1) são aceitos.
+
+[c-language-compound_literal.Explanation.2] 0847509ca8
+O tipo do compound literal é `type` (exceto quando `type` é um array de tamanho desconhecido; nesse caso, o tamanho é deduzido da `initializer-list`, como na [inicialização de arrays](1)).
+
+[c-language-compound_literal.Explanation.3] 05da99425d
+A value category de um compound literal é [lvalue](1) (pode-se tomar o endereço dele).
+
+[c-language-compound_literal.Explanation.4] 1ee988b65a
+O objeto sem nome resultante da avaliação do compound literal tem static [storage duration](1) se o compound literal aparece em file scope, e automatic [storage duration](1) se o compound literal aparece em block scope (nesse caso, o [lifetime](2) do objeto termina no fim do bloco que o contém). (até C23)
+
+[c-language-compound_literal.Explanation.5] 1cf0b5891f
+Se o compound literal é avaliado fora do corpo de uma função e fora de qualquer lista de parâmetros, ele fica associado ao file scope; caso contrário, fica associado ao bloco que o contém. Conforme essa associação, os storage-class specifiers (possivelmente vazios), o nome de tipo e a lista de initializers, se houver, devem ser specifiers válidos para uma definição de objeto em file scope ou em block scope, respectivamente, da seguinte forma, (desde C23)
+
+[c-language-compound_literal.Explanation.7] 15bf8a68b2
+em que ID é um identificador único em todo o programa. Um compound literal fornece um objeto sem nome cujo valor, tipo, storage duration e outras propriedades são como se dados pela sintaxe de definição acima; se a storage duration é automatic, o lifetime da instância do objeto sem nome é a execução atual do bloco que o contém. Se os storage-class specifiers contêm specifiers além de `constexpr`, `static`, `register` ou [`thread_local`](1), o comportamento é indefinido.
+
+[c-language-compound_literal.Notes.1] 1f80e71d1b
+Compound literals de tipos array de caracteres ou de caracteres largos const-qualified podem dividir o armazenamento com [string literals](1).
+
+[c-language-compound_literal.Notes.3] 14230060aa
+Cada compound literal cria um único objeto no scope dele:
+
+[c-language-compound_literal.Notes.5] 0343880f7c
+Como os compound literals não têm nome, um compound literal não pode referenciar a si mesmo (uma struct com nome pode incluir um ponteiro para si mesma)
+
+[c-language-compound_literal.Notes.6] 02ed9c76e3
+Embora a sintaxe de um compound literal seja parecida com a de um [cast](1), a diferença importante é que um cast é uma expressão que não é lvalue, enquanto um compound literal é um lvalue.

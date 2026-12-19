@@ -4,6 +4,7 @@ import { BookPage } from '../../../core/models';
 import { BookPagination } from '../../../state/book-pagination';
 import { NavigationStore } from '../../../state/navigation-store';
 import { PreferencesStore } from '../../../state/preferences-store';
+import { ReaderTranslation } from '../../../state/reader-translation';
 import { ContentBlockView } from '../content/content-block';
 
 export type PageSide = 'left' | 'right' | 'single';
@@ -25,6 +26,7 @@ export class BookPageView {
   readonly side = input<PageSide>('single');
 
   protected readonly nav = inject(NavigationStore);
+  protected readonly translation = inject(ReaderTranslation);
   protected readonly prefs = inject(PreferencesStore);
   protected readonly pagination = inject(BookPagination);
 }

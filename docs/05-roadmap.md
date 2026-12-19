@@ -52,15 +52,18 @@ Antes do pipeline, os pré-requisitos do [diagnóstico de arquitetura](10-diagno
 - [ ] Livro Aberto com obra grande: paginar sem medir a obra inteira na abertura. Com os volumes, o maior da linguagem C pagina em 2 s num celular simulado (antes, 6 s); uma obra única grande ainda pagaria tudo de uma vez.
 - [x] Carregamento sob demanda por obra (a interface já é assíncrona; ver A-3).
 - [x] Ícone do tradutor nativo do navegador no leitor ([11 §5, camada 2](11-politica-de-conteudo.md#camada-2-tradutor-nativo-do-navegador-por-um-ícone-no-leitor)).
-- [ ] Tradução automática na importação, por bloco, com rótulo e revisão humana aos poucos ([11 §5, camada 1](11-politica-de-conteudo.md#camada-1-tradução-automática-na-importação)).
-- [ ] Créditos no leitor, seletor de idioma e página "Créditos e licenças" ([11 §7 e §8](11-politica-de-conteudo.md#7-idiomas-no-app)).
+- [x] Tradução automática na importação, por bloco, com rótulo: as 104 páginas da linguagem C, com o português como edição padrão e o inglês a um toque ([11 §5, camada 1](11-politica-de-conteudo.md#camada-1-tradução-automática-na-importação)).
+- [x] Revisão de consistência da tradução contra o glossário: termos técnicos em inglês em todas as páginas, e a ingestão acusa a tabela com linha sem tradução.
+- [ ] Revisão humana da tradução, aos poucos, com o estado `revisada` por bloco no leitor.
+- [x] Créditos no leitor e seletor de edição ("Ver original" e "Ver tradução").
+- [ ] Página "Créditos e licenças" ([11 §8](11-politica-de-conteudo.md#8-créditos-no-app)).
 - [ ] Obras autorais para as fontes que só podem ser citadas ([11 §6](11-politica-de-conteudo.md#6-obras-autorais)).
 - [ ] Lançamento com a linguagem C e C++ do cppreference; as bibliotecas padrão vêm em levas depois.
 - [ ] Busca no acervo inteiro com índice gerado pelo pipeline.
 - [ ] Medir a virada de página num celular intermediário (painel Performance) com páginas reais.
 - [ ] Medir a paginação por seção nas obras grandes (hoje o molde mede a obra inteira) e partir parágrafos longos entre páginas.
 
-Decisões pendentes: a licença das obras autorais, quem revisa as traduções e o motor da tradução na importação.
+Decisões pendentes: a licença das obras autorais, quem revisa as traduções e o motor da tradução das próximas obras.
 
 ## Fase 4 — Backend e sincronização
 

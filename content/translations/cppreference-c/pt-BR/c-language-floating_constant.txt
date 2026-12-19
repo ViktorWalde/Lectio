@@ -1,0 +1,100 @@
+[title] 167288f5fe
+Floating constant
+
+[c-language-floating_constant.intro.0] 0999b9682e
+Permite usar valores de tipo de ponto flutuante diretamente em expressões.
+
+[c-language-floating_constant.Syntax.1] 1f1094d1ab
+Uma floating constant é uma expressão [que não é lvalue](1) da forma:
+
+[c-language-floating_constant.Syntax.3] 1b17fad3ae
+Em que o `significand` tem a forma
+
+[c-language-floating_constant.Syntax.5] 1bac1d1ade
+O `exponent` tem a forma
+
+[c-language-floating_constant.Syntax.7] 082ceee6ff
+1) A sintaxe do expoente de uma floating constant decimal
+
+[c-language-floating_constant.Syntax.8] 01664f9463
+2) A sintaxe do expoente de uma floating constant hexadecimal
+
+[c-language-floating_constant.Syntax.9] 024cb3f03b
+Apóstrofos opcionais (`'`) podem ser inseridos entre os dígitos como separadores; eles são ignorados na compilação. (desde C23)
+
+[c-language-floating_constant.Explanation.1] 091a7008fd
+Se o `significand` começa com a sequência de caracteres `0x` ou `0X`, a floating constant é uma floating constant hexadecimal. Caso contrário, é uma floating constant decimal. (desde C99)
+
+[c-language-floating_constant.Explanation.2] 0c0a937b78
+Numa floating constant hexadecimal, o `significand` é interpretado como um número racional hexadecimal, e a `digit-sequence` do expoente é interpretada como a potência inteira de 2 pela qual o significand deve ser escalado.
+
+[c-language-floating_constant.Explanation.4] 12a6c1f332
+Numa floating constant decimal, o `significand` é interpretado como um número racional decimal, e a `digit-sequence` do expoente é interpretada como a potência inteira de 10 pela qual o significand deve ser escalado.
+
+[c-language-floating_constant.Suffixes.0] 192f547523
+Sufixos
+
+[c-language-floating_constant.Suffixes.1] 1b939ef947
+Uma floating constant sem sufixo tem tipo `double`. Se o `suffix` é a letra `f` ou `F`, a floating constant tem tipo `float`. Se o `suffix` é a letra `l` ou `L`, a floating constant tem tipo `long double`.
+
+[c-language-floating_constant.Suffixes.2] 1cbeeba5f6
+Se a implementação predefine a macro `__STDC_IEC_60559_BFP__`, os seguintes sufixos e floating constants correspondentes também são suportados: (desde C23)
+
+[c-language-floating_constant.Suffixes.3] 0a752b6041
+- se o `suffix` é `df` ou `DF`, a floating constant tem tipo `_Decimal32`;
+- se o `suffix` é `dd` ou `DD`, a floating constant tem tipo `_Decimal64`;
+- se o `suffix` é `dl` ou `DL`, a floating constant tem tipo `_Decimal128`.
+
+[c-language-floating_constant.Suffixes.4] 0483edcd6a
+Os sufixos dos tipos de ponto flutuante decimal não são permitidos em floating constants hexadecimais.
+
+[c-language-floating_constant.Optional_parts.0] 09828990e1
+Partes opcionais
+
+[c-language-floating_constant.Optional_parts.1] 0f2a87063d
+Se há expoente e a parte fracionária não é usada, o separador decimal pode ser omitido:
+
+[c-language-floating_constant.Optional_parts.3] 0ea1b9960f
+Nas floating constants decimais, a parte `exponent` é opcional. Se ela é omitida, o ponto não é opcional, e deve haver o `whole-number` ou a `fraction`.
+
+[c-language-floating_constant.Optional_parts.5] 1a1a4875dc
+Nas floating constants hexadecimais, o expoente não é opcional, para evitar a ambiguidade de um sufixo `f` ser confundido com um dígito hexadecimal. (desde C99)
+
+[c-language-floating_constant.Representable_values.0] 109606dafb
+Valores representáveis
+
+[c-language-floating_constant.Representable_values.1] 168f4a360b
+O resultado da avaliação de uma floating constant é o valor representável mais próximo ou o valor representável maior ou menor imediatamente vizinho do mais próximo, escolhido de um modo implementation-defined (em outras palavras, o [sentido de arredondamento padrão](1) durante a tradução é implementation-defined).
+
+[c-language-floating_constant.Representable_values.2] 1a0ea33499
+Todas as floating constants com a mesma forma no código-fonte são convertidas para o mesmo formato interno, com o mesmo valor. Floating constants com formas diferentes no código-fonte, por exemplo, `1.23` e `1.230`, não precisam ser convertidas para o mesmo formato interno e valor.
+
+[c-language-floating_constant.Representable_values.3] 10d125be7f
+As floating constants podem ser convertidas com alcance e precisão maiores que os indicados pelo tipo delas, se [`FLT_EVAL_METHOD`](1) indicar isso. Por exemplo, a constante `0.1f` pode se comportar numa expressão como se fosse `0.1L`. (desde C99)
+
+[c-language-floating_constant.Representable_values.4] 188a4dec9b
+Se [`FLT_RADIX`](1) é 2, o resultado da avaliação de uma floating constant hexadecimal é o valor exato representado pela floating constant, arredondado corretamente para o tipo de destino.
+
+[c-language-floating_constant.Representable_values.5] 160e84ae9c
+Floating constants de tipo de ponto flutuante decimal que têm o mesmo valor numérico x, mas expoentes quânticos diferentes, por exemplo, `1230.dd`, `1230.0dd` e `1.23e3dd`, têm representações internas distinguíveis. (desde C23)
+
+[c-language-floating_constant.Representable_values.6] 049225f0f9
+O expoente quântico q de uma floating constant de tipo de ponto flutuante decimal é determinado de modo que 10^q represente 1 na posição do último dígito do `significand`, quando possível. Se o expoente quântico q e o coeficiente c=x·10^(-q) determinados acima não podem ser representados exatamente no tipo da floating constant, q é aumentado conforme necessário, dentro do limite do tipo, e c é reduzido de modo correspondente, com o arredondamento necessário. O arredondamento pode resultar em zero ou infinito. Se c (possivelmente arredondado) ainda está fora do intervalo permitido depois que q chega ao valor máximo, a floating constant resultante tem o valor infinito positivo.
+
+[c-language-floating_constant.Notes.1] 11dd26d414
+O [sentido de arredondamento](1) e a [precisão](2) padrão valem quando as floating constants são convertidas em representações internas, e as [exceções de ponto flutuante](3) não são levantadas mesmo que [`#pragma STDC FENV_ACCESS`](4) esteja em vigor (para a conversão de strings de caracteres em tempo de execução, pode-se usar [`strtod`](5)). Note que isso é diferente das [arithmetic constant expressions](6) de tipo de ponto flutuante.
+
+[c-language-floating_constant.Notes.2] 016b402124
+As letras nas floating constants não diferenciam maiúsculas de minúsculas, exceto que maiúsculas e minúsculas não podem ser usadas juntas nos sufixos dos tipos de ponto flutuante decimal (desde C23): `0x1.ep+3` e `0X1.EP+3` representam o mesmo valor de ponto flutuante, `15.0`.
+
+[c-language-floating_constant.Notes.3] 00be154c75
+O ponto decimal especificado por [`setlocale`](1) não tem efeito na sintaxe das floating constants: o caractere de ponto decimal é sempre o ponto.
+
+[c-language-floating_constant.Notes.4] 0ae2138bc3
+Ao contrário dos inteiros, nem todo valor de ponto flutuante pode ser representado diretamente pela sintaxe de constante decimal ou mesmo hexadecimal (desde C99): as macros [`NAN`](1) e [`INFINITY`](2), assim como funções como [`nan`](3), oferecem jeitos de gerar esses valores especiais (desde C99). Note que `0x1.FFFFFEp128f`, que pode parecer um NaN de float IEEE, na verdade causa overflow para infinito nesse formato.
+
+[c-language-floating_constant.Notes.5] 03490dbbd5
+Não existem floating constants negativas; uma expressão como `-1.2` é o [operador aritmético](1) de menos unário aplicado à floating constant `1.2`. Note que o valor especial zero negativo pode ser construído com `-0.0`.
+
+[c-language-floating_constant.See_also.1] 1900a9a3bb
+- [Documentação de C++](1) sobre floating-point literals

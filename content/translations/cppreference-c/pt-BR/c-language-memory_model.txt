@@ -1,0 +1,64 @@
+[title] 014945ba0d
+Modelo de memória
+
+[c-language-memory_model.intro.0] 17406aeaec
+Define a semântica do armazenamento na memória do computador para os fins da máquina abstrata de C.
+
+[c-language-memory_model.intro.1] 09729aab40
+O armazenamento de dados (memória) disponível para um programa C é uma ou mais sequências contíguas de bytes. Cada byte da memória tem um endereço único.
+
+[c-language-memory_model.Byte.0] 07b44e2828
+Byte
+
+[c-language-memory_model.Byte.1] 16ff5acf6a
+Um byte é a menor unidade endereçável da memória. Ele é definido como uma sequência contígua de bits, grande o bastante para guardar qualquer membro do basic execution character set ([os 96 caracteres](1) que precisam ocupar um só byte). C suporta bytes de 8 bits ou mais.
+
+[c-language-memory_model.Byte.2] 0970704f80
+Os [tipos](1) `char`, `unsigned char` e `signed char` usam um byte tanto para o armazenamento quanto para a [value representation](2). O número de bits de um byte está disponível como [`CHAR_BIT`](3).
+
+[c-language-memory_model.Byte.3] 0f79f3bff4
+Para o uso de bytes na representação de valores dos outros tipos fundamentais (incluindo os layouts de memória big-endian e little-endian), veja [object representation](1)
+
+[c-language-memory_model.Memory_location.0] 05dabf4ec0
+Posição de memória
+
+[c-language-memory_model.Memory_location.1] 08cdab1af6
+Uma posição de memória é
+
+[c-language-memory_model.Memory_location.2] 0d98ee1fd4
+- um objeto de [tipo escalar](1) (tipo aritmético, tipo ponteiro, enumerated type)
+- ou a maior sequência contígua de [bit-fields](2) de comprimento diferente de zero
+
+[c-language-memory_model.Threads_and_data_races.0] 0ea0584a1b
+Threads e data races
+
+[c-language-memory_model.Threads_and_data_races.1] 0b13adf6fe
+Uma thread de execução é um fluxo de controle dentro de um programa que começa com a chamada de uma função de nível mais alto por [`thrd_create`](1) ou por outros meios.
+
+[c-language-memory_model.Threads_and_data_races.2] 0f7f3e58ab
+Qualquer thread pode, em princípio, acessar qualquer objeto do programa (objetos com [storage duration](1) automatic e thread-local ainda podem ser acessados por outra thread por meio de um ponteiro).
+
+[c-language-memory_model.Threads_and_data_races.3] 016f754785
+Threads de execução diferentes sempre podem acessar (ler e modificar) posições de memória diferentes ao mesmo tempo, sem interferência e sem exigências de sincronização. (note que não é seguro atualizar ao mesmo tempo dois bit-fields não atômicos da mesma struct se todos os membros declarados entre eles também são bit-fields (de comprimento diferente de zero), sejam quais forem os tamanhos desses bit-fields intermediários)
+
+[c-language-memory_model.Threads_and_data_races.4] 16dad218a8
+Quando uma [avaliação](1) de uma expressão escreve numa posição de memória e outra avaliação lê ou modifica a mesma posição de memória, diz-se que as expressões conflitam. Um programa que tem duas avaliações em conflito tem uma data race, a não ser que
+
+[c-language-memory_model.Threads_and_data_races.5] 0de6fd5d63
+- as duas avaliações em conflito sejam [operações atômicas](1)
+- uma das avaliações em conflito happens-before a outra (veja [`memory_order`](2))
+
+[c-language-memory_model.Threads_and_data_races.6] 1e55071eec
+Se acontece uma data race, o comportamento do programa é indefinido.
+
+[c-language-memory_model.Threads_and_data_races.7] 0d93d91851
+(em particular, [`mtx_unlock`](1) é synchronized-with e, portanto, happens-before o [`mtx_lock`](2) do mesmo mutex por outra thread, o que permite usar locks de mutex para se proteger de data races)
+
+[c-language-memory_model.Memory_order.0] 04f202d2a1
+Ordem de memória
+
+[c-language-memory_model.Memory_order.1] 0133b74c7b
+Quando uma thread lê um valor de uma posição de memória, ela pode ver o valor inicial, o valor escrito na mesma thread ou o valor escrito em outra thread. Veja [`memory_order`](1) para os detalhes da ordem em que as escritas feitas por threads ficam visíveis para outras threads.
+
+[c-language-memory_model.See_also.1] 12301233e6
+- [Documentação de C++](1) sobre o modelo de memória

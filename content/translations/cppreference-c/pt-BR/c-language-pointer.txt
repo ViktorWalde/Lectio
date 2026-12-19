@@ -1,0 +1,101 @@
+[title] 0d7bc66bf3
+Declaração de ponteiros
+
+[c-language-pointer.intro.0] 1b578f3ff4
+Ponteiro é um tipo de objeto que se refere a uma função ou a um objeto de outro tipo, possivelmente acrescentando qualifiers. Um ponteiro também pode não se referir a nada, o que é indicado pelo valor especial de null pointer.
+
+[c-language-pointer.Syntax.1] 1d56466a87
+Na [gramática de declaração](1) de uma declaração de ponteiro, a sequência de `type-specifier` designa o tipo apontado (que pode ser um tipo de função ou de objeto, e pode ser incompleto), e o `declarator` tem a forma:
+
+[c-language-pointer.Syntax.3] 177977101a
+onde `declarator` pode ser o identificador que dá nome ao ponteiro declarado, incluindo outro declarator de ponteiro (o que indicaria um ponteiro para ponteiro):
+
+[c-language-pointer.Syntax.5] 00a1ff10e2
+Os `qualifiers` que aparecem entre `*` e o identificador (ou outro declarator aninhado) qualificam o tipo do ponteiro declarado:
+
+[c-language-pointer.Syntax.7] 0cd527268b
+A `attr-spec-seq` (C23) é uma lista opcional de [attributes](1), aplicados ao ponteiro declarado.
+
+[c-language-pointer.Explanation.1] 031586f474
+Ponteiros servem para a indireção, uma técnica de programação onipresente: podem ser usados para implementar a semântica de passagem por referência, para acessar objetos com dynamic [storage duration](1), para implementar tipos "opcionais" (usando o valor de null pointer), relações de agregação entre structs, callbacks (usando ponteiros para funções), interfaces genéricas (usando ponteiros para void) e muito mais.
+
+[c-language-pointer.Pointers_to_objects.0] 13957d1b3e
+Ponteiros para objetos
+
+[c-language-pointer.Pointers_to_objects.1] 0b33d46a42
+Um ponteiro para objeto pode ser inicializado com o resultado do [operador de endereço](1) aplicado a uma expressão de tipo objeto (que pode ser incompleto):
+
+[c-language-pointer.Pointers_to_objects.3] 01a5347395
+Ponteiros podem aparecer como operandos do [operador de indireção](1) (`*` unário), que devolve [o lvalue](2) que identifica o objeto apontado:
+
+[c-language-pointer.Pointers_to_objects.5] 0114e10a77
+Ponteiros para objetos de tipo [struct](1) e [union](2) também podem aparecer como operando da esquerda do operador de [acesso a membro por ponteiro](3) `->`.
+
+[c-language-pointer.Pointers_to_objects.6] 0f4e1f40c5
+Por causa da conversão implícita de [array para ponteiro](1), um ponteiro para o primeiro elemento de um array pode ser inicializado com uma expressão de tipo array:
+
+[c-language-pointer.Pointers_to_objects.8] 1399dad8cf
+Alguns operadores de [adição, subtração](1), [atribuição composta](2), [incremento e decremento](3) são definidos para ponteiros para elementos de arrays.
+
+[c-language-pointer.Pointers_to_objects.9] 0658a34192
+Os [operadores de comparação](1) são definidos para ponteiros para objetos em algumas situações: dois ponteiros que representam o mesmo endereço são iguais, dois valores de null pointer são iguais, ponteiros para elementos do mesmo array se comparam como os índices desses elementos no array, e ponteiros para membros de uma struct se comparam na ordem de declaração desses membros.
+
+[c-language-pointer.Pointers_to_objects.10] 09014b98f6
+Muitas implementações também oferecem uma [ordem total estrita](1) entre ponteiros de origem qualquer, por exemplo, se eles são implementados como endereços num espaço de endereçamento virtual contínuo ("plano").
+
+[c-language-pointer.Pointers_to_functions.0] 029d0fc631
+Ponteiros para funções
+
+[c-language-pointer.Pointers_to_functions.1] 02e92c6c1c
+Um ponteiro para função pode ser inicializado com o endereço de uma função. Por causa da conversão de [função para ponteiro](1), o operador de endereço é opcional:
+
+[c-language-pointer.Pointers_to_functions.3] 0849c9f83f
+Ao contrário das funções, ponteiros para funções são objetos e, por isso, podem ser guardados em arrays, copiados, atribuídos, passados como argumentos a outras funções etc.
+
+[c-language-pointer.Pointers_to_functions.4] 1dffa3819f
+Um ponteiro para função pode ser usado do lado esquerdo do [operador de chamada de função](1); isso chama a função apontada:
+
+[c-language-pointer.Pointers_to_functions.6] 1dd9730bc9
+Desreferenciar um ponteiro para função dá o function designator da função apontada:
+
+[c-language-pointer.Pointers_to_functions.8] 0a43ed5aa2
+Os [operadores de comparação de igualdade](1) são definidos para ponteiros para funções (eles são iguais se apontam para a mesma função).
+
+[c-language-pointer.Pointers_to_functions.9] 17e8e04ef9
+Como a [compatibilidade dos tipos de função](1) ignora os qualifiers de nível mais alto dos parâmetros da função, ponteiros para funções cujos parâmetros só diferem nesses qualifiers são intercambiáveis:
+
+[c-language-pointer.Pointers_to_void.0] 1806b05878
+Ponteiros para void
+
+[c-language-pointer.Pointers_to_void.1] 11b494156d
+Um ponteiro para objeto de qualquer tipo pode ser [convertido implicitamente](1) em ponteiro para `void` (opcionalmente qualificado com [const](2) ou [volatile](3)), e vice-versa:
+
+[c-language-pointer.Pointers_to_void.3] 1eb996fbed
+Ponteiros para void servem para passar objetos de tipo desconhecido, o que é comum em interfaces genéricas: [`malloc`](1) devolve `void*`, e [`qsort`](2) espera um callback fornecido pelo usuário que recebe dois argumentos `const void*`. [pthread_create](3) espera um callback fornecido pelo usuário que recebe e devolve `void*`. Em todos os casos, é responsabilidade de quem chama converter o ponteiro para o tipo correto antes de usá-lo.
+
+[c-language-pointer.Null_pointers.0] 072a801ae4
+Null pointers
+
+[c-language-pointer.Null_pointers.1] 113314c8c3
+Ponteiros de qualquer tipo têm um valor especial, chamado valor de null pointer daquele tipo. Um ponteiro cujo valor é nulo não aponta para nenhum objeto nem função (desreferenciar um null pointer é undefined behavior), e é igual a todos os ponteiros do mesmo tipo cujo valor também é nulo.
+
+[c-language-pointer.Null_pointers.2] 0d1bc3c90a
+Para inicializar um ponteiro como nulo, ou para atribuir o valor nulo a um ponteiro que já existe, pode-se usar uma null pointer constant ([`NULL`](1), ou qualquer outra integer constant com o valor zero). A [inicialização estática](2) também inicializa os ponteiros com os valores nulos deles.
+
+[c-language-pointer.Null_pointers.3] 0d3fa64f6f
+Null pointers podem indicar a ausência de um objeto ou ser usados para indicar outros tipos de condição de erro. Em geral, uma função que recebe um ponteiro como argumento quase sempre precisa verificar se o valor é nulo e tratar esse caso de outro jeito (por exemplo, [`free`](1) não faz nada quando recebe um null pointer).
+
+[c-language-pointer.Notes.1] 07d8f57464
+Embora qualquer ponteiro para objeto [possa passar por um cast](1) para ponteiro para objeto de outro tipo, desreferenciar um ponteiro para um tipo diferente do tipo declarado do objeto é quase sempre undefined behavior. Veja [strict aliasing](2) para os detalhes.
+
+[c-language-pointer.Notes.2] 093c42b033
+É possível indicar a uma função que acessa objetos por meio de ponteiros que esses ponteiros não fazem alias entre si. Veja [restrict](1) para os detalhes. (desde C99)
+
+[c-language-pointer.Notes.3] 01815a3df0
+Expressões lvalue de tipo array, quando usadas na maioria dos contextos, passam por uma [conversão implícita](1) para o ponteiro para o primeiro elemento do array. Veja [array](2) para os detalhes.
+
+[c-language-pointer.Notes.5] 1e15da0735
+Ponteiros para char costumam ser [usados para representar strings](1). Para representar uma byte string válida, um ponteiro deve apontar para um char que é elemento de um array de char, e deve haver um char com o valor zero em algum índice maior ou igual ao índice do elemento referenciado pelo ponteiro.
+
+[c-language-pointer.See_also.1] 110a7336f2
+- [Documentação de C++](1) sobre a declaração de ponteiros

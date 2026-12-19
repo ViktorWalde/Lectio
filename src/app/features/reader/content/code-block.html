@@ -1,9 +1,11 @@
 @let b = block();
+<!-- Os botões são da interface (pt-BR), mesmo na edição em inglês. -->
 <div [class.code-card]="docs()" [class.book-code-card]="!docs()">
   <lectio-code-toolbar [title]="title()">
     @if (runUrl(); as url) {
       <a
         class="code-btn"
+        lang="pt-BR"
         [href]="url"
         target="_blank"
         rel="noopener"
@@ -12,20 +14,26 @@
         >Executar ↗</a
       >
     }
-    <button type="button" class="code-btn" (click)="$event.stopPropagation(); code.toggleWrap()">
+    <button
+      type="button"
+      class="code-btn"
+      lang="pt-BR"
+      (click)="$event.stopPropagation(); code.toggleWrap()"
+    >
       @if (docs()) {
         Quebra: {{ code.wrap() ? 'ON' : 'OFF' }}
       } @else {
         {{ code.wrap() ? 'Wrap ON' : 'Wrap OFF' }}
       }
     </button>
-    <button type="button" class="code-btn" (click)="$event.stopPropagation(); copy()">
+    <button type="button" class="code-btn" lang="pt-BR" (click)="$event.stopPropagation(); copy()">
       {{ code.copiedBlockId() === b.id ? 'Copiado ✓' : 'Copiar' }}
     </button>
     @if (!docs()) {
       <button
         type="button"
         class="code-btn"
+        lang="pt-BR"
         (click)="$event.stopPropagation(); code.expand(b)"
         title="Expandir código em largura total"
       >

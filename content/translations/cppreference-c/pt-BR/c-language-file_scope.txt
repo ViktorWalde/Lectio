@@ -1,0 +1,8 @@
+[c-language-file_scope.intro.0] 048e423052
+Se o declarator ou o type specifier que declara o identificador aparece fora de qualquer bloco ou lista de parâmetros, o identificador tem file scope, que termina no fim da translation unit.
+
+[c-language-file_scope.intro.1] 052c6ffac2
+Ou seja, pôr a declaração de um identificador (num declarator ou type specifier) fora de qualquer bloco ou lista de parâmetros quer dizer que o identificador tem file scope. O file scope de um identificador vai da declaração até o fim da translation unit em que a declaração aparece.
+
+[c-language-file_scope.Example.1] 1d78ac8bd9
+Os identificadores a, b, f e g têm file scope.

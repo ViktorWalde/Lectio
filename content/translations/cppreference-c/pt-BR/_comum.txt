@@ -1,0 +1,69 @@
+# Dicionário da tradução da referência de C (docs/11 §5): linhas que se repetem nas páginas.
+# Formato: "original => tradução", a linha inteira, com a marcação do texto (`código`, [rótulo](n)).
+# Os termos técnicos ficam em inglês (content/glossario-de-traducao.md).
+
+# Subtítulos
+See also => Veja também
+See Also => Veja também
+References => Referências
+Example => Exemplo
+Examples => Exemplos
+Notes => Notas
+Explanation => Explicação
+Syntax => Sintaxe
+Keywords => Palavras-chave
+Defect reports => Defect reports
+External links => Links externos
+Definitions => Definições
+Parameters => Parâmetros
+Description => Descrição
+Possible output: => Saída possível:
+Output: => Saída:
+where => onde
+For example, => Por exemplo,
+
+# Citações da norma
+C89/C90 standard (ISO/IEC 9899:1990): => Norma C89/C90 (ISO/IEC 9899:1990):
+C99 standard (ISO/IEC 9899:1999): => Norma C99 (ISO/IEC 9899:1999):
+C11 standard (ISO/IEC 9899:2011): => Norma C11 (ISO/IEC 9899:2011):
+C17 standard (ISO/IEC 9899:2018): => Norma C17 (ISO/IEC 9899:2018):
+C23 standard (ISO/IEC 9899:2024): => Norma C23 (ISO/IEC 9899:2024):
+
+# Tabela de defect reports
+The following behavior-changing defect reports were applied retroactively to previously published C standards. => Os defect reports a seguir, que mudam o comportamento, foram aplicados retroativamente a normas de C já publicadas.
+Applied to => Aplicado a
+Behavior as published => Comportamento publicado
+Correct behavior => Comportamento correto
+
+# Tabelas de operadores
+Common operators => Operadores comuns
+assignment => atribuição
+increment => incremento
+decrement => decremento
+arithmetic => aritméticos
+logical => lógicos
+comparison => comparação
+member => acesso a
+access => membros
+other => outros
+(type) a => (type) a
+(type) => (type)
+Operator => Operador
+Operator name => Nome do operador
+Result => Resultado
+[Operator precedence](1) => [Precedência de operadores](1)
+[Compound assignment operator](1). => [Operador de atribuição composta](1).
+iv => iv
+iy => iy
+u + iv => u + iv
+x + iy => x + iy
+
+# Outras
+File scope => File scope
+Block scope => Block scope
+Character => Caractere
+Code unit => Code unit
+Glyph => Glifo
+Type => Tipo
+Standard library => Biblioteca padrão
+keyword => palavra-chave

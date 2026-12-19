@@ -1,0 +1,23 @@
+[title] 0cb8d9ffb3
+Attribute de C: maybe_unused (desde C23)
+
+[c-language-attributes-maybe_unused.intro.0] 157e905596
+Suprime os avisos sobre entidades não usadas.
+
+[c-language-attributes-maybe_unused.Explanation.1] 0ec7346643
+Esse attribute pode aparecer na declaração das seguintes entidades:
+
+[c-language-attributes-maybe_unused.Explanation.2] 0d87a7a9a3
+- [struct](1)/[union](2): `struct [[maybe_unused]] S;`,
+- [nome de typedef](3): `[[maybe_unused]] typedef S* PS;`,
+- objeto: `[[maybe_unused]] int x;`,
+- membro de struct/union: `union U { [[maybe_unused]] int n; };`,
+- [função](4): `[[maybe_unused]] void f(void);`,
+- [enumeration](5): `enum [[maybe_unused]] E {};`,
+- enumerator: `enum { A [[maybe_unused]], B [[maybe_unused]] = 42 };`.
+
+[c-language-attributes-maybe_unused.Explanation.3] 1c2c7cf796
+Se o compilador emite avisos sobre entidades não usadas, esse aviso é suprimido para qualquer entidade declarada `maybe_unused`.
+
+[c-language-attributes-maybe_unused.See_also.1] 06fcca4907
+- [Documentação de C++](1) sobre `maybe_unused`

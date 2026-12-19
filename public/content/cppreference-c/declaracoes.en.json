@@ -1,25 +1,25 @@
 {
  "id": "linguagem-c-declaracoes",
  "slug": "linguagem-c-declaracoes",
- "title": "Declarações em C",
- "subtitle": "Linguagem C · volume 4 de 8",
- "author": "Colaboradores do cppreference.com",
+ "title": "C declarations",
+ "subtitle": "C language · volume 4 of 8",
+ "author": "cppreference.com contributors",
  "format": "documentation",
- "versionLabel": "cppreference, arquivo de 2025-02-09",
+ "versionLabel": "cppreference, archive of 2025-02-09",
  "language": "en",
  "spineColor": "#34495E",
  "spineAccent": "#A9C3D6",
  "topics": [
   "C",
-  "Linguagem"
+  "Language"
  ],
- "summary": "Ponteiros, arrays, structs, unions, enums, qualificadores, classes de armazenamento, typedef e atributos. Referência em inglês, com apresentação e exercícios em português.",
+ "summary": "Pointers, arrays, structs, unions, enums, qualifiers, storage duration and linkage, typedef and attributes.",
  "licenseCode": "CC-BY-SA-3.0",
  "sourceUrl": "https://en.cppreference.com/w/c/language",
- "attribution": "\"C language\", do cppreference.com, pelos colaboradores do site, sob a licença CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Original: https://en.cppreference.com/w/c/language, arquivo offline de 2025-02-09. Adaptado para o Lectiolume: o texto foi dividido em volumes por assunto e convertido para os blocos do leitor; a navegação do site e os avisos editoriais foram retirados; os links levam à página no Lectiolume ou no site; o botão de execução dos exemplos abre o Compiler Explorer. A apresentação e os exercícios de cada volume foram escritos para o Lectiolume e seguem a mesma licença.",
+ "attribution": "\"C language\", from cppreference.com, by the site's contributors, under the CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/) license. Original: https://en.cppreference.com/w/c/language, offline archive of 2025-02-09. Adapted for Lectiolume: the text was split into volumes by topic and converted to the reader's blocks; the site navigation and editorial notices were removed; links lead to the page in Lectiolume or on the site; the Run button opens the examples in Compiler Explorer. The overview, the exercises and the Lectiolume notes were written for Lectiolume and are under the same license.",
  "series": {
   "id": "linguagem-c",
-  "title": "Linguagem C",
+  "title": "C language",
   "volume": 4,
   "volumes": 8
  },
@@ -27,7 +27,7 @@
   {
    "id": "apresentacao-declaracoes",
    "order": 1,
-   "title": "Apresentação",
+   "title": "Overview",
    "estimatedMin": 3,
    "blocks": [
     {
@@ -35,24 +35,24 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Toda variável, função e tipo de C nasce numa declaração. A página de "
+       "text": "Every variable, function and type in C starts with a declaration. The "
       },
       {
-       "text": "declarações",
+       "text": "declarations",
        "link": {
         "workId": "linguagem-c-declaracoes",
         "sectionId": "c-language-declarations"
        }
       },
       {
-       "text": " explica a forma geral, com especificadores de um lado e declaradores do outro: é ela que torna legível algo como "
+       "text": " page explains the general form, with specifiers on one side and declarators on the other: it is what makes something like "
       },
       {
        "text": "int *(*f)(void)",
        "code": true
       },
       {
-       "text": "."
+       "text": " readable."
       }
      ]
     },
@@ -61,10 +61,10 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Depois vêm os tipos construídos a partir de outros ("
+       "text": "Then come the types built from other types ("
       },
       {
-       "text": "ponteiros",
+       "text": "pointers",
        "link": {
         "workId": "linguagem-c-declaracoes",
         "sectionId": "c-language-pointer"
@@ -104,14 +104,14 @@
        "text": ", "
       },
       {
-       "text": "enumerações",
+       "text": "enums",
        "link": {
         "workId": "linguagem-c-declaracoes",
         "sectionId": "c-language-enum"
        }
       },
       {
-       "text": "), os qualificadores ("
+       "text": "), the qualifiers ("
       },
       {
        "text": "const",
@@ -139,17 +139,17 @@
        "code": true
       },
       {
-       "text": ") e as "
+       "text": ") and the "
       },
       {
-       "text": "classes de armazenamento",
+       "text": "storage-class specifiers",
        "link": {
         "workId": "linguagem-c-declaracoes",
         "sectionId": "c-language-storage_duration"
        }
       },
       {
-       "text": ", que decidem por quanto tempo um objeto vive e de onde ele é visível. Os atributos do C23, no fim, podem esperar a segunda leitura."
+       "text": ", which decide the storage duration (how long the object exists) and the linkage (whether the same name in another scope or another file refers to the same entity). Where the name is visible is its scope, which depends on where it is declared. The C23 attributes, at the end, can wait for a second read."
       }
      ]
     },
@@ -157,10 +157,10 @@
      "id": "apresentacao-declaracoes.intro.2",
      "type": "callout",
      "calloutKind": "tip",
-     "calloutTitle": "Como ler",
+     "calloutTitle": "How to read",
      "segments": [
       {
-       "text": "Os cartões levam a cada página, na ordem sugerida. O texto das páginas é o da referência do cppreference.com, em inglês; esta apresentação, a linha de cada cartão e os exercícios foram escritos para o Lectiolume. Os subtítulos abrem e fecham com um toque, e as partes de consulta (referências à norma, relatórios de defeito) já começam fechadas. Exemplos completos têm o botão Executar, que abre o código no Compiler Explorer."
+       "text": "The cards lead to each page, in the suggested order. The pages are the cppreference.com reference; this overview, the line on each card and the exercises were written for Lectiolume. Headings open and close with a tap, and the reference parts (citations of the standard, defect reports) start closed. Complete examples have the Run button, which opens the code in Compiler Explorer."
       }
      ]
     },
@@ -170,7 +170,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Páginas"
+       "text": "Pages"
       }
      ]
     },
@@ -182,7 +182,7 @@
        "title": "Declarations",
        "text": [
         {
-         "text": "A forma geral de uma declaração: especificadores, declaradores e como ler as declarações compostas."
+         "text": "The general form of a declaration: specifiers, declarators and how to read compound declarations."
         }
        ],
        "link": {
@@ -198,7 +198,7 @@
          "code": true
         },
         {
-         "text": ", do C23: objetos com valor fixado na compilação."
+         "text": ", from C23: objects whose value is fixed at compile time."
         }
        ],
        "link": {
@@ -210,7 +210,7 @@
        "title": "Pointer declaration",
        "text": [
         {
-         "text": "Ponteiros para objetos e para funções, o ponteiro nulo e o ponteiro para "
+         "text": "Pointers to objects and to functions, the null pointer and the pointer to "
         },
         {
          "text": "void",
@@ -229,7 +229,7 @@
        "title": "Array declaration",
        "text": [
         {
-         "text": "Arrays de tamanho fixo, variável (VLA) e desconhecido, e como eles viram ponteiros."
+         "text": "Arrays of fixed, variable (VLA) and unknown size, and how they turn into pointers."
         }
        ],
        "link": {
@@ -241,7 +241,7 @@
        "title": "Enumerations",
        "text": [
         {
-         "text": "Enumerações: constantes inteiras com nome e, no C23, com tipo subjacente fixo."
+         "text": "Enums: named integer constants and, in C23, a fixed underlying type."
         }
        ],
        "link": {
@@ -278,14 +278,14 @@
          "code": true
         },
         {
-         "text": " e "
+         "text": " and "
         },
         {
          "text": "_Thread_local",
          "code": true
         },
         {
-         "text": ": duração de armazenamento e ligação. Inclui a página curta sobre "
+         "text": ": storage duration and linkage. Includes the short page on "
         },
         {
          "text": "auto",
@@ -308,7 +308,7 @@
          "code": true
         },
         {
-         "text": ": objetos que não mudam depois de inicializados, e ponteiros para "
+         "text": ": objects that do not change after initialization, and pointers to "
         },
         {
          "text": "const",
@@ -327,7 +327,7 @@
        "title": "Static storage duration",
        "text": [
         {
-         "text": "Objetos que existem do início ao fim do programa."
+         "text": "Static storage duration: objects that exist from the start to the end of the program."
         }
        ],
        "link": {
@@ -339,7 +339,7 @@
        "title": "File scope",
        "text": [
         {
-         "text": "Nomes declarados fora de qualquer função, visíveis até o fim do arquivo."
+         "text": "File scope: names declared outside any function, visible to the end of the file."
         }
        ],
        "link": {
@@ -351,7 +351,7 @@
        "title": "Thread storage duration",
        "text": [
         {
-         "text": "Objetos com uma cópia por thread."
+         "text": "Thread storage duration: objects with one copy per thread."
         }
        ],
        "link": {
@@ -367,7 +367,7 @@
          "code": true
         },
         {
-         "text": ": acessos que o compilador não pode eliminar nem reordenar, para registradores de hardware e tratadores de sinal."
+         "text": ": accesses the compiler may not remove or reorder relative to each other, for hardware registers and signal handlers."
         }
        ],
        "link": {
@@ -383,7 +383,7 @@
          "code": true
         },
         {
-         "text": ": a promessa de que um ponteiro é o único caminho até aquele objeto, o que libera otimizações."
+         "text": ": the promise that a pointer is the only way to reach that object, which enables optimizations."
         }
        ],
        "link": {
@@ -395,7 +395,7 @@
        "title": "Struct declaration",
        "text": [
         {
-         "text": "Structs: membros em sequência, preenchimento, membro flexível e structs anônimas."
+         "text": "Structs: members in sequence, padding, the flexible array member and anonymous structs."
         }
        ],
        "link": {
@@ -407,7 +407,7 @@
        "title": "Union declaration",
        "text": [
         {
-         "text": "Unions: membros que ocupam o mesmo espaço, e a leitura de um membro diferente do último escrito."
+         "text": "Unions: members that share the same storage, and reading a member other than the last one written (type punning)."
         }
        ],
        "link": {
@@ -419,7 +419,7 @@
        "title": "Bit-fields",
        "text": [
         {
-         "text": "Campos de bits: membros com largura em bits, e o que fica a critério do compilador."
+         "text": "Bit-fields: members with a width in bits, and what is left to the compiler."
         }
        ],
        "link": {
@@ -428,7 +428,7 @@
        }
       },
       {
-       "title": "_Alignas (since C11)(deprecated in C23), alignas (since C23)",
+       "title": "_Alignas (since C11) (deprecated in C23), alignas (since C23)",
        "text": [
         {
          "text": "_Alignas",
@@ -442,7 +442,7 @@
          "code": true
         },
         {
-         "text": " no C23): pedir um alinhamento maior para um objeto."
+         "text": " in C23): asking for a stricter alignment for an object."
         }
        ],
        "link": {
@@ -458,7 +458,7 @@
          "code": true
         },
         {
-         "text": ": um novo nome para um tipo que já existe."
+         "text": ": a new name for an existing type."
         }
        ],
        "link": {
@@ -474,14 +474,14 @@
          "code": true
         },
         {
-         "text": " e "
+         "text": " and "
         },
         {
          "text": "typeof_unqual",
          "code": true
         },
         {
-         "text": ", do C23: o tipo de uma expressão, para usar numa declaração."
+         "text": ", from C23: the type of an expression, for use in a declaration."
         }
        ],
        "link": {
@@ -493,7 +493,7 @@
        "title": "Static assertion (since C11)",
        "text": [
         {
-         "text": "Verificações feitas na compilação, com uma mensagem de erro própria."
+         "text": "Checks done at compile time, with a custom error message."
         }
        ],
        "link": {
@@ -509,7 +509,7 @@
          "code": true
         },
         {
-         "text": ": tipos com acesso indivisível entre threads."
+         "text": ": types with indivisible access across threads."
         }
        ],
        "link": {
@@ -521,7 +521,7 @@
        "title": "External and tentative definitions",
        "text": [
         {
-         "text": "Definições externas e provisórias: como uma variável é compartilhada entre arquivos."
+         "text": "External and tentative definitions: how a variable is shared between files."
         }
        ],
        "link": {
@@ -530,17 +530,17 @@
        }
       },
       {
-       "title": "Attribute specifier sequence(since C23)",
+       "title": "Attribute specifier sequence (since C23)",
        "text": [
         {
-         "text": "A sintaxe "
+         "text": "The "
         },
         {
          "text": "[[...]]",
          "code": true
         },
         {
-         "text": " dos atributos, do C23."
+         "text": " attribute syntax, from C23."
         }
        ],
        "link": {
@@ -556,7 +556,7 @@
          "code": true
         },
         {
-         "text": ": marca o que não deve mais ser usado."
+         "text": ": marks what should no longer be used."
         }
        ],
        "link": {
@@ -572,7 +572,7 @@
          "code": true
         },
         {
-         "text": ": pede um aviso quando o valor devolvido é ignorado."
+         "text": ": asks for a warning when the returned value is ignored."
         }
        ],
        "link": {
@@ -588,7 +588,7 @@
          "code": true
         },
         {
-         "text": ": cala o aviso de nome declarado e não usado."
+         "text": ": silences the warning about a name declared and not used."
         }
        ],
        "link": {
@@ -604,7 +604,7 @@
          "code": true
         },
         {
-         "text": ": funções que nunca voltam, como as que encerram o programa."
+         "text": ": functions that never return, such as the ones that end the program."
         }
        ],
        "link": {
@@ -620,14 +620,14 @@
          "code": true
         },
         {
-         "text": " e "
+         "text": " and "
         },
         {
          "text": "[[reproducible]]",
          "code": true
         },
         {
-         "text": ": funções sem efeitos colaterais, cujas chamadas o compilador pode reaproveitar."
+         "text": ": functions without side effects, whose calls the compiler may reuse."
         }
        ],
        "link": {
@@ -643,7 +643,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Depois"
+       "text": "Next"
       }
      ]
     },
@@ -652,23 +652,23 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "No fim do volume, os "
+       "text": "At the end of the volume, the "
       },
       {
-       "text": "exercícios",
+       "text": "exercises",
        "link": {
         "workId": "linguagem-c-declaracoes",
         "sectionId": "exercicios-declaracoes"
        }
       },
       {
-       "text": " conferem o que ficou."
+       "text": " check what stuck."
       },
       {
-       "text": " Em seguida: "
+       "text": " Next up: "
       },
       {
-       "text": "Inicialização em C",
+       "text": "C initialization",
        "link": {
         "workId": "linguagem-c-inicializacao",
         "sectionId": "apresentacao-inicializacao"
@@ -679,8 +679,7 @@
       }
      ]
     }
-   ],
-   "language": "pt-BR"
+   ]
   },
   {
    "id": "c-language-declarations",
@@ -722,7 +721,7 @@
        }
       },
       {
-       "text": ") and consists of two(until C23)three(since C23) distinct parts:"
+       "text": ") and consists of two (until C23) three (since C23) distinct parts:"
       }
      ]
     },
@@ -1007,7 +1006,7 @@
         }
        },
        {
-        "text": "(since C11)(until C23)"
+        "text": " (since C11) (until C23) "
        },
        {
         "text": "alignas",
@@ -1018,7 +1017,7 @@
         }
        },
        {
-        "text": "(since C23)"
+        "text": " (since C23)"
        }
       ],
       [
@@ -1090,7 +1089,7 @@
         "code": true
        },
        {
-        "text": " – (C23)optional list of "
+        "text": " – (C23) optional list of "
        },
        {
         "text": "attributes",
@@ -1164,7 +1163,7 @@
        "code": true
       },
       {
-       "text": " specifier is used.(since C23)"
+       "text": " specifier is used. (since C23)"
       }
      ]
     },
@@ -1180,7 +1179,7 @@
        }
       },
       {
-       "text": "(since C23) may appear in "
+       "text": " (since C23) may appear in "
       },
       {
        "text": "specifiers-and-qualifiers",
@@ -1445,7 +1444,7 @@
        }
       },
       {
-       "text": "(since C23). When appearing immediately after the identifier, it applies to the object or function being declared."
+       "text": " (since C23). When appearing immediately after the identifier, it applies to the object or function being declared."
       }
      ]
     },
@@ -1963,7 +1962,8 @@
         "text": "6.7 Declarations (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-declarations.References.3",
@@ -1985,7 +1985,8 @@
         "text": "6.7 Declarations (p: 78-105)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-declarations.References.5",
@@ -2007,7 +2008,8 @@
         "text": "6.7 Declarations (p: 108-145)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-declarations.References.7",
@@ -2029,7 +2031,8 @@
         "text": "6.7 Declarations (p: 97-130)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-declarations.References.9",
@@ -2051,7 +2054,8 @@
         "text": "3.5 Declarations"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-declarations.See_also.0",
@@ -2327,7 +2331,8 @@
         "text": "TBD TBD (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-constexpr.See_also.0",
@@ -2493,7 +2498,7 @@
        "code": true
       },
       {
-       "text": "(C23) is an optional list of "
+       "text": " (C23) is an optional list of "
       },
       {
        "text": "attributes",
@@ -3218,7 +3223,8 @@
         "text": "6.7.6.1 Pointer declarators (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-pointer.References.3",
@@ -3240,7 +3246,8 @@
         "text": "6.7.6.1 Pointer declarators (p: 93-94)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-pointer.References.5",
@@ -3262,7 +3269,8 @@
         "text": "6.7.6.1 Pointer declarators (p: 130)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-pointer.References.7",
@@ -3284,7 +3292,8 @@
         "text": "6.7.5.1 Pointer declarators (p: 115-116)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-pointer.References.9",
@@ -3306,7 +3315,8 @@
         "text": "3.5.4.1 Pointer declarators"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-pointer.See_also.0",
@@ -3478,7 +3488,7 @@
         "code": true
        },
        {
-        "text": " – (C23)optional list of "
+        "text": " – (C23) optional list of "
        },
        {
         "text": "attributes",
@@ -3551,7 +3561,7 @@
        }
       },
       {
-       "text": " with a value greater than zero and the element type is a type with a known constant size (that is, elements are not VLA)(since C99), then the declarator declares an array of constant known size:"
+       "text": " with a value greater than zero and the element type is a type with a known constant size (that is, elements are not VLA) (since C99), then the declarator declares an array of constant known size:"
       }
      ]
     },
@@ -3968,7 +3978,7 @@
        "code": true
       },
       {
-       "text": " as the size, is a complete type)(since C99):"
+       "text": " as the size, is a complete type) (since C99):"
       }
      ]
     },
@@ -4061,7 +4071,7 @@
        }
       },
       {
-       "text": "(since C99) qualifier (which is possible through the use of "
+       "text": " (since C99) qualifier (which is possible through the use of "
       },
       {
        "text": "typedef",
@@ -4259,15 +4269,6 @@
      ]
     },
     {
-     "id": "c-language-array.Array_to_pointer_conversion.4",
-     "type": "paragraph",
-     "segments": [
-      {
-       "text": "(since C11)"
-      }
-     ]
-    },
-    {
      "id": "c-language-array.Array_to_pointer_conversion.3",
      "type": "list",
      "listItems": [
@@ -4284,7 +4285,7 @@
         }
        },
        {
-        "text": "(since C11)(until C23)"
+        "text": " (since C11) (until C23) "
        },
        {
         "text": "alignof",
@@ -4295,13 +4296,13 @@
         }
        },
        {
-        "text": "(since C23)"
+        "text": " (since C23) (since C11)"
        }
       ]
      ]
     },
     {
-     "id": "c-language-array.Array_to_pointer_conversion.5",
+     "id": "c-language-array.Array_to_pointer_conversion.4",
      "type": "paragraph",
      "segments": [
       {
@@ -4320,7 +4321,7 @@
      ]
     },
     {
-     "id": "c-language-array.Array_to_pointer_conversion.6",
+     "id": "c-language-array.Array_to_pointer_conversion.5",
      "type": "paragraph",
      "segments": [
       {
@@ -4340,13 +4341,13 @@
      ]
     },
     {
-     "id": "c-language-array.Array_to_pointer_conversion.7",
+     "id": "c-language-array.Array_to_pointer_conversion.6",
      "type": "code",
      "language": "c",
      "codeContent": "int a[3] = {1,2,3};\nint* p = a;\nprintf(\"%zu\\n\", sizeof a); // prints size of array\nprintf(\"%zu\\n\", sizeof p); // prints size of a pointer"
     },
     {
-     "id": "c-language-array.Array_to_pointer_conversion.8",
+     "id": "c-language-array.Array_to_pointer_conversion.7",
      "type": "paragraph",
      "segments": [
       {
@@ -4369,7 +4370,7 @@
      ]
     },
     {
-     "id": "c-language-array.Array_to_pointer_conversion.9",
+     "id": "c-language-array.Array_to_pointer_conversion.8",
      "type": "code",
      "language": "c",
      "codeContent": "#include <stdio.h>\n\nvoid f(int a[], int sz) // actually declares void f(int* a, int sz)\n{\n    for (int i = 0; i < sz; ++i)\n        printf(\"%d\\n\", a[i]);\n}\n\nvoid g(int (*a)[10]) // pointer to array parameter is not transformed\n{\n    for (int i = 0; i < 10; ++i)\n        printf(\"%d\\n\", (*a)[i]);\n}\n\nint main(void)\n{\n    int a[10] = {0};\n    f(a, 10); // converts a to int*, passes the pointer\n    g(&a);    // passes a pointer to the array (no need to pass the size)\n}",
@@ -4420,7 +4421,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Multidimensional arrays may be variably modified in every dimension if VLAs are supported(since C11): (since C99)"
+       "text": "Multidimensional arrays may be variably modified in every dimension if VLAs are supported (since C11): (since C99)"
       }
      ]
     },
@@ -4512,7 +4513,8 @@
         "text": "6.7.6.2 Array declarators (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-array.References.3",
@@ -4534,7 +4536,8 @@
         "text": "6.7.6.2 Array declarators (p: 94-96)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-array.References.5",
@@ -4556,7 +4559,8 @@
         "text": "6.7.6.2 Array declarators (p: 130-132)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-array.References.7",
@@ -4578,7 +4582,8 @@
         "text": "6.7.5.2 Array declarators (p: 116-118)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-array.References.9",
@@ -4600,7 +4605,8 @@
         "text": "3.5.4.2 Array declarators"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-array.See_also.0",
@@ -4736,7 +4742,7 @@
        "code": true
       },
       {
-       "text": " is a comma-separated list(with trailing comma permitted)(since C99) of "
+       "text": " is a comma-separated list(with trailing comma permitted) (since C99) of "
       },
       {
        "text": "enumerator",
@@ -4805,14 +4811,14 @@
         "code": true
        },
        {
-        "text": "(until C23). If the enumeration has a fixed underlying type, representable as a value of "
+        "text": " (until C23). If the enumeration has a fixed underlying type, representable as a value of "
        },
        {
         "text": "type",
         "code": true
        },
        {
-        "text": "(since C23)"
+        "text": " (since C23)"
        }
       ],
       [
@@ -4821,7 +4827,7 @@
         "code": true
        },
        {
-        "text": " – (C23)optional list of "
+        "text": " – (C23) optional list of "
        },
        {
         "text": "attributes",
@@ -4928,7 +4934,7 @@
        "code": true
       },
       {
-       "text": "(until C23) in the enclosing scope and can be used whenever integer constants are required (e.g. as a case label or as a non-VLA array size)."
+       "text": " (until C23) in the enclosing scope and can be used whenever integer constants are required (e.g. as a case label or as a non-VLA array size)."
       }
      ]
     },
@@ -5104,7 +5110,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Each enumerated type without a fixed underlying type(since C23) is "
+       "text": "Each enumerated type without a fixed underlying type (since C23) is "
       },
       {
        "text": "compatible",
@@ -5129,7 +5135,7 @@
        "code": true
       },
       {
-       "text": " and the bit-precise integer types)(since C23). It is implementation-defined which type is compatible with any given enumerated type, but whatever it is, it must be capable of representing all enumerator values of that enumeration. For all enumerations with a fixed underlying type, the enumerated type is compatible with the underlying type of the enumeration.(since C23)"
+       "text": " and the bit-precise integer types) (since C23). It is implementation-defined which type is compatible with any given enumerated type, but whatever it is, it must be capable of representing all enumerator values of that enumeration. For all enumerations with a fixed underlying type, the enumerated type is compatible with the underlying type of the enumeration. (since C23)"
       }
      ]
     },
@@ -5425,7 +5431,8 @@
         "text": "6.2.5/21 Types (p: 39)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-enum.References.3",
@@ -5436,7 +5443,8 @@
         "text": "6.7.2.2 Enumeration specifiers (p: 107-112)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-enum.References.4",
@@ -5458,7 +5466,8 @@
         "text": "6.2.5/16 Types (p: 32)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-enum.References.6",
@@ -5469,7 +5478,8 @@
         "text": "6.7.2.2 Enumeration specifiers (p: 84-85)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-enum.References.7",
@@ -5491,7 +5501,8 @@
         "text": "6.2.5/16 Types (p: 41)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-enum.References.9",
@@ -5502,7 +5513,8 @@
         "text": "6.7.2.2 Enumeration specifiers (p: 117-118)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-enum.References.10",
@@ -5524,7 +5536,8 @@
         "text": "6.2.5/16 Types (p: 35)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-enum.References.12",
@@ -5535,7 +5548,8 @@
         "text": "6.7.2.2 Enumeration specifiers (p: 105-106)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-enum.References.13",
@@ -5557,7 +5571,8 @@
         "text": "3.1.2.5 Types"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-enum.References.15",
@@ -5568,7 +5583,8 @@
         "text": "3.5.2.2 Enumeration specifiers"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-enum.Keywords.0",
@@ -5675,16 +5691,8 @@
         "text": " - static duration and external linkage (unless already declared internal)"
        }
       ]
-     ]
-    },
-    {
-     "id": "c-language-storage_duration.intro.3",
-     "type": "paragraph",
-     "segments": [
-      {
-       "text": "(since C11)"
-      }
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-storage_duration.intro.2",
@@ -5696,17 +5704,18 @@
         "code": true
        },
        {
-        "text": "(until C23)"
+        "text": " (until C23) "
        },
        {
         "text": "thread_local",
         "code": true
        },
        {
-        "text": "(since C23) - thread storage duration"
+        "text": " (since C23) - thread storage duration (since C11)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-storage_duration.Explanation.0",
@@ -5743,14 +5752,14 @@
        }
       },
       {
-       "text": " expressions(since C23). At most one specifier may be used, except that "
+       "text": " expressions (since C23). At most one specifier may be used, except that "
       },
       {
        "text": "_Thread_local",
        "code": true
       },
       {
-       "text": "(until C23)"
+       "text": " (until C23) "
       },
       {
        "text": "thread_local",
@@ -5760,7 +5769,7 @@
        }
       },
       {
-       "text": "(since C23) may be combined with "
+       "text": " (since C23) may be combined with "
       },
       {
        "text": "static",
@@ -5774,7 +5783,7 @@
        "code": true
       },
       {
-       "text": " to adjust linkage(since C11). The storage-class specifiers determine two independent properties of the names they declare: storage duration and linkage."
+       "text": " to adjust linkage (since C11). The storage-class specifiers determine two independent properties of the names they declare: storage duration and linkage."
       }
      ]
     },
@@ -5834,7 +5843,7 @@
        }
       },
       {
-       "text": "(until C23)"
+       "text": " (until C23) "
       },
       {
        "text": "alignas",
@@ -5845,7 +5854,7 @@
        }
       },
       {
-       "text": "(since C23)(since C11), and "
+       "text": " (since C23) (since C11), and "
       },
       {
        "text": "register",
@@ -5875,7 +5884,7 @@
        "code": true
       },
       {
-       "text": ")(since C11) and internal linkage (unless used at block scope). It can be used with functions at file scope and with variables at both file and block scope, but not in function parameter lists."
+       "text": ") (since C11) and internal linkage (unless used at block scope). It can be used with functions at file scope and with variables at both file and block scope, but not in function parameter lists."
       }
      ]
     },
@@ -5898,7 +5907,7 @@
        "code": true
       },
       {
-       "text": "(until C23)"
+       "text": " (until C23) "
       },
       {
        "text": "thread_local",
@@ -5908,7 +5917,7 @@
        }
       },
       {
-       "text": "(since C23))(since C11) and external linkage. It can be used with function and object declarations in both file and block scope (excluding function parameter lists). If "
+       "text": " (since C23)) (since C11) and external linkage. It can be used with function and object declarations in both file and block scope (excluding function parameter lists). If "
       },
       {
        "text": "extern",
@@ -5931,7 +5940,7 @@
        "code": true
       },
       {
-       "text": "(until C23)"
+       "text": " (until C23) "
       },
       {
        "text": "thread_local",
@@ -5941,7 +5950,7 @@
        }
       },
       {
-       "text": "(since C23) indicates thread storage duration. It cannot be used with function declarations. If it is used on a declaration of an object, it must be present on every declaration of the same object. If it is used on a block-scope declaration, it must be combined with either "
+       "text": " (since C23) indicates thread storage duration. It cannot be used with function declarations. If it is used on a declaration of an object, it must be present on every declaration of the same object. If it is used on a block-scope declaration, it must be combined with either "
       },
       {
        "text": "static",
@@ -5979,7 +5988,8 @@
       {
        "text": " for all functions"
       }
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-storage_duration.Explanation.9",
@@ -5992,7 +6002,8 @@
       {
        "text": " for objects at file scope"
       }
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-storage_duration.Explanation.10",
@@ -6005,7 +6016,8 @@
       {
        "text": " for objects at block scope"
       }
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-storage_duration.Explanation.11",
@@ -6156,7 +6168,7 @@
         }
        },
        {
-        "text": "; their storage is allocated when the declaration is executed, not on block entry, and deallocated when the declaration goes out of scope, not when the block is exited(since C99). If the block is entered recursively, a new allocation is performed for every recursion level. All function parameters and non-"
+        "text": "; their storage is allocated when the declaration is executed, not on block entry, and deallocated when the declaration goes out of scope, not when the block is exited (since C99). If the block is entered recursively, a new allocation is performed for every recursion level. All function parameters and non-"
        },
        {
         "text": "static",
@@ -6173,7 +6185,7 @@
         }
        },
        {
-        "text": " used at block scope(until C23)"
+        "text": " used at block scope (until C23)"
        }
       ],
       [
@@ -6202,7 +6214,7 @@
         "code": true
        },
        {
-        "text": "(until C23)"
+        "text": " (until C23) "
        },
        {
         "text": "thread_local",
@@ -6212,19 +6224,11 @@
         }
        },
        {
-        "text": "(since C23)(since C11) have this storage duration."
+        "text": " (since C23) (since C11) have this storage duration."
        }
       ]
-     ]
-    },
-    {
-     "id": "c-language-storage_duration.Storage_duration.4",
-     "type": "paragraph",
-     "segments": [
-      {
-       "text": "(since C11)"
-      }
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-storage_duration.Storage_duration.3",
@@ -6239,7 +6243,7 @@
         "code": true
        },
        {
-        "text": "(until C23)"
+        "text": " (until C23) "
        },
        {
         "text": "thread_local",
@@ -6249,13 +6253,14 @@
         }
        },
        {
-        "text": "(since C23) have this storage duration."
+        "text": " (since C23) have this storage duration. (since C11)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
-     "id": "c-language-storage_duration.Storage_duration.5",
+     "id": "c-language-storage_duration.Storage_duration.4",
      "type": "list",
      "listItems": [
       [
@@ -6272,7 +6277,8 @@
         "text": " functions."
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-storage_duration.Linkage.0",
@@ -6309,7 +6315,8 @@
         "text": " have this linkage, as well as all function parameters and all identifiers that aren't functions or variables."
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-storage_duration.Linkage.3",
@@ -6331,7 +6338,7 @@
         "code": true
        },
        {
-        "text": "(since C23) have this linkage, and all file scope functions declared "
+        "text": " (since C23) have this linkage, and all file scope functions declared "
        },
        {
         "text": "static",
@@ -6341,7 +6348,8 @@
         "text": " (static function declarations are only allowed at file scope)."
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-storage_duration.Linkage.4",
@@ -6363,7 +6371,7 @@
         "code": true
        },
        {
-        "text": "(since C23) have this linkage, all file scope function declarations which are not declared "
+        "text": " (since C23) have this linkage, all file scope function declarations which are not declared "
        },
        {
         "text": "static",
@@ -6380,7 +6388,8 @@
         "text": " have this linkage unless a prior declaration with internal linkage is visible at that point."
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-storage_duration.Linkage.5",
@@ -6482,8 +6491,7 @@
      "id": "c-language-storage_duration.Linkage_and_libraries.8",
      "type": "code",
      "language": "c",
-     "codeContent": "#include \"flib.h\"\n\nint main(void)\n{\n    int x[MAX] = {size}; // uses the constant and the read-only variable\n    state = 7;           // modifies state in flib.c\n    f();                 // calls f() in flib.c\n}",
-     "runnable": true
+     "codeContent": "#include \"flib.h\"\n\nint main(void)\n{\n    int x[MAX] = {size}; // uses the constant and the read-only variable\n    state = 7;           // modifies state in flib.c\n    f();                 // calls f() in flib.c\n}"
     },
     {
      "id": "c-language-storage_duration.Keywords.0",
@@ -6613,7 +6621,7 @@
        }
       },
       {
-       "text": "(since C23) specifiers are formally listed as storage-class specifiers in the C language grammar, but do not specify storage."
+       "text": " (since C23) specifiers are formally listed as storage-class specifiers in the C language grammar, but do not specify storage."
       }
      ]
     },
@@ -6706,7 +6714,7 @@
        }
       },
       {
-       "text": " or for type inference(since C23)."
+       "text": " or for type inference (since C23)."
       }
      ]
     },
@@ -6741,7 +6749,8 @@
         "text": "6.2.2 Linkages of identifiers (p: 35-36)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-storage_duration.References.3",
@@ -6752,7 +6761,8 @@
         "text": "6.2.4 Storage durations of objects (p: 36-37)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-storage_duration.References.4",
@@ -6763,7 +6773,8 @@
         "text": "6.7.1 Storage-class specifiers (p: 97-100)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-storage_duration.References.5",
@@ -6785,7 +6796,8 @@
         "text": "6.2.2 Linkages of identifiers (p: 29-30)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-storage_duration.References.7",
@@ -6796,7 +6808,8 @@
         "text": "6.2.4 Storage durations of objects (p: 30)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-storage_duration.References.8",
@@ -6807,7 +6820,8 @@
         "text": "6.7.1 Storage-class specifiers (p: 79)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-storage_duration.References.9",
@@ -6829,7 +6843,8 @@
         "text": "6.2.2 Linkages of identifiers (p: 36-37)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-storage_duration.References.11",
@@ -6840,7 +6855,8 @@
         "text": "6.2.4 Storage durations of objects (p: 38-39)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-storage_duration.References.12",
@@ -6851,7 +6867,8 @@
         "text": "6.7.1 Storage-class specifiers (p: 109-110)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-storage_duration.References.13",
@@ -6873,7 +6890,8 @@
         "text": "6.2.2 Linkages of identifiers (p: 30-31)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-storage_duration.References.15",
@@ -6884,7 +6902,8 @@
         "text": "6.2.4 Storage durations of objects (p: 32)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-storage_duration.References.16",
@@ -6895,7 +6914,8 @@
         "text": "6.7.1 Storage-class specifiers (p: 98-99)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-storage_duration.References.17",
@@ -6917,7 +6937,8 @@
         "text": "3.1.2.2 Linkages of identifiers"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-storage_duration.References.19",
@@ -6928,7 +6949,8 @@
         "text": "3.1.2.4 Storage durations of objects"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-storage_duration.References.20",
@@ -6939,7 +6961,8 @@
         "text": "3.5.1 Storage-class specifiers"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-storage_duration.See_also.0",
@@ -7436,7 +7459,8 @@
         "text": "6.7.3 Type qualifiers (p: 87-90)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-const.References.3",
@@ -7458,7 +7482,8 @@
         "text": "6.7.3 Type qualifiers (p: 121-123)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-const.References.5",
@@ -7480,7 +7505,8 @@
         "text": "6.7.3 Type qualifiers (p: 108-110)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-const.References.7",
@@ -7502,7 +7528,8 @@
         "text": "6.5.3 Type qualifiers"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-const.See_also.0",
@@ -8322,7 +8349,8 @@
         "text": "6.7.3 Type qualifiers (p: 87-90)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-volatile.References.3",
@@ -8344,7 +8372,8 @@
         "text": "6.7.3 Type qualifiers (p: 121-123)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-volatile.References.5",
@@ -8366,7 +8395,8 @@
         "text": "6.7.3 Type qualifiers (p: 108-110)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-volatile.References.7",
@@ -8388,7 +8418,8 @@
         "text": "6.5.3 Type qualifiers"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-volatile.See_also.0",
@@ -8510,7 +8541,7 @@
        }
       },
       {
-       "text": " or a (possibly multi-dimensional) array thereof(since C23) may be restrict-qualified; in particular, the following are erroneous:"
+       "text": " or a (possibly multi-dimensional) array thereof (since C23) may be restrict-qualified; in particular, the following are erroneous:"
       }
      ]
     },
@@ -9097,7 +9128,8 @@
         "text": "6.7.3.1 Formal definition of restrict (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-restrict.References.3",
@@ -9119,7 +9151,8 @@
         "text": "6.7.3.1 Formal definition of restrict (p: 89-90)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-restrict.References.5",
@@ -9141,7 +9174,8 @@
         "text": "6.7.3.1 Formal definition of restrict (p: 123-125)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-restrict.References.7",
@@ -9163,7 +9197,8 @@
         "text": "6.7.3.1 Formal definition of restrict (p: 110-112)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     }
    ],
    "sourceUrl": "https://en.cppreference.com/w/c/language/restrict"
@@ -9337,7 +9372,7 @@
         "code": true
        },
        {
-        "text": " – (C23)optional list of "
+        "text": " – (C23) optional list of "
        },
        {
         "text": "attributes",
@@ -9722,7 +9757,8 @@
         "text": "6.7.2.1 Structure and union specifiers (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-struct.References.3",
@@ -9744,7 +9780,8 @@
         "text": "6.7.2.1 Structure and union specifiers (p: 81-84)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-struct.References.5",
@@ -9766,7 +9803,8 @@
         "text": "6.7.2.1 Structure and union specifiers (p: 112-117)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-struct.References.7",
@@ -9788,7 +9826,8 @@
         "text": "6.7.2.1 Structure and union specifiers (p: 101-104)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-struct.References.9",
@@ -9810,7 +9849,8 @@
         "text": "3.5.2.1 Structure and union specifiers"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-struct.See_also.0",
@@ -9974,7 +10014,7 @@
         "code": true
        },
        {
-        "text": " – (C23)optional list of "
+        "text": " – (C23) optional list of "
        },
        {
         "text": "attributes",
@@ -10221,7 +10261,8 @@
         "text": "6.7.2.1 Structure and union specifiers (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-union.References.3",
@@ -10243,7 +10284,8 @@
         "text": "6.7.2.1 Structure and union specifiers (p: 81-84)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-union.References.5",
@@ -10265,7 +10307,8 @@
         "text": "6.7.2.1 Structure and union specifiers (p: 112-117)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-union.References.7",
@@ -10287,7 +10330,8 @@
         "text": "6.7.2.1 Structure and union specifiers (p: 101-104)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-union.References.9",
@@ -10309,7 +10353,8 @@
         "text": "3.5.2.1 Structure and union specifiers"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-union.See_also.0",
@@ -10564,15 +10609,6 @@
      ]
     },
     {
-     "id": "c-language-bit_field.Explanation.4",
-     "type": "paragraph",
-     "segments": [
-      {
-       "text": "(since C99)"
-      }
-     ]
-    },
-    {
      "id": "c-language-bit_field.Explanation.3",
      "type": "list",
      "listItems": [
@@ -10606,22 +10642,13 @@
         }
        },
        {
-        "text": " to and from it follow the boolean conversion rules."
+        "text": " to and from it follow the boolean conversion rules. (since C99)"
        }
       ]
      ]
     },
     {
-     "id": "c-language-bit_field.Explanation.6",
-     "type": "paragraph",
-     "segments": [
-      {
-       "text": "(since C23)"
-      }
-     ]
-    },
-    {
-     "id": "c-language-bit_field.Explanation.5",
+     "id": "c-language-bit_field.Explanation.4",
      "type": "list",
      "listItems": [
       [
@@ -10654,13 +10681,13 @@
         "code": true
        },
        {
-        "text": ")."
+        "text": "). (since C23)"
        }
       ]
      ]
     },
     {
-     "id": "c-language-bit_field.Explanation.7",
+     "id": "c-language-bit_field.Explanation.5",
      "type": "paragraph",
      "segments": [
       {
@@ -10674,7 +10701,7 @@
        }
       },
       {
-       "text": " type.(since C11) The number of bits in a bit-field ("
+       "text": " type. (since C11) The number of bits in a bit-field ("
       },
       {
        "text": "width",
@@ -10686,14 +10713,14 @@
      ]
     },
     {
-     "id": "c-language-bit_field.Explanation.8",
+     "id": "c-language-bit_field.Explanation.6",
      "type": "code",
      "language": "c",
      "codeContent": "#include <stdio.h>\n\nstruct S\n{\n    // three-bit unsigned field,\n    // allowed values are 0...7\n    unsigned int b : 3;\n};\n\nint main(void)\n{\n    struct S s = {7};\n    ++s.b; // unsigned overflow\n    printf(\"%d\\n\", s.b); // output: 0\n}",
      "runnable": true
     },
     {
-     "id": "c-language-bit_field.Explanation.9",
+     "id": "c-language-bit_field.Explanation.7",
      "type": "paragraph",
      "segments": [
       {
@@ -10702,14 +10729,14 @@
      ]
     },
     {
-     "id": "c-language-bit_field.Explanation.10",
+     "id": "c-language-bit_field.Explanation.8",
      "type": "code",
      "language": "c",
      "codeContent": "#include <stdio.h>\n\nstruct S\n{\n    // will usually occupy 4 bytes:\n    // 5 bits: value of b1\n    // 11 bits: unused\n    // 6 bits: value of b2\n    // 2 bits: value of b3\n    // 8 bits: unused\n    unsigned b1 : 5, : 11, b2 : 6, b3 : 2;\n};\n\nint main(void)\n{\n    printf(\"%zu\\n\", sizeof(struct S)); // usually prints 4\n}",
      "runnable": true
     },
     {
-     "id": "c-language-bit_field.Explanation.11",
+     "id": "c-language-bit_field.Explanation.9",
      "type": "paragraph",
      "segments": [
       {
@@ -10725,14 +10752,14 @@
      ]
     },
     {
-     "id": "c-language-bit_field.Explanation.12",
+     "id": "c-language-bit_field.Explanation.10",
      "type": "code",
      "language": "c",
      "codeContent": "#include <stdio.h>\n\nstruct S\n{\n    // will usually occupy 8 bytes:\n    // 5 bits: value of b1\n    // 27 bits: unused\n    // 6 bits: value of b2\n    // 15 bits: value of b3\n    // 11 bits: unused\n    unsigned b1 : 5;\n    unsigned    : 0; // starts a new unsigned int\n    unsigned b2 : 6;\n    unsigned b3 : 15;\n};\n\nint main(void)\n{\n    printf(\"%zu\\n\", sizeof(struct S)); // usually prints 8\n}",
      "runnable": true
     },
     {
-     "id": "c-language-bit_field.Explanation.13",
+     "id": "c-language-bit_field.Explanation.11",
      "type": "paragraph",
      "segments": [
       {
@@ -10758,7 +10785,7 @@
        }
       },
       {
-       "text": "(since C11)(until C23)"
+       "text": " (since C11) (until C23) "
       },
       {
        "text": "alignas",
@@ -10769,7 +10796,7 @@
        }
       },
       {
-       "text": "(since C23)(since C11)."
+       "text": " (since C23) (since C11)."
       }
      ]
     },
@@ -10888,7 +10915,7 @@
         "code": true
        },
        {
-        "text": "(since C99), and (possibly "
+        "text": " (since C99), and (possibly "
        },
        {
         "text": "unsigned",
@@ -10902,18 +10929,9 @@
         "code": true
        },
        {
-        "text": "(since C23) are permitted."
+        "text": " (since C23) are permitted."
        }
       ]
-     ]
-    },
-    {
-     "id": "c-language-bit_field.Notes.8",
-     "type": "paragraph",
-     "segments": [
-      {
-       "text": "(since C11)"
-      }
      ]
     },
     {
@@ -10922,13 +10940,13 @@
      "listItems": [
       [
        {
-        "text": "Whether atomic types are permitted."
+        "text": "Whether atomic types are permitted. (since C11)"
        }
       ]
      ]
     },
     {
-     "id": "c-language-bit_field.Notes.9",
+     "id": "c-language-bit_field.Notes.8",
      "type": "list",
      "listItems": [
       [
@@ -10944,7 +10962,7 @@
      ]
     },
     {
-     "id": "c-language-bit_field.Notes.10",
+     "id": "c-language-bit_field.Notes.9",
      "type": "paragraph",
      "segments": [
       {
@@ -10991,7 +11009,7 @@
      ]
     },
     {
-     "id": "c-language-bit_field.Notes.11",
+     "id": "c-language-bit_field.Notes.10",
      "type": "paragraph",
      "segments": [
       {
@@ -11037,7 +11055,8 @@
         "text": "6.7.2.1 Structure and union specifiers"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-bit_field.References.3",
@@ -11059,7 +11078,8 @@
         "text": "6.7.2.1 Structure and union specifiers"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-bit_field.References.5",
@@ -11081,7 +11101,8 @@
         "text": "6.7.2.1 Structure and union specifiers"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-bit_field.References.7",
@@ -11103,7 +11124,8 @@
         "text": "6.7.2.1 Structure and union specifiers"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-bit_field.References.9",
@@ -11125,7 +11147,8 @@
         "text": "3.5.2.1 Structure and union specifiers"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-bit_field.See_also.0",
@@ -11160,7 +11183,7 @@
   {
    "id": "c-language-_Alignas",
    "order": 17,
-   "title": "_Alignas (since C11)(deprecated in C23), alignas (since C23)",
+   "title": "_Alignas (since C11) (deprecated in C23), alignas (since C23)",
    "estimatedMin": 3,
    "blocks": [
     {
@@ -11320,14 +11343,14 @@
        "code": true
       },
       {
-       "text": "(until C23)"
+       "text": " (until C23) "
       },
       {
        "text": "alignas",
        "code": true
       },
       {
-       "text": "(since C23) specifier can only be used when declaring objects that are not "
+       "text": " (since C23) specifier can only be used when declaring objects that are not "
       },
       {
        "text": "bit-fields",
@@ -11406,14 +11429,14 @@
        "code": true
       },
       {
-       "text": "(until C23)"
+       "text": " (until C23) "
       },
       {
        "text": "alignof(type)",
        "code": true
       },
       {
-       "text": "(since C23)"
+       "text": " (since C23)"
       }
      ]
     },
@@ -11454,14 +11477,14 @@
        "code": true
       },
       {
-       "text": "(until C23)"
+       "text": " (until C23) "
       },
       {
        "text": "alignas",
        "code": true
       },
       {
-       "text": "(since C23) specifiers appear in the same declaration, the strictest one is used."
+       "text": " (since C23) specifiers appear in the same declaration, the strictest one is used."
       }
      ]
     },
@@ -11474,14 +11497,14 @@
        "code": true
       },
       {
-       "text": "(until C23)"
+       "text": " (until C23) "
       },
       {
        "text": "alignas",
        "code": true
       },
       {
-       "text": "(since C23) specifier only needs to appear on the "
+       "text": " (since C23) specifier only needs to appear on the "
       },
       {
        "text": "definition",
@@ -11499,28 +11522,28 @@
        "code": true
       },
       {
-       "text": "(until C23)"
+       "text": " (until C23) "
       },
       {
        "text": "alignas",
        "code": true
       },
       {
-       "text": "(since C23), it must specify the same alignment as the "
+       "text": " (since C23), it must specify the same alignment as the "
       },
       {
        "text": "_Alignas",
        "code": true
       },
       {
-       "text": "(until C23)"
+       "text": " (until C23) "
       },
       {
        "text": "alignas",
        "code": true
       },
       {
-       "text": "(since C23) on the definition. The behavior is undefined if different translation units specify different alignments for the same object."
+       "text": " (since C23) on the definition. The behavior is undefined if different translation units specify different alignments for the same object."
       }
      ]
     },
@@ -11553,14 +11576,14 @@
        "code": true
       },
       {
-       "text": "(until C23)"
+       "text": " (until C23) "
       },
       {
        "text": "alignas",
        "code": true
       },
       {
-       "text": "(since C23) in a member declaration."
+       "text": " (since C23) in a member declaration."
       }
      ]
     },
@@ -11692,7 +11715,8 @@
         "text": "6.7.5 Alignment specifier (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-_Alignas.References.3",
@@ -11703,7 +11727,8 @@
         "text": "6.2.8 Alignment of objects (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-_Alignas.References.4",
@@ -11714,7 +11739,8 @@
         "text": "7.15 Alignment <stdalign.h> (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-_Alignas.References.5",
@@ -11736,7 +11762,8 @@
         "text": "6.7.5 Alignment specifier (p: 92)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-_Alignas.References.7",
@@ -11747,7 +11774,8 @@
         "text": "6.2.8 Alignment of objects (p: 36-37)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-_Alignas.References.8",
@@ -11758,7 +11786,8 @@
         "text": "7.15 Alignment <stdalign.h> (p: 196)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-_Alignas.References.9",
@@ -11780,7 +11809,8 @@
         "text": "6.7.5 Alignment specifier (p: 127-128)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-_Alignas.References.11",
@@ -11791,7 +11821,8 @@
         "text": "6.2.8 Alignment of objects (p: 48-49)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-_Alignas.References.12",
@@ -11802,7 +11833,8 @@
         "text": "7.15 Alignment <stdalign.h> (p: 268)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-_Alignas.See_also.0",
@@ -11840,7 +11872,7 @@
         }
        },
        {
-        "text": "(until C23)"
+        "text": " (until C23) "
        },
        {
         "text": "alignof",
@@ -11851,7 +11883,7 @@
         }
        },
        {
-        "text": "(since C23) – queries alignment requirements of an object (operator)"
+        "text": " (since C23) – queries alignment requirements of an object (operator)"
        }
       ],
       [
@@ -12170,7 +12202,8 @@
         "text": "6.7.8 Type definitions (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-typedef.References.3",
@@ -12192,7 +12225,8 @@
         "text": "6.7.8 Type definitions (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-typedef.References.5",
@@ -12214,7 +12248,8 @@
         "text": "6.7.8 Type definitions (p: 137-138)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-typedef.References.7",
@@ -12236,7 +12271,8 @@
         "text": "6.7.7 Type definitions (p: 123-124)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-typedef.References.9",
@@ -12258,7 +12294,8 @@
         "text": "3.5.6 Type definitions"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-typedef.Keywords.0",
@@ -12505,7 +12542,8 @@
         "text": "6.7.2.5 The typeof specifiers (p: 115-118)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-typeof.See_also.0",
@@ -12561,7 +12599,7 @@
      "id": "c-language-_Static_assert.Syntax.1",
      "type": "code",
      "language": "c",
-     "codeContent": "_Static_assert ( expression , message )   (since C11)(deprecated in C23)\nstatic_assert ( expression , message )   (since C23)\n_Static_assert ( expression )   (since C23)(deprecated in C23)\nstatic_assert ( expression )   (since C23)"
+     "codeContent": "_Static_assert ( expression , message )   (since C11) (deprecated in C23)\nstatic_assert ( expression , message )   (since C23)\n_Static_assert ( expression )   (since C23) (deprecated in C23)\nstatic_assert ( expression )   (since C23)"
     },
     {
      "id": "c-language-_Static_assert.Syntax.2",
@@ -12732,14 +12770,14 @@
        }
       },
       {
-       "text": " are not required to be displayed)(until C23)should display "
+       "text": " are not required to be displayed) (until C23) should display "
       },
       {
        "text": "message",
        "code": true
       },
       {
-       "text": " (if provided) as part of the error message(since C23)."
+       "text": " (if provided) as part of the error message (since C23)."
       }
      ]
     },
@@ -12834,7 +12872,8 @@
         "text": "6.7.11 Static assertions (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-_Static_assert.References.3",
@@ -12856,7 +12895,8 @@
         "text": "6.7.10 Static assertions (p: 105)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-_Static_assert.References.5",
@@ -12867,7 +12907,8 @@
         "text": "7.2 Diagnostics <assert.h> (p: 135)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-_Static_assert.References.6",
@@ -12889,7 +12930,8 @@
         "text": "6.7.10 Static assertions (p: 145)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-_Static_assert.References.8",
@@ -12900,7 +12942,8 @@
         "text": "7.2 Diagnostics <assert.h> (p: 186-187)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-_Static_assert.See_also.0",
@@ -13828,7 +13871,8 @@
         "text": "6.7.2.4 Atomic type specifiers (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-atomic.References.3",
@@ -13839,7 +13883,8 @@
         "text": "7.17 Atomics <stdatomic.h> (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-atomic.References.4",
@@ -13861,7 +13906,8 @@
         "text": "6.7.2.4 Atomic type specifiers (p: 87)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-atomic.References.6",
@@ -13872,7 +13918,8 @@
         "text": "7.17 Atomics <stdatomic.h> (p: 200-209)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-atomic.References.7",
@@ -13894,7 +13941,8 @@
         "text": "6.7.2.4 Atomic type specifiers (p: 121)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-atomic.References.9",
@@ -13905,7 +13953,8 @@
         "text": "7.17 Atomics <stdatomic.h> (p: 273-286)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-atomic.See_also.0",
@@ -14036,7 +14085,7 @@
        "code": true
       },
       {
-       "text": " can be used for type inference(since C23). The identifiers introduced by external declarations have "
+       "text": " can be used for type inference (since C23). The identifiers introduced by external declarations have "
       },
       {
        "text": "file scope",
@@ -14208,7 +14257,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "If an identifier with internal linkage is used in any expression other than a non-VLA,(since C99) "
+       "text": "If an identifier with internal linkage is used in any expression other than a non-VLA, (since C99) "
       },
       {
        "text": "sizeof",
@@ -14230,7 +14279,7 @@
        }
       },
       {
-       "text": "(since C11)(until C23), "
+       "text": " (since C11) (until C23), "
       },
       {
        "text": "alignof",
@@ -14241,7 +14290,7 @@
        }
       },
       {
-       "text": "(since C23), or "
+       "text": " (since C23), or "
       },
       {
        "text": "typeof",
@@ -14252,7 +14301,7 @@
        }
       },
       {
-       "text": "(since C23), there must be one and only one external definition for that identifier in the translation unit."
+       "text": " (since C23), there must be one and only one external definition for that identifier in the translation unit."
       }
      ]
     },
@@ -14280,7 +14329,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "If an identifier with external linkage is used in any expression other than a non-VLA,(since C99) "
+       "text": "If an identifier with external linkage is used in any expression other than a non-VLA, (since C99) "
       },
       {
        "text": "sizeof",
@@ -14302,7 +14351,7 @@
        }
       },
       {
-       "text": "(since C11)(until C23), "
+       "text": " (since C11) (until C23), "
       },
       {
        "text": "alignof",
@@ -14313,7 +14362,7 @@
        }
       },
       {
-       "text": "(since C23), or "
+       "text": " (since C23), or "
       },
       {
        "text": "typeof",
@@ -14324,7 +14373,7 @@
        }
       },
       {
-       "text": "(since C23), there must be one and only one external definition for that identifier somewhere in the entire program."
+       "text": " (since C23), there must be one and only one external definition for that identifier somewhere in the entire program."
       }
      ]
     },
@@ -14444,7 +14493,8 @@
         "text": "6.9 External definitions (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-extern.References.3",
@@ -14466,7 +14516,8 @@
         "text": "6.9 External definitions (p: 113-116)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-extern.References.5",
@@ -14488,7 +14539,8 @@
         "text": "6.9 External definitions (p: 155-159)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-extern.References.7",
@@ -14510,7 +14562,8 @@
         "text": "6.9 External definitions (p: 140-144)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-extern.References.9",
@@ -14532,7 +14585,8 @@
         "text": "3.7 EXTERNAL DEFINITIONS"
        }
       ]
-     ]
+     ],
+     "indent": 1
     }
    ],
    "sourceUrl": "https://en.cppreference.com/w/c/language/extern"
@@ -14540,7 +14594,7 @@
   {
    "id": "c-language-attributes",
    "order": 23,
-   "title": "Attribute specifier sequence(since C23)",
+   "title": "Attribute specifier sequence (since C23)",
    "estimatedMin": 3,
    "blocks": [
     {
@@ -14612,7 +14666,8 @@
        "text": "(args)]]",
        "code": true
       }
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-attributes.Syntax.2",
@@ -14942,7 +14997,7 @@
         }
        },
        {
-        "text": "(C23) "
+        "text": " (C23) "
        },
        {
         "text": "[[deprecated(\"reason\")]]",
@@ -14953,7 +15008,7 @@
         }
        },
        {
-        "text": "(C23) – indicates that the use of the name or entity declared with this attribute is allowed, but discouraged for some "
+        "text": " (C23) – indicates that the use of the name or entity declared with this attribute is allowed, but discouraged for some "
        },
        {
         "text": "reason",
@@ -14973,7 +15028,7 @@
         }
        },
        {
-        "text": "(C23) – indicates that the fall through from the previous case label is intentional and should not be diagnosed by a compiler that warns on fall-through (attribute specifier)"
+        "text": " (C23) – indicates that the fall through from the previous case label is intentional and should not be diagnosed by a compiler that warns on fall-through (attribute specifier)"
        }
       ],
       [
@@ -14986,7 +15041,7 @@
         }
        },
        {
-        "text": "(C23) "
+        "text": " (C23) "
        },
        {
         "text": "[[nodiscard(\"reason\")]]",
@@ -14997,7 +15052,7 @@
         }
        },
        {
-        "text": "(C23) – encourages the compiler to issue a warning if the return value is discarded (attribute specifier)"
+        "text": " (C23) – encourages the compiler to issue a warning if the return value is discarded (attribute specifier)"
        }
       ],
       [
@@ -15010,7 +15065,7 @@
         }
        },
        {
-        "text": "(C23) – suppresses compiler warnings on unused entities, if any (attribute specifier)"
+        "text": " (C23) – suppresses compiler warnings on unused entities, if any (attribute specifier)"
        }
       ],
       [
@@ -15023,7 +15078,7 @@
         }
        },
        {
-        "text": "(C23) "
+        "text": " (C23) "
        },
        {
         "text": "[[_Noreturn]]",
@@ -15034,7 +15089,7 @@
         }
        },
        {
-        "text": "(C23)(deprecated) – indicates that the function does not return (attribute specifier)"
+        "text": " (C23) (deprecated) – indicates that the function does not return (attribute specifier)"
        }
       ],
       [
@@ -15047,7 +15102,7 @@
         }
        },
        {
-        "text": "(C23) – indicates that a function is stateless, effectless, idempotent and independent (attribute specifier)"
+        "text": " (C23) – indicates that a function is stateless, effectless, idempotent and independent (attribute specifier)"
        }
       ],
       [
@@ -15060,7 +15115,7 @@
         }
        },
        {
-        "text": "(C23) – indicates that a function is effectless and idempotent (attribute specifier)"
+        "text": " (C23) – indicates that a function is effectless and idempotent (attribute specifier)"
        }
       ]
      ]
@@ -15209,8 +15264,8 @@
        "(C23)"
       ],
       [
-       "noreturn _Noreturn",
-       "[[noreturn]] [[_Noreturn]]",
+       "noreturn\n_Noreturn",
+       "[[noreturn]]\n[[_Noreturn]]",
        "202202L",
        "(C23)"
       ],
@@ -15276,7 +15331,8 @@
         "text": "6.7.12 Attributes (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-attributes.See_also.0",
@@ -16747,7 +16803,7 @@
   {
    "id": "exercicios-declaracoes",
    "order": 29,
-   "title": "Exercícios",
+   "title": "Exercises",
    "estimatedMin": 1,
    "blocks": [
     {
@@ -16755,7 +16811,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Escolha uma alternativa para ver a resposta e a explicação. Nada é guardado: dá para refazer quando quiser."
+       "text": "Pick an answer to see whether it is right and why. Nothing is saved: you can try again whenever you like."
       }
      ]
     },
@@ -16765,20 +16821,20 @@
      "quiz": {
       "prompt": [
        {
-        "text": "O que declara "
+        "text": "What does "
        },
        {
         "text": "int *p, q;",
         "code": true
        },
        {
-        "text": "?"
+        "text": " declare?"
        }
       ],
       "options": [
        [
         {
-         "text": "Dois ponteiros para "
+         "text": "Two pointers to "
         },
         {
          "text": "int",
@@ -16791,21 +16847,21 @@
          "code": true
         },
         {
-         "text": ", ponteiro para "
+         "text": ", a pointer to "
         },
         {
          "text": "int",
          "code": true
         },
         {
-         "text": ", e "
+         "text": ", and "
         },
         {
          "text": "q",
          "code": true
         },
         {
-         "text": ", um "
+         "text": ", an "
         },
         {
          "text": "int",
@@ -16814,47 +16870,47 @@
        ],
        [
         {
-         "text": "Um ponteiro para ponteiro"
+         "text": "A pointer to a pointer"
         }
        ],
        [
         {
-         "text": "Nada: é erro de compilação"
+         "text": "Nothing: it is a compile error"
         }
        ]
       ],
       "answer": 1,
       "explanation": [
        {
-        "text": "O "
+        "text": "The "
        },
        {
         "text": "*",
         "code": true
        },
        {
-        "text": " faz parte do declarador de "
+        "text": " belongs to the declarator of "
        },
        {
         "text": "p",
         "code": true
        },
        {
-        "text": ", não do tipo base. Por isso "
+        "text": ", not to the base type. So "
        },
        {
         "text": "q",
         "code": true
        },
        {
-        "text": " é um "
+        "text": " is a plain "
        },
        {
         "text": "int",
         "code": true
        },
        {
-        "text": " comum. Para dois ponteiros: "
+        "text": ". For two pointers: "
        },
        {
         "text": "int *p, *q;",
@@ -16865,7 +16921,7 @@
        }
       ],
       "review": {
-       "label": "Rever o assunto",
+       "label": "Review the topic",
        "link": {
         "workId": "linguagem-c-declaracoes",
         "sectionId": "c-language-declarations"
@@ -16879,14 +16935,14 @@
      "quiz": {
       "prompt": [
        {
-        "text": "Qual a diferença entre "
+        "text": "What is the difference between "
        },
        {
         "text": "const int *p",
         "code": true
        },
        {
-        "text": " e "
+        "text": " and "
        },
        {
         "text": "int *const p",
@@ -16899,85 +16955,85 @@
       "options": [
        [
         {
-         "text": "Nenhuma: são a mesma declaração"
+         "text": "None: they are the same declaration"
         }
        ],
        [
         {
-         "text": "No primeiro, o "
+         "text": "In the first, the "
         },
         {
          "text": "int",
          "code": true
         },
         {
-         "text": " não pode ser alterado por meio de "
+         "text": " cannot be changed through "
         },
         {
          "text": "p",
          "code": true
         },
         {
-         "text": "; no segundo, "
+         "text": "; in the second, "
         },
         {
          "text": "p",
          "code": true
         },
         {
-         "text": " não pode passar a apontar para outro lugar"
+         "text": " cannot be made to point elsewhere"
         }
        ],
        [
         {
-         "text": "No primeiro, "
+         "text": "In the first, "
         },
         {
          "text": "p",
          "code": true
         },
         {
-         "text": " não pode mudar; no segundo, o "
+         "text": " cannot change; in the second, the "
         },
         {
          "text": "int",
          "code": true
         },
         {
-         "text": " não pode mudar"
+         "text": " cannot change"
         }
        ],
        [
         {
-         "text": "Só o segundo compila"
+         "text": "Only the second compiles"
         }
        ]
       ],
       "answer": 1,
       "explanation": [
        {
-        "text": "Leia da direita para a esquerda: "
+        "text": "Read right to left: "
        },
        {
         "text": "const int *p",
         "code": true
        },
        {
-        "text": " é um ponteiro para "
+        "text": " is a pointer to a constant "
        },
        {
         "text": "int",
         "code": true
        },
        {
-        "text": " constante; "
+        "text": "; "
        },
        {
         "text": "int *const p",
         "code": true
        },
        {
-        "text": " é um ponteiro constante para "
+        "text": " is a constant pointer to "
        },
        {
         "text": "int",
@@ -16988,7 +17044,7 @@
        }
       ],
       "review": {
-       "label": "Rever o assunto",
+       "label": "Review the topic",
        "link": {
         "workId": "linguagem-c-declaracoes",
         "sectionId": "c-language-const"
@@ -17002,14 +17058,14 @@
      "quiz": {
       "prompt": [
        {
-        "text": "O que três chamadas seguidas a "
+        "text": "What do three calls in a row to "
        },
        {
         "text": "f()",
         "code": true
        },
        {
-        "text": " imprimem?"
+        "text": " print?"
        }
       ],
       "options": [
@@ -17033,14 +17089,14 @@
        ],
        [
         {
-         "text": "Depende da ordem de avaliação"
+         "text": "It depends on the order of evaluation"
         }
        ]
       ],
       "answer": 1,
       "explanation": [
        {
-        "text": "Com "
+        "text": "With "
        },
        {
         "text": "static",
@@ -17054,11 +17110,11 @@
         "code": true
        },
        {
-        "text": " tem duração de armazenamento estática: é inicializado uma vez só, antes de o programa começar, e guarda o valor entre as chamadas."
+        "text": " has static storage duration: it is initialized only once, before the program starts, and keeps its value between calls."
        }
       ],
       "review": {
-       "label": "Rever o assunto",
+       "label": "Review the topic",
        "link": {
         "workId": "linguagem-c-declaracoes",
         "sectionId": "c-language-storage_duration"
@@ -17074,11 +17130,14 @@
      "quiz": {
       "prompt": [
        {
+        "text": "Is "
+       },
+       {
         "text": "sizeof(struct s)",
         "code": true
        },
        {
-        "text": " é sempre igual a "
+        "text": " always equal to "
        },
        {
         "text": "sizeof(char) + sizeof(int)",
@@ -17091,68 +17150,68 @@
       "options": [
        [
         {
-         "text": "Sim: a norma proíbe espaço entre os membros"
+         "text": "Yes: the standard forbids space between members"
         }
        ],
        [
         {
-         "text": "Não: pode haver bytes de preenchimento entre os membros e no fim, por causa do alinhamento"
+         "text": "No: there may be padding bytes between the members and at the end, because of alignment"
         }
        ],
        [
         {
-         "text": "Sim, exceto em structs que têm arrays"
+         "text": "Yes, except for structs that contain arrays"
         }
        ],
        [
         {
-         "text": "Não: "
+         "text": "No: "
         },
         {
          "text": "sizeof",
          "code": true
         },
         {
-         "text": " não se aplica a structs"
+         "text": " does not apply to structs"
         }
        ]
       ],
       "answer": 1,
       "explanation": [
        {
-        "text": "O compilador pode pôr bytes de preenchimento depois de "
+        "text": "The compiler may put padding bytes after "
        },
        {
         "text": "c",
         "code": true
        },
        {
-        "text": " para que "
+        "text": " so that "
        },
        {
         "text": "i",
         "code": true
        },
        {
-        "text": " fique alinhado. Com "
+        "text": " is aligned. With a 4-byte "
        },
        {
         "text": "int",
         "code": true
        },
        {
-        "text": " de 4 bytes e alinhamento 4, o comum é "
+        "text": " and alignment 4, "
        },
        {
         "text": "sizeof(struct s)",
         "code": true
        },
        {
-        "text": " dar 8."
+        "text": " is usually 8."
        }
       ],
       "review": {
-       "label": "Rever o assunto",
+       "label": "Review the topic",
        "link": {
         "workId": "linguagem-c-declaracoes",
         "sectionId": "c-language-struct"
@@ -17168,63 +17227,63 @@
      "quiz": {
       "prompt": [
        {
-        "text": "O que faz "
+        "text": "What does "
        },
        {
-        "text": "extern int contador;",
+        "text": "extern int counter;",
         "code": true
        },
        {
-        "text": " no começo de um arquivo?"
+        "text": " at the top of a file do?"
        }
       ],
       "options": [
        [
         {
-         "text": "Define "
+         "text": "It defines "
         },
         {
-         "text": "contador",
+         "text": "counter",
          "code": true
         },
         {
-         "text": " e reserva memória para ele"
+         "text": " and reserves memory for it"
         }
        ],
        [
         {
-         "text": "Declara "
+         "text": "It declares "
         },
         {
-         "text": "contador",
+         "text": "counter",
          "code": true
         },
         {
-         "text": " sem defini-lo: a definição está em outro lugar do programa"
+         "text": " without defining it: the definition is elsewhere in the program"
         }
        ],
        [
         {
-         "text": "Torna "
+         "text": "It makes "
         },
         {
-         "text": "contador",
+         "text": "counter",
          "code": true
         },
         {
-         "text": " visível só neste arquivo"
+         "text": " visible only in this file"
         }
        ],
        [
         {
-         "text": "Inicializa "
+         "text": "It initializes "
         },
         {
-         "text": "contador",
+         "text": "counter",
          "code": true
         },
         {
-         "text": " com zero"
+         "text": " to zero"
         }
        ]
       ],
@@ -17235,11 +17294,11 @@
         "code": true
        },
        {
-        "text": " sem inicializador declara um objeto com ligação externa sem defini-lo. A definição, que reserva a memória, fica em um arquivo do programa, e só em um."
+        "text": " without an initializer declares an object with external linkage without defining it. The definition, which reserves the memory, is in one file of the program, and only one."
        }
       ],
       "review": {
-       "label": "Rever o assunto",
+       "label": "Review the topic",
        "link": {
         "workId": "linguagem-c-declaracoes",
         "sectionId": "c-language-extern"
@@ -17247,8 +17306,19 @@
       }
      }
     }
-   ],
-   "language": "pt-BR"
+   ]
+  }
+ ],
+ "editions": [
+  {
+   "language": "pt-BR",
+   "kind": "translation",
+   "file": "cppreference-c/declaracoes.pt-BR.json"
+  },
+  {
+   "language": "en",
+   "kind": "original",
+   "file": "cppreference-c/declaracoes.en.json"
   }
  ]
 }

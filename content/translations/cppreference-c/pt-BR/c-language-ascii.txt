@@ -1,0 +1,51 @@
+[title] 01f4bece49
+Tabela ASCII
+
+[c-language-ascii.intro.0] 16bafc1430
+A tabela a seguir contém todos os 128 códigos ASCII em decimal (dec), octal (oct), hexadecimal (hex) e caractere (ch).
+
+[c-language-ascii.intro.1] 13379e7fc3
+dec => dec
+oct => oct
+hex => hex
+ch => ch
+NUL (null) => NUL (nulo)
+(space) => (espaço)
+SOH (start of header) => SOH (início de cabeçalho)
+STX (start of text) => STX (início de texto)
+ETX (end of text) => ETX (fim de texto)
+EOT (end of transmission) => EOT (fim de transmissão)
+ENQ (enquiry) => ENQ (consulta)
+ACK (acknowledge) => ACK (confirmação)
+BEL (bell) => BEL (campainha)
+BS (backspace) => BS (retrocesso)
+HT (horizontal tab) => HT (tabulação horizontal)
+LF (line feed - new line) => LF (avanço de linha - nova linha)
+VT (vertical tab) => VT (tabulação vertical)
+FF (form feed - new page) => FF (avanço de formulário - nova página)
+CR (carriage return) => CR (retorno de carro)
+SO (shift out) => SO (shift out)
+SI (shift in) => SI (shift in)
+DLE (data link escape) => DLE (escape de enlace de dados)
+DC1 (device control 1) => DC1 (controle de dispositivo 1)
+DC2 (device control 2) => DC2 (controle de dispositivo 2)
+DC3 (device control 3) => DC3 (controle de dispositivo 3)
+DC4 (device control 4) => DC4 (controle de dispositivo 4)
+NAK (negative acknowledge) => NAK (confirmação negativa)
+SYN (synchronous idle) => SYN (ocioso síncrono)
+ETB (end of transmission block) => ETB (fim de bloco de transmissão)
+CAN (cancel) => CAN (cancelar)
+EM (end of medium) => EM (fim do meio)
+SUB (substitute) => SUB (substituto)
+ESC (escape) => ESC (escape)
+FS (file separator) => FS (separador de arquivo)
+GS (group separator) => GS (separador de grupo)
+RS (record separator) => RS (separador de registro)
+US (unit separator) => US (separador de unidade)
+DEL (delete) => DEL (apagar)
+
+[c-language-ascii.intro.2] 01a4ccb8b9
+Observação: no Unicode, o bloco de caracteres ASCII se chama [`U+0000..U+007F`](1) [Basic Latin](1).
+
+[c-language-ascii.See_also.1] 0723d56539
+- [Documentação de C++](1) sobre a tabela ASCII

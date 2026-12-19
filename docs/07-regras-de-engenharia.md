@@ -76,14 +76,18 @@ flowchart TD
 
 Limite em linhas físicas, por papel. `npm run lint:budgets` falha acima do limite e avisa acima de 85%.
 
-| Papel | Limite | Hoje (maior) |
-| :--- | ---: | :--- |
-| Código (`.ts` de app) | 200 | `page-turn-motion.ts` |
-| Template (`.html`) | 150 | `content-block.html` |
-| Estilo de componente (`.css`) | 200 | `content-block.css` |
-| Estilo global (`src/styles/`) | 250 | `primitives.css` |
-| Teste de unidade / e2e | 250 | `visual.spec.ts` |
-| Dados de demonstração (`core/data/`) | isento | conteúdo provisório, sai com a ingestão oficial |
+| Papel | Arquivos | Limite | Maior em 19/dez/2026 |
+| :--- | :--- | ---: | :--- |
+| Código | `src/**/*.ts` | 200 | `docs-reader.ts` (199) |
+| Template | `src/app/**/*.html` | 150 | `content-block.html` (123) |
+| Estilo de componente | `src/app/**/*.css` | 200 | `page-turn.css` (166) |
+| Estilo global | `src/styles/*.css` | 250 | `primitives.css` (122) |
+| Teste de unidade | `src/**/*.spec.ts` | 250 | `translation.spec.ts` (249) |
+| Teste e2e | `e2e/**/*.ts` | 250 | `visual.spec.ts` (219) |
+| Ferramenta | `tools/**/*.mjs` | 200 | `ingest.mjs` (199) |
+| Dados de demonstração | `src/app/core/data/` | isento | conteúdo provisório, sai com a ingestão oficial |
+
+A tabela é de `scripts/check-file-budgets.mjs`: a primeira regra que casa define o papel, e `npm run lint:budgets` imprime o maior arquivo de cada papel.
 
 Dentro dos arquivos, o ESLint limita: complexidade ciclomática ≤ 10, função ≤ 60 linhas, ≤ 4 parâmetros (agrupe em objeto, como `TurnSegment`), aninhamento ≤ 3.
 
@@ -119,7 +123,7 @@ Para não perder o rumo: o componente que existia antes desta regra tinha 1.124 
 flowchart BT
     U["Unidade (Vitest)<br/>core/ puro + stores + componentes críticos"]
     E["E2E funcional (Playwright)<br/>fluxos: abrir, ler, virar, arrastar, atalhos, a11y"]
-    V["Regressão visual (Playwright em Docker)<br/>37 screenshots (desktop e celular), pixel a pixel"]
+    V["Regressão visual (Playwright em Docker)<br/>51 screenshots (26 no desktop, 25 no celular), pixel a pixel"]
     U --> E --> V
 ```
 
@@ -130,6 +134,9 @@ flowchart BT
 
 ## 8. Commits e PRs
 
+- Uma branch por mudança, criada da `main` atualizada. Branch que já entrou na `main` não recebe commit novo: a próxima mudança abre outra.
 - Commits pequenos e coesos, em português, no formato `tipo(escopo): resumo` (`feat`, `fix`, `refactor`, `test`, `docs`, `chore`, `ci`).
+- O autor do commit usa o e-mail noreply do GitHub (`<id>+<conta>@users.noreply.github.com`): o repositório é público, e o GitHub recusa o push de commit com e-mail privado.
+- Entrar na `main` não publica o site: a publicação é um passo separado ([08 §2](08-qualidade-e-ci.md#publicação-no-github-pages)).
 - Refatoração não muda comportamento: a regressão visual tem que passar sem atualizar referências.
 - O template de PR (`.github/pull_request_template.md`) traz o checklist destas regras.

@@ -1,0 +1,119 @@
+[title] 1a534575f8
+Fases de tradução
+
+[c-language-translation_phases.intro.0] 035283862e
+O arquivo-fonte C é processado pelo compilador como se as fases a seguir acontecessem, exatamente nesta ordem. Uma implementação real pode combinar essas ações ou processá-las de outro jeito, desde que o comportamento seja o mesmo.
+
+[c-language-translation_phases.Phase_1.0] 0ae86cfd77
+Fase 1
+
+[c-language-translation_phases.Phase_1.1] 06b7a8662b
+1) Os bytes do arquivo de código-fonte (que em geral é um arquivo de texto em alguma codificação multibyte, como UTF-8) são mapeados, de um modo implementation-defined, para os caracteres do source character set. Em particular, os indicadores de fim de linha que dependem do sistema operacional são trocados por caracteres de nova linha.
+
+[c-language-translation_phases.Phase_1.2] 1ea7b39f61
+O source character set é um character set multibyte que inclui o basic source character set como subconjunto de um byte, formado pelos seguintes 96 caracteres:
+
+[c-language-translation_phases.Phase_1.3] 0f089867d9
+a) 5 caracteres de espaço em branco (espaço, tabulação horizontal, tabulação vertical, avanço de formulário, nova linha)
+
+[c-language-translation_phases.Phase_1.4] 1cd9a82343
+b) 10 caracteres de dígito, de `'0'` a `'9'`
+
+[c-language-translation_phases.Phase_1.5] 03610f6df7
+c) 52 letras, de `'a'` a `'z'` e de `'A'` a `'Z'`
+
+[c-language-translation_phases.Phase_1.6] 0f1fd5d0d0
+d) 29 caracteres de pontuação: `_ { } [ ] # ( ) < > % : ; . ? * + - / ^ & | ~ ! = , \ " '`
+
+[c-language-translation_phases.Phase_1.7] 0ca26ca903
+2) As [trigraph sequences](1) são trocadas pelas representações de um caractere correspondentes. (até C23)
+
+[c-language-translation_phases.Phase_2.0] 08b10639c7
+Fase 2
+
+[c-language-translation_phases.Phase_2.1] 0b00cefcc5
+1) Sempre que uma barra invertida aparece no fim de uma linha (seguida imediatamente pelo caractere de nova linha), a barra invertida e a nova linha são apagadas, o que junta duas linhas físicas de código numa única linha lógica. Essa operação é feita numa só passada: uma linha que termina com duas barras invertidas seguida de uma linha vazia não junta três linhas numa só.
+
+[c-language-translation_phases.Phase_2.3] 0343738714
+2) Se um arquivo-fonte não vazio não termina com um caractere de nova linha depois desse passo (seja porque não tinha nova linha no começo, seja porque terminava com uma barra invertida), o comportamento é indefinido.
+
+[c-language-translation_phases.Phase_3.0] 1b159fc6e1
+Fase 3
+
+[c-language-translation_phases.Phase_3.1] 1f0bc8be22
+1) O arquivo-fonte é decomposto em [comentários](1), sequências de caracteres de espaço em branco (espaço, tabulação horizontal, nova linha, tabulação vertical e avanço de formulário) e preprocessing tokens, que são os seguintes
+
+[c-language-translation_phases.Phase_3.2] 1479448062
+a) nomes de header: `<stdio.h>` ou `"myfile.h"`
+
+[c-language-translation_phases.Phase_3.3] 12ccbb2492
+b) [identificadores](1)
+
+[c-language-translation_phases.Phase_3.4] 18caaa11f1
+c) números de pré-processamento, que cobrem as [integer constants](1) e as [floating constants](2), mas também alguns tokens inválidos, como `1..E+3.foo` ou `0JBK`
+
+[c-language-translation_phases.Phase_3.5] 1aa7a3cbdd
+d) [character constants](1) e [string literals](2)
+
+[c-language-translation_phases.Phase_3.6] 03b5d581e9
+e) operadores e sinais de pontuação, como `+`, `<<=`, `<%` ou `##`.
+
+[c-language-translation_phases.Phase_3.7] 04ee86ad6e
+f) caracteres avulsos que não são espaço em branco e não se encaixam em nenhuma outra categoria
+
+[c-language-translation_phases.Phase_3.8] 1c071f235c
+2) Cada comentário é trocado por um caractere de espaço
+
+[c-language-translation_phases.Phase_3.9] 138ab012f4
+3) As novas linhas são mantidas, e é implementation-defined se sequências de espaço em branco que não são nova linha podem ser reduzidas a um único caractere de espaço.
+
+[c-language-translation_phases.Phase_3.10] 09b4e9b36c
+Se a entrada já foi dividida em preprocessing tokens até um certo caractere, o próximo preprocessing token é, em geral, a maior sequência de caracteres que pode formar um preprocessing token, mesmo que isso faça a análise seguinte falhar. Isso costuma ser chamado de maximal munch.
+
+[c-language-translation_phases.Phase_3.12] 008496424a
+A única exceção à regra do maximal munch é:
+
+[c-language-translation_phases.Phase_3.13] 061060791b
+- Os preprocessing tokens de nome de header só se formam dentro de uma diretiva [`#include`](1) ou [`#embed`](2) (desde C23), em expressões [`__has_include`](1) e [`__has_embed`](2) (desde C23) e em posições implementation-defined dentro de uma diretiva [`#pragma`](3).
+
+[c-language-translation_phases.Phase_4.0] 12cdf0ce1d
+Fase 4
+
+[c-language-translation_phases.Phase_4.1] 024c65c098
+1) O [pré-processador](1) é executado.
+
+[c-language-translation_phases.Phase_4.2] 1fb081878d
+2) Cada arquivo incluído pela diretiva [#include](1) passa pelas fases 1 a 4, recursivamente.
+
+[c-language-translation_phases.Phase_4.3] 15bc90d5f4
+3) No fim dessa fase, todas as diretivas do pré-processador são removidas do código.
+
+[c-language-translation_phases.Phase_5.0] 04b2d88bce
+Fase 5
+
+[c-language-translation_phases.Phase_5.1] 0e48240770
+1) Todos os caracteres e [escape sequences](1) das [character constants](2) e das [string literals](3) são convertidos do source character set para o execution character set (que pode ser um character set multibyte, como UTF-8, desde que todos os 96 caracteres do basic source character set listados na fase 1 tenham representação de um byte). Se o caractere especificado por uma escape sequence não é membro do execution character set, o resultado é implementation-defined, mas com certeza não é um caractere nulo (largo).
+
+[c-language-translation_phases.Phase_5.2] 02f648d142
+Observação: em algumas implementações, a conversão feita nessa etapa pode ser controlada por opções de linha de comando: gcc e clang usam `-finput-charset` para especificar a codificação do source character set, e `-fexec-charset` e `-fwide-exec-charset` para especificar as codificações do execution character set nas string literals e character constants que não têm prefixo de codificação (desde C11).
+
+[c-language-translation_phases.Phase_6.0] 0eeed4a805
+Fase 6
+
+[c-language-translation_phases.Phase_6.1] 02baf4320d
+[String literals](1) adjacentes são concatenadas.
+
+[c-language-translation_phases.Phase_7.0] 1a77e43144
+Fase 7
+
+[c-language-translation_phases.Phase_7.1] 09cf2efc7e
+Acontece a compilação: os tokens são analisados sintática e semanticamente e traduzidos como uma translation unit.
+
+[c-language-translation_phases.Phase_8.0] 02a0772e34
+Fase 8
+
+[c-language-translation_phases.Phase_8.1] 115e922a9a
+Acontece a ligação: as translation units e os componentes de biblioteca necessários para satisfazer as referências externas são reunidos numa imagem de programa, que contém as informações necessárias para a execução no ambiente de execução dele (o sistema operacional).
+
+[c-language-translation_phases.See_also.1] 1f4a4c7ae8
+- [Documentação de C++](1) sobre as fases de tradução

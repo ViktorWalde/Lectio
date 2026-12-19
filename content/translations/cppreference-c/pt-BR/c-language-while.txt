@@ -1,0 +1,34 @@
+[title] 19362c4e94
+Loop while
+
+[c-language-while.intro.0] 106e111ee6
+Executa um `statement` repetidas vezes, até o valor de `expression` ficar igual a zero. O teste acontece antes de cada iteração.
+
+[c-language-while.Syntax.2] 04a2db75e9
+- `expression` – qualquer [expressão](1) de [tipo escalar](2). Essa expressão é avaliada antes de cada iteração e, se for igual a zero, a execução sai do loop.
+- `statement` – qualquer [statement](3), em geral um compound statement, que serve de corpo do loop
+- `attr-spec-seq` – (C23) lista opcional de [attributes](4), aplicados ao loop
+
+[c-language-while.Explanation.1] 19fcce74b9
+Um statement `while` faz o `statement` (também chamado de corpo do loop) ser executado repetidas vezes até a `expression` (também chamada de expressão de controle) ficar igual a zero. A repetição acontece quer o corpo do loop tenha sido iniciado normalmente, quer por um [goto](1) para o meio de `statement`.
+
+[c-language-while.Explanation.2] 002a7ada07
+A avaliação de `expression` acontece antes de cada execução de `statement` (a menos que se entre por um goto). Se a expressão de controle precisa ser avaliada depois do corpo do loop, pode-se usar o [loop do-while](1).
+
+[c-language-while.Explanation.3] 103a504cfc
+Se a execução do loop precisa terminar em algum ponto, o [statement break](1) pode ser usado para encerrá-lo.
+
+[c-language-while.Explanation.4] 04e9a53117
+Se a execução do loop precisa seguir direto para o fim do corpo do loop, o [statement continue](1) pode ser usado como atalho.
+
+[c-language-while.Explanation.5] 12f6704cd8
+Um programa com um loop infinito tem undefined behavior se o loop não tem observable behavior (E/S, acessos volatile, operação atômica ou de sincronização) em nenhuma parte do `statement` ou da `expression`. Isso permite que os compiladores eliminem todos os loops sem efeito observável sem precisar provar que eles terminam. As únicas exceções são os loops em que `expression` é uma constant expression; `while(true)` é sempre um loop infinito.
+
+[c-language-while.Explanation.6] 1a2ca5e36f
+Como todos os outros selection statements e iteration statements, o statement while estabelece um [block scope](1): qualquer identificador introduzido em `expression` sai de scope depois do `statement`. (desde C99)
+
+[c-language-while.Notes.1] 10c33cea86
+Expressões booleanas e de ponteiro costumam ser usadas como expressões de controle de loops. O valor booleano `false` e o valor de null pointer de qualquer tipo de ponteiro são iguais a zero na comparação.
+
+[c-language-while.See_also.1] 17dc64528c
+- [Documentação de C++](1) sobre o loop `while`

@@ -1,0 +1,129 @@
+[title] 1d3dc8c1b8
+Operadores de acesso a membro
+
+[c-language-operator_member_access.intro.0] 058e74a2d6
+Os operadores de acesso a membro permitem acessar os membros dos operandos.
+
+[c-language-operator_member_access.intro.1] 0459e89b28
+array subscript => subscript de array
+access the bth element of array a => acessa o b-ésimo elemento do array a
+pointer dereference => desreferência de ponteiro
+dereference the pointer a to access the object or function it refers to => desreferencia o ponteiro a para acessar o objeto ou a função a que ele se refere
+address of => endereço
+create a pointer that refers to the object or function a => cria um ponteiro que se refere ao objeto ou à função a
+member access => acesso a membro
+access member b of struct or union a => acessa o membro b da struct ou union a
+member access through pointer => acesso a membro por ponteiro
+access member b of struct or union pointed to by a => acessa o membro b da struct ou union apontada por a
+
+[c-language-operator_member_access.Subscript.0] 1665fa30e6
+Subscript
+
+[c-language-operator_member_access.Subscript.1] 0e75199694
+A expressão de subscript de array tem a forma
+
+[c-language-operator_member_access.Subscript.4] 036709a957
+- `pointer-expression` – uma [expressão](1) de tipo ponteiro para objeto completo
+- `integer-expression` – uma [expressão](1) de tipo inteiro
+
+[c-language-operator_member_access.Subscript.5] 17ab76b9a1
+A expressão do operador de subscript é uma [expressão lvalue](1) cujo tipo é o tipo do objeto apontado por `pointer-expression`.
+
+[c-language-operator_member_access.Subscript.6] 10c1d16550
+Por definição, o operador de subscript `E1[E2]` é exatamente idêntico a `*((E1)+(E2))`. Se `pointer-expression` é uma expressão array, ela passa pela [conversão de lvalue para rvalue](1) e vira um ponteiro para o primeiro elemento do array.
+
+[c-language-operator_member_access.Subscript.7] 18822f170f
+Por causa da definição da [adição entre ponteiro e inteiro](1), o resultado é o elemento do array com índice igual ao resultado de `integer-expression` (ou, se `pointer-expression` apontava para o i-ésimo elemento de algum array, o índice do resultado é i mais o resultado de `integer-expression`)
+
+[c-language-operator_member_access.Subscript.8] 1abb55abd0
+Observação: veja [array](1) para os detalhes dos arrays multidimensionais.
+
+[c-language-operator_member_access.Dereference.0] 0ead8d3f02
+Desreferência
+
+[c-language-operator_member_access.Dereference.1] 173e4f1ccc
+A expressão de desreferência ou indireção tem a forma
+
+[c-language-operator_member_access.Dereference.4] 0efa950b2f
+- `pointer-expression` – uma [expressão](1) de qualquer tipo ponteiro
+
+[c-language-operator_member_access.Dereference.5] 06c32aeae1
+Se `pointer-expression` é um ponteiro para função, o resultado do operador de desreferência é um function designator dessa função.
+
+[c-language-operator_member_access.Dereference.6] 17154e0e2b
+Se `pointer-expression` é um ponteiro para objeto, o resultado é uma [expressão lvalue](1) que designa o objeto apontado.
+
+[c-language-operator_member_access.Dereference.7] 16e9e49100
+Desreferenciar um null pointer, um ponteiro para um objeto fora do lifetime dele (um dangling pointer), um ponteiro desalinhado ou um ponteiro com valor indeterminado é undefined behavior, exceto quando o operador de desreferência é anulado pela aplicação do operador de endereço ao resultado dele, como em `&*E`.
+
+[c-language-operator_member_access.Address_of.0] 1fee24caab
+Endereço
+
+[c-language-operator_member_access.Address_of.1] 13d9ba0fc7
+A expressão de endereço tem a forma
+
+[c-language-operator_member_access.Address_of.3] 02def7ac73
+1) endereço de uma função
+
+[c-language-operator_member_access.Address_of.4] 167ba60f7b
+2) endereço de um objeto
+
+[c-language-operator_member_access.Address_of.5] 0fc1b19490
+3) caso especial: `&` e `*` se anulam; nenhum dos dois é avaliado
+
+[c-language-operator_member_access.Address_of.6] 01af265111
+4) caso especial: `&` e o `*` implícito em `[]` se anulam; só a adição implícita em `[]` é avaliada.
+
+[c-language-operator_member_access.Address_of.8] 1f864c115e
+- `lvalue-expression` – uma expressão [lvalue](1) de qualquer tipo que não seja um [bit-field](2) e que não tenha a storage class [register](3)
+
+[c-language-operator_member_access.Address_of.9] 0030c3a788
+O operador de endereço produz o endereço [não lvalue](1) do operando, adequado para inicializar um ponteiro para o tipo do operando. Se o operando é um function designator `(1)`, o resultado é um ponteiro para função. Se o operando é um objeto `(2)`, o resultado é um ponteiro para objeto.
+
+[c-language-operator_member_access.Address_of.10] 008ec4548d
+Se o operando é o operador de desreferência, nenhuma ação é feita (por isso, não há problema em aplicar &* a um null pointer), exceto que o resultado não é um lvalue.
+
+[c-language-operator_member_access.Address_of.11] 14a8111f2a
+Se o operando é uma expressão de índice de array, nenhuma ação é feita além da conversão de array para ponteiro e da adição; por isso, &a[N] é válido para um array de tamanho N (obter um ponteiro uma posição depois do fim é permitido; desreferenciá-lo não é, mas a desreferência se anula nessa expressão).
+
+[c-language-operator_member_access.Member_access.0] 119549ca79
+Acesso a membro
+
+[c-language-operator_member_access.Member_access.1] 15663405ef
+A expressão de acesso a membro tem a forma
+
+[c-language-operator_member_access.Member_access.4] 05429efedc
+- `expression` – uma expressão de tipo [struct](1) ou [union](2)
+- `member-name` – um [identificador](3) que dá nome a um membro da struct ou union designada por `expression`
+
+[c-language-operator_member_access.Member_access.5] 126e1cb4ac
+A expressão de acesso a membro designa o membro nomeado da [struct](1) ou [union](2) designada pelo operando da esquerda. Ela tem a mesma [value category](3) que o operando da esquerda.
+
+[c-language-operator_member_access.Member_access.6] 0de439cb03
+Se o operando da esquerda é qualificado com [const](1) ou [volatile](2), o resultado também é. Se o operando da esquerda é [atômico](3), o comportamento é indefinido.
+
+[c-language-operator_member_access.Member_access.7] 0135281ffc
+Observação: além dos identificadores que dão nome a objetos de tipo struct ou union, as seguintes expressões podem ter tipo struct ou union: [atribuição](1), [chamada de função](2), [operador vírgula](3), [operador condicional](4) e [compound literal](5).
+
+[c-language-operator_member_access.Member_access_through_pointer.0] 060e8aff64
+Acesso a membro por ponteiro
+
+[c-language-operator_member_access.Member_access_through_pointer.1] 15663405ef
+A expressão de acesso a membro tem a forma
+
+[c-language-operator_member_access.Member_access_through_pointer.4] 1b367b2d65
+- `expression` – uma expressão de tipo [ponteiro](1) para [struct](2) ou [union](3)
+- `member-name` – um [identificador](4) que dá nome a um membro da struct ou union apontada por `expression`
+
+[c-language-operator_member_access.Member_access_through_pointer.5] 164c193b14
+A expressão de acesso a membro por ponteiro designa o membro nomeado do tipo [struct](1) ou [union](2) apontado pelo operando da esquerda. A value category dela é sempre [lvalue](3)
+
+[c-language-operator_member_access.Member_access_through_pointer.6] 0e350540be
+Se o tipo apontado pelo operando da esquerda é qualificado com [const](1) ou [volatile](2), o resultado também é. Se o tipo apontado pelo operando da esquerda é [atômico](3), o comportamento é indefinido.
+
+[c-language-operator_member_access.Defect_reports.2] 14053fcbf7
+unnessary indirection could not be cancelled by & => a indireção desnecessária não podia ser anulada por &
+made cancellable => passou a poder ser anulada
+
+[c-language-operator_member_access.See_also.3] 184ffe723c
+- [Documentação de C++](1) sobre os operadores de acesso a membro

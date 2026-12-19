@@ -55,7 +55,7 @@ test.describe('acervo gerado: linguagem C do cppreference, em volumes', () => {
   }) => {
     await page.goto('/ler/linguagem-c-basicos/c-language-scope');
     const section = page.locator('#sec-c-language-scope');
-    const refs = section.getByRole('button', { name: 'References' });
+    const refs = section.getByRole('button', { name: 'Referências' });
     await expect(refs).toHaveAttribute('aria-expanded', 'false', OPEN);
     const firstRef = page.locator('#blk-c-language-scope\\.References\\.1');
     await expect(firstRef).toHaveCount(0);
@@ -65,6 +65,37 @@ test.describe('acervo gerado: linguagem C do cppreference, em volumes', () => {
 
     await page.goto('/ler/linguagem-c-basicos/c-language-scope#c-language-scope.References.1');
     await expect(page.locator('#blk-c-language-scope\\.References\\.1')).toBeInViewport(OPEN);
+  });
+
+  test('abre na tradução em português; "Ver original" troca para o inglês e volta', async ({
+    page,
+  }) => {
+    await page.goto('/ler/linguagem-c-basicos/c-language-scope');
+    const article = page.locator('article.docs-article');
+    const title = page.locator('#sec-c-language-scope .doc-section-title');
+    await expect(article).toHaveAttribute('lang', 'pt-BR', OPEN);
+    await expect(title).toHaveText('Scope');
+    const section = page.locator('#sec-c-language-scope');
+    await expect(section.getByRole('button', { name: 'Referências' })).toBeVisible();
+    const code = section.locator('pre.code-pre, code.inline-code').first();
+    await expect(code).toHaveAttribute('translate', 'no');
+
+    // O ícone do HUD troca de edição de qualquer ponto, e o leitor continua no mesmo trecho.
+    await page.getByRole('button', { name: 'Ver o original em inglês' }).click();
+    await expect(article).toHaveAttribute('lang', 'en', OPEN);
+    await expect(title).toBeInViewport(OPEN);
+    await expect(page).toHaveURL(/\/c-language-scope$/);
+    await expect(section.getByRole('button', { name: 'References' })).toBeVisible();
+    // O texto da interface segue em português dentro do artigo em inglês.
+    await expect(article.locator('.translation-note')).toHaveAttribute('lang', 'pt-BR');
+    await expect(article.getByRole('button', { name: 'Copiar' }).first()).toHaveAttribute(
+      'lang',
+      'pt-BR',
+    );
+
+    // O aviso no topo do volume também troca.
+    await page.getByRole('button', { name: 'Ver tradução' }).click();
+    await expect(article).toHaveAttribute('lang', 'pt-BR', OPEN);
   });
 
   test('exemplo completo abre no Compiler Explorer; o exercício mostra a resposta', async ({

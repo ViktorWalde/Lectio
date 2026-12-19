@@ -1,0 +1,82 @@
+[title] 0256951c8d
+Declarações de função
+
+[c-language-function_declaration.intro.0] 03b7f3d89a
+Uma declaração de função introduz um [identificador](1) que designa uma função e, opcionalmente, especifica os tipos dos parâmetros da função (o prototype). Declarações de função (ao contrário das [definições](2)) podem aparecer tanto em block scope quanto em file scope.
+
+[c-language-function_declaration.Syntax.1] 0e438df1c6
+Na [gramática de declaração](1) de uma declaração de função, a sequência de `type-specifier`, possivelmente modificada pelo declarator, designa o tipo de retorno (que pode ser qualquer tipo que não seja array nem função), e o `declarator` tem uma de três formas:
+
+[c-language-function_declaration.Syntax.4] 0bcf2790a7
+- `noptr-declarator` – qualquer [declarator](1), exceto um declarator de ponteiro sem parênteses. O identificador contido nesse declarator é o que se torna o function designator.
+- `parameter-list` – ou a palavra-chave `void` sozinha, ou uma lista de parâmetros separados por vírgula, que pode terminar com um [parâmetro de reticências](2)
+- `identifier-list` – lista de identificadores separados por vírgula, possível só se esse declarator faz parte de uma [definição de função](3) no estilo antigo
+- `attr-spec-seq` – (C23) lista opcional de [attributes](4), aplicados ao tipo da função
+
+[c-language-function_declaration.Syntax.5] 1bf4b1c802
+1) Declaração de função no estilo novo (C89). Essa declaração introduz o próprio function designator e também serve de prototype para qualquer [expressão de chamada de função](1) posterior, forçando conversões das expressões dos argumentos para os tipos declarados dos parâmetros e verificações, na compilação, do número de argumentos.
+
+[c-language-function_declaration.Syntax.7] 1518c4b93d
+2) (até C23) Definição de função no estilo antigo (K&R). Essa declaração não introduz um prototype, e qualquer [expressão de chamada de função](1) posterior faz as default argument promotions e causa undefined behavior se o número de argumentos não corresponder ao número de parâmetros.
+
+[c-language-function_declaration.Syntax.9] 083a59a923
+3) Declaração de função sem prototype. Essa declaração não introduz um prototype (até C23). Uma declaração de função no estilo novo, equivalente à `parameter-list` `void` (desde C23).
+
+[c-language-function_declaration.Explanation.1] 12b5f8390c
+O tipo de retorno da função, determinado pelo type specifier em `specifiers-and-qualifiers` e possivelmente modificado pelo `declarator`, como é usual nas [declarações](1), deve ser um tipo de objeto que não é array, ou o tipo `void`. Se a declaração de função não é uma definição, o tipo de retorno pode ser [incompleto](2). O tipo de retorno não pode ser cvr-qualified: qualquer tipo de retorno qualificado é ajustado para a versão não qualificada na construção do tipo da função.
+
+[c-language-function_declaration.Explanation.3] 0a9fbd7107
+Declarators de função podem ser combinados com outros declarators, desde que possam compartilhar os type specifiers e qualifiers
+
+[c-language-function_declaration.Explanation.5] 0994a7dfae
+Se uma declaração de função aparece fora de qualquer função, o identificador que ela introduz tem [file scope](1) e [external linkage](2), a não ser que se use `static` ou que uma declaração static anterior esteja visível. Se a declaração ocorre dentro de outra função, o identificador tem block scope (e também internal ou external linkage).
+
+[c-language-function_declaration.Explanation.7] 0af98d62a2
+Os parâmetros numa declaração que não faz parte de uma [definição de função](1) (até C23) não precisam ter nome:
+
+[c-language-function_declaration.Explanation.9] 1e37e4dd17
+Cada parâmetro de uma `parameter-list` é uma [declaração](1) que introduz uma única variável, com as seguintes propriedades adicionais:
+
+[c-language-function_declaration.Explanation.10] 1144d0dd69
+- o identificador no declarator é opcional (exceto se essa declaração de função faz parte de uma definição de função) (até C23)
+
+[c-language-function_declaration.Explanation.12] 0018926c7d
+- o único [storage-class specifier](1) permitido para parâmetros é `register`, e ele é ignorado em declarações de função que não são definições
+
+[c-language-function_declaration.Explanation.14] 145abcda8f
+- qualquer parâmetro de tipo array é ajustado para o tipo ponteiro correspondente, que pode ser qualificado se houver qualifiers entre os colchetes do declarator do array (desde C99)
+
+[c-language-function_declaration.Explanation.16] 0ebfc805fd
+- qualquer parâmetro de tipo função é ajustado para o tipo ponteiro correspondente
+
+[c-language-function_declaration.Explanation.18] 1bab90340f
+- a lista de parâmetros pode terminar com `, ...` ou ser `...` (desde C23); veja [funções variadic](1) para os detalhes.
+
+[c-language-function_declaration.Explanation.20] 01d8c54dcf
+- parâmetros não podem ter tipo `void` (mas podem ter tipo ponteiro para void). A lista de parâmetros especial formada só pela palavra-chave `void` serve para declarar funções que não recebem parâmetros.
+
+[c-language-function_declaration.Explanation.22] 06d29f5232
+- qualquer identificador numa lista de parâmetros que possa ser tratado como nome de typedef ou como nome de parâmetro é tratado como nome de typedef: [`int f(size_t, uintptr_t)`](1) é lido como um declarator no estilo novo de uma função que recebe dois parâmetros sem nome, de tipo size_t e uintptr_t, e não como um declarator no estilo antigo que começa a definição de uma função que recebe dois parâmetros chamados "size_t" e "uintptr_t"
+- parâmetros podem ter incomplete type e podem usar a notação de VLA [*] (desde C99) (exceto que, numa [definição de função](2), os tipos dos parâmetros depois do ajuste de array para ponteiro e de função para ponteiro devem ser completos)
+
+[c-language-function_declaration.Explanation.23] 0bf0509aa4
+[Attribute specifier sequences](1) também podem ser aplicadas a parâmetros de função. (desde C23)
+
+[c-language-function_declaration.Explanation.24] 05ca30da6f
+Veja o [operador de chamada de função](1) para outros detalhes do mecanismo de uma chamada de função, e [return](2) para o retorno das funções.
+
+[c-language-function_declaration.Notes.1] 1b8d575a32
+Ao contrário do C++, os declarators `f()` e `f(void)` têm significados diferentes: o declarator `f(void)` é um declarator no estilo novo (prototype), que declara uma função que não recebe parâmetros. O declarator `f()` declara uma função que recebe um número não especificado de parâmetros (a não ser que usado numa definição de função) (até C23)
+
+[c-language-function_declaration.Notes.3] 19f9668af7
+Ao contrário de uma [definição de função](1), a lista de parâmetros pode vir de um typedef
+
+[c-language-function_declaration.Notes.5] 1123171dd0
+No C89, `specifiers-and-qualifiers` era opcional e, se omitido, o tipo de retorno da função era `int` por padrão (possivelmente alterado pelo `declarator`). (até C99)
+
+[c-language-function_declaration.Defect_reports.2] 0c082fef56
+the return type might be qualified => o tipo de retorno podia ser qualificado
+the return type is implicitly disqualified => o tipo de retorno perde os qualifiers implicitamente
+
+[c-language-function_declaration.See_also.1] 13d310a95a
+- [Documentação de C++](1) sobre declaração de funções

@@ -7,22 +7,21 @@
  * A conversão fica em src/app/core/ingest (TypeScript puro, com testes). Este script faz só o
  * que precisa de rede, disco e jsdom. Os downloads ficam em node_modules/.cache/lectio-ingest.
  */
-import { execFileSync } from 'node:child_process';
-import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { basename, join } from 'node:path';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 import { build } from 'esbuild';
 import { JSDOM } from 'jsdom';
 
+import { extract, fetchArchive, sha256 } from './archive.mjs';
 import { report, writeReport, writeSeries } from './output.mjs';
+import { translateEditions, translationLine } from './translations.mjs';
 
 const ROOT = process.cwd();
 const CACHE = join(ROOT, 'node_modules/.cache/lectio-ingest');
 const OUT = join(ROOT, 'public/content');
 const say = (line) => process.stdout.write(`${line}\n`);
-const sha256 = (data) => createHash('sha256').update(data).digest('hex');
 
 /** Compila o núcleo da ingestão (TypeScript) num módulo para o Node. */
 async function loadCore() {
@@ -37,33 +36,6 @@ async function loadCore() {
     logLevel: 'warning',
   });
   return import(`${pathToFileURL(outfile).href}?v=${Date.now()}`);
-}
-
-/** Baixa o arquivo fixado (se ainda não está no cache) e recusa qualquer hash diferente. */
-async function fetchArchive(pin) {
-  mkdirSync(CACHE, { recursive: true });
-  const file = join(CACHE, basename(new URL(pin.url).pathname));
-  if (!existsSync(file) || sha256(readFileSync(file)) !== pin.sha256) {
-    say(`Baixando ${pin.url}`);
-    const res = await fetch(pin.url);
-    if (!res.ok) throw new Error(`download recusado: HTTP ${res.status}`);
-    writeFileSync(file, Buffer.from(await res.arrayBuffer()));
-  }
-  const got = sha256(readFileSync(file));
-  if (got !== pin.sha256) {
-    rmSync(file);
-    throw new Error(`o arquivo baixado não é o fixado (sha256 ${got})`);
-  }
-  return file;
-}
-
-/** Extrai só as pastas do plano, numa pasta limpa a cada execução. */
-function extract(file, pin) {
-  const dir = join(CACHE, basename(file).replace(/\.tar\.xz$/, ''));
-  rmSync(dir, { recursive: true, force: true });
-  mkdirSync(dir, { recursive: true });
-  execFileSync('tar', ['-xJf', file, '-C', dir, ...pin.extract.map((p) => pin.root + p)]);
-  return join(dir, pin.root);
 }
 
 /** Lê a página sem rodar scripts nem buscar recursos (o padrão do jsdom). */
@@ -145,7 +117,7 @@ async function main(name) {
   if (!plan)
     throw new Error(`fonte desconhecida: ${name ?? '(nenhuma)'}. Disponível: cppreference-c`);
   const source = core.SOURCE_CATALOG.find((s) => s.id === plan.sourceId);
-  const base = extract(await fetchArchive(plan.archive), plan.archive);
+  const base = extract(await fetchArchive(plan.archive, CACHE, say), plan.archive, CACHE);
 
   const include = core.inScope(plan.scope);
   const { canonical, missing } = pageCatalog(core, base);
@@ -163,34 +135,61 @@ async function main(name) {
   const index = core.contentRoot(parse(base, plan.start), plan.start);
   const categories = core.indexCategories(index, plan.start);
   const assigned = core.assignVolumes(order, categories, plan.series, official);
-  const { codeLanguage } = plan;
-  const input = {
-    spec: plan.series,
-    guides: plan.guides,
-    meta: plan.work,
-    pages,
-    assigned,
-    codeLanguage,
-  };
-  const alias = aliasFinder(core, base, plan, canonical, include);
-  const built = core.buildSeries(input, { canonical: official, alias, siteBase: plan.siteBase });
+  const examples = core.applyExampleRules(pages, plan.examples);
 
-  const problems = [...built.problems, ...built.works.flatMap((w) => core.validateWork(w, source))];
-  const summary = report(built.works, {
+  // A tradução (camada 1, docs/11 §5) sai das páginas em inglês, antes de montar os volumes.
+  const kept = pages.filter((p) => !plan.series.drop?.includes(p.path));
+  const { pagesIn, translation } = translateEditions(core, plan, kept, examples, {
+    dir: join(ROOT, plan.translations),
+    pending: join(CACHE, 'pendentes'),
+  });
+
+  const alias = aliasFinder(core, base, plan, canonical, include);
+  const site = { canonical: official, alias, siteBase: plan.siteBase };
+  const built = Object.fromEntries(
+    core.GUIDE_LANGUAGES.map((language) => [
+      language,
+      core.buildSeries(
+        {
+          spec: plan.series,
+          language,
+          guides: plan.guides.map((g) => g[language]),
+          meta: plan.work[language],
+          pages: pagesIn[language],
+          assigned,
+          codeLanguage: plan.codeLanguage,
+        },
+        site,
+      ),
+    ]),
+  );
+  const works = Object.values(built).flatMap((b) => b.works);
+
+  const problems = [
+    ...examples.problems,
+    ...plan.guides.flatMap(core.bilingualProblems),
+    ...Object.values(built).flatMap((b) => b.problems),
+    ...works.flatMap((w) => core.validateWork(w, source)),
+    ...translation.problems.map((p) => `tradução: ${p}`),
+  ];
+  const summary = report(built.en.works, {
     gaps,
-    links: built.links,
+    links: built.en.links,
     duplicates,
     missing: [...missing].sort(),
     unreached: unreached(base, plan, order, canonical),
+    translation,
   });
   writeReport(join(CACHE, `${name}.report.json`), summary);
   if (problems.length > 0) throw new Error(`obra inválida:\n- ${problems.join('\n- ')}`);
 
   writeSeries(core, plan, built, OUT);
   say(
-    `${plan.series.title}: ${built.works.length} volumes, ${summary.sections} seções, ${summary.blocks} blocos`,
+    `${plan.series.title['pt-BR']}: ${built.en.works.length} volumes, ${summary.sections} seções, ${summary.blocks} blocos`,
   );
-  say(`Links: ${built.links.internal} no acervo, ${built.links.external} no site da fonte`);
+  say(`Links: ${built.en.links.internal} no acervo, ${built.en.links.external} no site da fonte`);
+  say(translationLine(translation));
+  if (translation.missing.length > 0) say(`Pendentes: ${join(CACHE, 'pendentes')}`);
   say(`Relatório: ${join(CACHE, `${name}.report.json`)}`);
 }
 

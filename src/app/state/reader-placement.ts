@@ -45,6 +45,17 @@ export class ReaderPlacement {
       const work = this.nav.currentWork();
       if (arrival && work?.id === arrival.target.workId) untracked(() => this.apply(work, arrival));
     });
+    // Outra edição da mesma obra chegou (o original no lugar da tradução, ou o contrário): o
+    // texto mudou de altura, então o leitor volta ao trecho em que a pessoa estava.
+    let shown: Pick<Work, 'id' | 'language'> | undefined;
+    effect(() => {
+      const work = this.nav.currentWork();
+      untracked(() => {
+        const switched = !!work && shown?.id === work.id && shown.language !== work.language;
+        shown = work && { id: work.id, language: work.language };
+        if (switched && this.nav.inReader() && !this.pending()) this.restore();
+      });
+    });
   }
 
   /** Destino vindo da URL. Trocar de obra zera a seção até o texto novo chegar. */

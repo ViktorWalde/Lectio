@@ -3,7 +3,7 @@ import { BlockSink } from './block-sink';
 import { flatText, hasClass } from './dom';
 import { GAP } from './gaps';
 import { codeSegment, hasText, inlineSegments, tidy } from './inline';
-import { tableGrid } from './table-grid';
+import { GridCell, mergeHeaderRows, tableGrid } from './table-grid';
 import { attachText, Convert, listBlock, walkChildren } from './walk';
 
 /** As tabelas do cppreference (sintaxe, parâmetros, "veja também", revisões) e as comuns. */
@@ -22,7 +22,9 @@ export function addSyntax(table: Element, sink: BlockSink): void {
     .filter((line) => line.text)
     .map((line) => (line.note ? `${line.text}   ${line.note}` : line.text));
   if (lines.length === 0) return;
-  sink.add({ type: 'code', language: sink.codeLanguage, codeContent: lines.join('\n') });
+  // Sintaxe não é programa, mesmo quando mostra `int main (void) { body }`.
+  const codeContent = lines.join('\n');
+  sink.add({ type: 'code', language: sink.codeLanguage, codeContent, runnable: false });
 }
 
 function syntaxLine(row: Element): { text: string; note: string } {
@@ -91,22 +93,33 @@ function markRevision(sink: BlockSink, start: number, mark: string): void {
 }
 
 /**
- * Tabela comum, numa grade retangular (as células mescladas não deslocam as colunas). A
- * primeira linha com texto é o cabeçalho quando só tem `<th>`.
+ * Tabela comum, numa grade retangular (as células mescladas não deslocam as colunas). As
+ * linhas de cabeçalho do topo, só com `<th>`, viram o cabeçalho; a legenda (`<caption>`) vai
+ * junto.
  */
 export function addTable(table: Element, sink: BlockSink): void {
   const cells = rowsOf(table).map(cellsOf);
   if (cells.flat().some(isMerged)) sink.gaps.count(GAP.mergedCells);
-  const rows = tableGrid(cells).filter((row) => row.some((cell) => cell.text));
-  const [first, ...rest] = rows;
-  if (!first) return;
-  // Cabeçalho: só `<th>`, tirando as células vazias de espaçamento (a tabela ASCII tem).
-  const headed = first.some((cell) => cell.header) && first.every((c) => c.header || !c.text);
-  const body = (headed ? rest : rows).map((row) => row.map((cell) => cell.text));
+  let rows = tableGrid(cells).filter((row) => row.some((cell) => cell.text));
+  let caption = flatText(table.querySelector(':scope > caption'));
+  // Linha de título que ocupa a largura toda ("Common operators"): é a legenda.
+  if (!caption && rows.length > 1 && isTitleRow(rows[0])) {
+    caption = rows[0][0].text;
+    rows = rows.slice(1);
+  }
+  if (rows.length === 0) return;
+  const { headers, body } = mergeHeaderRows(rows);
   if (body.length === 0) return;
-  const headers = headed ? { tableHeaders: first.map((cell) => cell.text) } : {};
-  sink.add({ type: 'table', ...headers, tableRows: body });
+  sink.add({
+    type: 'table',
+    ...(caption ? { tableCaption: caption } : {}),
+    ...(headers ? { tableHeaders: headers } : {}),
+    tableRows: body.map((row) => row.map((cell) => cell.text)),
+  });
 }
+
+const isTitleRow = (row: readonly GridCell[]): boolean =>
+  row.length > 1 && row.every((cell) => cell.header && cell.text === row[0].text);
 
 const isMerged = (cell: Element): boolean =>
   Number(cell.getAttribute('rowspan') ?? 1) > 1 || Number(cell.getAttribute('colspan') ?? 1) > 1;

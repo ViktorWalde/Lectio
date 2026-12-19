@@ -54,8 +54,9 @@ function flushRun(
 }
 
 /**
- * Junta um trecho ao primeiro bloco convertido a partir de `start`, no começo ou no fim, se ele
- * for um parágrafo; se não for, o trecho vira um parágrafo próprio antes dele.
+ * Junta um trecho ao primeiro bloco convertido a partir de `start`, no começo ou no fim: num
+ * parágrafo, ao texto; numa lista, a cada item (a marca de versão vale para todos); em outro
+ * bloco, o trecho vira um parágrafo próprio antes dele, com o mesmo recuo.
  */
 export function attachText(
   sink: BlockSink,
@@ -64,12 +65,15 @@ export function attachText(
   at: 'start' | 'end',
 ): void {
   const first = sink.blocks[start];
+  const join = (segments: readonly TextSegment[]): TextSegment[] =>
+    tidy(at === 'start' ? [...piece, SPACE, ...segments] : [...segments, SPACE, ...piece]);
   if (first?.type === 'paragraph' && first.segments) {
-    const merged =
-      at === 'start' ? [...piece, SPACE, ...first.segments] : [...first.segments, SPACE, ...piece];
-    first.segments = tidy(merged);
+    first.segments = join(first.segments);
+  } else if (first?.type === 'list' && first.listItems && at === 'end') {
+    first.listItems = first.listItems.map(join);
   } else {
-    sink.insert(start, { type: 'paragraph', segments: [...piece] });
+    const indent = first?.indent ? { indent: first.indent } : {};
+    sink.insert(start, { type: 'paragraph', segments: [...piece], ...indent });
   }
 }
 

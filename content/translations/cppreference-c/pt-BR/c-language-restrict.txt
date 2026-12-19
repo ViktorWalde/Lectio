@@ -1,0 +1,89 @@
+[title] 0febee1531
+Type qualifier restrict (desde C99)
+
+[c-language-restrict.intro.0] 0b54b6352a
+Cada tipo do [sistema de tipos](1) de C tem várias versões qualificadas, correspondentes a um, dois ou todos os três qualifiers [`const`](2), [`volatile`](3) e, para ponteiros para tipos de objeto, `restrict`. Esta página descreve os efeitos do qualifier `restrict`.
+
+[c-language-restrict.intro.1] 145510d7fd
+Só um ponteiro para um [tipo de objeto](1), ou um array (possivelmente multidimensional) desses ponteiros (desde C23), pode ser restrict-qualified; em particular, estes são errados:
+
+[c-language-restrict.intro.3] 0753d3cf9c
+A semântica de restrict só se aplica a expressões lvalue; por exemplo, um cast para ponteiro restrict-qualified ou uma chamada de função que devolve um ponteiro restrict-qualified não são lvalues, e o qualifier não tem efeito.
+
+[c-language-restrict.intro.4] 06773f4081
+Durante cada execução de um bloco em que um ponteiro restrito `P` é declarado (em geral, cada execução do corpo de uma função em que `P` é parâmetro), se algum objeto acessível por meio de `P` (direta ou indiretamente) é modificado, por qualquer meio, todos os acessos a esse objeto (leituras e escritas) nesse bloco devem acontecer por meio de `P` (direta ou indiretamente); senão, o comportamento é indefinido:
+
+[c-language-restrict.intro.6] 0f54625f73
+Se o objeto nunca é modificado, ele pode ter alias e ser acessado por diferentes ponteiros restrict-qualified (note que, se os objetos apontados por ponteiros restrict-qualified com alias são, por sua vez, ponteiros, esse alias pode impedir otimizações).
+
+[c-language-restrict.intro.7] 18fc0cd700
+Atribuir um ponteiro restrito a outro é undefined behavior, exceto ao atribuir de um ponteiro para um objeto de algum bloco externo a um ponteiro de algum bloco interno (inclusive ao passar um argumento ponteiro restrito na chamada de uma função com parâmetro ponteiro restrito) ou ao retornar de uma função (e, de modo geral, quando o bloco do ponteiro de origem já terminou):
+
+[c-language-restrict.intro.9] 145ce090b9
+Ponteiros restritos podem ser atribuídos livremente a ponteiros não restritos; as oportunidades de otimização continuam existindo enquanto o compilador consegue analisar o código:
+
+[c-language-restrict.intro.11] 07925719e3
+Se um tipo array é declarado com o type qualifier restrict (por meio de um [typedef](1)), o tipo array não fica restrict-qualified, mas o tipo de elemento fica: (até C23)
+
+[c-language-restrict.intro.12] 152f4e704e
+Um tipo array e o tipo de elemento dele são sempre considerados restrict-qualified da mesma forma: (desde C23)
+
+[c-language-restrict.intro.14] 0c879b4811
+Numa declaração de função, a palavra-chave `restrict` pode aparecer dentro dos colchetes usados para declarar um tipo array de um parâmetro da função. Ela qualifica o tipo ponteiro em que o tipo array é transformado:
+
+[c-language-restrict.Notes.1] 1d82a74437
+O uso pretendido do qualifier restrict (como o da storage class register) é favorecer a otimização, e apagar todas as ocorrências do qualifier de todas as translation units de pré-processamento que compõem um programa conforme não muda o significado dele (isto é, o comportamento observável).
+
+[c-language-restrict.Notes.2] 16567426c1
+O compilador pode ignorar qualquer uma ou todas as implicações de aliasing dos usos de `restrict`.
+
+[c-language-restrict.Notes.3] 1682288938
+Para evitar undefined behavior, quem programa deve garantir que as afirmações de aliasing feitas pelos ponteiros restrict-qualified não sejam violadas.
+
+[c-language-restrict.Notes.4] 04c81e1adc
+Muitos compiladores oferecem, como extensão da linguagem, o oposto de `restrict`: um attribute que indica que ponteiros podem ter alias mesmo que os tipos sejam diferentes: [`may_alias`](1) (gcc),
+
+[c-language-restrict.Usage_patterns.0] 155fe368e9
+Padrões de uso
+
+[c-language-restrict.Usage_patterns.1] 00fbe4e4c2
+Há vários padrões de uso comuns para ponteiros restrict-qualified:
+
+[c-language-restrict.File_scope.1] 11b6eb9cd8
+Um ponteiro restrict-qualified em file scope tem de apontar para dentro de um único objeto array durante todo o programa. Esse objeto array não pode ser referenciado ao mesmo tempo pelo ponteiro restrito e pelo nome declarado dele (se tiver um) ou por outro ponteiro restrito.
+
+[c-language-restrict.File_scope.2] 15a7790828
+Ponteiros restritos em file scope são úteis para dar acesso a arrays globais alocados dinamicamente; a semântica de restrict permite otimizar as referências por esse ponteiro tão bem quanto as referências a um array estático pelo nome declarado dele:
+
+[c-language-restrict.Function_parameter.0] 14d05c12e0
+Parâmetro de função
+
+[c-language-restrict.Function_parameter.1] 0d3237b4f1
+O caso de uso mais comum dos ponteiros restrict-qualified é como parâmetros de função.
+
+[c-language-restrict.Function_parameter.2] 1117cc2ddf
+No exemplo a seguir, o compilador pode deduzir que não há alias entre objetos modificados e, por isso, otimizar o loop de forma agressiva. Na entrada de `f`, o ponteiro restrito a deve dar acesso exclusivo ao array associado a ele. Em particular, dentro de `f`, nem `b` nem `c` podem apontar para dentro do array associado a `a`, porque nenhum deles recebe um valor de ponteiro baseado em `a`. Para `b`, isso fica claro pelo qualifier const na declaração; para `c`, é preciso examinar o corpo de `f`:
+
+[c-language-restrict.Function_parameter.4] 1d90b192fc
+Note que é permitido que c aponte para dentro do array associado a b. Note também que, para esses fins, o "array" associado a um ponteiro quer dizer só a parte de um objeto array que de fato é referenciada por esse ponteiro.
+
+[c-language-restrict.Function_parameter.5] 0266e96abc
+Note que, no exemplo acima, o compilador pode deduzir que a e b não têm alias, porque o const de b garante que ele não pode passar a depender de a no corpo da função. De modo equivalente, quem programa poderia escrever `void f(int n, float * a, float const * restrict b)`; nesse caso, o compilador pode raciocinar que os objetos referenciados por b não podem ser modificados e, portanto, nenhum objeto modificado pode ser referenciado ao mesmo tempo por b e por a. Se quem programa escrevesse `void f(int n, float * restrict a, float * b)`, o compilador não conseguiria deduzir a ausência de alias entre a e b sem examinar o corpo da função.
+
+[c-language-restrict.Function_parameter.6] 0a421fe0d1
+Em geral, o melhor é anotar explicitamente com `restrict` todos os ponteiros sem alias no prototype de uma função.
+
+[c-language-restrict.Block_scope.1] 08076603a5
+Um ponteiro restrict-qualified em block scope faz uma afirmação de aliasing limitada ao bloco dele. Isso permite afirmações locais que só se aplicam a blocos importantes, como loops apertados. Também permite converter em macro uma função que recebe ponteiros restrict-qualified:
+
+[c-language-restrict.Struct_members.0] 19f2883c11
+Membros de struct
+
+[c-language-restrict.Struct_members.1] 033c5a683e
+O scope da afirmação de aliasing feita por um ponteiro restrict-qualified que é membro de uma struct é o scope do identificador usado para acessar a struct.
+
+[c-language-restrict.Struct_members.2] 1965360552
+Mesmo que a struct seja declarada em file scope, quando o identificador usado para acessar a struct tem block scope, as afirmações de aliasing da struct também têm block scope; elas só valem dentro de uma execução do bloco ou de uma chamada de função, conforme o modo como o objeto desse tipo struct foi criado:
+
+[c-language-restrict.Example.1] 0df795da17
+exemplo de geração de código; compile com -S (gcc, clang etc.) ou /FA (Visual Studio)

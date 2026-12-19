@@ -74,6 +74,23 @@ describe('executar no Compiler Explorer', () => {
     expect(canRun('c')).toBe(true);
     expect(canRun('text')).toBe(false);
   });
+
+  it('exemplo com ajuste: outro compilador e opções somadas às de sempre', () => {
+    const decode = (url: string) => {
+      const b64 = url.split('/clientstate/')[1].replace(/-/g, '+').replace(/_/g, '/');
+      return JSON.parse(atob(b64 + '='.repeat((4 - (b64.length % 4)) % 4)));
+    };
+    const old = decode(compilerExplorerUrl('void f(x) int x; {}', 'c', { options: '-std=c17' }));
+    expect(old.sessions[0].executors[0].compiler).toMatchObject({
+      id: 'cg162',
+      options: '-O2 -Wall -std=c17',
+    });
+    const clang = decode(compilerExplorerUrl('int main(void) {}', 'c', { compiler: 'clang' }));
+    expect(clang.sessions[0].executors[0].compiler).toMatchObject({
+      id: 'cclang2310',
+      options: '-O2 -Wall',
+    });
+  });
 });
 
 describe('estante por série', () => {

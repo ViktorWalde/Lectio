@@ -1,0 +1,196 @@
+[title] 07959311c5
+Pontuação
+
+[c-language-punctuators.intro.0] 0119487865
+Estes são os símbolos de pontuação de C. O significado de cada símbolo está detalhado nas páginas indicadas.
+
+[c-language-punctuators..7B_.7D.1] 0afdf94d17
+- Numa definição de [struct](1) ou [union](2), delimitam a `struct-declaration-list`.
+- Numa definição de [enum](3), delimitam a lista de enumerators.
+- Delimitam um [compound statement](4). O compound statement pode fazer parte de uma [definição de função](5).
+- Na [inicialização](6), delimitam os initializers.
+
+[c-language-punctuators..5B_.5D.1] 1c86b60d45
+- [Operador de subscript](1).
+- Parte do [declarator de array](2) numa [declaração](3) ou num [type-id](4).
+- Na [inicialização](5), introduzem um designator de elemento de array. (desde C99)
+- Num [attribute specifier](6), delimitam os attributes. (desde C23)
+
+[c-language-punctuators..23.1] 1c1176eace
+- Introduz uma [diretiva de pré-processamento](1).
+- O [operador de pré-processamento de stringification](2).
+
+[c-language-punctuators..23.23.1] 0c42a66e69
+- O [operador de pré-processamento de token pasting](1).
+
+[c-language-punctuators..28_.29.1] 1ef18b3db9
+- Numa expressão, [indicam agrupamento](1).
+- [Operador de chamada de função](2).
+- Numa expressão [`sizeof`](3), [`_Alignof`](4) (desde C11), [`typeof`](5) ou [`typeof_unqual`](5) (desde C23), delimitam o operando.
+- Num [cast explícito](6), delimitam o type-id.
+- Num [compound literal](7), delimitam o type-id. (desde C99)
+- Numa [declaração](8) ou num [type-id](9), indicam agrupamento.
+- Num [declarator de função](10) (numa [declaração](8) ou num [type-id](9)), delimitam a lista de parâmetros.
+- Num statement [`if`](11), [`switch`](12), [`while`](13), [`do-while`](14) ou [`for`](15), delimitam a cláusula de controle.
+- Numa [definição de function-like macro](16), delimitam os parâmetros da macro.
+- Numa [chamada de function-like macro](16), delimitam os argumentos da macro ou impedem que vírgulas sejam interpretadas como separadores de argumentos.
+- Parte de um operador de pré-processamento `defined`, `__has_include`, `__has_embed` ou `__has_c_attribute` (desde C23).
+- Parte de uma [generic selection expression](17). (desde C11)
+- Num type specifier [`_Atomic`](18), delimitam o type-id. (desde C11)
+- Numa [static assertion declaration](19), delimitam os operandos. (desde C11)
+- Num specifier [`_Alignas`](20), delimitam o operando. (desde C11)
+- Num [attribute](21), delimitam os argumentos do attribute. (desde C23)
+- Num nome de tipo inteiro bit-precise (`_BitInt(N)`), delimitam o tamanho. (desde C23)
+- Parte da substituição de [`__VA_OPT__`](22) numa definição de macro variadic. (desde C23)
+- Num parâmetro do pré-processador usado em [diretivas](23) [`#embed`](23) e em expressões de pré-processamento `__has_embed`, delimitam a cláusula do parâmetro. (desde C23)
+
+[c-language-punctuators..3B.1] 07bc8c1257
+- Indica o fim de
+
+[c-language-punctuators..3B.2] 013df870cc
+- um [statement](1) (incluindo o init-statement de um for statement)
+- uma [declaração](2) ou `struct-declaration-list`
+
+[c-language-punctuators..3B.3] 1283838b05
+- Separa a segunda e a terceira cláusulas de um [for statement](1).
+
+[c-language-punctuators..3A.1] 0841da636c
+- Parte do [operador condicional](1).
+- Parte da [declaração de label](2).
+- Numa [declaração de membro bit-field](3), introduz a largura.
+- Introduz uma [enum base](4), que especifica o underlying type do enum. (desde C23)
+- Numa [generic association](5), separa o type-id ou `default` da expressão selecionada. (desde C11)
+
+[c-language-punctuators.....1] 18e5a554d2
+- Na [lista de parâmetros](1) de um declarator de função, indica uma [função variadic](2).
+- Numa [definição de macro](3), indica uma macro variadic. (desde C99)
+
+[c-language-punctuators..3F.1] 1202dc097f
+- Parte do [operador condicional](1).
+
+[c-language-punctuators..3A.3A.1] 080bd4b665
+- Num [attribute](1), indica o scope do attribute. (desde C23)
+- Num parâmetro do pré-processador com prefixo (usado por [`#embed`](2) e `__has_embed`), indica o scope. (desde C23)
+
+[c-language-punctuators...1] 195d0e3588
+- [Operador de acesso a membro](1).
+- Na [inicialização](2), introduz um designator de membro de struct/union. (desde C99)
+
+[c-language-punctuators.-.3E.1] 1e5dcb8c69
+- [Operador de acesso a membro](1).
+
+[c-language-punctuators..7E.1] 1b9052dd1a
+- [Operador unário de complemento (também chamado de operador NOT bitwise)](1).
+
+[c-language-punctuators..21.1] 198540b968
+- [Operador NOT lógico](1).
+
+[c-language-punctuators..2B.1] 0d033d620c
+- [Operador unário de mais](1).
+- [Operador binário de mais](2).
+
+[c-language-punctuators.-.1] 016c7b894c
+- [Operador unário de menos](1).
+- [Operador binário de menos](2).
+
+[c-language-punctuators..2A.1] 06dc33d7e8
+- [Operador de indireção](1).
+- [Operador de multiplicação](2).
+- Operador de ponteiro num [declarator](3) ou num [type-id](4).
+- Marca o comprimento de um declarator de variable-length array numa [declaração de função](5). (desde C99)
+
+[c-language-punctuators..2F.1] 094f986cf5
+- [Operador de divisão](1).
+
+[c-language-punctuators..25.1] 173eea4132
+- [Operador de resto](1).
+
+[c-language-punctuators..5E.1] 0a9d89e91c
+- [Operador XOR bitwise](1).
+
+[c-language-punctuators..26.1] 040708e2c8
+- [Operador de endereço](1).
+- [Operador AND bitwise](2).
+
+[c-language-punctuators..7C.1] 0bfff35393
+- [Operador OR bitwise](1).
+
+[c-language-punctuators..3D.1] 1f6717d691
+- [Operador de atribuição simples](1).
+- Na [inicialização](2), separa o objeto da lista de initializers.
+- Numa [definição de enum](3), introduz o valor da enumeration constant.
+
+[c-language-punctuators..3D.3D.1] 0c7c2b183a
+- [Operador de igualdade](1).
+
+[c-language-punctuators..21.3D.1] 1182532d00
+- [Operador de desigualdade](1).
+
+[c-language-punctuators..3C.1] 1b88799a0d
+- [Operador menor que](1).
+- Introduz um nome de header em
+
+[c-language-punctuators..3C.2] 05bc17546e
+- uma [diretiva](1) [`#include`](1)
+- uma [expressão de pré-processamento](1) [`__has_include`](1) (desde C23)
+- uma [diretiva](2) [`#embed`](2) (desde C23)
+- uma [expressão de pré-processamento](2) [`__has_embed`](2) (desde C23)
+- posições implementation-defined dentro de uma [diretiva](3) [`#pragma`](3)
+
+[c-language-punctuators..3E.1] 16eea9838c
+- [Operador maior que](1).
+- Indica o fim de um nome de header em
+
+[c-language-punctuators..3E.2] 05bc17546e
+- uma [diretiva](1) [`#include`](1)
+- uma [expressão de pré-processamento](1) [`__has_include`](1) (desde C23)
+- uma [diretiva](2) [`#embed`](2) (desde C23)
+- uma [expressão de pré-processamento](2) [`__has_embed`](2) (desde C23)
+- posições implementation-defined dentro de uma [diretiva](3) [`#pragma`](3)
+
+[c-language-punctuators..3C.3D.1] 1689be9f07
+- [Operador menor ou igual](1).
+
+[c-language-punctuators..3E.3D.1] 09c51bc103
+- [Operador maior ou igual](1).
+
+[c-language-punctuators..26.26.1] 14cba13dbc
+- [Operador AND lógico](1).
+
+[c-language-punctuators..7C.7C.1] 1c1a3b9c54
+- [Operador OR lógico](1).
+
+[c-language-punctuators..3C.3C.1] 080d69e513
+- [Operador bitwise de deslocamento](1).
+
+[c-language-punctuators..3E.3E.1] 080d69e513
+- [Operador bitwise de deslocamento](1).
+
+[c-language-punctuators..2B.2B.1] 0e7480b624
+- [Operador de incremento](1).
+
+[c-language-punctuators.--.1] 113dd5a748
+- [Operador de decremento](1).
+
+[c-language-punctuators..2C.1] 016b398505
+- [Operador vírgula](1).
+- Separador de lista em
+
+[c-language-punctuators..2C.2] 0077f257f5
+- a lista de declarators numa [declaração](1)
+- a lista de initializers na [inicialização](2), incluindo [compound literals](3) (desde C99)
+- a lista de argumentos numa [expressão de chamada de função](4)
+- a lista de enumerators numa declaração de [enum](5)
+- uma lista de parâmetros de função
+- a lista de parâmetros da macro numa [definição de function-like macro](6)
+- a lista de argumentos da macro numa [chamada de function-like macro](6), a não ser que esteja dentro de um par interno de parênteses
+- a lista de generic associations numa [generic selection expression](7) (desde C11)
+- uma lista de [attributes](8) (desde C23)
+
+[c-language-punctuators..2C.3] 10e274f6a3
+- Numa [static assertion declaration](1), separa os argumentos. (desde C11)
+- Numa [generic selection expression](2), separa a expressão de controle da lista de generic associations. (desde C11)
+
+[c-language-punctuators.See_also.1] 0b587b9a58
+- [Representações alternativas](1) (C95) – grafias alternativas de certos operadores
+- [Documentação de C++](2) sobre a pontuação

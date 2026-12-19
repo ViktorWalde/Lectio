@@ -95,6 +95,9 @@ flowchart LR
     Prefs["PreferencesStore"] --> Viewport
     Timer["BreakTimerStore"] --> Hud & Prefs & Toast
     CodeV["CodeViewStore"] --> Hud & Toast
+    RT["ReaderTranslation<br/>ícone de idioma"] --> BT & Nav & RE & Toast
+    RE["ReaderEditions"] --> Nav & Progress & Toast
+    BT["BrowserTranslator"] --> Nav
     Library["LibraryStore"] --> Source[("CONTENT_SOURCE")]
     Viewport["ViewportStore<br/>(platform/)"]
     Toast["ToastStore"]
@@ -139,7 +142,7 @@ As duas formas do leitor são uma rota só (`readerMatcher`): trocar de seção 
 - **Executar.** `code-block` mostra "Executar ↗" no exemplo marcado `runnable` cuja linguagem tem compilador configurado (C: x86-64 gcc 16.2, id `cg162`). O link é `https://godbolt.org/clientstate/<estado em base64 de URL>`, montado por `core/reader/compiler-explorer.ts` com o código dentro: nada sai do app antes do toque.
 - **Exercícios.** `quiz-block` guarda a escolha só no componente (nada é gravado); depois da escolha, mostra a certa, a explicação e o link para rever. No Livro Aberto, a explicação já ocupa o espaço, escondida (`visibility: hidden`), porque a página foi medida com ela.
 - **Séries na estante.** `ShelfStore.groups` junta os volumes de uma série (`groupBySeries`), em ordem, sob o nome dela; as obras avulsas vêm depois. A capa diz "Volume 2 de 8".
-- **Tradução.** Seção com `language` próprio (o guia em português de uma obra em inglês) não passa pelo tradutor. No resto, a frase é traduzida inteira e os links voltam ao lugar (`relink`): o texto de cada link é traduzido sozinho e procurado na frase traduzida; o que não aparece fica sem link só na tradução.
+- **Idioma e tradução.** O artigo declara o idioma da edição na tela (`lang`), e o código vai com `translate="no"` (`code-listing`, `inline-text`): o tradutor do próprio navegador sabe de onde traduz e não mexe no código. O texto da interface dentro do artigo (o aviso do topo, os rótulos dos créditos, os botões do código, a barra de grifo e as respostas dos exercícios) leva `lang="pt-BR"`, para o leitor de tela não ler o português com a pronúncia da edição em inglês. Seção com `language` próprio não passa pelo ícone de tradução ([§ 9](#9-edições-e-tradutor-nativo-do-navegador)). No resto, a frase é traduzida inteira e os links voltam ao lugar (`relink`): o texto de cada link é traduzido sozinho e procurado na frase traduzida; o que não aparece fica sem link só na tradução.
 
 ### Abrir uma obra
 
@@ -391,13 +394,21 @@ Ao mudar o formato persistido, crie a chave da versão seguinte e registre a mig
 
 **Cópia.** Três níveis: `navigator.clipboard.writeText` (contexto seguro) → `textarea` + `document.execCommand('copy')` (os dois em `SystemClipboard`, `platform/clipboard.ts`) → seleção automática do bloco, feita pelo componente que mostra o código (`CodeListing.selectAll`), com instrução de `Ctrl+C`.
 
-## 9. Tradutor nativo do navegador
+## 9. Edições e tradutor nativo do navegador
 
-Camada 2 da [política de conteúdo](11-politica-de-conteudo.md#camada-2-tradutor-nativo-do-navegador-por-um-ícone-no-leitor): um ícone no leitor traduz a obra aberta para o outro idioma (pt-BR ⇄ inglês) com o tradutor embutido no navegador (Translator API), no próprio aparelho.
+**Edições.** Uma obra pode ter duas edições, a tradução e o original, com as mesmas seções e os mesmos ids de bloco ([11 §7](11-politica-de-conteudo.md#7-idiomas-no-app)). A ficha do manifesto lista as duas (`editions`, `WorkEdition`: idioma, tipo e arquivo). A obra abre na edição padrão (`language` e `file` da ficha), que hoje é a tradução em português.
+
+- **Trocar.** O aviso do topo (`TranslationNote`) diz qual edição está aberta e tem "Ver original" e "Ver tradução". O botão chama `ReaderTranslation.toggle()`, que passa a `ReaderEditions.switch()`: ele salva a posição e chama `NavigationStore.chooseEdition()`. O idioma escolhido vale enquanto o app está aberto, também para o volume seguinte da série.
+- **Carregar.** `NavigationStore` pede a `loadWork(id, idioma)` o arquivo da edição. Enquanto a nova não chega, a anterior fica na tela (`linkedSignal`): o leitor não some nem perde a rolagem. Se a nova não chega (rede, arquivo), a anterior continua: `editionFailed` acusa a falha, `ReaderEditions` volta a escolha para a edição da tela e avisa "Não foi possível abrir o original em inglês…", e um novo toque tenta de novo. Progresso, grifos, links de trecho e a posição do Livro usam o id do bloco e valem nas duas edições.
+- **E o ícone.** Numa obra com edições, o ícone de tradução troca de edição em vez de chamar o tradutor do navegador.
+
+**Tradutor nativo.** Camada 2 da [política de conteúdo](11-politica-de-conteudo.md#camada-2-tradutor-nativo-do-navegador-por-um-ícone-no-leitor): um ícone no leitor traduz a obra aberta para o outro idioma (pt-BR ⇄ inglês) com o tradutor embutido no navegador (Translator API), no próprio aparelho.
 
 ```mermaid
 flowchart LR
     Icon["Ícone no HUD<br/>(computador e celular)"] -->|toggle| RT["ReaderTranslation<br/>(state/)"]
+    RT -->|"obra com edições: switch"| RE["ReaderEditions<br/>(state/)"]
+    RE -->|chooseEdition| Nav["NavigationStore"]
     RT -->|prepare| BT["BrowserTranslator<br/>(state/)"]
     BT -->|"availability · create"| NT["NATIVE_TRANSLATOR<br/>(platform/)"]
     RT -->|"translateSection<br/>(core/translation/)"| NT
@@ -406,7 +417,7 @@ flowchart LR
 ```
 
 - **Onde aparece.** `NATIVE_TRANSLATOR` é `null` onde a API não existe (Safari, Firefox, iPhone) ou fora de contexto seguro. A consulta de disponibilidade tem limite de 3 s: o Chromium dos testes expõe a API, mas nunca responde, e sem resposta o ícone não aparece. O idioma de cada obra vem do campo `language` (`WorkMeta`).
-- **Dois stores.** `BrowserTranslator` cuida do tradutor do navegador: se ele existe para o idioma da obra, quanto do modelo já baixou e um tradutor pronto por par de idiomas (o modelo baixa uma vez e serve as obras seguintes). `ReaderTranslation` traduz a obra aberta e diz ao leitor o que desenhar.
+- **Três stores.** `BrowserTranslator` cuida do tradutor do navegador: se ele existe para o idioma da obra, quanto do modelo já baixou e um tradutor pronto por par de idiomas (o modelo baixa uma vez e serve as obras seguintes). `ReaderEditions` cuida das edições publicadas (qual está na tela, a outra, a troca e a falha). `ReaderTranslation` é o ícone: troca de edição numa obra com edições e, nas outras, traduz a obra aberta e diz ao leitor o que desenhar.
 - **Download no gesto.** Baixar o modelo exige um gesto de quem usa, então `toggle()` chama `prepare()`, e ele `create()`, direto do clique, antes de qualquer `await`. O ícone mostra o progresso em %.
 - **O que traduz.** `core/translation/translate-work.ts` traduz título de seção e blocos, um por vez (o tradutor atende em fila), a seção aberta primeiro. Um parágrafo vai inteiro, para a frase sair natural, e os trechos mantidos (código no meio do texto e termos do glossário) são recolocados no lugar; se o tradutor mexer num deles, o parágrafo é traduzido pedaço por pedaço entre eles. Blocos de código não passam pelo tradutor, e células de tabela com cara de código também não. Um bloco que falha fica no original, e um aviso conta quantos.
 - **Onde aparece o texto.** `displayedWork` troca só as seções já traduzidas, com os mesmos ids de bloco: progresso, grifos, links de trecho e a posição do Livro continuam valendo. O Modo Documentação e a paginação do Livro leem `displayedWork`; o molde do Livro mede o texto traduzido e repagina. Sumário, busca e título da obra ficam no idioma original. O realce de trecho (`mark`) de um parágrafo traduzido inteiro se perde.

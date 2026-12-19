@@ -1,0 +1,23 @@
+[title] 0f518179f8
+Conceitos básicos
+
+[c-language-basic_concepts.intro.0] 16658a22a8
+Esta seção define a terminologia específica e os conceitos usados ao descrever a linguagem de programação C.
+
+[c-language-basic_concepts.intro.1] 0de9c5ef62
+Um programa C é uma sequência de arquivos de texto (em geral, headers e arquivos-fonte) que contêm [declarações](1). Eles passam pela [tradução](2) para virar um programa executável, que é executado quando o sistema operacional chama a [função main](3) dele (a não ser que ele mesmo seja o sistema operacional ou outro programa independente; nesse caso, o ponto de entrada é implementation-defined).
+
+[c-language-basic_concepts.intro.2] 1ae70ddca1
+Certas palavras de um programa C têm significado especial: são as [palavras-chave](1). Outras podem ser usadas como [identificadores](2), que podem identificar [objetos](3), [funções](4), tags de [struct](5), [union](6) ou [enumeration](7), os membros deles, nomes de [typedef](8), [labels](9) ou [macros](10).
+
+[c-language-basic_concepts.intro.3] 1158f78c3a
+Cada identificador (exceto as macros) só é válido dentro de uma parte do programa chamada [scope](1) dele e pertence a um de quatro tipos de [name spaces](2). Alguns identificadores têm [linkage](3), o que faz com que se refiram às mesmas entidades quando aparecem em scopes ou translation units diferentes.
+
+[c-language-basic_concepts.intro.4] 1b46cecb5a
+As definições de funções incluem sequências de [statements](1) e [declarações](2), algumas das quais incluem [expressões](3), que especificam os cálculos que o programa deve fazer.
+
+[c-language-basic_concepts.intro.5] 19755a1b66
+[Declarações](1) e [expressões](2) criam, destroem, acessam e manipulam [objetos](3). Cada [objeto](3), [função](4) e [expressão](2) em C está associado a um [tipo](5).
+
+[c-language-basic_concepts.See_also.1] 1f4108d46e
+- [Documentação de C++](1) sobre os conceitos básicos

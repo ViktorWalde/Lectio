@@ -1,0 +1,53 @@
+[title] 0677aae684
+Definições externas e provisórias
+
+[c-language-extern.intro.0] 1d67025f9a
+No nível mais alto de uma [translation unit](1) (isto é, um arquivo-fonte com todos os #includes depois do pré-processador), todo programa C é uma sequência de [declarações](2), que declaram funções e objetos com [external ou internal linkage](3). Essas declarações se chamam declarações externas, porque aparecem fora de qualquer função.
+
+[c-language-extern.intro.2] 1f03ee48ae
+Objetos declarados por uma declaração externa têm static [storage duration](1) e, por isso, não podem usar os specifiers `auto` ou `register`, exceto que `auto` pode ser usado para inferência de tipo (desde C23). Os identificadores introduzidos por declarações externas têm [file scope](2).
+
+[c-language-extern.Tentative_definitions.0] 1f0835324b
+Tentative definitions
+
+[c-language-extern.Tentative_definitions.1] 112058eb0b
+Uma tentative definition é uma declaração externa sem initializer e sem [storage-class specifier](1) ou com o specifier `static`.
+
+[c-language-extern.Tentative_definitions.2] 07d84aabfd
+Uma tentative definition é uma declaração que pode ou não funcionar como definição. Se há uma definição externa de verdade antes ou depois na mesma translation unit, a tentative definition funciona só como declaração.
+
+[c-language-extern.Tentative_definitions.4] 0bf2abaf52
+Se não há definições na mesma translation unit, a tentative definition funciona como uma definição de verdade que faz a [empty initialization](1) do objeto.
+
+[c-language-extern.Tentative_definitions.6] 064a50e4fa
+Ao contrário das declarações [extern](1), que não mudam o linkage de um identificador se uma declaração anterior já o estabeleceu, as tentative definitions podem discordar no linkage de outra declaração do mesmo identificador. Se duas declarações do mesmo identificador estão em scope e têm linkage diferente, o comportamento é indefinido:
+
+[c-language-extern.Tentative_definitions.8] 11a75b3980
+Uma tentative definition com internal linkage deve ter tipo completo.
+
+[c-language-extern.One_definition_rule.0] 011059623e
+Regra da definição única
+
+[c-language-extern.One_definition_rule.1] 01297fe130
+Cada translation unit pode ter zero ou uma definição externa de cada identificador com [internal linkage](1) (um global `static`).
+
+[c-language-extern.One_definition_rule.2] 1365b9fbf4
+Se um identificador com internal linkage é usado em qualquer expressão que não seja um [`sizeof`](1) não VLA (desde C99), [`_Alignof`](2) (desde C11) (até C23), [`alignof`](2) (desde C23) ou [`typeof`](3) (desde C23), deve haver uma e só uma definição externa desse identificador na translation unit.
+
+[c-language-extern.One_definition_rule.3] 1cd206c6e9
+O programa inteiro pode ter zero ou uma definição externa de cada identificador com [external linkage](1).
+
+[c-language-extern.One_definition_rule.4] 18049849dc
+Se um identificador com external linkage é usado em qualquer expressão que não seja um [`sizeof`](1) não VLA (desde C99), [`_Alignof`](2) (desde C11) (até C23), [`alignof`](2) (desde C23) ou [`typeof`](3) (desde C23), deve haver uma e só uma definição externa desse identificador em algum lugar do programa inteiro.
+
+[c-language-extern.Notes.1] 026aa69aef
+Definições inline em translation units diferentes não estão sujeitas à regra da definição única. Veja [`inline`](1) para os detalhes das definições de funções inline. (desde C99)
+
+[c-language-extern.Notes.2] 14f832f092
+Veja [storage duration e linkage](1) para o significado da palavra-chave `extern` em declarações em file scope
+
+[c-language-extern.Notes.3] 1c3a3532c7
+Veja [definições](1) para a diferença entre declarações e definições.
+
+[c-language-extern.Notes.4] 0c557825aa
+As tentative definitions foram inventadas para padronizar vários jeitos, anteriores ao C89, de fazer a declaração antecipada de identificadores com internal linkage.

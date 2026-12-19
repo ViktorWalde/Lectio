@@ -1,0 +1,101 @@
+[title] 0ea4a83964
+Operadores de atribuição
+
+[c-language-operator_assignment.intro.0] 08425b9a03
+Os operadores de atribuição e de atribuição composta são operadores binários que modificam a variável da esquerda usando o valor da direita.
+
+[c-language-operator_assignment.intro.1] 03f9b09395
+Equivalent of => Equivale a
+basic assignment => atribuição básica
+a becomes equal to b => a passa a ser igual a b
+addition assignment => atribuição com adição
+a becomes equal to the addition of a and b => a passa a ser igual à soma de a e b
+subtraction assignment => atribuição com subtração
+a becomes equal to the subtraction of b from a => a passa a ser igual à subtração de b de a
+multiplication assignment => atribuição com multiplicação
+a becomes equal to the product of a and b => a passa a ser igual ao produto de a e b
+division assignment => atribuição com divisão
+a becomes equal to the division of a by b => a passa a ser igual à divisão de a por b
+modulo assignment => atribuição com módulo
+a becomes equal to the remainder of a divided by b => a passa a ser igual ao resto de a dividido por b
+bitwise AND assignment => atribuição com AND bitwise
+a becomes equal to the bitwise AND of a and b => a passa a ser igual ao AND bitwise de a e b
+bitwise OR assignment => atribuição com OR bitwise
+a becomes equal to the bitwise OR of a and b => a passa a ser igual ao OR bitwise de a e b
+bitwise XOR assignment => atribuição com XOR bitwise
+a becomes equal to the bitwise XOR of a and b => a passa a ser igual ao XOR bitwise de a e b
+bitwise left shift assignment => atribuição com deslocamento bitwise à esquerda
+a becomes equal to a left shifted by b => a passa a ser igual a a deslocado b bits à esquerda
+bitwise right shift assignment => atribuição com deslocamento bitwise à direita
+a becomes equal to a right shifted by b => a passa a ser igual a a deslocado b bits à direita
+
+[c-language-operator_assignment.Simple_assignment.0] 021183d1d8
+Atribuição simples
+
+[c-language-operator_assignment.Simple_assignment.1] 1f08b04c5b
+As expressões com o operador de atribuição simples têm a forma
+
+[c-language-operator_assignment.Simple_assignment.4] 0ae281779e
+- `lhs` – expressão [lvalue modificável](1) de qualquer tipo de objeto completo
+- `rhs` – expressão de qualquer tipo [implicitamente conversível](2) para `lhs` ou [compatível](3) com `lhs`
+
+[c-language-operator_assignment.Simple_assignment.5] 1e3c711b7a
+A atribuição faz a [conversão implícita](1) do valor de `rhs` para o tipo de `lhs` e depois substitui o valor do objeto designado por `lhs` pelo valor convertido de `rhs`.
+
+[c-language-operator_assignment.Simple_assignment.6] 0f605f7e45
+A atribuição também devolve o mesmo valor que foi guardado em `lhs` (por isso, expressões como `a = b = c` são possíveis). A [value category](1) do operador de atribuição é não lvalue (por isso, expressões como `(a=b)=c` são inválidas).
+
+[c-language-operator_assignment.Simple_assignment.7] 092955a878
+`rhs` e `lhs` devem satisfazer uma das condições a seguir:
+
+[c-language-operator_assignment.Simple_assignment.8] 057bb09147
+- `lhs` e `rhs` têm tipo [struct](2) ou [union](3) [compatível](1), ou...
+- `rhs` deve ser [implicitamente conversível](4) para `lhs`, o que implica
+
+[c-language-operator_assignment.Simple_assignment.9] 0c78d6b401
+- `lhs` e `rhs` têm [tipos aritméticos](1); nesse caso, `lhs` pode ser qualificado com [volatile](2) ou [atômico](3) (desde C11)
+- `lhs` e `rhs` têm tipo [ponteiro](4) para tipos [compatíveis](5) (ignorando os qualifiers), ou um dos ponteiros é ponteiro para void, e a [conversão](6) não acrescentaria qualifiers ao tipo apontado. `lhs` pode ser qualificado com [volatile](2) ou [restrict](7) (desde C99), ou [atômico](3) (desde C11).
+- `lhs` é um ponteiro (possivelmente qualificado ou atômico (desde C11)) e `rhs` é uma null pointer constant como [`NULL`](8) ou um valor [`nullptr_t`](9) (desde C23)
+
+[c-language-operator_assignment.Simple_assignment.10] 0492e6d1c6
+- `lhs` tem tipo `_Bool` (possivelmente qualificado ou atômico (desde C11)) e `rhs` é um ponteiro ou um valor [`nullptr_t`](1) (desde C23) (desde C99)
+
+[c-language-operator_assignment.Simple_assignment.11] 152e8fd61a
+- `lhs` tem tipo [`nullptr_t`](1) (possivelmente qualificado ou atômico) e `rhs` tem tipo [`nullptr_t`](1) (desde C23)
+
+[c-language-operator_assignment.Notes.1] 0089239d0e
+Se `rhs` e `lhs` se sobrepõem na memória (por exemplo, são membros da mesma union), o comportamento é indefinido, a não ser que a sobreposição seja exata e os tipos sejam [compatíveis](1).
+
+[c-language-operator_assignment.Notes.2] 16292a93d4
+Embora não se possa atribuir a arrays, um array dentro de uma struct pode ser atribuído a outro objeto do mesmo tipo struct (ou de um compatível).
+
+[c-language-operator_assignment.Notes.3] 12776ab0b5
+O side effect de atualizar `lhs` é [sequenced after](1) as value computations, mas não os side effects, de `lhs` e `rhs`, e as avaliações dos operandos são, como sempre, unsequenced umas em relação às outras (por isso, expressões como `i=++i`; são indefinidas)
+
+[c-language-operator_assignment.Notes.4] 184fd94d2b
+A atribuição tira o alcance e a precisão extras das expressões de ponto flutuante (veja [`FLT_EVAL_METHOD`](1)).
+
+[c-language-operator_assignment.Notes.5] 0ab22b29c9
+Em C++, os operadores de atribuição são expressões lvalue; em C, não.
+
+[c-language-operator_assignment.Compound_assignment.0] 16b59b1044
+Atribuição composta
+
+[c-language-operator_assignment.Compound_assignment.1] 1023275167
+As expressões com operadores de atribuição composta têm a forma
+
+[c-language-operator_assignment.Compound_assignment.4] 1bd0f06163
+- `op` – um de `*=`, `/=` `%=`, `+=` `-=`, `<<=`, `>>=`, `&=`, `^=`, `|=`
+- `lhs`, `rhs` – expressões com [tipos aritméticos](1) (em que `lhs` pode ser qualificado ou atômico), exceto quando `op` é `+=` ou `-=`, que também aceitam tipos ponteiro com as mesmas restrições de + e -
+
+[c-language-operator_assignment.Compound_assignment.5] 0306c4aa84
+A expressão `lhs` `@=` `rhs` é exatamente igual a `lhs` `=` `lhs` `@` `(` `rhs` `)`, exceto que `lhs` é avaliado só uma vez.
+
+[c-language-operator_assignment.Compound_assignment.6] 030e960853
+Se `lhs` tem tipo [atômico](1), a operação se comporta como uma única operação atômica de leitura-modificação-escrita com memory order [`memory_order_seq_cst`](2). (desde C11)
+
+[c-language-operator_assignment.Compound_assignment.7] 02a2674e5b
+Nos tipos atômicos inteiros, a atribuição composta `@=` equivale a:
+
+[c-language-operator_assignment.See_also_2.1] 082cd3a794
+- [Documentação de C++](1) sobre os operadores de atribuição

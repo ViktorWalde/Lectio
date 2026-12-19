@@ -132,7 +132,7 @@ describe('página do cppreference → seção', () => {
     expect(gaps).toEqual({ [GAP.blockInList]: 1, [GAP.nestedList]: 1 });
   });
 
-  it('tabela comum: cabeçalho de <th> e células mescladas sem deslocar as colunas', () => {
+  it('tabela comum: cabeçalho de <th>; a célula de várias linhas repete o texto em cada uma', () => {
     const [table] = blocksOf(`<table class="wikitable"><tbody>
       <tr><th>Precedence</th><th>Operator</th><th>Associativity</th></tr>
       <tr><td rowspan="2">1</td><td>++</td><td rowspan="2">Left-to-right</td></tr>
@@ -142,7 +142,7 @@ describe('página do cppreference → seção', () => {
       tableHeaders: ['Precedence', 'Operator', 'Associativity'],
       tableRows: [
         ['1', '++', 'Left-to-right'],
-        ['', '()', ''],
+        ['1', '()', 'Left-to-right'],
       ],
     });
   });

@@ -1,0 +1,80 @@
+[title] 021392c333
+Inicialização
+
+[c-language-initialization.intro.0] 0100df72e7
+A [declaração](1) de um objeto pode dar o valor inicial dele, pelo processo chamado inicialização.
+
+[c-language-initialization.intro.1] 10b14cbdfd
+Para cada [declarator](1), o initializer, se não for omitido, pode ser um dos seguintes:
+
+[c-language-initialization.intro.3] 1a1dd595f0
+onde `initializer-list` é uma lista não vazia de `initializer` s separados por vírgula (com uma vírgula final opcional), em que cada initializer tem uma de três formas possíveis:
+
+[c-language-initialization.intro.5] 0e891d2c88
+onde `designator-list` é uma lista de designators de array da forma `[` `constant-expression` `]` ou de designators de membro de struct/union da forma `.` `identifier` ; veja [inicialização de arrays](1) e [inicialização de structs](2). (desde C99)
+
+[c-language-initialization.intro.6] 0c46236668
+Observação: além dos initializers, uma `initializer-list` entre chaves pode aparecer em [compound literals](1), que são expressões da forma:
+
+[c-language-initialization.Explanation.1] 05e6e0d5b0
+O initializer especifica o valor inicial guardado num objeto.
+
+[c-language-initialization.Explicit_initialization.0] 15979d5dde
+Inicialização explícita
+
+[c-language-initialization.Explicit_initialization.1] 122c03a7bf
+Se há initializer, veja
+
+[c-language-initialization.Explicit_initialization.2] 1b93fe5b36
+- [inicialização de escalares](1), para a inicialização de tipos escalares
+- [inicialização de arrays](2), para a inicialização de tipos array
+- [inicialização de structs](3), para a inicialização de tipos struct e union.
+
+[c-language-initialization.Implicit_initialization.0] 1352ce0e6e
+Inicialização implícita
+
+[c-language-initialization.Implicit_initialization.1] 17c4b7e0e6
+Se não há initializer:
+
+[c-language-initialization.Implicit_initialization.2] 0fd39cfe31
+- objetos com automatic [storage duration](1) são inicializados com valores indeterminados (que podem ser [trap representations](2))
+- objetos com static e thread-local [storage duration](1) recebem empty initialization
+
+[c-language-initialization.Empty_initialization.0] 0cc2f9b2a9
+Empty initialization
+
+[c-language-initialization.Empty_initialization.1] 031d5f6666
+Um objeto recebe empty initialization se for inicializado explicitamente pelo initializer `= {}`. (desde C23)
+
+[c-language-initialization.Empty_initialization.2] 148f8ad98b
+Em alguns casos, um objeto recebe empty initialization se não for inicializado explicitamente, isto é:
+
+[c-language-initialization.Empty_initialization.3] 035f111178
+- ponteiros são inicializados com o valor de null pointer do tipo deles
+- objetos de tipos inteiros são inicializados com zero sem sinal
+- objetos de tipos de ponto flutuante são inicializados com zero positivo
+- todos os elementos de arrays, todos os membros de structs e o primeiro membro de unions recebem empty initialization, recursivamente, e todos os padding bits são inicializados com zero
+
+[c-language-initialization.Empty_initialization.4] 0bb6fc290a
+(nas plataformas em que os valores de null pointer e os zeros de ponto flutuante são representados com todos os bits em zero, essa forma de inicialização dos objetos estáticos costuma ser implementada pondo-os na seção .bss da imagem do programa)
+
+[c-language-initialization.Notes.1] 1bc07c6dd9
+Ao inicializar um objeto com static ou thread-local [storage duration](1), toda `expression` no initializer deve ser uma [constant expression](2) ou uma [string literal](3).
+
+[c-language-initialization.Notes.2] 0c08f686d3
+Initializers não podem ser usados em declarações de objetos de incomplete type, de VLAs e de objetos de block scope com linkage.
+
+[c-language-initialization.Notes.3] 0b6ab48d0d
+Os valores iniciais dos parâmetros de função são estabelecidos como se por atribuição a partir dos argumentos de uma [chamada de função](1), e não por inicialização.
+
+[c-language-initialization.Notes.4] 118a8dd08b
+Se um valor indeterminado é usado como argumento de qualquer chamada da biblioteca padrão, o comportamento é indefinido. Fora isso, o resultado de qualquer expressão que envolva valores indeterminados é um valor indeterminado (por exemplo, com `int n;`, `n` pode não ser igual a si mesmo na comparação e pode parecer mudar de valor em leituras seguidas)
+
+[c-language-initialization.Notes.5] 0b8ad0ae5e
+Não há em C uma construção especial que corresponda à [value initialization](1) do C++; no entanto, `= {0}` (ou `(T){0}` em compound literals) (desde C99) pode ser usado no lugar dela, já que a norma de C não permite structs vazias, unions vazias nem arrays de tamanho zero. (até C23)
+
+[c-language-initialization.Notes.6] 09ea236713
+O initializer vazio `= {}` (ou `(T){}` em compound literals) pode ser usado para obter a mesma semântica da [value initialization](1) do C++. (desde C23)
+
+[c-language-initialization.See_also.1] 1b8bd29609
+- [Documentação de C++](1) sobre inicialização

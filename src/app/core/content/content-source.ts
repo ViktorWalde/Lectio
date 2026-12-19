@@ -17,8 +17,11 @@ export interface ContentCatalog {
  */
 export interface ContentSource {
   loadCatalog(): Promise<ContentCatalog>;
-  /** Obra completa. Rejeita com WorkNotFoundError se o id não existe no acervo. */
-  loadWork(workId: string): Promise<Work>;
+  /**
+   * Obra completa. Com `language`, a edição nesse idioma, se a obra tiver uma; senão, a edição
+   * padrão. Rejeita com WorkNotFoundError se o id não existe no acervo.
+   */
+  loadWork(workId: string, language?: string): Promise<Work>;
 }
 
 /** A obra pedida não existe: o leitor mostra "não encontrada" em vez de abrir outra no lugar. */

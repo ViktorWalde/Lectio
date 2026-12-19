@@ -1,0 +1,411 @@
+[title] 1b9fd66de2
+Conversões implícitas
+
+[c-language-conversion.intro.0] 02c80e01cf
+Quando uma expressão é usada num contexto em que se espera um valor de outro tipo, pode ocorrer uma conversão:
+
+[c-language-conversion.intro.2] 05ed72d30a
+As conversões ocorrem nas seguintes situações:
+
+[c-language-conversion.Conversion_as_if_by_assignment.0] 1568214666
+Conversão como se por atribuição
+
+[c-language-conversion.Conversion_as_if_by_assignment.1] 00b1fc0620
+- No operador de [atribuição](1), o valor do operando da direita é convertido para o tipo sem qualifiers do operando da esquerda.
+- Na [inicialização escalar](2), o valor da expressão do initializer é convertido para o tipo sem qualifiers do objeto inicializado
+- Numa [expressão de chamada de função](3) para uma função com prototype, o valor de cada expressão de argumento é convertido para o tipo declarado, sem qualifiers, do parâmetro correspondente
+- Num [return statement](4), o valor do operando de `return` é convertido para um objeto com o tipo de retorno da função
+
+[c-language-conversion.Conversion_as_if_by_assignment.2] 102ae828b0
+Note que a atribuição de fato, além da conversão, também remove o alcance e a precisão extras dos tipos de ponto flutuante e proíbe sobreposições; essas características não se aplicam à conversão como se por atribuição.
+
+[c-language-conversion.Default_argument_promotions.0] 057ef58b0c
+Default argument promotions
+
+[c-language-conversion.Default_argument_promotions.1] 0bcff0ecc7
+Numa [expressão de chamada de função](1), quando a chamada é feita para
+
+[c-language-conversion.Default_argument_promotions.2] 156f90e788
+1) uma [função sem prototype](1) (até C23)
+
+[c-language-conversion.Default_argument_promotions.3] 1c6c923f84
+2) uma [função variadic](1), em que a expressão do argumento é um dos argumentos finais, que correspondem ao parâmetro de reticências
+
+[c-language-conversion.Default_argument_promotions.4] 137d9579ac
+Cada argumento de tipo inteiro passa pela integer promotion (veja abaixo), e cada argumento de tipo `float` é convertido implicitamente para o tipo `double`
+
+[c-language-conversion.Default_argument_promotions.6] 094d9b990e
+Note que [`float complex`](1) e [`float imaginary`](2) não são promovidos para [`double complex`](1) e [`double imaginary`](2) nesse contexto. (desde C99)
+
+[c-language-conversion.Usual_arithmetic_conversions.0] 119f06d2d6
+Usual arithmetic conversions
+
+[c-language-conversion.Usual_arithmetic_conversions.1] 1d82685944
+Os argumentos dos seguintes operadores aritméticos passam por conversões implícitas para obter o tipo real comum, que é o tipo em que o cálculo é feito:
+
+[c-language-conversion.Usual_arithmetic_conversions.2] 1bab61821c
+- [aritmética binária](1) `*`, `/`, `%`, `+`, `-`
+- [operadores relacionais](2) `<`, `>`, `<=`, `>=`, `==`, `!=`
+- [aritmética bitwise binária](1) `&`, `^`, `|`,
+- o [operador condicional](3) `?:`
+
+[c-language-conversion.Usual_arithmetic_conversions.3] 05cd619c70
+1) Se um operando tem tipo de ponto flutuante decimal, o outro operando não pode ter tipo de ponto flutuante padrão, (desde C23)
+
+[c-language-conversion.Usual_arithmetic_conversions.4] 110f5299dc
+complexo nem imaginário.
+
+[c-language-conversion.Usual_arithmetic_conversions.5] 1418b7735a
+- Primeiro, se o tipo de algum operando é _Decimal128, o outro operando é convertido para _Decimal128.
+- Senão, se o tipo de algum operando é _Decimal64, o outro operando é convertido para _Decimal64.
+- Senão, se o tipo de algum operando é _Decimal32, o outro operando é convertido para _Decimal32.
+
+[c-language-conversion.Usual_arithmetic_conversions.6] 1c3c77a95c
+2) Senão, se um operando é `long double`, [`long double complex`](1) ou [`long double imaginary`](2) (desde C99), o outro operando é convertido implicitamente assim:
+
+[c-language-conversion.Usual_arithmetic_conversions.7] 01267943cb
+- tipo inteiro ou de ponto flutuante real para `long double`
+
+[c-language-conversion.Usual_arithmetic_conversions.8] 10c5f75a44
+- tipo complexo para [`long double complex`](1) (desde C99)
+- tipo imaginário para [`long double imaginary`](2) (desde C99)
+
+[c-language-conversion.Usual_arithmetic_conversions.9] 0880d44202
+3) Senão, se um operando é `double`, [`double complex`](1) ou [`double imaginary`](2) (desde C99), o outro operando é convertido implicitamente assim:
+
+[c-language-conversion.Usual_arithmetic_conversions.10] 0b06248759
+- tipo inteiro ou de ponto flutuante real para `double`
+
+[c-language-conversion.Usual_arithmetic_conversions.11] 08b0d7a96b
+- tipo complexo para [`double complex`](1) (desde C99)
+- tipo imaginário para [`double imaginary`](2) (desde C99)
+
+[c-language-conversion.Usual_arithmetic_conversions.12] 0badc1f445
+4) Senão, se um operando é `float`, [`float complex`](1) ou [`float imaginary`](2) (desde C99), o outro operando é convertido implicitamente assim:
+
+[c-language-conversion.Usual_arithmetic_conversions.13] 004036599c
+- tipo inteiro para `float` (o único tipo real possível é float, que fica como está)
+
+[c-language-conversion.Usual_arithmetic_conversions.14] 155d2ccb41
+- tipo complexo continua [`float complex`](1) (desde C99)
+- tipo imaginário continua [`float imaginary`](2) (desde C99)
+
+[c-language-conversion.Usual_arithmetic_conversions.15] 10fa3324e7
+5) Senão, os dois operandos são inteiros. Os dois passam pelas integer promotions (veja abaixo); depois da integer promotion, vale um dos casos a seguir:
+
+[c-language-conversion.Usual_arithmetic_conversions.16] 18dcc319c3
+- Se os tipos são iguais, esse tipo é o tipo comum.
+- Senão, os tipos são diferentes:
+- – Se os tipos têm a mesma sinalização (os dois com sinal ou os dois sem sinal), o operando cujo tipo tem o conversion rank¹ menor é convertido implicitamente² para o outro tipo.
+- – Senão, os operandos têm sinalização diferente:
+- – – Se o tipo sem sinal tem conversion rank maior ou igual ao do tipo com sinal, o operando de tipo com sinal é convertido implicitamente para o tipo sem sinal.
+- – – Senão, o tipo sem sinal tem conversion rank menor que o do tipo com sinal:
+- – – – Se o tipo com sinal pode representar todos os valores do tipo sem sinal, o operando de tipo sem sinal é convertido implicitamente para o tipo com sinal.
+- – – – Senão, os dois operandos passam por conversão implícita para o tipo sem sinal correspondente ao tipo do operando com sinal.
+
+[c-language-conversion.Usual_arithmetic_conversions.17] 084dbf6677
+1. Veja "Integer promotions" abaixo para as regras de rank.
+
+[c-language-conversion.Usual_arithmetic_conversions.18] 11df2fe740
+2. Veja "Integer conversions", em "Implicit conversion semantics", abaixo.
+
+[c-language-conversion.Usual_arithmetic_conversions.20] 1559ce5c8d
+O tipo do resultado é determinado assim: (desde C99)
+
+[c-language-conversion.Usual_arithmetic_conversions.21] 1f0f42817e
+- se os dois operandos são complexos, o tipo do resultado é complexo
+- se os dois operandos são imaginários, o tipo do resultado é imaginário
+- se os dois operandos são reais, o tipo do resultado é real
+- se os dois operandos de ponto flutuante têm domínios de tipo diferentes (complexo e real, complexo e imaginário, ou imaginário e real), o tipo do resultado é complexo
+
+[c-language-conversion.Usual_arithmetic_conversions.23] 1dec4e5cb2
+Como sempre, o resultado de um operador de ponto flutuante pode ter alcance e precisão maiores que os indicados pelo tipo dele (veja [`FLT_EVAL_METHOD`](1)).
+
+[c-language-conversion.Usual_arithmetic_conversions.24] 13a22ddf79
+Observação: operandos reais e imaginários não são convertidos implicitamente para complexos porque isso exigiria cálculo extra e produziria resultados indesejados em certos casos com infinitos, NaNs e zeros com sinal. Por exemplo, se os reais fossem convertidos para complexos, 2.0×(3.0+i∞) seria avaliado como (2.0+i0.0)×(3.0+i∞) ⇒ (2.0×3.0–0.0×∞) + i(2.0×∞+0.0×3.0) ⇒ NaN+i∞, em vez do correto 6.0+i∞. Se os imaginários fossem convertidos para complexos, i2.0×(∞+i3.0) seria avaliado como (0.0+i2.0) × (∞+i3.0) ⇒ (0.0×∞ – 2.0×3.0) + i(0.0×3.0 + 2.0×∞) ⇒ NaN + i∞, em vez de –6.0 + i∞. (desde C99)
+
+[c-language-conversion.Usual_arithmetic_conversions.25] 13cee8876b
+Observação: independentemente das usual arithmetic conversions, o cálculo sempre pode ser feito num tipo mais estreito que o especificado por estas regras, pela [as-if rule](1)
+
+[c-language-conversion.Value_transformations.0] 15b06c7412
+Transformações de valor
+
+[c-language-conversion.Lvalue_conversion.0] 0ddfb2b812
+Lvalue conversion
+
+[c-language-conversion.Lvalue_conversion.1] 0dc91d3802
+Qualquer [expressão lvalue](1) de qualquer tipo que não seja array, quando usada em qualquer contexto que não seja
+
+[c-language-conversion.Lvalue_conversion.2] 1cb2261400
+- como operando do [operador de endereço](1) (se permitido)
+- como operando dos [operadores de incremento e decremento](2) pré e pós-fixos.
+- como operando da esquerda do operador de [acesso a membro](1) (ponto).
+- como operando da esquerda dos operadores de [atribuição e atribuição composta](3).
+- como operando de [sizeof](4)
+
+[c-language-conversion.Lvalue_conversion.3] 1968bf8fee
+passa pela lvalue conversion: o tipo continua o mesmo, mas perde os qualifiers [const](1)/[volatile](2)/[restrict](3) e as propriedades de [atômico](4), se houver. O valor continua o mesmo, mas perde as propriedades de lvalue (pode não ser mais possível tomar o endereço).
+
+[c-language-conversion.Lvalue_conversion.4] 0aced8ac2d
+Se o lvalue tem incomplete type, o comportamento é indefinido.
+
+[c-language-conversion.Lvalue_conversion.5] 0da5204405
+Se o lvalue designa um objeto de automatic storage duration cujo endereço nunca foi tomado, e se esse objeto não foi inicializado (não foi declarado com initializer e nenhuma atribuição foi feita a ele antes do uso), o comportamento é indefinido.
+
+[c-language-conversion.Lvalue_conversion.6] 1bd211e1b8
+Essa conversão modela a leitura do valor do objeto na memória a partir da posição dele.
+
+[c-language-conversion.Array_to_pointer_conversion.0] 1fde0869a5
+Conversão de array para ponteiro
+
+[c-language-conversion.Array_to_pointer_conversion.1] 015deac601
+Qualquer [expressão lvalue](1) de [tipo array](2), quando usada em qualquer contexto que não seja
+
+[c-language-conversion.Array_to_pointer_conversion.2] 03ba15e75e
+- como operando do [operador de endereço](1)
+- como operando de [sizeof](2)
+- como operando de [typeof](3) e [typeof_unqual](3) (desde C23)
+- como a string literal usada na [inicialização de array](4)
+
+[c-language-conversion.Array_to_pointer_conversion.3] 16365ab3e6
+passa por uma conversão para o ponteiro não lvalue para o primeiro elemento dela.
+
+[c-language-conversion.Array_to_pointer_conversion.4] 03db2cbca4
+Se o array foi declarado [register](1), o comportamento é indefinido.
+
+[c-language-conversion.Function_to_pointer_conversion.0] 1ad0c226c0
+Conversão de função para ponteiro
+
+[c-language-conversion.Function_to_pointer_conversion.1] 1b4b5785b5
+Qualquer expressão function designator, quando usada em qualquer contexto que não seja
+
+[c-language-conversion.Function_to_pointer_conversion.2] 096d628989
+- como operando do [operador de endereço](1)
+- como operando de [sizeof](2)
+- como operando de [typeof](3) e [typeof_unqual](3) (desde C23)
+
+[c-language-conversion.Function_to_pointer_conversion.3] 1a4fd1ebec
+passa por uma conversão para o ponteiro não lvalue para a função designada pela expressão.
+
+[c-language-conversion.Implicit_conversion_semantics.0] 0c1dd1358f
+Semântica da conversão implícita
+
+[c-language-conversion.Implicit_conversion_semantics.1] 11e2b5cf19
+A conversão implícita, seja como se por atribuição, seja uma usual arithmetic conversion, tem duas etapas:
+
+[c-language-conversion.Implicit_conversion_semantics.2] 0b7247b87e
+1) transformação de valor (se aplicável)
+
+[c-language-conversion.Implicit_conversion_semantics.3] 113400b693
+2) uma das conversões listadas abaixo (se ela puder produzir o tipo de destino)
+
+[c-language-conversion.Compatible_types.0] 17ca6c3178
+Compatible types
+
+[c-language-conversion.Compatible_types.1] 0429115e00
+A conversão de um valor de qualquer tipo para qualquer [compatible type](1) nunca faz nada e não muda a representação.
+
+[c-language-conversion.Integer_promotions.0] 05291d281c
+Integer promotions
+
+[c-language-conversion.Integer_promotions.1] 00a7bae5d3
+A integer promotion é a conversão implícita de um valor de qualquer tipo inteiro com rank menor ou igual ao rank de int, ou de um [bit-field](1) de tipo `_Bool` (até C23) `bool` (desde C23), `int`, `signed int` ou `unsigned int`, para um valor de tipo `int` ou `unsigned int`.
+
+[c-language-conversion.Integer_promotions.2] 103882f023
+Se `int` pode representar toda a faixa de valores do tipo original (ou a faixa de valores do bit-field original), o valor é convertido para o tipo `int`. Caso contrário, o valor é convertido para `unsigned int`.
+
+[c-language-conversion.Integer_promotions.3] 06d6cfff3d
+O valor de um bit-field de tipo inteiro de precisão exata (bit-precise) é convertido para o tipo inteiro bit-precise correspondente. Fora isso, os tipos inteiros bit-precise ficam isentos das regras de integer promotion. (desde C23)
+
+[c-language-conversion.Integer_promotions.4] 04a549ef4d
+As integer promotions preservam o valor, incluindo o sinal:
+
+[c-language-conversion.Integer_promotions.6] 19ee7ee3be
+O rank citado acima é uma propriedade de todo [tipo inteiro](1) e é definido assim:
+
+[c-language-conversion.Integer_promotions.7] 14c7b5b27c
+1) os ranks de todos os tipos inteiros com sinal são diferentes e crescem com a precisão: rank de `signed char` < rank de `short` < rank de `int` < rank de `long int` < rank de `long long int`
+
+[c-language-conversion.Integer_promotions.8] 0772283c34
+2) os ranks de todos os tipos inteiros com sinal são iguais aos ranks dos tipos inteiros sem sinal correspondentes
+
+[c-language-conversion.Integer_promotions.9] 1db3e270d0
+3) o rank de qualquer tipo inteiro padrão é maior que o rank de qualquer tipo inteiro estendido ou tipo inteiro bit-precise (desde C23) do mesmo tamanho (isto é, rank de `__int64` < rank de `long long int`, mas rank de `long long` < rank de `__int128`, pela regra `(1)`)
+
+[c-language-conversion.Integer_promotions.10] 04800f636f
+4) o rank de `char` é igual ao rank de `signed char` e ao rank de `unsigned char`
+
+[c-language-conversion.Integer_promotions.11] 0de884cadf
+5) o rank de `_Bool` (até C23) `bool` (desde C23) é menor que o rank de qualquer outro tipo inteiro padrão
+
+[c-language-conversion.Integer_promotions.12] 125173dedb
+6) o rank de qualquer enumerated type é igual ao rank do tipo inteiro compatível com ele
+
+[c-language-conversion.Integer_promotions.13] 1def1d8ff4
+7) o rank é transitivo: se rank de T1 < rank de T2 e rank de T2 < rank de T3, então rank de T1 < rank de T3
+
+[c-language-conversion.Integer_promotions.14] 09526c9100
+8) o rank de um tipo inteiro bit-precise com sinal deve ser maior que o rank de qualquer tipo inteiro padrão com largura menor e de qualquer tipo inteiro bit-precise com largura menor. (desde C23)
+
+[c-language-conversion.Integer_promotions.15] 134d88e6b0
+9) o rank de qualquer tipo inteiro bit-precise em relação a um tipo inteiro estendido da mesma largura é implementation-defined.
+
+[c-language-conversion.Integer_promotions.16] 0bd6112523
+10) qualquer aspecto do rank relativo dos tipos inteiros estendidos não coberto acima é implementation-defined.
+
+[c-language-conversion.Integer_promotions.17] 15ae60796c
+Observação: as integer promotions só são aplicadas
+
+[c-language-conversion.Integer_promotions.18] 1f39dff01f
+- como parte das usual arithmetic conversions (veja acima)
+- como parte das default argument promotions (veja acima)
+- ao operando dos operadores aritméticos unários `+` e `-`
+- ao operando do operador bitwise unário `~`
+- aos dois operandos dos operadores de deslocamento `<<` e `>>`
+
+[c-language-conversion.Boolean_conversion.0] 13808cf28b
+Conversão booleana
+
+[c-language-conversion.Boolean_conversion.1] 1951a6dfc0
+Um valor de qualquer tipo escalar pode ser convertido implicitamente para `_Bool` (até C23) `bool` (desde C23). Os valores que são iguais, na comparação, a uma integer constant expression de valor zero (até C23) que são zero (nos tipos aritméticos), nulos (nos tipos ponteiro) ou que têm tipo [`nullptr_t`](1) (desde C23) são convertidos para `0` (até C23) `false` (desde C23); todos os outros valores são convertidos para `1` (até C23) `true` (desde C23).
+
+[c-language-conversion.Integer_conversions.0] 1fcbb49487
+Integer conversions
+
+[c-language-conversion.Integer_conversions.1] 0d9c22137b
+Um valor de qualquer tipo inteiro pode ser convertido implicitamente para qualquer outro tipo inteiro. Exceto nos casos cobertos pelas promoções e pelas conversões booleanas acima, as regras são:
+
+[c-language-conversion.Integer_conversions.2] 09f767e976
+- se o tipo de destino pode representar o valor, o valor não muda
+- senão, se o tipo de destino é sem sinal, o valor 2^b, em que b é o número de bits de valor do tipo de destino, é subtraído ou somado repetidamente ao valor de origem até o resultado caber no tipo de destino. Em outras palavras, os inteiros sem sinal implementam aritmética modular.
+- senão, se o tipo de destino é com sinal, o comportamento é implementation-defined (o que pode incluir levantar um sinal)
+
+[c-language-conversion.Real_floating-integer_conversions.0] 00b5127a0e
+Conversões entre ponto flutuante real e inteiro
+
+[c-language-conversion.Real_floating-integer_conversions.1] 0d12bb0806
+Um valor finito de qualquer tipo de ponto flutuante real pode ser convertido implicitamente para qualquer tipo inteiro. Exceto no caso coberto pela conversão booleana acima, as regras são:
+
+[c-language-conversion.Real_floating-integer_conversions.2] 1d223319fa
+- A parte fracionária é descartada (truncamento em direção a zero).
+
+[c-language-conversion.Real_floating-integer_conversions.3] 0ef5878b3a
+- Se o valor resultante pode ser representado no tipo de destino, esse valor é usado
+- senão, o comportamento é indefinido
+
+[c-language-conversion.Real_floating-integer_conversions.5] 05c1511495
+Um valor de qualquer tipo inteiro pode ser convertido implicitamente para qualquer tipo de ponto flutuante real.
+
+[c-language-conversion.Real_floating-integer_conversions.6] 138281040f
+- se o valor pode ser representado exatamente no tipo de destino, ele não muda
+- se o valor pode ser representado, mas não exatamente, o resultado é, por escolha da implementação, o valor mais próximo acima ou o mais próximo abaixo, embora, se a aritmética IEEE é suportada, o arredondamento seja para o mais próximo. Não é especificado se [`FE_INEXACT`](1) é levantada nesse caso.
+- se o valor não pode ser representado, o comportamento é indefinido, embora, se a aritmética IEEE é suportada, [`FE_INVALID`](1) seja levantada e o valor do resultado não seja especificado.
+
+[c-language-conversion.Real_floating-integer_conversions.7] 1aaead2fad
+O resultado dessa conversão pode ter alcance e precisão maiores que os indicados pelo tipo de destino (veja [`FLT_EVAL_METHOD`](1)).
+
+[c-language-conversion.Real_floating-integer_conversions.8] 0335197519
+Se for preciso controlar [`FE_INEXACT`](1) nas conversões de ponto flutuante para inteiro, podem ser usadas [`rint`](2) e [`nearbyint`](3).
+
+[c-language-conversion.Real_floating-point_conversions.0] 044fdf3113
+Conversões entre pontos flutuantes reais
+
+[c-language-conversion.Real_floating-point_conversions.1] 037ff1d5db
+Um valor de qualquer tipo de ponto flutuante real pode ser convertido implicitamente para qualquer outro tipo de ponto flutuante real.
+
+[c-language-conversion.Real_floating-point_conversions.2] 0338589df5
+- Se o valor pode ser representado exatamente no tipo de destino, ele não muda
+- se o valor pode ser representado, mas não exatamente, o resultado é o valor mais próximo acima ou o mais próximo abaixo (em outras palavras, o sentido do arredondamento é implementation-defined), embora, se a aritmética IEEE é suportada, o arredondamento seja para o mais próximo
+- se o valor não pode ser representado, o comportamento é indefinido
+
+[c-language-conversion.Real_floating-point_conversions.3] 1aaead2fad
+O resultado dessa conversão pode ter alcance e precisão maiores que os indicados pelo tipo de destino (veja [`FLT_EVAL_METHOD`](1)).
+
+[c-language-conversion.Complex_type_conversions.0] 1eec28173e
+Conversões entre tipos complexos
+
+[c-language-conversion.Complex_type_conversions.1] 0b7b397881
+Um valor de qualquer tipo complexo pode ser convertido implicitamente para qualquer outro tipo complexo. A parte real e a parte imaginária seguem, cada uma, as regras de conversão dos tipos de ponto flutuante reais.
+
+[c-language-conversion.Imaginary_type_conversions.0] 03233b3036
+Conversões entre tipos imaginários
+
+[c-language-conversion.Imaginary_type_conversions.1] 05acadfe71
+Um valor de qualquer tipo imaginário pode ser convertido implicitamente para qualquer outro tipo imaginário. A parte imaginária segue as regras de conversão dos tipos de ponto flutuante reais.
+
+[c-language-conversion.Real-complex_conversions.0] 0766bb4376
+Conversões entre real e complexo
+
+[c-language-conversion.Real-complex_conversions.1] 089b61d431
+Um valor de qualquer tipo de ponto flutuante real pode ser convertido implicitamente para qualquer tipo complexo.
+
+[c-language-conversion.Real-complex_conversions.2] 01514fc93b
+- A parte real do resultado é determinada pelas regras de conversão dos tipos de ponto flutuante reais
+- A parte imaginária do resultado é zero positivo (ou zero sem sinal em sistemas que não são IEEE)
+
+[c-language-conversion.Real-complex_conversions.3] 1e4feea289
+Um valor de qualquer tipo complexo pode ser convertido implicitamente para qualquer tipo de ponto flutuante real
+
+[c-language-conversion.Real-complex_conversions.4] 10063bd427
+- A parte real é convertida segundo as regras dos tipos de ponto flutuante reais
+- A parte imaginária é descartada
+
+[c-language-conversion.Real-complex_conversions.5] 1becc9a10e
+Observação: na conversão de complexo para real, um NaN na parte imaginária não se propaga para o resultado real.
+
+[c-language-conversion.Real-imaginary_conversions.0] 07caf708fd
+Conversões entre real e imaginário
+
+[c-language-conversion.Real-imaginary_conversions.1] 17ae102f45
+Um valor de qualquer tipo imaginário pode ser convertido implicitamente para qualquer tipo real (inteiro ou de ponto flutuante). O resultado é sempre um zero positivo (ou sem sinal), exceto quando o tipo de destino é `_Bool` (até C23) `bool` (desde C23); nesse caso, valem as regras da conversão booleana.
+
+[c-language-conversion.Real-imaginary_conversions.2] 11fe5919f4
+Um valor de qualquer tipo real pode ser convertido implicitamente para qualquer tipo imaginário. O resultado é sempre um zero imaginário positivo.
+
+[c-language-conversion.Complex-imaginary_conversions.0] 0acd4b3445
+Conversões entre complexo e imaginário
+
+[c-language-conversion.Complex-imaginary_conversions.1] 084c30592c
+Um valor de qualquer tipo imaginário pode ser convertido implicitamente para qualquer tipo complexo.
+
+[c-language-conversion.Complex-imaginary_conversions.2] 0c8be0a9dc
+- A parte real do resultado é o zero positivo
+- A parte imaginária do resultado segue as regras de conversão dos tipos reais correspondentes
+
+[c-language-conversion.Complex-imaginary_conversions.3] 0860e0d9ab
+Um valor de qualquer tipo complexo pode ser convertido implicitamente para qualquer tipo imaginário
+
+[c-language-conversion.Complex-imaginary_conversions.4] 10d5bc2efe
+- A parte real é descartada
+- A parte imaginária do resultado segue as regras de conversão dos tipos reais correspondentes
+
+[c-language-conversion.Pointer_conversions.0] 10c9e4c1c8
+Conversões de ponteiros
+
+[c-language-conversion.Pointer_conversions.1] 16b0378d82
+Um ponteiro para `void` pode ser convertido implicitamente de e para qualquer ponteiro para tipo de objeto, com a seguinte semântica:
+
+[c-language-conversion.Pointer_conversions.2] 00cb162f66
+- Se um ponteiro para objeto é convertido para ponteiro para void e de volta, o valor dele é igual ao do ponteiro original na comparação.
+- Nenhuma outra garantia é dada
+
+[c-language-conversion.Pointer_conversions.4] 127d4a3b35
+Um ponteiro para um tipo sem qualifiers pode ser convertido implicitamente para ponteiro para a versão qualificada desse tipo (em outras palavras, os qualifiers [const](1), [volatile](2) e [restrict](3) podem ser acrescentados). O ponteiro original e o resultado são iguais na comparação.
+
+[c-language-conversion.Pointer_conversions.6] 14dd9257c8
+Qualquer [constant expression](1) inteira com valor `0`, assim como uma expressão inteira de valor zero com cast para o tipo `void*`, pode ser convertida implicitamente para qualquer tipo ponteiro (tanto ponteiro para objeto quanto ponteiro para função). O resultado é o null pointer value do tipo dele, que com certeza é diferente, na comparação, de qualquer valor não nulo de ponteiro desse tipo. Essa expressão inteira ou void* é chamada de null pointer constant, e a biblioteca padrão oferece uma definição dessa constante como a macro [`NULL`](2).
+
+[c-language-conversion.Notes.1] 015d3c27e5
+Embora o overflow de inteiro com sinal em qualquer operador aritmético seja undefined behavior, o overflow de um tipo inteiro com sinal numa integer conversion é apenas unspecified behavior.
+
+[c-language-conversion.Notes.2] 02b3df6c9e
+Por outro lado, embora o overflow de inteiro sem sinal em qualquer operador aritmético (e numa integer conversion) seja uma operação bem definida, que segue as regras da aritmética modular, o overflow de um inteiro sem sinal numa conversão de ponto flutuante para inteiro é undefined behavior: os valores de tipo de ponto flutuante real que podem ser convertidos para inteiro sem sinal são os do intervalo aberto (-1; Unnn_MAX+1).
+
+[c-language-conversion.Notes.4] 166385f0db
+As conversões entre ponteiros e inteiros (exceto de ponteiro para `_Bool` (até C23) `bool` (desde C23) e (desde C99) de integer constant expression com valor zero para ponteiro), entre ponteiros para objetos (exceto quando a origem ou o destino é ponteiro para void) e as conversões entre ponteiros para funções (exceto quando as funções têm compatible types) nunca são implícitas e exigem um [operador de cast](1).
+
+[c-language-conversion.Notes.5] 0cf74bfbde
+Não há conversões (implícitas nem explícitas) entre ponteiros para funções e ponteiros para objetos (incluindo void*) ou inteiros.
+
+[c-language-conversion.See_also.1] 022fe99162
+- [Documentação de C++](1) sobre conversões implícitas

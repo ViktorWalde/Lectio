@@ -1,0 +1,57 @@
+[title] 09676c1d09
+Inclusão condicional
+
+[c-preprocessor-conditional.intro.0] 0759457974
+O pré-processador permite a compilação condicional de partes do arquivo-fonte. Esse comportamento é controlado pelas diretivas `#if`, `#else`, `#elif`, `#ifdef`, `#ifndef`, `#elifdef`, `#elifndef` (desde C23) e `#endif`.
+
+[c-preprocessor-conditional.Explanation.1] 1289c6a2e5
+O bloco de pré-processamento condicional começa com uma diretiva `#if`, `#ifdef` ou `#ifndef`, depois tem, opcionalmente, qualquer número de diretivas `#elif`, `#elifdef` ou `#elifndef` (desde C23), depois, opcionalmente, no máximo uma diretiva `#else`, e termina com a diretiva `#endif`. Os blocos de pré-processamento condicional internos são processados separadamente.
+
+[c-preprocessor-conditional.Explanation.2] 1b8351d070
+Cada uma das diretivas `#if`, `#ifdef`, `#ifndef`, `#elif`, `#elifdef`, `#elifndef` (desde C23) e `#else` controla o bloco de código até a primeira diretiva `#elif`, `#elifdef`, `#elifndef` (desde C23), `#else` ou `#endif` que não pertença a nenhum bloco de pré-processamento condicional interno.
+
+[c-preprocessor-conditional.Explanation.3] 0d56668b13
+As diretivas `#if`, `#ifdef` e `#ifndef` testam a condição indicada (veja abaixo) e, se ela for verdadeira, compilam o bloco de código controlado. Nesse caso, as diretivas `#else`, `#elifdef`, `#elifndef`, (desde C23) e `#elif` seguintes são ignoradas. Caso contrário, se a condição indicada for falsa, o bloco de código controlado é pulado, e a diretiva `#else`, `#elifdef`, `#elifndef`, (desde C23) ou `#elif` seguinte (se houver) é processada. Se a diretiva seguinte é `#else`, o bloco de código controlado pela diretiva `#else` é compilado incondicionalmente. Senão, a diretiva `#elif`, `#elifdef` ou `#elifndef` (desde C23) funciona como se fosse uma diretiva `#if`: testa a condição, compila ou pula o bloco de código controlado conforme o resultado e, no segundo caso, processa as diretivas `#elif`, `#elifdef`, `#elifndef`, (desde C23) e `#else` seguintes. O bloco de pré-processamento condicional termina com a diretiva `#endif`.
+
+[c-preprocessor-conditional.Conditional_evaluation.0] 01aa13df49
+Avaliação da condição
+
+[c-preprocessor-conditional..23if.2C_.23elif.1] 0f3f6114f3
+A `expression` é uma constant expression que usa só [constantes](1) e identificadores definidos com a diretiva [`#define`](2). Qualquer identificador que não seja literal nem tenha sido definido com a diretiva [`#define`](2) vale `0`, exceto `true`, que vale `1` (desde C23).
+
+[c-preprocessor-conditional..23if.2C_.23elif.2] 1170d2b85d
+A expressão pode conter operadores unários da forma `defined` `identifier` ou `defined (identifier)`, que devolvem `1` se o `identifier` foi definido com a diretiva [`#define`](1), e `0` caso contrário. Nesse contexto, `__has_include`, `__has_embed` e `__has_c_attribute` são tratados como se fossem nomes de macros definidas. (desde C23) Se a `expression` resulta num valor diferente de zero, o bloco de código controlado é incluído; senão, é pulado. Se algum identificador usado não é uma constante, ele é substituído por `0`.
+
+[c-preprocessor-conditional..23if.2C_.23elif.3] 178e9a97e5
+No contexto de uma diretiva do pré-processador, uma expressão `__has_c_attribute` detecta se um attribute token é suportado e qual a versão suportada. Veja [Teste de attributes](1). (desde C23)
+
+[c-preprocessor-conditional..23if.2C_.23elif.4] 18a01c61ae
+Observação: até o [DR 412](1), `#if cond1` ... `#elif cond2` era diferente de `#if cond1` ... `#else` seguido de `#if cond3`, porque, se `cond1` é verdadeira, o segundo `#if` é pulado e `cond3` não precisa ser bem formada, enquanto a `cond2` do `#elif` precisa ser uma expressão válida. A partir do [DR 412](1), o `#elif` que inicia o bloco de código pulado também é pulado.
+
+[c-preprocessor-conditional.Combined_directives.0] 0c52fa52d3
+Diretivas combinadas
+
+[c-preprocessor-conditional.Combined_directives.1] 0b8f29b174
+Testam se o identificador foi [definido como nome de macro](1).
+
+[c-preprocessor-conditional.Combined_directives.2] 1bd612eeaa
+`#ifdef` `identifier` equivale, na prática, a `#if defined` `identifier`.
+
+[c-preprocessor-conditional.Combined_directives.3] 059e3b3e3f
+`#ifndef` `identifier` equivale, na prática, a `#if !defined` `identifier`.
+
+[c-preprocessor-conditional.Combined_directives.4] 054141a5d8
+`#elifdef` `identifier` equivale, na prática, a `#elif defined` `identifier`. (desde C23)
+
+[c-preprocessor-conditional.Combined_directives.5] 090ebe9e7a
+`#elifndef` `identifier` equivale, na prática, a `#elif !defined` `identifier`.
+
+[c-preprocessor-conditional.Notes.1] 17c1164c89
+Embora as diretivas `#elifdef` e `#elifndef` sejam do C23, as implementações podem levá-las aos modos de linguagem mais antigos como extensões conformes.
+
+[c-preprocessor-conditional.Defect_reports.2] 0122d5ec82
+failed #elif's expression was required to be valid => a expressão de um #elif que falhou precisava ser válida
+failed #elif is skipped => o #elif que falhou é pulado
+
+[c-preprocessor-conditional.See_also.1] 005bcc605f
+- [Documentação de C++](1) sobre inclusão condicional

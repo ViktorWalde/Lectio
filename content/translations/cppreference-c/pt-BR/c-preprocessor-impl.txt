@@ -1,0 +1,91 @@
+[title] 08b748e525
+Controle do implementation-defined behavior
+
+[c-preprocessor-impl.intro.0] 0fbab3a06d
+O implementation-defined behavior é controlado pela diretiva `#pragma`.
+
+[c-preprocessor-impl.Syntax.2] 09a10591c3
+1) Funciona de um modo implementation-defined (a não ser que `pragma_params` seja um dos pragmas padrão mostrados abaixo).
+
+[c-preprocessor-impl.Syntax.3] 1483f3cf6d
+2) Remove de `string-literal` o prefixo de codificação (se houver), as aspas externas e os espaços do começo e do fim, troca cada `\"` por `"` e cada `\\` por `\`, depois divide o resultado em tokens (como na [translation stage 3](1)) e usa o resultado como se fosse a entrada de `#pragma` em `(1)`.
+
+[c-preprocessor-impl.Explanation.1] 19449a452b
+A diretiva pragma controla comportamentos específicos da implementação do compilador, como desligar avisos do compilador ou mudar exigências de alignment. Qualquer pragma não reconhecido é ignorado.
+
+[c-preprocessor-impl.Standard_pragmas.0] 0b90d11980
+Pragmas padrão
+
+[c-preprocessor-impl.Standard_pragmas.1] 0f1b76ba85
+Os três pragmas a seguir são definidos pela norma da linguagem:
+
+[c-preprocessor-impl.Standard_pragmas.3] 09e1d25f99
+onde `arg` é `ON`, `OFF` ou `DEFAULT`.
+
+[c-preprocessor-impl.Standard_pragmas.4] 039db50c0e
+1) Se for `ON`, informa ao compilador que o programa vai acessar ou modificar o [ambiente de ponto flutuante](1), o que proíbe as otimizações que poderiam atrapalhar os testes de flags e as mudanças de modo (por exemplo, eliminação global de subexpressões comuns, movimentação de código e constant folding). O valor padrão é implementation-defined, em geral `OFF`.
+
+[c-preprocessor-impl.Standard_pragmas.5] 12d4e7511d
+2) Permite a contração de expressões de ponto flutuante, isto é, otimizações que omitem erros de arredondamento e exceções de ponto flutuante que seriam observados se a expressão fosse avaliada exatamente como escrita. Por exemplo, permite implementar `(x * y) + z` com uma única instrução de CPU fused multiply-add. O valor padrão é implementation-defined, em geral `ON`.
+
+[c-preprocessor-impl.Standard_pragmas.6] 1dc1a438a3
+3) Informa ao compilador que a multiplicação, a divisão e o valor absoluto de números complexos podem usar as fórmulas matemáticas simplificadas (x+iy)×(u+iv) = (xu-yv)+i(yu+xv), (x+iy)/(u+iv) = [(xu+yv)+i(yu-xv)]/(u²+v²) e |x+iy| = √x²+y², apesar da possibilidade de overflow intermediário. Em outras palavras, quem programa garante que a faixa dos valores passados a essas funções é limitada. O valor padrão é `OFF`
+
+[c-preprocessor-impl.Standard_pragmas.7] 0fcd8d0ff5
+Observação: compiladores que não têm esses pragmas podem oferecer opções de compilação equivalentes, como `-fcx-limited-range` e `-ffp-contract` do gcc.
+
+[c-preprocessor-impl.Non-standard_pragmas.0] 16c76ce38c
+Pragmas fora da norma
+
+[c-preprocessor-impl..23pragma_once.1] 183ae4a75c
+`#pragma once` é um pragma fora da norma aceito pela [grande maioria dos compiladores modernos](1). Se ele aparece num header, indica que o header deve ser analisado uma única vez, mesmo que seja incluído (direta ou indiretamente) várias vezes no mesmo arquivo-fonte.
+
+[c-preprocessor-impl..23pragma_once.2] 0950820e9f
+O jeito padrão de evitar a inclusão repetida do mesmo header é usar [include guards](1):
+
+[c-preprocessor-impl..23pragma_once.4] 0e8bc04f63
+Assim, todas as inclusões do header numa translation unit, exceto a primeira, ficam fora da compilação. Todos os compiladores modernos registram que um header usa um include guard e não analisam o arquivo de novo se o encontram outra vez, desde que o guard continue definido (veja, por exemplo, o [gcc](1)).
+
+[c-preprocessor-impl..23pragma_once.5] 1daf858548
+Com `#pragma once`, o mesmo header fica assim
+
+[c-preprocessor-impl..23pragma_once.7] 0162ceb708
+Ao contrário dos header guards, esse pragma torna impossível usar por engano o mesmo nome de macro em mais de um arquivo. Por outro lado, como com `#pragma once` os arquivos são excluídos pela identidade deles no sistema de arquivos, ele não protege contra incluir um header duas vezes se ele existir em mais de um lugar no projeto.
+
+[c-preprocessor-impl..23pragma_pack.1] 1788d5e632
+Essa família de pragmas controla o alignment máximo dos membros de structs e unions definidas a seguir.
+
+[c-preprocessor-impl..23pragma_pack.3] 054dc30abe
+onde `arg` é uma pequena potência de dois e especifica o novo alignment em bytes.
+
+[c-preprocessor-impl..23pragma_pack.4] 1165535228
+1) Define o alignment atual como o valor `arg`.
+
+[c-preprocessor-impl..23pragma_pack.5] 14166452ae
+2) Define o alignment atual como o valor padrão (especificado por uma opção de linha de comando).
+
+[c-preprocessor-impl..23pragma_pack.6] 0fba6e279f
+3) Empilha o valor do alignment atual numa pilha interna.
+
+[c-preprocessor-impl..23pragma_pack.7] 18a6fab159
+4) Empilha o valor do alignment atual na pilha interna e depois define o alignment atual como o valor `arg`.
+
+[c-preprocessor-impl..23pragma_pack.8] 186726a794
+5) Tira o elemento do topo da pilha interna e define (restaura) o alignment atual com esse valor.
+
+[c-preprocessor-impl..23pragma_pack.9] 19643d3ffc
+`#pragma pack` pode diminuir o alignment de uma struct, mas não pode torná-la sobrealinhada.
+
+[c-preprocessor-impl..23pragma_pack.10] 18f37fba2f
+Veja também os detalhes específicos do [GCC](1) e do [MSVC](2).
+
+[c-preprocessor-impl.See_also.1] 005d8bd9a9
+- [Documentação de C++](1) sobre o controle do implementation-defined behavior
+
+[c-preprocessor-impl.External_links.1] 0ad888c7b3
+C++ pragmas in Visual Studio 2019 => Pragmas de C++ no Visual Studio 2019
+Pragmas accepted by GCC => Pragmas aceitos pelo GCC
+Individual pragma descriptions and Standard pragmas in IBM AIX XL C 16.1 => Descrição de cada pragma e pragmas padrão no IBM AIX XL C 16.1
+Appendix B. Pragmas in Sun Studio 11 C++ User's Guide => Appendix B. Pragmas, no Sun Studio 11 C++ User's Guide
+Intel C++ compiler pragmas => Pragmas do compilador Intel C++
+HP aCC compiler pragmas => Pragmas do compilador HP aCC

@@ -1,0 +1,29 @@
+[title] 05ee7fecd6
+Attribute de C: deprecated (desde C23)
+
+[c-language-attributes-deprecated.intro.0] 071a11868e
+Indica que o nome ou a entidade declarada com esse attribute está [obsoleto](1), isto é, o uso é permitido, mas desaconselhado por algum motivo.
+
+[c-language-attributes-deprecated.Syntax.2] 0950e6cbd7
+- `string-literal` – texto que pode ser usado para explicar o motivo da obsolescência e/ou sugerir uma entidade substituta
+
+[c-language-attributes-deprecated.Explanation.1] 1cdec67862
+Indica que o uso do nome ou da entidade declarada com esse attribute é permitido, mas desaconselhado por algum motivo. Os compiladores costumam emitir avisos nesses usos. A `string-literal`, se especificada, costuma ser incluída nos avisos.
+
+[c-language-attributes-deprecated.Explanation.2] 07da3d40a0
+Esse attribute é permitido nas declarações dos seguintes nomes ou entidades:
+
+[c-language-attributes-deprecated.Explanation.3] 18ecf5c922
+- [struct](1)/[union](2): `struct [[deprecated]] S;`,
+- [nome de typedef](3): `[[deprecated]] typedef S* PS;`,
+- objetos: `[[deprecated]] int x;`,
+- membro de struct/union: `union U { [[deprecated]] int n; };`,
+- [função](4): `[[deprecated]] void f(void);`,
+- [enumeration](5): `enum [[deprecated]] E {};`,
+- enumerator: `enum { A [[deprecated]], B [[deprecated]] = 42 };`.
+
+[c-language-attributes-deprecated.Explanation.4] 1a9f4ee00d
+Um nome declarado não obsoleto pode ser redeclarado como obsoleto. Um nome declarado obsoleto não deixa de ser obsoleto ao ser redeclarado sem esse attribute.
+
+[c-language-attributes-deprecated.See_also.1] 10df2bff97
+- [Documentação de C++](1) sobre `deprecated`

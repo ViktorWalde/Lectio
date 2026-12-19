@@ -1,0 +1,299 @@
+[title] 01dd0ef028
+Tipos aritméticos
+
+[c-language-arithmetic_types.intro.0] 1a8eb8dc14
+(Veja também [tipo](1) para uma visão geral do sistema de tipos e [a lista de utilitários relacionados a tipos](2) oferecidos pela biblioteca de C.)
+
+[c-language-arithmetic_types.Boolean_type.0] 0bb31004c4
+Tipo booleano
+
+[c-language-arithmetic_types.Boolean_type.1] 13ec66fd89
+- `_Bool` (também acessível como a macro [`bool`](1)) (até C23) `bool` (desde C23) — tipo capaz de guardar um de dois valores: `1` e `0` (também acessíveis como as macros [`true`](1) e [`false`](1)) (até C23) `true` e `false` (desde C23).
+
+[c-language-arithmetic_types.Boolean_type.2] 0106303c2d
+Note que a [conversão](1) para _Bool (até C23) bool (desde C23) não funciona como a conversão para os outros tipos inteiros: `(bool)0.5` resulta em `true`, enquanto `(int)0.5` resulta em `0`.
+
+[c-language-arithmetic_types.Character_types.0] 0156b90b16
+Tipos caractere
+
+[c-language-arithmetic_types.Character_types.1] 164b25365a
+- `signed char` — tipo para representar caracteres com sinal.
+- `unsigned char` — tipo para representar caracteres sem sinal. Também usado para inspecionar [object representations](1) (memória crua).
+- `char` — tipo para representar caracteres. Equivale a `signed char` ou a `unsigned char` (qual dos dois é implementation-defined e pode ser controlado por uma opção de linha de comando do compilador), mas `char` é um tipo distinto, diferente tanto de `signed char` quanto de `unsigned char`.
+
+[c-language-arithmetic_types.Character_types.2] 00ce514474
+Note que a biblioteca padrão também define os nomes de [typedef](1) [`wchar_t`](2), [`char16_t`](3) e [`char32_t`](3) (desde C11) para representar caracteres largos, e [`char8_t`](3) para caracteres UTF-8 (desde C23).
+
+[c-language-arithmetic_types.Integer_types.0] 03fe5f3c6b
+Tipos inteiros
+
+[c-language-arithmetic_types.Integer_types.1] 09ce85c44d
+- `short int` (também acessível como `short`; pode usar a palavra-chave `signed`)
+- `unsigned short int` (também acessível como `unsigned short`)
+- `int` (também acessível como `signed int`)
+
+[c-language-arithmetic_types.Integer_types.2] 1d7b1e0e46
+Este é o tipo inteiro mais eficiente para a plataforma, e tem com certeza pelo menos 16 bits. A maioria dos sistemas atuais usa 32 bits (veja os modelos de dados abaixo).
+
+[c-language-arithmetic_types.Integer_types.3] 019417665d
+- `unsigned int` (também acessível como `unsigned`), a contraparte sem sinal de `int`, que implementa aritmética modular. Adequado para manipulação de bits.
+- `long int` (também acessível como `long`)
+- `unsigned long int` (também acessível como `unsigned long`)
+
+[c-language-arithmetic_types.Integer_types.4] 076ea390bb
+- `long long int` (também acessível como `long long`) (desde C99)
+- `unsigned long long int` (também acessível como `unsigned long long`) (desde C99)
+
+[c-language-arithmetic_types.Integer_types.5] 1388bcd9af
+- `_BitInt(n)` (também acessível como `signed _BitInt(n)`), os tipos inteiros com sinal bit-precise (em que `n` é trocado por uma integer constant expression que indica a largura exata (incluindo o bit de sinal), que não pode ser maior que `BITINT_MAXWIDTH`, de [`<limits.h>`](1)) (desde C23)
+- `unsigned _BitInt(n)`, os tipos inteiros sem sinal bit-precise (em que `n` é trocado por uma integer constant expression que indica a largura exata, que não pode ser maior que `BITINT_MAXWIDTH`, de [`<limits.h>`](1)) (desde C23)
+
+[c-language-arithmetic_types.Integer_types.6] 036302fc57
+Observação: como em todos os type specifiers, qualquer ordem é permitida: `unsigned long long int` e `long int unsigned long` dão nome ao mesmo tipo.
+
+[c-language-arithmetic_types.Integer_types.7] 088b2d911a
+A tabela a seguir resume todos os tipos inteiros disponíveis e as propriedades deles:
+
+[c-language-arithmetic_types.Integer_types.8] 0235afc653
+Type specifier => Type specifier
+Equivalent type => Tipo equivalente
+Width in bits by data model · C standard => Largura em bits por modelo de dados · Norma C
+Width in bits by data model · LP32 => Largura em bits por modelo de dados · LP32
+Width in bits by data model · ILP32 => Largura em bits por modelo de dados · ILP32
+Width in bits by data model · LLP64 => Largura em bits por modelo de dados · LLP64
+Width in bits by data model · LP64 => Largura em bits por modelo de dados · LP64
+at least => pelo menos
+
+[c-language-arithmetic_types.Integer_types.9] 0ef4ad08a0
+Além das contagens mínimas de bits, a norma de C garante que
+
+[c-language-arithmetic_types.Integer_types.11] 1a2029b161
+Observação: isso permite o caso extremo em que os [bytes](1) têm 64 bits, todos os tipos (incluindo `char`) têm 64 bits de largura, e `sizeof` devolve `1` para todo tipo.
+
+[c-language-arithmetic_types.Integer_types.12] 1923e9ff18
+Observação: a aritmética de inteiros é definida de forma diferente para os tipos inteiros com e sem sinal. Veja [operadores aritméticos](1), em particular [overflow de inteiros](2).
+
+[c-language-arithmetic_types.Data_models.0] 1e9878fccf
+Modelos de dados
+
+[c-language-arithmetic_types.Data_models.1] 0a9bb60c8a
+As escolhas feitas por cada implementação sobre os tamanhos dos tipos fundamentais são chamadas, em conjunto, de modelo de dados. Quatro modelos de dados tiveram ampla aceitação:
+
+[c-language-arithmetic_types.Data_models.2] 1eb21ebe47
+Sistemas de 32 bits:
+
+[c-language-arithmetic_types.Data_models.3] 1bac22fc1e
+- LP32 ou 2/4/4 (`int` tem 16 bits, `long` e ponteiro têm 32 bits)
+
+[c-language-arithmetic_types.Data_models.5] 16e02d8d6a
+- ILP32 ou 4/4/4 (`int`, `long` e ponteiro têm 32 bits);
+
+[c-language-arithmetic_types.Data_models.6] 130f345757
+- API Win32
+- Sistemas Unix e do tipo Unix (Linux, Mac OS X)
+
+[c-language-arithmetic_types.Data_models.7] 0975fa7420
+Sistemas de 64 bits:
+
+[c-language-arithmetic_types.Data_models.8] 12e0b2336e
+- LLP64 ou 4/4/8 (`int` e `long` têm 32 bits, ponteiro tem 64 bits)
+
+[c-language-arithmetic_types.Data_models.10] 06ee3ba27e
+- LP64 ou 4/8/8 (`int` tem 32 bits, `long` e ponteiro têm 64 bits)
+
+[c-language-arithmetic_types.Data_models.11] 1a352fbf98
+- Sistemas Unix e do tipo Unix (Linux, Mac OS X)
+
+[c-language-arithmetic_types.Data_models.12] 18273d20cd
+Outros modelos são muito raros. Por exemplo, o ILP64 (8/8/8: `int`, `long` e ponteiro têm 64 bits) só apareceu em alguns dos primeiros sistemas Unix de 64 bits (por exemplo, o [Unicos no Cray](1)).
+
+[c-language-arithmetic_types.Data_models.13] 135dca38ab
+Note que os tipos inteiros de largura exata estão disponíveis em [`<stdint.h>`](1) desde o C99.
+
+[c-language-arithmetic_types.Real_floating_types.0] 0017a7d746
+Tipos reais de ponto flutuante
+
+[c-language-arithmetic_types.Real_floating_types.1] 181f7b76c7
+C tem três ou seis (desde C23) tipos para representar valores reais de ponto flutuante:
+
+[c-language-arithmetic_types.Real_floating_types.2] 0f3e78daed
+- `float` — tipo de ponto flutuante de precisão simples. Corresponde ao [formato binary32 da IEEE-754](1), se suportado.
+- `double` — tipo de ponto flutuante de precisão dupla. Corresponde ao [formato](2) [`binary64`](2) [da IEEE-754](2), se suportado.
+- `long double` — tipo de ponto flutuante de precisão estendida. Corresponde ao [formato](3) [`binary128`](3) [da IEEE-754](3), se suportado; senão, ao [formato `binary64` estendido](4) [da IEEE-754](4), se suportado; senão, a algum formato de ponto flutuante estendido fora da IEEE-754, desde que a precisão seja melhor que a de `binary64` e o alcance seja pelo menos tão bom quanto o de `binary64`; senão, ao formato `binary64` da IEEE-754.
+- – O formato `binary128` é usado por algumas implementações para HP-UX, SPARC, MIPS, ARM64 e z/OS.
+- – O formato `binary64` estendido da IEEE-754 mais conhecido é o formato de precisão estendida x87, de 80 bits. Ele é usado por muitas implementações para x86 e x86-64 (uma exceção notável é o MSVC, que implementa `long double` no mesmo formato que `double`, isto é, `binary64`).
+
+[c-language-arithmetic_types.Real_floating_types.3] 17e86bc2c3
+Se a implementação predefine a macro constante `__STDC_IEC_60559_DFP__`, os seguintes tipos de ponto flutuante decimal também são suportados. (desde C23)
+
+[c-language-arithmetic_types.Real_floating_types.4] 0ddcafec20
+- `_Decimal32` — Representa o [formato decimal32 da IEEE-754](1).
+- `_Decimal64` — Representa o [formato decimal64 da IEEE-754](2).
+- `_Decimal128` — Representa o [formato decimal128 da IEEE-754](3).
+
+[c-language-arithmetic_types.Real_floating_types.5] 1d25d374eb
+Caso contrário, esses tipos de ponto flutuante decimal não são suportados.
+
+[c-language-arithmetic_types.Real_floating_types.6] 146dd60f24
+Os tipos de ponto flutuante podem ter valores especiais:
+
+[c-language-arithmetic_types.Real_floating_types.7] 118c12ab68
+- infinito (positivo e negativo); veja [`INFINITY`](1)
+- o zero negativo, `-0.0`. Ele é igual ao zero positivo na comparação, mas faz diferença em algumas operações aritméticas, por exemplo, `1.0 / 0.0 == INFINITY`, mas `1.0 / -0.0 == -INFINITY`)
+- not-a-number (NaN), que não é igual a nada na comparação (nem a si mesmo). Vários padrões de bits representam NaNs; veja [`nan`](2), [`NAN`](3). Note que C não dá atenção especial aos signaling NaNs (especificados pela IEEE-754) e trata todos os NaNs como quiet.
+
+[c-language-arithmetic_types.Real_floating_types.8] 02dec73e2b
+Os números reais de ponto flutuante podem ser usados com os [operadores aritméticos](1) `+` `-` `/` `*` e com várias funções matemáticas de [`<math.h>`](2). Tanto os operadores embutidos quanto as funções da biblioteca podem levantar exceções de ponto flutuante e definir [`errno`](3), como descrito em [`math_errhandling`](4).
+
+[c-language-arithmetic_types.Real_floating_types.9] 1e67e70283
+Expressões de ponto flutuante podem ter alcance e precisão maiores que os indicados pelos tipos delas; veja [`FLT_EVAL_METHOD`](1). [Atribuição](2), [return](3) e [cast](4) forçam o alcance e a precisão para os do tipo declarado.
+
+[c-language-arithmetic_types.Real_floating_types.10] 14642c06e1
+Expressões de ponto flutuante também podem ser contraídas, isto é, calculadas como se todos os valores intermediários tivessem alcance e precisão infinitos; veja [`#pragma STDC FP_CONTRACT`](1).
+
+[c-language-arithmetic_types.Real_floating_types.11] 08a5165490
+Algumas operações com números de ponto flutuante são afetadas pelo estado do [ambiente de ponto flutuante](1) e o modificam (principalmente o sentido de arredondamento).
+
+[c-language-arithmetic_types.Real_floating_types.12] 0cd7f4bd54
+As [conversões implícitas](1) são definidas entre os tipos reais de ponto flutuante e os tipos inteiros, complexos e imaginários.
+
+[c-language-arithmetic_types.Real_floating_types.13] 1dee8a241a
+Veja [Limites dos tipos de ponto flutuante](1) e a biblioteca [`<math.h>`](2) para mais detalhes, limites e propriedades dos tipos de ponto flutuante.
+
+[c-language-arithmetic_types.Complex_floating_types.0] 0e27cbdfca
+Tipos complexos de ponto flutuante
+
+[c-language-arithmetic_types.Complex_floating_types.1] 099df05ff0
+Os tipos complexos de ponto flutuante modelam os [números complexos](1) da matemática, isto é, os números que podem ser escritos como a soma de um número real com um número real multiplicado pela unidade imaginária: a + bi
+
+[c-language-arithmetic_types.Complex_floating_types.2] 0a7d6d00e5
+Os três tipos complexos são
+
+[c-language-arithmetic_types.Complex_floating_types.3] 1350c3c225
+- `float _Complex` (também disponível como [`float complex`](1), se [`<complex.h>`](2) for incluído)
+- `double _Complex` (também disponível como [`double complex`](1), se [`<complex.h>`](2) for incluído)
+- `long double _Complex` (também disponível como [`long double complex`](1), se [`<complex.h>`](2) for incluído)
+
+[c-language-arithmetic_types.Complex_floating_types.4] 1d485a994a
+Observação: como em todos os type specifiers, qualquer ordem é permitida: [`long double complex`](1), [`complex long double`](1) e até [`double complex long`](1) dão nome ao mesmo tipo.
+
+[c-language-arithmetic_types.Complex_floating_types.8] 1db1fd3ee6
+Se a implementação define a macro constante `__STDC_NO_COMPLEX__`, os tipos complexos (e também o header da biblioteca [`<complex.h>`](1)) não são oferecidos. (desde C11)
+
+[c-language-arithmetic_types.Complex_floating_types.9] 111a33f4a6
+Cada tipo complexo tem a mesma [object representation](1) e o mesmo [alignment requirement](1) que um [array](2) de dois elementos do tipo real correspondente (`float` para [`float complex`](3), `double` para [`double complex`](3), `long double` para [`long double complex`](3)). O primeiro elemento do array guarda a parte real, e o segundo guarda a parte imaginária.
+
+[c-language-arithmetic_types.Complex_floating_types.11] 0518a2c9b4
+Os números complexos podem ser usados com os [operadores aritméticos](1) `+` `-` `*` e `/`, possivelmente misturados com números imaginários e reais. Há muitas funções matemáticas definidas para números complexos em [`<complex.h>`](2). Tanto os operadores embutidos quanto as funções da biblioteca podem levantar exceções de ponto flutuante e definir [`errno`](3), como descrito em [`math_errhandling`](4).
+
+[c-language-arithmetic_types.Complex_floating_types.12] 00b98ba4c0
+Incremento e decremento não são definidos para os tipos complexos.
+
+[c-language-arithmetic_types.Complex_floating_types.13] 14ada682ea
+Os operadores relacionais não são definidos para os tipos complexos (não existe a noção de "menor que").
+
+[c-language-arithmetic_types.Complex_floating_types.14] 0104de46f5
+As [conversões implícitas](1) são definidas entre os tipos complexos e os outros tipos aritméticos.
+
+[c-language-arithmetic_types.Complex_floating_types.15] 092efd871e
+Para suportar o modelo de um só infinito da aritmética de números complexos, C considera infinito qualquer valor complexo com pelo menos uma parte infinita, mesmo que a outra parte seja NaN, garante que todos os operadores e funções respeitam as propriedades básicas dos infinitos e oferece [`cproj`](1) para mapear todos os infinitos no infinito canônico (veja [operadores aritméticos](2) para as regras exatas).
+
+[c-language-arithmetic_types.Complex_floating_types.19] 0d93f16ab9
+C também trata os vários infinitos de modo a preservar a informação de direção sempre que possível, apesar das limitações inerentes à representação cartesiana:
+
+[c-language-arithmetic_types.Complex_floating_types.20] 0cafd11127
+multiplicar a unidade imaginária por um infinito real dá o infinito imaginário com o sinal correto: i × ∞ = i∞. Além disso, i × (∞ – i∞) = ∞ + i∞ indica o quadrante razoável.
+
+[c-language-arithmetic_types.Imaginary_floating_types.0] 08fd0aaaab
+Tipos imaginários de ponto flutuante
+
+[c-language-arithmetic_types.Imaginary_floating_types.1] 01d7bb5baa
+Os tipos imaginários de ponto flutuante modelam os [números imaginários](1) da matemática, isto é, os números que podem ser escritos como um número real multiplicado pela unidade imaginária: bi Os três tipos imaginários são
+
+[c-language-arithmetic_types.Imaginary_floating_types.2] 04ac903fa8
+- `float _Imaginary` (também disponível como [`float imaginary`](1), se [`<complex.h>`](2) for incluído)
+- `double _Imaginary` (também disponível como [`double imaginary`](1), se [`<complex.h>`](2) for incluído)
+- `long double _Imaginary` (também disponível como [`long double imaginary`](1), se [`<complex.h>`](2) for incluído)
+
+[c-language-arithmetic_types.Imaginary_floating_types.3] 1daf4297a8
+Observação: como em todos os type specifiers, qualquer ordem é permitida: [`long double imaginary`](1), [`imaginary long double`](1) e até [`double imaginary long`](1) dão nome ao mesmo tipo.
+
+[c-language-arithmetic_types.Imaginary_floating_types.7] 13dbaf1313
+Recomenda-se, mas não se exige, que uma implementação que define `__STDC_IEC_559_COMPLEX__` suporte números imaginários. O POSIX recomenda verificar se a macro [`_Imaginary_I`](1) está definida para identificar o suporte a números imaginários. (até C11)
+
+[c-language-arithmetic_types.Imaginary_floating_types.8] 00ac2012f6
+Os números imaginários são suportados se `__STDC_IEC_559_COMPLEX__` (até C23) `__STDC_IEC_60559_COMPLEX__` (desde C23) está definida. (desde C11)
+
+[c-language-arithmetic_types.Imaginary_floating_types.9] 14c9868355
+Cada um dos três tipos imaginários tem a mesma [object representation](1) e o mesmo [alignment requirement](1) que o tipo real correspondente (`float` para [`float imaginary`](2), `double` para [`double imaginary`](2), `long double` para [`long double imaginary`](2)).
+
+[c-language-arithmetic_types.Imaginary_floating_types.10] 1dd3ee1872
+Observação: apesar disso, os tipos imaginários são distintos e [não são compatíveis](1) com os tipos reais correspondentes, o que proíbe o aliasing.
+
+[c-language-arithmetic_types.Imaginary_floating_types.11] 0a8f728efa
+Os números imaginários podem ser usados com os [operadores aritméticos](1) `+` `-` `*` e `/`, possivelmente misturados com números complexos e reais. Há muitas funções matemáticas definidas para números imaginários em [`<complex.h>`](2). Tanto os operadores embutidos quanto as funções da biblioteca podem levantar exceções de ponto flutuante e definir [`errno`](3), como descrito em [`math_errhandling`](4).
+
+[c-language-arithmetic_types.Imaginary_floating_types.12] 0a55a03836
+Incremento e decremento não são definidos para os tipos imaginários.
+
+[c-language-arithmetic_types.Imaginary_floating_types.13] 0b465f5746
+As [conversões implícitas](1) são definidas entre os tipos imaginários e os outros tipos aritméticos.
+
+[c-language-arithmetic_types.Imaginary_floating_types.14] 0e5f29a683
+Os números imaginários permitem expressar todos os números complexos com a notação natural `x + I*y` (em que `I` é definido como [`_Imaginary_I`](1)). Sem os tipos imaginários, certos valores complexos especiais não podem ser criados de forma natural. Por exemplo, se `I` é definido como [`_Complex_I`](2), escrever `0.0 + I*INFINITY` dá NaN como parte real, e é preciso usar [`CMPLX(0.0, INFINITY)`](3) no lugar. O mesmo vale para os números cuja parte imaginária é o zero negativo, que fazem diferença ao trabalhar com as funções da biblioteca que têm branch cuts, como [`csqrt`](4): `1.0 - 0.0*I` resulta numa parte imaginária zero positivo se `I` é definido como [`_Complex_I`](2), e a parte imaginária zero negativo exige o uso de [`CMPLX`](3) ou [`conj`](5).
+
+[c-language-arithmetic_types.Imaginary_floating_types.15] 1b7a9a1977
+Os tipos imaginários também simplificam as implementações: a multiplicação de um imaginário por um complexo pode ser implementada diretamente com duas multiplicações, se os tipos imaginários forem suportados, em vez de quatro multiplicações e duas adições.
+
+[c-language-arithmetic_types.Range_of_values.0] 1950fe5a81
+Intervalo de valores
+
+[c-language-arithmetic_types.Range_of_values.1] 18dac3d9a5
+A tabela a seguir serve de referência para os limites das representações numéricas comuns.
+
+[c-language-arithmetic_types.Range_of_values.2] 0f5c42ff0d
+Antes do C23, a norma de C permitia qualquer representação de inteiros com sinal, e o intervalo mínimo garantido de inteiros com sinal de N bits ia de -(2^(N-1)-1) a +2^(N-1)-1 (por exemplo, -127 a 127 para um tipo com sinal de 8 bits), o que corresponde aos limites do [complemento de um](1) ou do [sinal e magnitude](2).
+
+[c-language-arithmetic_types.Range_of_values.3] 09690f5b3f
+No entanto, todos os modelos de dados populares (incluindo ILP32, LP32, LP64 e LLP64) e quase todos os compiladores C usam a representação em [complemento de dois](1) (as únicas exceções conhecidas são alguns compiladores para UNISYS) e, a partir do C23, essa é a única representação permitida pela norma, com o intervalo garantido de -2^(N-1) a +2^(N-1)-1 (por exemplo, -128 a 127 para um tipo com sinal de 8 bits).
+
+[c-language-arithmetic_types.Range_of_values.4] 09d20ac6a0
+Size in bits => Tamanho em bits
+Format => Formato
+Value range · Approximate => Intervalo de valores · Aproximado
+Value range · Exact => Intervalo de valores · Exato
+character => caractere
+−128 to 127 => −128 a 127
+0 to 255 => 0 a 255
+0 to 65535 => 0 a 65535
+0 to 1114111 (0x10ffff) => 0 a 1114111 (0x10ffff)
+integer => inteiro
+−32768 to 32767 => −32768 a 32767
+0 to 6.55 · 10⁴ => 0 a 6,55 · 10⁴
+−2,147,483,648 to 2,147,483,647 => −2.147.483.648 a 2.147.483.647
+0 to 4.29 · 10⁹ => 0 a 4,29 · 10⁹
+0 to 4,294,967,295 => 0 a 4.294.967.295
+−9,223,372,036,854,775,808 to 9,223,372,036,854,775,807 => −9.223.372.036.854.775.808 a 9.223.372.036.854.775.807
+0 to 1.84 · 10¹⁹ => 0 a 1,84 · 10¹⁹
+0 to 18,446,744,073,709,551,615 => 0 a 18.446.744.073.709.551.615
+binary => binário
+floating- => de ponto
+point => flutuante
+min subnormal: => mín. subnormal:
+min normal: => mín. normal:
+max: => máx.:
+±0x1.fffffep+127 => ±0x1.fffffep+127
+±0x1.fffffffffffffp+1023 => ±0x1.fffffffffffffp+1023
+80[note 1] => 80[nota 1]
+±0x1.fffffffffffffffep+16383 => ±0x1.fffffffffffffffep+16383
+±0x1.ffffffffffffffffffffffffffff => ±0x1.ffffffffffffffffffffffffffff
+decimal => decimal
+
+[c-language-arithmetic_types.Range_of_values.5] 1c2605fae3
+- A object representation costuma ocupar 96/128 bits em plataformas de 32/64 bits, respectivamente.
+
+[c-language-arithmetic_types.Range_of_values.6] 15bdc3a252
+Observação: os intervalos reais (ao contrário dos mínimos garantidos) estão disponíveis nos headers da biblioteca [`<limits.h>`](1) e [`<float.h>`](2).
+
+[c-language-arithmetic_types.See_also.1] 19d04ecaa7
+- [Documentação de C++](1) sobre os tipos fundamentais

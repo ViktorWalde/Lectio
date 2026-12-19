@@ -1,0 +1,25 @@
+[title] 170b1a6909
+Static assertion (desde C11)
+
+[c-language-_Static_assert.Syntax.2] 0c672fc559
+- `expression` – qualquer [integer constant expression](1)
+- `message` – qualquer [string literal](2)
+
+[c-language-_Static_assert.Syntax.3] 050c2ccaa3
+Essa palavra-chave também está disponível como macro de conveniência [`static_assert`](1), no header [`<assert.h>`](2). (até C23)
+
+[c-language-_Static_assert.Syntax.4] 0b0f1ea3b0
+`static_assert` e `_Static_assert` têm o mesmo efeito. `_Static_assert` é uma grafia obsoleta, mantida por compatibilidade. (desde C23)
+
+[c-language-_Static_assert.Syntax.5] 16ecc3ffb9
+Uma implementação também pode definir `static_assert` e/ou `_Static_assert` como macros predefinidas, e `static_assert` não é mais oferecida por [`<assert.h>`](1).
+
+[c-language-_Static_assert.Explanation.1] 0ebe060bca
+A constant expression é avaliada na compilação e comparada com zero. Se ela é igual a zero, acontece um erro de compilação, e o compilador deve mostrar `message` como parte da mensagem de erro (exceto que não é obrigatório mostrar os caracteres fora do [basic character set](1)) (até C23) deveria mostrar `message` (se fornecida) como parte da mensagem de erro (desde C23).
+
+[c-language-_Static_assert.Explanation.2] 1af284dacf
+Caso contrário, se `expression` não é igual a zero, nada acontece; nenhum código é gerado.
+
+[c-language-_Static_assert.See_also.1] 075ab75468
+- [`assert`](1) – aborta o programa se a condição especificada pelo usuário não é `true`. Pode ser desligada em builds de release (macro de função)
+- [Documentação de C++](2) sobre a declaração `static_assert`

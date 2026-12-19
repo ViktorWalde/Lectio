@@ -1,0 +1,17 @@
+[title] 0c9ab45cfa
+Attribute de C: fallthrough (desde C23)
+
+[c-language-attributes-fallthrough.intro.0] 16ab78bae5
+Indica que a passagem do label case anterior para o seguinte (fall through) é intencional e não deve ser apontada por um compilador que avisa sobre fallthrough.
+
+[c-language-attributes-fallthrough.Explanation.1] 15908a1c36
+Só pode ser usado numa [attribute declaration](1), para criar uma fallthrough declaration (`[[fallthrough]];`).
+
+[c-language-attributes-fallthrough.Explanation.2] 0368caf98e
+Uma fallthrough declaration só pode ser usada num statement [`switch`](1), onde o próximo item do bloco (statement, declaração ou label) a ser encontrado é um statement com um label `case` ou `default` desse switch.
+
+[c-language-attributes-fallthrough.Explanation.3] 16ab78bae5
+Indica que a passagem do label case anterior para o seguinte (fall through) é intencional e não deve ser apontada por um compilador que avisa sobre fallthrough.
+
+[c-language-attributes-fallthrough.See_also.1] 1016970ae4
+- [Documentação de C++](1) sobre `fallthrough`

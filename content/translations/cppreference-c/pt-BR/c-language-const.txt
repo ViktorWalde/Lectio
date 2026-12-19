@@ -1,0 +1,50 @@
+[title] 17a06c2355
+Type qualifier const
+
+[c-language-const.intro.0] 14cf070a67
+Cada tipo do [sistema de tipos](1) de C tem várias versões qualificadas, correspondentes a um, dois ou todos os três qualifiers `const`, [`volatile`](2) e, para ponteiros para tipos de objeto, [`restrict`](3). Esta página descreve os efeitos do qualifier `const`.
+
+[c-language-const.intro.1] 1ba8be827c
+Objetos [declarados](1) com tipos const-qualified podem ser postos pelo compilador em memória somente leitura e, se o endereço de um objeto const nunca é tomado no programa, ele pode nem chegar a ser guardado.
+
+[c-language-const.intro.2] 1077fc9634
+Qualquer tentativa de modificar um objeto cujo tipo é const-qualified resulta em undefined behavior.
+
+[c-language-const.intro.4] 0f7dc121c5
+A semântica de `const` só se aplica a expressões [lvalue](1); sempre que uma expressão lvalue const é usada num contexto que não exige um lvalue, o qualifier `const` dela se perde (note que o qualifier volatile, se houver, não se perde).
+
+[c-language-const.intro.5] 163e75bd02
+As expressões lvalue que designam objetos de tipo const-qualified e as expressões lvalue que designam objetos de tipo struct ou union com pelo menos um membro de tipo const-qualified (incluindo membros de agregados ou unions contidos de forma recursiva) não são lvalues modificáveis. Em particular, não podem receber atribuição:
+
+[c-language-const.intro.7] 15150025de
+Um membro de um tipo struct ou union const-qualified adquire a qualificação do tipo a que pertence (tanto quando acessado com o operador `.` quanto com o operador `->`).
+
+[c-language-const.intro.9] 12ec09c3d9
+Se um tipo array é declarado com o type qualifier const (por meio de um [typedef](1)), o tipo array não fica const-qualified, mas o tipo de elemento fica. (até C23)
+
+[c-language-const.intro.10] 07d709a2d4
+Um tipo array e o tipo de elemento dele são sempre considerados const-qualified da mesma forma. (desde C23)
+
+[c-language-const.intro.12] 12d37b2a34
+Se um tipo função é declarado com o type qualifier const (por meio de um [typedef](1)), o comportamento é indefinido.
+
+[c-language-const.intro.13] 011a5e5a07
+Numa declaração de função, a palavra-chave `const` pode aparecer dentro dos colchetes usados para declarar um tipo array de um parâmetro da função. Ela qualifica o tipo ponteiro em que o tipo array é transformado. (desde C99)
+
+[c-language-const.intro.14] 127de47f7b
+As duas declarações a seguir declaram a mesma função:
+
+[c-language-const.intro.16] 1874ea8842
+Compound literals const-qualified não designam necessariamente objetos distintos; eles podem dividir o armazenamento com outros compound literals e com string literals que tenham a mesma representação ou representações sobrepostas. (desde C99)
+
+[c-language-const.intro.18] 0dc29dacaa
+Um ponteiro para um tipo não const pode ser convertido implicitamente num ponteiro para a versão const-qualified do mesmo tipo ou de um tipo [compatível](1). A conversão inversa exige uma expressão de cast.
+
+[c-language-const.intro.20] 1398e0df33
+Note que um ponteiro para ponteiro para `T` não pode ser convertido em ponteiro para ponteiro para `const T`; para dois tipos serem compatíveis, as qualificações deles precisam ser idênticas.
+
+[c-language-const.Notes.1] 1821efe2a7
+C adotou o qualifier const do C++, mas, ao contrário do C++, em C as expressões de tipo const-qualified não são [constant expressions](1): não podem ser usadas como labels de [case](2) nem para inicializar objetos com storage duration [static](3) e [thread](4), [enumerators](5) ou tamanhos de [bit-field](6). Quando são usadas como tamanho de [array](7), os arrays resultantes são VLAs.
+
+[c-language-const.See_also.1] 1a5f4eba49
+- [Documentação de C++](1) sobre os type qualifiers cv (`const` e `volatile`)

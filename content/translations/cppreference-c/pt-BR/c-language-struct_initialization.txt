@@ -1,0 +1,68 @@
+[title] 0a03a8ac41
+Inicialização de structs e unions
+
+[c-language-struct_initialization.intro.0] 0a307f76d0
+Ao [inicializar](1) um objeto de tipo [struct](2) ou [union](3), o initializer deve ser uma lista não vazia, (até C23) entre chaves, de initializers dos membros, separados por vírgula:
+
+[c-language-struct_initialization.intro.2] 12c1ab2f7f
+onde o `designator` é uma sequência (separada por espaços ou junta) de designators de membro individuais, da forma `.` `member`, e de [designators de array](1), da forma `[` `index` `]`.
+
+[c-language-struct_initialization.intro.3] 0efc0eb958
+Todos os membros que não são inicializados explicitamente recebem [empty initialization](1).
+
+[c-language-struct_initialization.Explanation.1] 1d27d5d644
+Ao inicializar uma [union](1), a lista de initializers deve ter um único membro, que inicializa o primeiro membro da union, a não ser que se use um designated initializer (desde C99).
+
+[c-language-struct_initialization.Explanation.3] 0f23acccb4
+Ao inicializar uma [struct](1), o primeiro initializer da lista inicializa o primeiro membro declarado (a não ser que haja um designator) (desde C99), e todos os initializers seguintes sem designator (desde C99) inicializam os membros da struct declarados depois daquele inicializado pela expressão anterior.
+
+[c-language-struct_initialization.Explanation.5] 10830e9c4a
+Um designator faz o initializer seguinte inicializar o membro da struct indicado pelo designator. A inicialização então segue na ordem de declaração, a partir do elemento declarado logo depois do indicado pelo designator. (desde C99)
+
+[c-language-struct_initialization.Explanation.7] 1749a99719
+É um erro fornecer mais initializers que membros.
+
+[c-language-struct_initialization.Nested_initialization.0] 177d30de72
+Inicialização aninhada
+
+[c-language-struct_initialization.Nested_initialization.1] 00bb600016
+Se os membros da struct ou union são arrays, structs ou unions, os initializers correspondentes na lista entre chaves são quaisquer initializers válidos para esses membros, exceto que as chaves deles podem ser omitidas da seguinte forma:
+
+[c-language-struct_initialization.Nested_initialization.2] 16005ed24f
+Se o initializer aninhado começa com uma chave de abertura, todo o initializer aninhado, até a chave de fechamento, inicializa o objeto membro correspondente. Cada chave de abertura estabelece um novo objeto atual. Os membros do objeto atual são inicializados na ordem natural, a não ser que se usem designators (desde C99): elementos de array na ordem dos índices, membros de struct na ordem de declaração, e só o primeiro membro declarado de qualquer union. Os subobjetos do objeto atual que não foram inicializados explicitamente até a chave de fechamento recebem [empty initialization](1).
+
+[c-language-struct_initialization.Nested_initialization.4] 0facd65b92
+Se o initializer aninhado não começa com uma chave de abertura, só são tirados da lista os initializers necessários para os elementos ou membros do array, struct ou union membro; os initializers que sobram ficam para inicializar o próximo membro da struct:
+
+[c-language-struct_initialization.Nested_initialization.6] 14de51c6e3
+Quando os designators são aninhados, os designators dos membros vêm depois dos designators das structs, unions ou arrays que os contêm. Dentro de qualquer lista de initializers aninhada entre chaves, o designator mais externo se refere ao objeto atual e seleciona o subobjeto a inicializar só dentro do objeto atual. (desde C99)
+
+[c-language-struct_initialization.Nested_initialization.8] 14a76ae8ac
+Se algum subobjeto é inicializado explicitamente duas vezes (o que pode acontecer quando se usam designators), vale o initializer que aparece depois na lista (o initializer anterior pode não ser avaliado):
+
+[c-language-struct_initialization.Nested_initialization.10] 0acedc0df4
+Embora todo subobjeto não inicializado seja inicializado implicitamente, a inicialização implícita de um subobjeto nunca substitui a inicialização explícita do mesmo subobjeto, se ela apareceu antes na lista de initializers (escolha o clang para ver a saída correta):
+
+[c-language-struct_initialization.Nested_initialization.14] 013598730c
+No entanto, quando um initializer começa com uma chave de abertura, o objeto atual dele é inteiramente reinicializado, e quaisquer initializers explícitos anteriores de qualquer subobjeto dele são ignorados:
+
+[c-language-struct_initialization.Notes.1] 1f70595b9e
+A lista de initializers pode ter uma vírgula no fim, que é ignorada.
+
+[c-language-struct_initialization.Notes.3] 01ca94c1c2
+Em C, a lista de initializers entre chaves não pode ser vazia (note que o C++ permite listas vazias, e note também que uma [struct](1) em C não pode ser vazia): (até C23)
+
+[c-language-struct_initialization.Notes.4] 0c404c93fd
+A lista de initializers pode ser vazia em C, como em C++: (desde C23)
+
+[c-language-struct_initialization.Notes.6] 0c1efc137f
+Toda expressão da lista de initializers deve ser uma [constant expression](1) ao inicializar aggregates de qualquer storage duration. (até C99)
+
+[c-language-struct_initialization.Notes.7] 02ca4bebaf
+Como em todas as outras [inicializações](1), toda expressão da lista de initializers deve ser uma [constant expression](2) ao inicializar aggregates com static ou thread-local (desde C11) [storage duration](3): (desde C99)
+
+[c-language-struct_initialization.Notes.9] 084af3caba
+A [ordem de avaliação](1) das subexpressões em qualquer initializer é indeterminately sequenced (mas não em C++, desde o C++11):
+
+[c-language-struct_initialization.See_also.1] 057df7acd1
+- [Documentação de C++](1) sobre aggregate initialization

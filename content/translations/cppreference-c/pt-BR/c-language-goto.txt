@@ -1,0 +1,33 @@
+[title] 05fe17885c
+Statement goto
+
+[c-language-goto.intro.0] 11cae4e098
+Transfere o controle incondicionalmente para o ponto desejado.
+
+[c-language-goto.intro.1] 184d0dd690
+Usado quando não há outro jeito de transferir o controle para o ponto desejado com as construções convencionais.
+
+[c-language-goto.Syntax.2] 1c52c39426
+- `label` – o [label](1) de destino do statement `goto`
+- `attr-spec-seq` – (C23) lista opcional de [attributes](2), aplicados ao statement `goto`
+
+[c-language-goto.Explanation.1] 0a1ee5b160
+O statement `goto` causa um salto incondicional (transferência de controle) para o statement precedido pelo `label` indicado (que deve aparecer na mesma função que o goto), exceto quando esse salto entraria no scope de um [variable-length array](1) ou de outro [variably-modified type](2). (desde C99)
+
+[c-language-goto.Explanation.2] 0bf65aa650
+Um `label` é um identificador seguido de dois-pontos (`:`) e de um statement (até C23). Labels são os únicos identificadores que têm function scope: podem ser usados (num statement goto) em qualquer ponto da mesma função em que aparecem. Pode haver vários labels antes de qualquer statement.
+
+[c-language-goto.Explanation.3] 1052aa8f53
+Entrar no scope de uma variável que não é variably modified é permitido: (desde C99)
+
+[c-language-goto.Explanation.5] 1e6676cb07
+Se o `goto` sai do scope de um VLA, ele é desalocado (e pode ser alocado de novo se a inicialização dele for executada outra vez):
+
+[c-language-goto.Notes.1] 0a386219b4
+Como declarações não são statements, um label antes de uma declaração precisa usar um null statement (um ponto e vírgula logo depois dos dois-pontos). O mesmo vale para um label antes do fim de um bloco. (até C23)
+
+[c-language-goto.Notes.2] 1e4fd423ff
+O C++ impõe limitações adicionais ao statement `goto`, mas permite labels antes de declarações (que em C++ são statements).
+
+[c-language-goto.See_also.1] 1c0a48ecc5
+- [Documentação de C++](1) sobre o statement `goto`

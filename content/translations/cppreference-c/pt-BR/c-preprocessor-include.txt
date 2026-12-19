@@ -1,0 +1,70 @@
+[title] 19ca510d88
+Inclusão de arquivo-fonte
+
+[c-preprocessor-include.intro.0] 0d5006d778
+Inclui outro arquivo-fonte no arquivo-fonte atual, na linha logo depois da diretiva.
+
+[c-preprocessor-include.Syntax.2] 127d5bb48d
+1) Procura um header identificado de forma única por `h-char-sequence` e troca a diretiva por todo o conteúdo do header.
+
+[c-preprocessor-include.Syntax.3] 1a07cd6221
+2) Procura um arquivo-fonte identificado por `q-char-sequence` e troca a diretiva por todo o conteúdo do arquivo-fonte. Se não achar, pode recorrer a `(1)` e tratar `q-char-sequence` como identificador de header.
+
+[c-preprocessor-include.Syntax.4] 0349ab84e2
+3) Se nem `(1)` nem `(2)` corresponderem, `pp-tokens` passa pela substituição de macros. Tenta-se de novo fazer a diretiva, depois da substituição, corresponder a `(1)` ou `(2)`.
+
+[c-preprocessor-include.Syntax.5] 0a773281a0
+4) Verifica se um header ou arquivo-fonte está disponível para inclusão.
+
+[c-preprocessor-include.Syntax.6] 12c8008086
+5) Se `(4)` não corresponder, `h-pp-tokens` passa pela substituição de macros. Tenta-se de novo fazer a diretiva, depois da substituição, corresponder a `(4)`.
+
+[c-preprocessor-include.Syntax.7] 0440bc1361
+- `new-line` – O caractere de nova linha
+- `h-char-sequence` – Uma sequência de um ou mais `h-char`s, em que o aparecimento de qualquer um destes causa undefined behavior: o caractere `'` o caractere `"` o caractere `\` a sequência de caracteres `//` a sequência de caracteres `/*`
+- `h-char` – Qualquer membro do [source character set](1), exceto a nova linha e `>`
+- `q-char-sequence` – Uma sequência de um ou mais `q-char`s, em que o aparecimento de qualquer um destes causa undefined behavior: o caractere `'` o caractere `\` a sequência de caracteres `//` a sequência de caracteres `/*`
+- `q-char` – Qualquer membro do [source character set](1), exceto a nova linha e `"`
+- `pp-tokens` – Uma sequência de um ou mais [preprocessing tokens](2)
+- `string-literal` – Uma [string literal](3)
+- `h-pp-tokens` – Uma sequência de um ou mais [preprocessing tokens](2), exceto `>`
+
+[c-preprocessor-include.Explanation.1] 1bb52a9ec9
+1) Procura o arquivo identificado por `h-char-sequence` de um modo implementation-defined. A intenção dessa sintaxe é procurar os arquivos sob controle da implementação. As implementações típicas procuram só nos diretórios de include padrão. A biblioteca padrão de C está implicitamente incluída nesses diretórios de include padrão. Em geral, quem usa pode controlar os diretórios de include padrão por opções do compilador.
+
+[c-preprocessor-include.Explanation.2] 0b80bc3c96
+2) Procura o arquivo identificado por `q-char-sequence` de um modo implementation-defined. A intenção dessa sintaxe é procurar os arquivos que não estão sob controle da implementação. As implementações típicas procuram primeiro no diretório em que está o arquivo atual e, só se não acharem o arquivo, procuram nos diretórios de include padrão, como em `(1)`.
+
+[c-preprocessor-include.Explanation.3] 147f02d857
+3) Os preprocessing tokens depois de `include` na diretiva são processados como no texto comum (isto é, cada identificador definido no momento como nome de macro é trocado pela lista de substituição de preprocessing tokens dele). A diretiva que resulta depois de todas as substituições deve corresponder a uma das duas formas anteriores. O modo como uma sequência de preprocessing tokens entre o par de preprocessing tokens `<` e `>`, ou entre um par de caracteres `"`, é combinada num único preprocessing token de nome de header é implementation-defined.
+
+[c-preprocessor-include.Explanation.4] 10bdfd3c3f
+4) O header ou arquivo-fonte identificado por `h-char-sequence` ou `q-char-sequence` é procurado como se essa sequência de preprocessing tokens fosse o `pp-tokens` da sintaxe `(3)`, exceto que não há nenhuma expansão de macro adicional. Se uma diretiva assim não satisfizer as exigências sintáticas de uma diretiva `#include`, o programa é ill-formed. A expressão `__has_include` vale `1` se a busca pelo arquivo-fonte der certo, e `0` se a busca falhar.
+
+[c-preprocessor-include.Explanation.5] 021b817a50
+5) Essa forma só é considerada se a sintaxe `(4)` não corresponder; nesse caso, os preprocessing tokens são processados como no texto comum.
+
+[c-preprocessor-include.Explanation.6] 068d221433
+Se o arquivo não for encontrado, o programa é ill-formed.
+
+[c-preprocessor-include.Explanation.7] 0fddab6b38
+`__has_include` pode ser expandido na expressão de [`#if`](1) e [`#elif`](1). Ele é tratado como macro definida por [`#ifdef`](1), [`#ifndef`](1), [`#elifdef`](1), [`#elifndef`](1) e [`defined`](1), mas não pode ser usado em nenhum outro lugar. (desde C23)
+
+[c-preprocessor-include.Notes.1] 07f7b59a06
+As implementações típicas procuram só nos diretórios de include padrão na sintaxe (1). A biblioteca padrão de C está implicitamente incluída nesses diretórios de include padrão. Em geral, quem usa pode controlar os diretórios de include padrão por opções do compilador.
+
+[c-preprocessor-include.Notes.2] 19ae3e40d2
+A intenção da sintaxe `(2)` é procurar os arquivos que não estão sob controle da implementação. As implementações típicas procuram primeiro no diretório em que está o arquivo atual e depois recorrem a `(1)`.
+
+[c-preprocessor-include.Notes.3] 0864a46b97
+Quando um arquivo é incluído, ele é processado pelas [translation phases](1) 1 a 4, o que pode incluir, recursivamente, a expansão das diretivas `#include` aninhadas, até um limite de aninhamento implementation-defined. Para evitar a inclusão repetida do mesmo arquivo e a recursão infinita quando um arquivo inclui a si mesmo, talvez de forma transitiva, costumam-se usar header guards: o header inteiro fica dentro de
+
+[c-preprocessor-include.Notes.5] 081274aae7
+Muitos compiladores também implementam o [`pragma`](1) fora da norma `#pragma once`, com efeito parecido: ele desliga o processamento de um arquivo se o mesmo arquivo (com a identidade determinada de um modo específico do sistema operacional) já foi incluído.
+
+[c-preprocessor-include.Notes.6] 10c688d775
+Um resultado `1` de `__has_include` só quer dizer que existe um header ou arquivo-fonte com o nome indicado. Não quer dizer que o header ou arquivo-fonte, ao ser incluído, não causaria um erro nem que teria algo útil.
+
+[c-preprocessor-include.See_also.1] 0fe4b3d61d
+- [Lista dos headers da biblioteca padrão de C](1)
+- [Documentação de C++](2) sobre inclusão de arquivo-fonte

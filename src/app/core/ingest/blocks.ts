@@ -9,9 +9,8 @@ import {
   addTable,
   isLineTable,
 } from './cppreference-tables';
-import { hasClass, tagOf } from './dom';
+import { hasClass, isSkipped, tagOf } from './dom';
 import { GAP } from './gaps';
-import { SKIPPED_CLASSES } from './inline';
 import { addCode, addHeading, addList } from './text-blocks';
 import { Convert, walkChildren } from './walk';
 
@@ -24,7 +23,7 @@ const ignore = (): void => undefined;
 
 /** O primeiro que casar converte o elemento; o último entra no conteúdo (div, dl, dd, p…). */
 const HANDLERS: readonly Handler[] = [
-  [(el) => hasClass(el, ...SKIPPED_CLASSES), ignore],
+  [isSkipped, ignore],
   [(el) => hasClass(el, 'ambox'), (_, sink) => sink.gaps.count(GAP.notice)],
   [(el) => /^h[1-6]$/.test(tagOf(el)), addHeading],
   [(el) => tagOf(el) === 'pre' || hasClass(el, 'mw-geshi'), addCode],
@@ -38,6 +37,10 @@ const HANDLERS: readonly Handler[] = [
   [(el) => tagOf(el) === 'table' && isLineTable(el), addLineList],
   [(el) => tagOf(el) === 'table', addTable],
   [(el) => tagOf(el) === 'hr', ignore],
+  [
+    (el) => tagOf(el) === 'dd',
+    (el, sink, convert) => sink.indented(() => walkChildren(el, sink, convert)),
+  ],
   [() => true, walkChildren],
 ];
 

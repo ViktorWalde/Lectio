@@ -1,0 +1,121 @@
+[title] 0249226cdb
+Substituição de macros de texto
+
+[c-preprocessor-replace.intro.0] 191d8df435
+O pré-processador permite a substituição de macros de texto e de function-like macros de texto.
+
+[c-preprocessor-replace..23define_directives.0] 09e7ec2c01
+Diretivas `#define`
+
+[c-preprocessor-replace..23define_directives.1] 14e57a0a2e
+As diretivas `#define` definem o `identifier` como macro, isto é, instruem o compilador a trocar todas as ocorrências seguintes de `identifier` por `replacement-list`, que pode, opcionalmente, passar por processamento adicional. Se o identificador já está definido como qualquer tipo de macro, o programa é ill-formed, a não ser que as definições sejam idênticas.
+
+[c-preprocessor-replace.Object-like_macros.0] 0395a6cb70
+Object-like macros
+
+[c-preprocessor-replace.Object-like_macros.1] 08e7c5cee0
+Object-like macros trocam cada ocorrência de um `identifier` definido por `replacement-list`. A versão (1) da diretiva `#define` funciona exatamente assim.
+
+[c-preprocessor-replace.Function-like_macros.0] 04a0da9776
+Function-like macros
+
+[c-preprocessor-replace.Function-like_macros.1] 160f3cd470
+Function-like macros trocam cada ocorrência de um `identifier` definido por `replacement-list` e, além disso, recebem alguns argumentos, que então substituem as ocorrências correspondentes de qualquer um dos `parameters` na `replacement-list`.
+
+[c-preprocessor-replace.Function-like_macros.2] 05e1e52682
+A sintaxe de uso de uma function-like macro é parecida com a de uma chamada de função: cada ocorrência do nome da macro seguida de um ( como próximo preprocessing token introduz a sequência de tokens que é trocada pela replacement-list. A sequência termina no token ) correspondente, pulando os pares de parênteses de abertura e fechamento intermediários.
+
+[c-preprocessor-replace.Function-like_macros.3] 0439f9d415
+O número de argumentos deve ser igual ao número de argumentos da definição da macro (`parameters`); senão, o programa é ill-formed. Se o identificador não está em notação de função, isto é, não tem parênteses depois dele, ele não é trocado.
+
+[c-preprocessor-replace.Function-like_macros.4] 0c70af4b1e
+A versão (2) da diretiva `#define` define uma function-like macro simples.
+
+[c-preprocessor-replace.Function-like_macros.5] 0be611fe4a
+A versão (3) da diretiva `#define` define uma function-like macro com número variável de argumentos. Os argumentos adicionais podem ser acessados pelo identificador `__VA_ARGS__`, que é então trocado pelos argumentos passados com o identificador a substituir.
+
+[c-preprocessor-replace.Function-like_macros.6] 0de20327e8
+A versão (4) da diretiva `#define` define uma function-like macro com número variável de argumentos, mas sem argumentos comuns. Os argumentos só podem ser acessados pelo identificador `__VA_ARGS__`, que é então trocado pelos argumentos passados com o identificador a substituir.
+
+[c-preprocessor-replace.Function-like_macros.7] 140a1f3155
+Nas versões (3,4), `replacement-list` pode conter a sequência de tokens `__VA_OPT__ (` `content` `)`, que é trocada por `content` se `__VA_ARGS__` não for vazio, e não se expande em nada caso contrário. (desde C23)
+
+[c-preprocessor-replace.Function-like_macros.9] 03731f1a44
+Observação: se um argumento de uma function-like macro tem vírgulas que não estão protegidas por pares de parênteses (como `macro(array[x = y, x + 1])` ou [`atomic_store (p, (struct S){ a, b });`](1)), a vírgula é interpretada como separador de argumentos da macro, e a compilação falha porque o número de argumentos não confere.
+
+[c-preprocessor-replace..23_and_.23.23_operators.0] 0eb0367aa7
+Operadores `#` e `##`
+
+[c-preprocessor-replace..23_and_.23.23_operators.1] 1273566865
+Nas function-like macros, um operador `#` antes de um identificador na `replacement-list` passa o identificador pela substituição de parâmetros e põe o resultado entre aspas, criando na prática uma string literal. Além disso, o pré-processador acrescenta barras invertidas para escapar as aspas em volta das string literals internas, se houver, e duplica as barras invertidas dentro da string quando necessário. Todos os espaços do começo e do fim são removidos, e qualquer sequência de espaços no meio do texto (mas não dentro das string literals internas) vira um único espaço. Essa operação se chama "stringification". Se o resultado da stringification não é uma string literal válida, o comportamento é indefinido.
+
+[c-preprocessor-replace..23_and_.23.23_operators.2] 1745e063c9
+Quando `#` aparece antes de `__VA_ARGS__`, todo o `__VA_ARGS__` expandido fica entre aspas: (desde C99)
+
+[c-preprocessor-replace..23_and_.23.23_operators.4] 09922db560
+Um operador `##` entre dois identificadores seguidos na `replacement-list` faz a substituição de parâmetros nos dois identificadores e depois concatena o resultado. Essa operação se chama "concatenação" ou "token pasting". Só podem ser colados tokens que juntos formam um token válido: identificadores que formam um identificador maior, dígitos que formam um número ou os operadores `+` e `=`, que formam um `+=`. Não dá para criar um comentário colando `/` e `*`, porque os comentários são removidos do texto antes de se considerar a substituição de macros. Se o resultado da concatenação não é um token válido, o comportamento é indefinido.
+
+[c-preprocessor-replace..23_and_.23.23_operators.5] 033990912f
+Observação: alguns compiladores oferecem uma extensão que permite `##` depois de uma vírgula e antes de `__VA_ARGS__`; nesse caso, o `##` não faz nada quando `__VA_ARGS__` não é vazio, mas remove a vírgula quando `__VA_ARGS__` é vazio. Isso permite definir macros como [`fprintf (stderr, format, ##__VA_ARGS__)`](1).
+
+[c-preprocessor-replace..23_and_.23.23_operators.6] 1a0462d0f2
+A ordem de avaliação dos operadores `#` e `##` não é especificada.
+
+[c-preprocessor-replace..23undef_directive.0] 13f1a2738a
+Diretiva `#undef`
+
+[c-preprocessor-replace..23undef_directive.1] 1e31c60b3e
+A diretiva `#undef` desfaz a definição do `identifier`, isto é, cancela a definição anterior do `identifier` pela diretiva `#define`. Se o identificador não tem macro associada, a diretiva é ignorada.
+
+[c-preprocessor-replace.Predefined_macros.0] 0e0624f7f5
+Macros predefinidas
+
+[c-preprocessor-replace.Predefined_macros.1] 0c6ebda1b0
+Os seguintes nomes de macro são predefinidos em qualquer translation unit:
+
+[c-preprocessor-replace.Predefined_macros.2] 1d0c1fa06d
+- `__STDC__` – expande para a integer constant `1`. Essa macro serve para indicar uma implementação conforme (macro constante)
+- `__STDC_VERSION__` (C95) – expande para uma integer constant de tipo `long` cujo valor aumenta a cada versão da norma de C: `199409L` (C95) `199901L` (C99) `201112L` (C11) `201710L` (C17) `202311L` (C23) (macro constante)
+- `__STDC_HOSTED__` (C99) – expande para a integer constant `1` se a implementação é hospedada (roda sob um sistema operacional), e `0` se é independente (roda sem sistema operacional) (macro constante)
+- `__FILE__` – expande para o nome do arquivo atual, como uma string literal de caracteres; pode ser mudada pela diretiva [#line](1) (macro constante)
+- `__LINE__` – expande para o número da linha no arquivo-fonte, uma integer constant; pode ser mudada pela diretiva [#line](1) (macro constante)
+- `__DATE__` – expande para a data da tradução, uma string literal de caracteres da forma "Mmm dd yyyy". O nome do mês é como se gerado por [`asctime`](2), e o primeiro caractere de "dd" é um espaço se o dia do mês é menor que 10 (macro constante)
+- `__TIME__` – expande para a hora da tradução, uma string literal de caracteres da forma "hh:mm:ss", como na hora gerada por [`asctime()`](2) (macro constante)
+- `__STDC_UTF_16__` (C23) – expande para `1`, para indicar que `char16_t` usa a codificação UTF-16 (macro constante)
+- `__STDC_UTF_32__` (C23) – expande para `1`, para indicar que `char32_t` usa a codificação UTF-32 (macro constante)
+- `__STDC_EMBED_NOT_FOUND____STDC_EMBED_FOUND____STDC_EMBED_EMPTY__` (C23) – expandem para `0`, `1` e `2`, respectivamente (macro constante)
+
+[c-preprocessor-replace.Predefined_macros.3] 018914b650
+Os seguintes nomes de macro adicionais podem ser predefinidos por uma implementação:
+
+[c-preprocessor-replace.Predefined_macros.4] 061abc6275
+- `__STDC_ISO_10646__` (C99) – expande para uma integer constant da forma `yyyymmL`, se `wchar_t` usa Unicode; a data indica a revisão mais recente do Unicode suportada (macro constante)
+- `__STDC_IEC_559__` (C99) – expande para `1` se a IEC 60559 é suportada (obsoleto) (desde C23) (macro constante)
+- `__STDC_IEC_559_COMPLEX__` (C99) – expande para `1` se a aritmética complexa da IEC 60559 é suportada (obsoleto) (desde C23) (macro constante)
+- `__STDC_UTF_16__` (C11) – expande para `1` se `char16_t` usa a codificação UTF-16 (macro constante)
+- `__STDC_UTF_32__` (C11) – expande para `1` se `char32_t` usa a codificação UTF-32 (macro constante)
+- `__STDC_MB_MIGHT_NEQ_WC__` (C99) – expande para `1` se `'x' == L'x'` pode ser falso para algum membro do basic character set, como em sistemas baseados em EBCDIC que usam Unicode para `wchar_t` (macro constante)
+- `__STDC_ANALYZABLE__` (C11) – expande para `1` se a [analisabilidade](1) é suportada (macro constante)
+- `__STDC_LIB_EXT1__` (C11) – expande para a integer constant `201112L` se as [bounds-checking interfaces](2) são suportadas (macro constante)
+- `__STDC_NO_ATOMICS__` (C11) – expande para `1` se os tipos [atômicos](3) e a [biblioteca de operações atômicas](4) não são suportados (macro constante)
+- `__STDC_NO_COMPLEX__` (C11) – expande para `1` se os [tipos complexos](5) e a [biblioteca matemática complexa](6) não são suportados (macro constante)
+- `__STDC_NO_THREADS__` (C11) – expande para `1` se [multithreading](7) não é suportado (macro constante)
+- `__STDC_NO_VLA__` (C11) – expande para `1` se os [variable-length arrays](8) e os variably-modified types (até C23) de automatic storage duration (desde C23) não são suportados (macro constante)
+- `__STDC_IEC_60559_BFP__` (C23) – expande para `202311L` se a aritmética binária de ponto flutuante da IEC 60559 é suportada (macro constante)
+- `__STDC_IEC_60559_DFP__` (C23) – expande para `202311L` se a aritmética decimal de ponto flutuante da IEC 60559 é suportada (macro constante)
+- `__STDC_IEC_60559_COMPLEX__` (C23) – expande para `202311L` se a aritmética complexa da IEC 60559 é suportada (macro constante)
+- `__STDC_IEC_60559_TYPES__` (C23) – expande para `202311L` se os tipos de intercâmbio e estendidos da IEC 60559 são suportados (macro constante)
+
+[c-preprocessor-replace.Predefined_macros.5] 1cb1f5f396
+Os valores dessas macros (exceto `__FILE__` e `__LINE__`) permanecem constantes em toda a translation unit. Tentar redefinir essas macros ou desfazer a definição delas resulta em undefined behavior.
+
+[c-preprocessor-replace.Predefined_macros.6] 055b0c5b8f
+A variável predefinida `__func__` (veja [definição de função](1) para os detalhes) não é uma macro do pré-processador, embora às vezes seja usada junto com `__FILE__` e `__LINE__`, por exemplo, por [`assert`](2). (desde C99)
+
+[c-preprocessor-replace.Defect_reports.2] 111da09a61
+it was unclear if L'x' == 'x' always holds => não estava claro se L'x' == 'x' vale sempre
+among the basic character set => entre os caracteres do basic character set
+__STDC_MB_MIGHT_NEQ_WC__ added for the purpose => __STDC_MB_MIGHT_NEQ_WC__ acrescentada para isso
+
+[c-preprocessor-replace.See_also.1] 18570422ee
+- [Documentação de C++](1) sobre a substituição de macros de texto

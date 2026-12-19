@@ -1,0 +1,112 @@
+[title] 112a0a8a2d
+Declarações
+
+[c-language-declarations.intro.0] 075cb2c8d7
+Uma declaração é uma construção da linguagem C que introduz um ou mais [identificadores](1) no programa e especifica o significado e as propriedades deles.
+
+[c-language-declarations.intro.1] 0f8d0210b1
+Declarações podem aparecer em qualquer scope. Cada declaração termina com ponto e vírgula (como [um statement](1)) e tem duas (até C23) três (desde C23) partes distintas:
+
+[c-language-declarations.intro.4] 0e17b93981
+- `specifiers-and-qualifiers` – lista separada por espaços, em qualquer ordem, de: type specifiers: `void`, o nome de um [tipo aritmético](1), o nome de um [tipo atômico](2), um nome introduzido antes por uma declaração [typedef](3), um specifier [`struct`](4), [`union`](5) ou [`enum`](6), um specifier [typeof](7) (desde C23); zero ou um storage-class specifier: [`typedef`](3), [`constexpr`](8), [`auto`](9), [`register`,](10) [`static`,](10) [`extern`,](10) [`_Thread_local`](10); zero ou mais type qualifiers: [`const`](11), [`volatile`](12), [`restrict`](13), [`_Atomic`](2); (só ao declarar funções) zero ou mais function specifiers: [`inline`](14), [`_Noreturn`](15); zero ou mais alignment specifiers: [`_Alignas`](16) (desde C11) (até C23) [`alignas`](16) (desde C23)
+- `declarators-and-initializers` – lista de `declarators` separados por vírgula (cada declarator dá informação adicional de tipo e/ou o identificador a declarar). Os declarators podem vir acompanhados de [initializers](17). As declarações de [enum](6), [struct](4) e [union](5) podem omitir os `declarators`; nesse caso, elas só introduzem as enumeration constants e/ou as tags.
+- `attr-spec-seq` – (C23) lista opcional de [attributes](18), aplicados às entidades declaradas, ou forma uma attribute declaration se aparece sozinha.
+
+[c-language-declarations.intro.5] 11f106633b
+1,2) Declaração simples. Introduz um ou mais identificadores que denotam objetos, funções, tags de struct/union/enum, typedefs ou enumeration constants.
+
+[c-language-declarations.intro.6] 033768996e
+3) Attribute declaration. Não declara nenhum identificador e tem significado implementation-defined, se a norma não especifica o significado.
+
+[c-language-declarations.intro.9] 00fa74e794
+O tipo de cada identificador introduzido numa declaração é determinado pela combinação do tipo especificado pelo `type specifier` com as modificações de tipo aplicadas pelo `declarator` dele. O tipo de uma variável também pode ser inferido, se o specifier `auto` for usado. (desde C23)
+
+[c-language-declarations.intro.10] 0071d470a2
+[Attributes](1) (desde C23) podem aparecer em `specifiers-and-qualifiers`; nesse caso, eles se aplicam ao tipo determinado pelos specifiers anteriores.
+
+[c-language-declarations.Declarators.0] 0e86872f57
+Declarators
+
+[c-language-declarations.Declarators.1] 0acb5f7338
+Cada declarator é um dos seguintes:
+
+[c-language-declarations.Declarators.3] 04812c006a
+1) o identificador que esse declarator introduz.
+
+[c-language-declarations.Declarators.4] 1db6131b22
+2) qualquer declarator pode ficar entre parênteses; isso é necessário para introduzir ponteiros para arrays e ponteiros para funções.
+
+[c-language-declarations.Declarators.5] 1183f77209
+3) [declarator de ponteiro](1): a declaração `S * cvr D`; declara `D` como ponteiro `cvr`-qualified para o tipo determinado por `S`.
+
+[c-language-declarations.Declarators.6] 08bd17cd30
+4) [declarator de array](1): a declaração `S D[N]` declara `D` como um array de `N` objetos do tipo determinado por `S`. `noptr-declarator` é qualquer outro declarator, exceto um declarator de ponteiro sem parênteses.
+
+[c-language-declarations.Declarators.7] 16527a4773
+5) [declarator de função](1): a declaração `S D(params)` declara `D` como uma função que recebe os parâmetros `params` e devolve `S`. `noptr-declarator` é qualquer outro declarator, exceto um declarator de ponteiro sem parênteses.
+
+[c-language-declarations.Declarators.8] 049c1b7930
+A lógica dessa sintaxe é que, quando o identificador declarado pelo declarator aparece numa expressão da mesma forma que o declarator, ele tem o tipo especificado pela sequência de type specifiers.
+
+[c-language-declarations.Declarators.10] 19e76cc225
+O fim de todo declarator que não faz parte de outro declarator é um [sequence point](1).
+
+[c-language-declarations.Declarators.11] 11922753f1
+Em todos os casos, `attr-spec-seq` é uma sequência opcional de [attributes](1) (desde C23). Quando aparece logo depois do identificador, ela se aplica ao objeto ou à função declarados.
+
+[c-language-declarations.Definitions.1] 1280380b9b
+Uma definição é uma declaração que dá todas as informações sobre os identificadores que declara.
+
+[c-language-declarations.Definitions.2] 17148b7eab
+Toda declaração de um [enum](1) ou de um [typedef](2) é uma definição.
+
+[c-language-declarations.Definitions.3] 192351909a
+No caso das funções, uma declaração que inclui o corpo da função é uma [definição de função](1):
+
+[c-language-declarations.Definitions.5] 1971fb45b4
+No caso dos objetos, uma declaração que reserva armazenamento ([automático ou estático](1), mas não extern) é uma definição, e uma declaração que não reserva armazenamento ([declaração externa](2)) não é.
+
+[c-language-declarations.Definitions.7] 03a445d1ad
+No caso das [structs](1) e das [unions](2), as declarações que especificam a lista de membros são definições:
+
+[c-language-declarations.Redeclaration.0] 0e0f1d338a
+Redeclaração
+
+[c-language-declarations.Redeclaration.1] 1c029d4978
+Uma declaração não pode introduzir um identificador se outra declaração do mesmo identificador no mesmo [scope](1) aparece antes, exceto que
+
+[c-language-declarations.Redeclaration.2] 1f029585a0
+- Declarações de objetos [com linkage](1) (external ou internal) podem ser repetidas:
+
+[c-language-declarations.Redeclaration.4] 0f4c516e9e
+- Um [typedef](1) que não é VLA pode ser repetido, desde que dê nome ao mesmo tipo:
+
+[c-language-declarations.Redeclaration.6] 0fce29e415
+- Declarações de [struct](1) e [union](2) podem ser repetidas:
+
+[c-language-declarations.Redeclaration.8] 19038bdf55
+Essas regras simplificam o uso de headers.
+
+[c-language-declarations.Notes.1] 17e8228ae0
+No C89, as declarações dentro de qualquer [compound statement](1) (block scope) precisam aparecer no começo do bloco, antes de qualquer [statement](2). (até C99)
+
+[c-language-declarations.Notes.2] 0b8f27c6ad
+Além disso, no C89, funções que devolvem `int` podem ser declaradas implicitamente pelo [operador de chamada de função](1), e parâmetros de função de tipo `int` não precisam ser declarados nas [definições de função](2) no estilo antigo.
+
+[c-language-declarations.Notes.3] 0315ec0fe9
+Declarators vazios são proibidos: uma declaração simples deve ter pelo menos um declarator, ou declarar pelo menos uma tag de struct/union/enum, ou introduzir pelo menos uma enumeration constant.
+
+[c-language-declarations.Notes.4] 17c737b629
+Se alguma parte de um declarator é um declarator de [variable-length array](1) (VLA), o tipo do declarator inteiro é chamado de "variably-modified type". Tipos definidos a partir de variably-modified types também são variably modified (VM). (desde C99)
+
+[c-language-declarations.Notes.5] 0ae6c34cff
+Declarações de quaisquer variably-modified types só podem aparecer em [block scope](1) ou em function prototype scope e não podem ser membros de structs ou unions. Embora um VLA só possa ter automatic ou allocated [storage duration](2), um tipo VM, como um ponteiro para um VLA, pode ser static. Há outras restrições ao uso de tipos VM; veja [goto](3), [switch](4). [`longjmp`](5)
+
+[c-language-declarations.Notes.6] 0cf58070c1
+Os [static_asserts](1) são considerados declarações do ponto de vista da gramática de C (para que possam aparecer em qualquer lugar onde uma declaração pode aparecer), mas não introduzem nenhum identificador e não seguem a sintaxe de declaração. (desde C11)
+
+[c-language-declarations.Notes.7] 1faceed9f6
+As declarações de [attribute](1) também são consideradas declarações (para que possam aparecer em qualquer lugar onde uma declaração pode aparecer), mas não introduzem nenhum identificador. Um `;` sozinho, sem `attr-spec-seq`, não é uma attribute declaration, e sim um statement. (desde C23)
+
+[c-language-declarations.See_also.1] 1a5481e92f
+- [Documentação de C++](1) sobre declarações

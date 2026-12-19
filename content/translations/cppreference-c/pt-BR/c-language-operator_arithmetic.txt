@@ -1,0 +1,317 @@
+[title] 11b874a1a2
+Operadores aritméticos
+
+[c-language-operator_arithmetic.intro.0] 1e052bc908
+Os operadores aritméticos aplicam operações matemáticas padrão aos operandos.
+
+[c-language-operator_arithmetic.intro.1] 12b25382fc
+unary plus => mais unário
+the value of a after promotions => o valor de a depois das promoções
+unary minus => menos unário
+the negative of a => o oposto de a
+addition => adição
+the addition of a and b => a soma de a e b
+subtraction => subtração
+the subtraction of b from a => a subtração de b de a
+product => produto
+the product of a and b => o produto de a e b
+division => divisão
+the division of a by b => a divisão de a por b
+remainder => resto
+the remainder of a divided by b => o resto de a dividido por b
+bitwise NOT => NOT bitwise
+the bitwise NOT of a => o NOT bitwise de a
+bitwise AND => AND bitwise
+the bitwise AND of a and b => o AND bitwise de a e b
+bitwise OR => OR bitwise
+the bitwise OR of a and b => o OR bitwise de a e b
+bitwise XOR => XOR bitwise
+the bitwise XOR of a and b => o XOR bitwise de a e b
+bitwise left shift => deslocamento bitwise à esquerda
+a left shifted by b => a deslocado b bits à esquerda
+bitwise right shift => deslocamento bitwise à direita
+a right shifted by b => a deslocado b bits à direita
+
+[c-language-operator_arithmetic.Overflows.0] 1c8907670a
+Overflows
+
+[c-language-operator_arithmetic.Overflows.1] 0369e194a4
+A aritmética de inteiros sem sinal é sempre feita módulo 2ⁿ, em que n é o número de bits daquele inteiro. Por exemplo, em `unsigned int`, somar um a [`UINT_MAX`](1) dá `0`, e subtrair um de `0` dá [`UINT_MAX`](1).
+
+[c-language-operator_arithmetic.Overflows.2] 12f0fcb981
+Quando uma operação aritmética de inteiros com sinal causa overflow (o resultado não cabe no tipo do resultado), o comportamento é indefinido: o valor pode dar a volta segundo as regras da representação (em geral, complemento de dois), pode gerar um trap em algumas plataformas ou por opções do compilador (por exemplo, `-ftrapv` no GCC e no Clang), ou a operação pode ser totalmente [eliminada pelo compilador](1).
+
+[c-language-operator_arithmetic.Floating-point_environment.0] 09ebbb2452
+Ambiente de ponto flutuante
+
+[c-language-operator_arithmetic.Floating-point_environment.1] 1200f6c4e1
+Se [`#pragma STDC FENV_ACCESS`](1) está em `ON`, todos os operadores aritméticos de ponto flutuante obedecem ao [sentido de arredondamento](2) de ponto flutuante atual e relatam os erros de aritmética de ponto flutuante como especificado em [`math_errhandling`](3), a não ser que façam parte de um [initializer estático](4) (nesse caso, as exceções de ponto flutuante não são levantadas, e o modo de arredondamento é para o mais próximo)
+
+[c-language-operator_arithmetic.Floating-point_contraction.0] 15957a5c27
+Contração de ponto flutuante
+
+[c-language-operator_arithmetic.Floating-point_contraction.1] 140e6777e6
+A não ser que [`#pragma STDC FP_CONTRACT`](1) esteja em `OFF`, toda a aritmética de ponto flutuante pode ser feita como se os resultados intermediários tivessem alcance e precisão infinitos, isto é, com otimizações que omitem os erros de arredondamento e as exceções de ponto flutuante que seriam observados se a expressão fosse avaliada exatamente como escrita. Por exemplo, isso permite implementar `(x*y) + z` com uma única instrução de CPU fused multiply-add, ou otimizar `a = x*x*x*x;` como `tmp = x*x; a = tmp*tmp`.
+
+[c-language-operator_arithmetic.Floating-point_contraction.2] 136ef8e268
+Independentemente da contração, os resultados intermediários da aritmética de ponto flutuante podem ter alcance e precisão diferentes dos indicados pelo tipo deles; veja [`FLT_EVAL_METHOD`](1)
+
+[c-language-operator_arithmetic.Unary_arithmetic.0] 1bbd641e18
+Aritmética unária
+
+[c-language-operator_arithmetic.Unary_arithmetic.1] 157bceaced
+As expressões com operadores aritméticos unários têm a forma
+
+[c-language-operator_arithmetic.Unary_arithmetic.3] 10d3ddf672
+1) mais unário (promoção)
+
+[c-language-operator_arithmetic.Unary_arithmetic.4] 12605a1deb
+2) menos unário (negação)
+
+[c-language-operator_arithmetic.Unary_arithmetic.5] 0f4cff3ff7
+- `expression` – expressão de qualquer [tipo aritmético](1)
+
+[c-language-operator_arithmetic.Unary_arithmetic.6] 16d6569c54
+Tanto o mais unário quanto o menos unário aplicam primeiro as [integer promotions](1) ao operando, e então
+
+[c-language-operator_arithmetic.Unary_arithmetic.7] 0a79b9c12c
+- o mais unário devolve o valor depois da promoção
+- o menos unário devolve o oposto do valor depois da promoção (exceto que o oposto de um NaN é outro NaN)
+
+[c-language-operator_arithmetic.Unary_arithmetic.8] 1a37483e62
+O tipo da expressão é o tipo depois da promoção, e a [value category](1) é não lvalue.
+
+[c-language-operator_arithmetic.Notes.1] 04b0849a3c
+O menos unário causa undefined behavior, por overflow de inteiro com sinal, quando aplicado a [`INT_MIN`](1), [`LONG_MIN`](1) ou [`LLONG_MIN`](1) nas plataformas típicas (de complemento de dois).
+
+[c-language-operator_arithmetic.Notes.2] 00c455bbe7
+Em C++, o operador unário `+` também pode ser usado com outros tipos embutidos, como arrays e funções; em C, não.
+
+[c-language-operator_arithmetic.Additive_operators.0] 0078ac4520
+Operadores aditivos
+
+[c-language-operator_arithmetic.Additive_operators.1] 0914c24ba7
+As expressões com operadores aritméticos aditivos binários têm a forma
+
+[c-language-operator_arithmetic.Additive_operators.3] 1853ef378b
+1) adição: `lhs` e `rhs` devem ser um dos seguintes
+
+[c-language-operator_arithmetic.Additive_operators.4] 1e9ce8ef63
+- os dois têm [tipos aritméticos](1), incluindo complexos e imaginários
+- um é ponteiro para tipo de objeto completo, e o outro tem tipo inteiro
+
+[c-language-operator_arithmetic.Additive_operators.5] 0063684a71
+2) subtração: `lhs` e `rhs` devem ser um dos seguintes
+
+[c-language-operator_arithmetic.Additive_operators.6] 0f45d2a766
+- os dois têm [tipos aritméticos](1), incluindo complexos e imaginários
+- `lhs` tem tipo ponteiro para objeto completo, e `rhs` tem tipo inteiro
+- os dois são ponteiros para objetos completos de tipos [compatíveis](2), ignorando os qualifiers
+
+[c-language-operator_arithmetic.Arithmetic_addition_and_subtraction.0] 09cf374243
+Adição e subtração aritméticas
+
+[c-language-operator_arithmetic.Arithmetic_addition_and_subtraction.1] 0a89f8cd72
+Se os dois operandos têm [tipos aritméticos](1), então
+
+[c-language-operator_arithmetic.Arithmetic_addition_and_subtraction.2] 11bc291376
+- primeiro, são feitas as [usual arithmetic conversions](1)
+- depois, os valores dos operandos após as conversões são somados ou subtraídos segundo as regras usuais da matemática (na subtração, `rhs` é subtraído de `lhs`), exceto que
+
+[c-language-operator_arithmetic.Arithmetic_addition_and_subtraction.3] 17bab57129
+- se um operando é NaN, o resultado é NaN
+- infinito menos infinito é NaN, e [`FE_INVALID`](1) é levantada
+- infinito mais infinito negativo é NaN, e [`FE_INVALID`](1) é levantada
+
+[c-language-operator_arithmetic.Arithmetic_addition_and_subtraction.4] 1b38faa648
+A adição e a subtração complexas e imaginárias são definidas assim (note que o tipo do resultado é imaginário se os dois operandos são imaginários, e complexo se um operando é real e o outro imaginário, como especificado pelas usual arithmetic conversions):
+
+[c-language-operator_arithmetic.Arithmetic_addition_and_subtraction.5] 18cae0d899
+x ± iv => x ± iv
+(x ± u) ± iv => (x ± u) ± iv
+±u + iy => ±u + iy
+(x ± u) + iy => (x ± u) + iy
++ or - => + ou -
+
+[c-language-operator_arithmetic.Pointer_arithmetic.0] 03c3bb398c
+Aritmética de ponteiros
+
+[c-language-operator_arithmetic.Pointer_arithmetic.1] 084a55fedc
+- Se o ponteiro `P` aponta para um elemento de um array com índice `I`, então
+
+[c-language-operator_arithmetic.Pointer_arithmetic.2] 08e4a061f4
+- `P+N` e `N+P` são ponteiros que apontam para um elemento do mesmo array com índice `I+N`
+- `P-N` é um ponteiro que aponta para um elemento do mesmo array com índice `I-N`
+
+[c-language-operator_arithmetic.Pointer_arithmetic.3] 02d9d25da2
+O comportamento só é definido se tanto o ponteiro original quanto o ponteiro resultante apontam para elementos do mesmo array ou uma posição depois do fim desse array. Note que executar p-1 quando p aponta para o primeiro elemento de um array é undefined behavior e pode falhar em algumas plataformas.
+
+[c-language-operator_arithmetic.Pointer_arithmetic.4] 088309c7af
+- Se o ponteiro `P1` aponta para um elemento de um array com índice `I` (ou uma posição depois do fim) e `P2` aponta para um elemento do mesmo array com índice `J` (ou uma posição depois do fim), então
+
+[c-language-operator_arithmetic.Pointer_arithmetic.5] 04fc67dc48
+- `P1-P2` tem valor igual a `I-J` e tipo [`ptrdiff_t`](1) (que é um tipo inteiro com sinal, em geral com metade do tamanho do maior objeto que pode ser declarado)
+
+[c-language-operator_arithmetic.Pointer_arithmetic.6] 1812ba7f8a
+O comportamento só é definido se o resultado cabe em [`ptrdiff_t`](1).
+
+[c-language-operator_arithmetic.Pointer_arithmetic.7] 056ff6a9d4
+Para fins de aritmética de ponteiros, um ponteiro para um objeto que não é elemento de nenhum array é tratado como ponteiro para o primeiro elemento de um array de tamanho 1.
+
+[c-language-operator_arithmetic.Multiplicative_operators.0] 1ad4922348
+Operadores multiplicativos
+
+[c-language-operator_arithmetic.Multiplicative_operators.1] 19cbd90ad7
+As expressões com operadores aritméticos multiplicativos binários têm a forma
+
+[c-language-operator_arithmetic.Multiplicative_operators.3] 07cdd991ec
+1) multiplicação. `lhs` e `rhs` devem ter [tipos aritméticos](1)
+
+[c-language-operator_arithmetic.Multiplicative_operators.4] 0a3b3449c3
+2) divisão. `lhs` e `rhs` devem ter [tipos aritméticos](1)
+
+[c-language-operator_arithmetic.Multiplicative_operators.5] 15280510a7
+3) resto. `lhs` e `rhs` devem ter [tipos inteiros](1)
+
+[c-language-operator_arithmetic.Multiplicative_operators.6] 02110ac117
+- primeiro, são feitas as [usual arithmetic conversions](1). Depois...
+
+[c-language-operator_arithmetic.Multiplication.0] 19ccda3d76
+Multiplicação
+
+[c-language-operator_arithmetic.Multiplication.1] 0c70cdbc3a
+O operador binário * multiplica os operandos (depois das usual arithmetic conversions) segundo as definições aritméticas usuais, exceto que
+
+[c-language-operator_arithmetic.Multiplication.2] 0c67279b94
+- se um operando é NaN, o resultado é NaN
+- a multiplicação de infinito por zero dá NaN, e [`FE_INVALID`](1) é levantada
+- a multiplicação de infinito por um valor diferente de zero dá infinito (mesmo com argumentos complexos)
+
+[c-language-operator_arithmetic.Multiplication.3] 103d90cc64
+Como, em C, qualquer [valor complexo](1) com pelo menos uma parte infinita é infinito, mesmo que a outra parte seja NaN, as regras aritméticas usuais não se aplicam à multiplicação de complexo por complexo. As outras combinações de operandos de ponto flutuante seguem a tabela abaixo:
+
+[c-language-operator_arithmetic.Multiplication.4] 162135fbbf
+xu => xu
+i(xv) => i(xv)
+(xu) + i(xv) => (xu) + i(xv)
+i(yu) => i(yu)
+−yv => −yv
+(−yv) + i(yu) => (−yv) + i(yu)
+(xu) + i(yu) => (xu) + i(yu)
+(−yv) + i(xv) => (−yv) + i(xv)
+special rules => regras especiais
+
+[c-language-operator_arithmetic.Multiplication.5] 062741f740
+Além do tratamento dos infinitos, a multiplicação complexa não pode causar overflow nos resultados intermediários, exceto quando [`#pragma STDC CX_LIMITED_RANGE`](1) está em `ON`; nesse caso, o valor pode ser calculado como se por (x+iy)×(u+iv) = (xu-yv)+i(yu+xv), já que quem programa assume a responsabilidade de limitar o alcance dos operandos e lidar com os infinitos.
+
+[c-language-operator_arithmetic.Multiplication.6] 07ae417ede
+Apesar de proibir overflow indevido, a multiplicação complexa pode levantar exceções de ponto flutuante espúrias (caso contrário, seria proibitivamente difícil implementar versões sem overflow)
+
+[c-language-operator_arithmetic.Division.0] 0dbbbaa167
+Divisão
+
+[c-language-operator_arithmetic.Division.1] 1f8f36c8e6
+O operador binário `/` divide o primeiro operando pelo segundo (depois das usual arithmetic conversions) segundo as definições aritméticas usuais, exceto que
+
+[c-language-operator_arithmetic.Division.2] 0492137e1d
+- quando o tipo depois das usual arithmetic conversions é um tipo inteiro, o resultado é o quociente algébrico (não uma fração), arredondado num sentido implementation-defined (até C99) truncado em direção a zero (desde C99)
+- se um operando é NaN, o resultado é NaN
+- se o primeiro operando é um infinito complexo e o segundo é finito, o resultado do operador `/` é um infinito complexo
+- se o primeiro operando é finito e o segundo é um infinito complexo, o resultado do operador `/` é zero.
+
+[c-language-operator_arithmetic.Division.3] 02d2142b8c
+Como, em C, qualquer [valor complexo](1) com pelo menos uma parte infinita é infinito, mesmo que a outra parte seja NaN, as regras aritméticas usuais não se aplicam à divisão de complexo por complexo. As outras combinações de operandos de ponto flutuante seguem a tabela abaixo:
+
+[c-language-operator_arithmetic.Division.5] 0f06d71a4c
+Além do tratamento dos infinitos, a divisão complexa não pode causar overflow nos resultados intermediários, exceto quando [`#pragma STDC CX_LIMITED_RANGE`](1) está em `ON`; nesse caso, o valor pode ser calculado como se por (x+iy)/(u+iv) = [(xu+yv)+i(yu-xv)]/(u²+v²), já que quem programa assume a responsabilidade de limitar o alcance dos operandos e lidar com os infinitos.
+
+[c-language-operator_arithmetic.Division.6] 17d6f2c691
+Apesar de proibir overflow indevido, a divisão complexa pode levantar exceções de ponto flutuante espúrias (caso contrário, seria proibitivamente difícil implementar versões sem overflow)
+
+[c-language-operator_arithmetic.Division.7] 1a3ceb38ad
+Se o segundo operando é zero, o comportamento é indefinido, exceto que, se a aritmética de ponto flutuante IEEE é suportada e a divisão é de ponto flutuante,
+
+[c-language-operator_arithmetic.Division.8] 0e25899d1d
+- Dividir um número diferente de zero por ±0.0 dá o infinito com o sinal correto, e [`FE_DIVBYZERO`](1) é levantada
+- Dividir 0.0 por 0.0 dá NaN, e [`FE_INVALID`](1) é levantada
+
+[c-language-operator_arithmetic.Remainder.0] 14948aa86b
+Resto
+
+[c-language-operator_arithmetic.Remainder.1] 004a1c1a41
+O operador binário % dá o resto da divisão do primeiro operando pelo segundo (depois das usual arithmetic conversions).
+
+[c-language-operator_arithmetic.Remainder.2] 0c033394c8
+O sinal do resto é definido de modo que, se o quociente `a/b` pode ser representado no tipo do resultado, `(a/b)*b + a%b == a`.
+
+[c-language-operator_arithmetic.Remainder.3] 17a2f3f018
+Se o segundo operando é zero, o comportamento é indefinido.
+
+[c-language-operator_arithmetic.Remainder.4] 156b8960c7
+Se o quociente `a/b` não pode ser representado no tipo do resultado, o comportamento de `a/b` e de `a%b` é indefinido (isso quer dizer que `INT_MIN%-1` é indefinido em sistemas de complemento de dois)
+
+[c-language-operator_arithmetic.Remainder.5] 05a42d4a18
+Observação: o operador de resto não funciona com tipos de ponto flutuante; a função da biblioteca [`fmod`](1) oferece essa funcionalidade.
+
+[c-language-operator_arithmetic.Bitwise_logic.0] 02d81bf08c
+Lógica bitwise
+
+[c-language-operator_arithmetic.Bitwise_logic.1] 18e4f7d17d
+As expressões com operadores aritméticos bitwise têm a forma
+
+[c-language-operator_arithmetic.Bitwise_logic.3] 100fa73b00
+1) NOT bitwise
+
+[c-language-operator_arithmetic.Bitwise_logic.4] 0bf4b92fa8
+2) AND bitwise
+
+[c-language-operator_arithmetic.Bitwise_logic.5] 0a8bd4399a
+3) OR bitwise
+
+[c-language-operator_arithmetic.Bitwise_logic.6] 13e41b11d6
+4) XOR bitwise
+
+[c-language-operator_arithmetic.Bitwise_logic.8] 1d23101836
+- `lhs`, `rhs` – expressões de tipo inteiro
+
+[c-language-operator_arithmetic.Bitwise_logic.9] 0cda22076c
+Primeiro, os operadores `&`, `^` e `|` fazem as [usual arithmetic conversions](1) nos dois operandos, e o operador `~` faz as [integer promotions](2) no único operando.
+
+[c-language-operator_arithmetic.Bitwise_logic.10] 0b1638370d
+Depois, os operadores lógicos binários correspondentes são aplicados bit a bit; isto é, cada bit do resultado é ligado ou desligado segundo a operação lógica (NOT, AND, OR ou XOR) aplicada aos bits correspondentes dos operandos.
+
+[c-language-operator_arithmetic.Bitwise_logic.11] 1327c33a7e
+Observação: os operadores bitwise costumam ser usados para manipular conjuntos de bits e máscaras de bits.
+
+[c-language-operator_arithmetic.Bitwise_logic.12] 09c64a8294
+Observação: nos tipos sem sinal (depois da promoção), a expressão `~E` equivale ao valor máximo que o tipo do resultado pode representar menos o valor original de `E`.
+
+[c-language-operator_arithmetic.Shift_operators.0] 085f05dd44
+Operadores de deslocamento
+
+[c-language-operator_arithmetic.Shift_operators.1] 1a7a78e5b9
+As expressões com operadores de deslocamento bitwise têm a forma
+
+[c-language-operator_arithmetic.Shift_operators.3] 18ba4f3331
+1) deslocamento de `lhs` em `rhs` bits à esquerda
+
+[c-language-operator_arithmetic.Shift_operators.4] 1a824d2b68
+2) deslocamento de `lhs` em `rhs` bits à direita
+
+[c-language-operator_arithmetic.Shift_operators.6] 1d23101836
+- `lhs`, `rhs` – expressões de tipo inteiro
+
+[c-language-operator_arithmetic.Shift_operators.7] 1945da3a2e
+Primeiro, as [integer promotions](1) são feitas, separadamente, em cada operando (observação: isso é diferente dos outros operadores aritméticos binários, que fazem todos as usual arithmetic conversions). O tipo do resultado é o tipo de `lhs` depois da promoção.
+
+[c-language-operator_arithmetic.Shift_operators.8] 0d821f8e9d
+O comportamento é indefinido se `rhs` é negativo ou maior ou igual ao número de bits de `lhs` promovido.
+
+[c-language-operator_arithmetic.Shift_operators.9] 1465009b9a
+Para `lhs` sem sinal, o valor de `LHS << RHS` é o valor de LHS * 2^RHS, reduzido módulo o valor máximo do tipo de retorno mais 1 (isto é, é feito o deslocamento bitwise à esquerda, e os bits que saem do tipo de destino são descartados). Para `lhs` com sinal e valores não negativos, o valor de `LHS << RHS` é LHS * 2^RHS, se ele puder ser representado no tipo promovido de `lhs`; caso contrário, o comportamento é indefinido.
+
+[c-language-operator_arithmetic.Shift_operators.10] 157c9fcfad
+Para `lhs` sem sinal e para `lhs` com sinal e valores não negativos, o valor de `LHS >> RHS` é a parte inteira de LHS / 2^RHS. Para `LHS` negativo, o valor de `LHS >> RHS` é implementation-defined; na maioria das implementações, isso faz um deslocamento aritmético à direita (de modo que o resultado continue negativo). Por isso, na maioria das implementações, deslocar à direita um `LHS` com sinal preenche os novos bits de ordem alta com o bit de sinal original (isto é, com 0 se era não negativo e com 1 se era negativo).
+
+[c-language-operator_arithmetic.See_also.3] 16825196ce
+- [Documentação de C++](1) sobre os operadores aritméticos

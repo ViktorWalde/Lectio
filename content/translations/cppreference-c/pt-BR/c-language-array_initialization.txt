@@ -1,0 +1,85 @@
+[title] 0a2dee01b2
+Inicialização de arrays
+
+[c-language-array_initialization.intro.0] 1058d1850e
+Ao [inicializar](1) um objeto de tipo [array](2), o initializer deve ser uma [string literal](3) (opcionalmente entre chaves) ou uma lista entre chaves de initializers dos elementos do array:
+
+[c-language-array_initialization.intro.2] 0fcee3874a
+1) initializer string literal, para arrays de caracteres e de caracteres largos
+
+[c-language-array_initialization.intro.3] 16757395e3
+2) lista de expressões constantes (até C99) separadas por vírgula, que são os initializers dos elementos do array, opcionalmente com designators de array da forma `[` `constant-expression` `]` `=` (desde C99)
+
+[c-language-array_initialization.intro.4] 054d3985e3
+3) o initializer vazio aplica empty initialization a todos os elementos do array
+
+[c-language-array_initialization.intro.5] 0269a869c2
+Arrays de tamanho conhecido e arrays de tamanho desconhecido podem ser inicializados, mas VLAs não (desde C99) (até C23). Um VLA só pode receber empty initialization. (desde C23)
+
+[c-language-array_initialization.intro.6] 02cc07574e
+Todos os elementos do array que não são inicializados explicitamente recebem [empty initialization](1).
+
+[c-language-array_initialization.Initialization_from_strings.0] 115d389cd1
+Inicialização a partir de strings
+
+[c-language-array_initialization.Initialization_from_strings.1] 187a1c6d27
+Uma [string literal](1) (opcionalmente entre chaves) pode ser usada como initializer de um array de tipo correspondente:
+
+[c-language-array_initialization.Initialization_from_strings.2] 1878169e81
+- string literals comuns e string literals UTF-8 (desde C11) podem inicializar arrays de qualquer tipo caractere (`char`, `signed char`, `unsigned char`)
+- wide string literals com prefixo L podem ser usadas para inicializar arrays de qualquer compatible type (ignorando as cv-qualifications) com `wchar_t`
+
+[c-language-array_initialization.Initialization_from_strings.3] 1f58922853
+- wide string literals com prefixo u podem ser usadas para inicializar arrays de qualquer compatible type (ignorando as cv-qualifications) com `char16_t` (desde C11)
+- wide string literals com prefixo U podem ser usadas para inicializar arrays de qualquer compatible type (ignorando as cv-qualifications) com `char32_t` (desde C11)
+
+[c-language-array_initialization.Initialization_from_strings.4] 0edac4ed02
+Os bytes sucessivos da string literal, ou os caracteres largos sucessivos da wide string literal, incluindo o byte ou caractere nulo do fim, inicializam os elementos do array:
+
+[c-language-array_initialization.Initialization_from_strings.6] 1c13860b93
+Se o tamanho do array é conhecido, ele pode ser uma unidade menor que o tamanho da string literal; nesse caso, o caractere nulo do fim é ignorado:
+
+[c-language-array_initialization.Initialization_from_strings.8] 0f06643424
+Note que o conteúdo de um array assim pode ser modificado, ao contrário do que acontece ao acessar uma string literal diretamente com `char* str = "abc";`.
+
+[c-language-array_initialization.Initialization_from_brace-enclosed_lists.0] 11b3f1bab8
+Inicialização a partir de listas entre chaves
+
+[c-language-array_initialization.Initialization_from_brace-enclosed_lists.1] 002fd71b32
+Quando um array é inicializado com uma lista de initializers entre chaves, o primeiro initializer da lista inicializa o elemento de índice zero (a não ser que haja um designator) (desde C99), e cada initializer seguinte sem designator (desde C99) inicializa o elemento de índice uma unidade maior que o do elemento inicializado pelo initializer anterior.
+
+[c-language-array_initialization.Initialization_from_brace-enclosed_lists.3] 14044eaff4
+É um erro fornecer mais initializers que elementos ao inicializar um array de tamanho conhecido (exceto ao inicializar arrays de caracteres a partir de string literals).
+
+[c-language-array_initialization.Initialization_from_brace-enclosed_lists.4] 128070f262
+Um designator faz o initializer seguinte inicializar o elemento do array indicado pelo designator. A inicialização então segue em ordem, a partir do elemento seguinte ao indicado pelo designator. (desde C99)
+
+[c-language-array_initialization.Initialization_from_brace-enclosed_lists.6] 0d198f58b2
+Ao inicializar um array de tamanho desconhecido, o maior índice para o qual há um initializer determina o tamanho do array declarado.
+
+[c-language-array_initialization.Nested_arrays.0] 03e24b00fa
+Arrays aninhados
+
+[c-language-array_initialization.Nested_arrays.1] 1b45cced27
+Se os elementos de um array são arrays, structs ou unions, os initializers correspondentes na lista entre chaves são quaisquer initializers válidos para esses membros, exceto que as chaves deles podem ser omitidas da seguinte forma:
+
+[c-language-array_initialization.Nested_arrays.2] 0a1f544b92
+Se o initializer aninhado começa com uma chave de abertura, todo o initializer aninhado, até a chave de fechamento, inicializa o elemento correspondente do array:
+
+[c-language-array_initialization.Nested_arrays.4] 0fd610031d
+Se o initializer aninhado não começa com uma chave de abertura, só são tirados da lista os initializers necessários para os elementos ou membros do subarray, struct ou union; os initializers que sobram ficam para inicializar o próximo elemento do array:
+
+[c-language-array_initialization.Nested_arrays.6] 09809657e6
+Designators de array podem ser aninhados; a constant expression entre colchetes dos arrays aninhados vem depois da constant expression entre colchetes do array externo: (desde C99)
+
+[c-language-array_initialization.Notes.1] 1ec87bafb3
+A [ordem de avaliação](1) das subexpressões num initializer de array é indeterminately sequenced em C (mas não em C++, desde o C++11):
+
+[c-language-array_initialization.Notes.3] 054669d6ee
+Em C, a lista entre chaves de um initializer não pode ser vazia. O C++ permite lista vazia: (até C23)
+
+[c-language-array_initialization.Notes.4] 1df027647d
+Um initializer vazio pode ser usado para inicializar um array: (desde C23)
+
+[c-language-array_initialization.Notes.6] 025ad5d55b
+Como em todas as outras [inicializações](1), toda expressão da lista de initializers deve ser uma [constant expression](2) ao inicializar arrays com static ou thread-local [storage duration](3):

@@ -1,0 +1,59 @@
+[title] 134ef9a134
+Operador de cast
+
+[c-language-cast.intro.0] 1847c3ba01
+Faz uma conversão de tipo explícita
+
+[c-language-cast.Syntax.3] 1df2401dc5
+- `type-name` – o tipo `void` ou qualquer [tipo escalar](1)
+- `expression` – qualquer [expressão](2) de [tipo escalar](1) (a não ser que `type-name` seja void; nesse caso, pode ser qualquer coisa)
+
+[c-language-cast.Explanation.1] 08e6890a69
+Se `type-name` é `void`, `expression` é avaliada pelos side effects, e o valor que ela devolve é descartado, como quando `expression` é usada sozinha, como [expression statement](1).
+
+[c-language-cast.Explanation.2] 023ca18914
+Caso contrário, se `type-name` é exatamente o tipo de `expression`, nada é feito (exceto se `expression` tem tipo de ponto flutuante e é representada com alcance e precisão maiores que os indicados pelo tipo dela -- veja abaixo)
+
+[c-language-cast.Explanation.3] 08dfdc745b
+Caso contrário, o valor de `expression` é convertido para o tipo nomeado por `type-name`, da seguinte forma:
+
+[c-language-cast.Explanation.4] 0330882843
+Toda [conversão implícita como se por atribuição](1) é permitida.
+
+[c-language-cast.Explanation.5] 190a370417
+Além das conversões implícitas, as seguintes conversões são permitidas:
+
+[c-language-cast.Explanation.6] 0e65e571ae
+- Qualquer inteiro pode passar por um cast para qualquer tipo ponteiro. Exceto as null pointer constants, como [`NULL`](1) (que [não precisa de cast](2)), o resultado é implementation-defined, pode não estar alinhado corretamente, pode não apontar para um objeto do tipo referenciado e pode ser uma [trap representation](3).
+- Qualquer tipo ponteiro pode passar por um cast para qualquer tipo inteiro. O resultado é implementation-defined, mesmo para valores de null pointer (que não resultam necessariamente no valor zero). Se o resultado não pode ser representado no tipo de destino, o comportamento é indefinido (inteiros sem sinal não implementam aritmética modular num cast a partir de ponteiro)
+- Qualquer ponteiro para objeto pode passar por um cast para qualquer outro ponteiro para objeto. Se o valor não está alinhado corretamente para o tipo de destino, o comportamento é indefinido. Caso contrário, se o valor é convertido de volta para o tipo original, ele é igual ao valor original. Se um ponteiro para objeto passa por um cast para ponteiro para qualquer tipo caractere, o resultado aponta para o byte mais baixo do objeto e pode ser incrementado até o sizeof do tipo de destino (em outras palavras, pode ser usado para examinar a [object representation](3) ou para fazer uma cópia com [`memcpy`](4) ou [`memmove`](5)).
+- Qualquer ponteiro para função pode passar por um cast para ponteiro para qualquer outro tipo função. Se o ponteiro resultante é convertido de volta para o tipo original, ele é igual ao valor original. Se o ponteiro convertido é usado para fazer uma chamada de função, o comportamento é indefinido (a não ser que os tipos função sejam [compatíveis](6))
+- No cast entre ponteiros (de objeto ou de função), se o valor original é um valor de null pointer do tipo dele, o resultado é o valor de null pointer correto para o tipo de destino.
+
+[c-language-cast.Explanation.7] 081d80e58e
+Em todos os casos (tanto ao fazer uma conversão implícita quanto no cast para o mesmo tipo), se `expression` e `type-name` são tipos de ponto flutuante e `expression` é representada com alcance e precisão maiores que os indicados pelo tipo dela (veja [`FLT_EVAL_METHOD`](1)), o alcance e a precisão são reduzidos para os do tipo de destino.
+
+[c-language-cast.Explanation.8] 04926f7481
+A [value category](1) da expressão de cast é sempre não lvalue.
+
+[c-language-cast.Notes.1] 1f1c932256
+Como os qualifiers [`const`](1), [`volatile`](2), [`restrict`](3) e [`_Atomic`](4) só têm efeito sobre [lvalues](5), um cast para um tipo cvr-qualified ou atômico equivale exatamente ao cast para o tipo não qualificado correspondente.
+
+[c-language-cast.Notes.2] 01c7ee899c
+O cast para `void` às vezes é útil para calar avisos do compilador sobre resultados não usados.
+
+[c-language-cast.Notes.3] 194f2535a5
+As conversões que não estão listadas aqui não são permitidas. Em particular,
+
+[c-language-cast.Notes.4] 0d1bb88f42
+- não há conversões entre ponteiros e tipos de ponto flutuante
+- não há conversões entre ponteiros para funções e ponteiros para objetos (incluindo `void*`)
+
+[c-language-cast.Notes.5] 19a8a02001
+Se a implementação oferece [`intptr_t`](1) e/ou [`uintptr_t`](1), um cast de um ponteiro para tipo de objeto (incluindo cv `void`) para esses tipos é sempre bem definido. Mas isso não é garantido para um ponteiro para função. (desde C99)
+
+[c-language-cast.Notes.6] 12bc20386c
+Note que muitos compiladores aceitam, como extensão, conversões entre ponteiros para função e ponteiros para objeto, e alguns usos da [função](1) [`dlsym()`](1) [do POSIX](1) dependem delas.
+
+[c-language-cast.See_also.1] 1a48ceba55
+- [Documentação de C++](1) sobre a conversão de tipo explícita

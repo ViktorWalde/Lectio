@@ -1,0 +1,35 @@
+[title] 0470d117d9
+Declaração typedef
+
+[c-language-typedef.intro.0] 19b0a32fa9
+A declaração typedef permite declarar um identificador como alias de tipo, para ser usado no lugar de um [nome de tipo](1) possivelmente complexo
+
+[c-language-typedef.intro.1] 143e40a441
+A palavra-chave `typedef` é usada numa [declaração](1), na posição gramatical de um [storage-class specifier](2), exceto que ela não afeta o armazenamento nem o linkage:
+
+[c-language-typedef.Explanation.1] 1af12500ca
+Se uma [declaração](1) usa `typedef` como storage-class specifier, cada declarator dela define um identificador como alias do tipo especificado. Como só um storage-class specifier é permitido por declaração, uma declaração typedef não pode ser [static ou extern](2).
+
+[c-language-typedef.Explanation.2] 1f15b579f4
+Uma declaração typedef não introduz um tipo distinto; ela só estabelece um sinônimo para um tipo que já existe, por isso os nomes de typedef são [compatíveis](1) com os tipos de que são alias. Os nomes de typedef dividem o [name space](2) com os identificadores comuns, como enumerators, variáveis e funções.
+
+[c-language-typedef.Explanation.3] 0bdef03701
+Um typedef de um VLA só pode aparecer em block scope. O comprimento do array é avaliado cada vez que o fluxo de controle passa pela declaração typedef, ao contrário da declaração do próprio array: (desde C99)
+
+[c-language-typedef.Notes.1] 11bddacb96
+Um nome de typedef pode ser um [incomplete type](1), que pode ser completado normalmente:
+
+[c-language-typedef.Notes.3] 0d9eafa1ff
+Declarações typedef costumam ser usadas para trazer nomes do [name space](1) das tags para o name space comum:
+
+[c-language-typedef.Notes.5] 115dcbe192
+Elas podem até evitar totalmente o uso do name space das tags:
+
+[c-language-typedef.Notes.7] 1e0942a920
+Nomes de typedef também costumam ser usados para simplificar a sintaxe de declarações complexas:
+
+[c-language-typedef.Notes.9] 0df629e704
+As bibliotecas costumam expor tipos que dependem do sistema ou da configuração como nomes de typedef, para oferecer uma interface consistente a quem usa ou a outros componentes da biblioteca:
+
+[c-language-typedef.See_also.1] 1cb6dca36e
+- [Documentação de C++](1) sobre a declaração `typedef`

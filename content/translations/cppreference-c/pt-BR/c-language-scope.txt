@@ -1,0 +1,80 @@
+[title] 1f10a46fc1
+Scope
+
+[c-language-scope.intro.0] 11ea5e5574
+Cada [identificador](1) que aparece num programa C só é visível (isto é, só pode ser usado) numa parte do código-fonte, possivelmente descontínua, chamada scope dele.
+
+[c-language-scope.intro.1] 0ccbc874ac
+Dentro de um scope, um identificador só pode designar mais de uma entidade se as entidades estão em [name spaces](1) diferentes.
+
+[c-language-scope.intro.2] 1eae4dabd1
+C tem quatro tipos de scope:
+
+[c-language-scope.intro.3] 094d924c29
+- block scope
+- file scope
+- function scope
+- function prototype scope
+
+[c-language-scope.Nested_scopes.0] 05968712d9
+Scopes aninhados
+
+[c-language-scope.Nested_scopes.1] 0097cd157f
+Se duas entidades diferentes nomeadas pelo mesmo identificador estão em scope ao mesmo tempo e pertencem ao mesmo [name space](1), os scopes estão aninhados (nenhuma outra forma de sobreposição de scopes é permitida), e a declaração que aparece no scope interno esconde a declaração que aparece no scope externo:
+
+[c-language-scope.Block_scope.1] 1ad4e60dd1
+O scope de qualquer identificador declarado dentro de um [compound statement](1), incluindo corpos de função, ou em qualquer expressão, declaração ou statement que apareça num statement [if](2), [switch](3), [for](4), [while](5) ou [do-while](6) (desde C99), ou dentro da lista de parâmetros de uma [definição de função](7), começa no ponto de declaração e termina no fim do bloco ou statement em que ele foi declarado.
+
+[c-language-scope.Block_scope.3] 1cbaf1df7d
+Até o C99, os selection statements e iteration statements não estabeleciam block scope próprio (embora, se um compound statement fosse usado no statement, ele tivesse o block scope de sempre): (desde C99)
+
+[c-language-scope.Block_scope.5] 16236c482d
+Variáveis em block scope têm, por padrão, [no linkage](1) e [automatic storage duration](1). Note que a storage duration de variáveis locais que não são VLA começa quando se entra no bloco, mas, até a declaração aparecer, a variável não está em scope e não pode ser acessada.
+
+[c-language-scope.File_scope.1] 049ed5c45e
+O scope de qualquer identificador declarado fora de qualquer bloco ou lista de parâmetros começa no ponto de declaração e termina no fim da translation unit.
+
+[c-language-scope.File_scope.3] 10555d0fe2
+Identificadores em file scope têm, por padrão, [external linkage](1) e [static storage duration](1).
+
+[c-language-scope.Function_scope.0] 1cf31d2592
+Function scope
+
+[c-language-scope.Function_scope.1] 0b827c2950
+Um [label (e só um label)](1) declarado dentro de uma função está em scope em toda essa função, em todos os blocos aninhados, antes e depois da própria declaração. Observação: um label é declarado implicitamente, ao usar um identificador que não é usado para outra coisa antes do caractere dois-pontos que precede um statement.
+
+[c-language-scope.Function_prototype_scope.0] 08bba97cd8
+Function prototype scope
+
+[c-language-scope.Function_prototype_scope.1] 157821e7b4
+O scope de um nome introduzido na lista de parâmetros de uma [declaração de função](1) que não é definição termina no fim do [declarator](2) da função.
+
+[c-language-scope.Function_prototype_scope.3] 03bdf2fc24
+Note que, se há declarators múltiplos ou aninhados na declaração, o scope termina no fim do declarator de função mais próximo que o contém:
+
+[c-language-scope.Point_of_declaration.0] 13b62c4599
+Ponto de declaração
+
+[c-language-scope.Point_of_declaration.1] 1c079b6410
+O scope das tags de struct, union e enumeration começa logo depois do aparecimento da tag num type specifier que declara a tag.
+
+[c-language-scope.Point_of_declaration.3] 14547ecd8c
+O scope de uma enumeration constant começa logo depois do aparecimento do enumerator que a define numa lista de enumerators.
+
+[c-language-scope.Point_of_declaration.5] 1e0f3ee23a
+O scope de qualquer outro identificador começa logo depois do fim do declarator dele e antes do initializer, se houver:
+
+[c-language-scope.Point_of_declaration.8] 1f4a6f862f
+Como caso especial, o scope de um [nome de tipo](1) que não é declaração de um identificador é considerado como começando logo depois do lugar, dentro do nome de tipo, em que o identificador apareceria se não fosse omitido.
+
+[c-language-scope.Notes.1] 1a33474eef
+Antes do C89, identificadores com external linkage tinham file scope mesmo quando introduzidos dentro de um bloco e, por isso, um compilador C89 não é obrigado a diagnosticar o uso de um identificador extern que saiu de scope (esse uso é undefined behavior).
+
+[c-language-scope.Notes.2] 13bf3ef8f8
+Em C, variáveis locais dentro do corpo de um loop podem esconder variáveis declaradas na cláusula de inicialização de um loop [for](1) (o scope delas é aninhado), mas em C++ não podem.
+
+[c-language-scope.Notes.3] 0aea3e8d42
+Ao contrário do C++, C não tem struct scope: os nomes declarados dentro de uma declaração de struct/union/enum estão no mesmo scope que a declaração da struct (exceto que os membros de dados estão no próprio [name space de membros](1)):
+
+[c-language-scope.See_also.1] 0f4f17a1e9
+- [Documentação de C++](1) sobre scope

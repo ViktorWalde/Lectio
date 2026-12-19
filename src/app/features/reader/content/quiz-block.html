@@ -30,7 +30,7 @@
     @if (picked !== null || !docs()) {
       <div [class.concealed]="picked === null">
         <p>
-          <strong>{{
+          <strong lang="pt-BR">{{
             picked === q.answer ? 'Certo.' : 'Não é essa.'
           }}</strong>&ngsp;<lectio-inline-text [segments]="q.explanation" [allowMark]="false" />
         </p>
@@ -40,7 +40,9 @@
               {{ review.label }} →
             </a>
           }
-          <button type="button" class="quiz-retry" (click)="retry($event)">Tentar de novo</button>
+          <button type="button" class="quiz-retry" lang="pt-BR" (click)="retry($event)">
+            Tentar de novo
+          </button>
         </div>
       </div>
     }

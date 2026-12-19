@@ -1,0 +1,13 @@
+[title] 0de90e7a74
+Null pointer constant predefinida (desde C23)
+
+[c-language-nullptr.Explanation.1] 082cc3b835
+A palavra-chave `nullptr` denota uma null pointer constant predefinida. Ela é um [não lvalue](1) de tipo [`nullptr_t`](2). `nullptr` pode ser [convertida](3) para tipos ponteiro ou para `bool`; o resultado é, respectivamente, o valor de null pointer desse tipo ou `false`.
+
+[c-language-nullptr.Example.1] 15c20adeb4
+Mostra que uma cópia de `nullptr` também pode ser usada como null pointer constant.
+
+[c-language-nullptr.See_also.1] 1795b74b9f
+- [`NULL`](1) – null pointer constant implementation-defined (macro constante)
+- [`nullptr_t`](2) (C23) – o tipo da null pointer constant predefinida `nullptr` (typedef)
+- [Documentação de C++](3) sobre `nullptr`

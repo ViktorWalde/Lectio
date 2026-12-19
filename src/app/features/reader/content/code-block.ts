@@ -41,7 +41,7 @@ export class CodeBlock {
   protected readonly runUrl = computed(() => {
     const b = this.block();
     const runnable = b.runnable && b.codeContent && canRun(b.language);
-    return runnable ? compilerExplorerUrl(b.codeContent ?? '', b.language ?? '') : null;
+    return runnable ? compilerExplorerUrl(b.codeContent ?? '', b.language ?? '', b.runWith) : null;
   });
 
   protected copy(): void {

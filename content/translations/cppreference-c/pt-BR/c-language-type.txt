@@ -1,0 +1,223 @@
+[c-language-type.intro.0] 1346cb6a8f
+(Veja também [tipos aritméticos](1) para os detalhes da maioria dos tipos embutidos e [a lista de utilitários relacionados a tipos](2) oferecidos pela biblioteca de C.)
+
+[c-language-type.intro.1] 1b968c84f3
+[Objetos](1), [funções](2) e [expressões](3) têm uma propriedade chamada tipo, que determina a interpretação do valor binário guardado num objeto ou calculado pela expressão.
+
+[c-language-type.Type_classification.0] 0bf19f697f
+Classificação dos tipos
+
+[c-language-type.Type_classification.1] 12600253e8
+O sistema de tipos de C é formado pelos seguintes tipos:
+
+[c-language-type.Type_classification.2] 1b6894f664
+- o tipo `void`
+- tipos básicos
+
+[c-language-type.Type_classification.3] 1af351df14
+- o tipo `char`
+- tipos inteiros com sinal
+
+[c-language-type.Type_classification.4] 0d98dc3464
+- padrão: `signed char`, `short`, `int`, `long`, `long long` (desde C99)
+
+[c-language-type.Type_classification.5] 0f008759c3
+- bit-precise: `_BitInt(N)`, em que N é uma integer constant expression que especifica o número de bits usados para representar o tipo, incluindo o bit de sinal. Cada valor de N designa um tipo distinto. (desde C23)
+
+[c-language-type.Type_classification.6] 01bbd1d029
+- estendidos: implementation-defined, por exemplo, `__int128` (desde C99)
+
+[c-language-type.Type_classification.7] 1dfa2073e8
+- tipos inteiros sem sinal
+
+[c-language-type.Type_classification.8] 07e6b18c26
+- padrão: `_Bool`, (desde C99) `unsigned char`, `unsigned short`, `unsigned int`, `unsigned long`, `unsigned long long` (desde C99)
+
+[c-language-type.Type_classification.9] 1c66ae02dc
+- bit-precise: `unsigned _BitInt(N)`, em que `N` é uma integer constant expression que especifica o número de bits usados para representar o tipo. Cada valor de `N` designa um tipo distinto. Essa categoria inclui o tipo `unsigned _BitInt(1)`, que não tem um tipo inteiro com sinal bit-precise correspondente. (desde C23)
+
+[c-language-type.Type_classification.10] 0411b698a7
+- estendidos: implementation-defined, por exemplo, `__uint128` (desde C99)
+
+[c-language-type.Type_classification.11] 1f573cc5ff
+- tipos de ponto flutuante
+
+[c-language-type.Type_classification.12] 04760c576e
+- tipos reais de ponto flutuante: `float`, `double`, `long double`
+
+[c-language-type.Type_classification.13] 0e793f4035
+- tipos reais de ponto flutuante decimal: `_Decimal32`, `_Decimal64`, `_Decimal128` (desde C23)
+
+[c-language-type.Type_classification.14] 024eef65d8
+- tipos complexos: `float _Complex`, `double _Complex`, `long double _Complex` (desde C99)
+- tipos imaginários: `float _Imaginary`, `double _Imaginary`, `long double _Imaginary` (desde C99)
+
+[c-language-type.Type_classification.15] 08abd2f354
+- [enumerated types](1)
+
+[c-language-type.Type_classification.16] 0f5c171699
+- tipos derivados
+
+[c-language-type.Type_classification.17] 0e898619f9
+- [tipos array](1)
+- [tipos struct](2)
+- [tipos union](3)
+- [tipos função](4)
+- [tipos ponteiro](5)
+
+[c-language-type.Type_classification.18] 1c5632c5ad
+- [tipos atômicos](1) (desde C11)
+
+[c-language-type.Type_classification.19] 0edb8facbd
+Para cada tipo listado acima, podem existir várias versões qualificadas, correspondentes às combinações de um, dois ou todos os três qualifiers [`const`](1), [`volatile`](2) e [`restrict`](3) (onde a semântica do qualifier permite).
+
+[c-language-type.Type_groups.0] 08f0b6646c
+Grupos de tipos
+
+[c-language-type.Type_groups.1] 0eb1167704
+- tipos de objeto: todos os tipos que não são tipos função
+- tipos caractere: `char`, `signed char`, `unsigned char`
+- tipos inteiros: `char`, tipos inteiros com sinal, tipos inteiros sem sinal, enumerated types
+- tipos reais: tipos inteiros e tipos reais de ponto flutuante
+- [tipos aritméticos](1): tipos inteiros e tipos de ponto flutuante
+- tipos escalares: tipos aritméticos, tipos ponteiro e [`nullptr_t`](2) (desde C23)
+- tipos agregados: tipos array e tipos struct
+- tipos de declarator derivado: tipos array, tipos função e tipos ponteiro
+
+[c-language-type.Type_groups.2] 04613f08a2
+Construir um tipo de objeto completo cujo número de bytes na object representation não pode ser representado no tipo [`size_t`](1) (isto é, o tipo do resultado do operador [`sizeof`](2)), inclusive formar um tipo VLA assim na execução (desde C99), é undefined behavior.
+
+[c-language-type.Compatible_types.0] 17ca6c3178
+Compatible types
+
+[c-language-type.Compatible_types.1] 1f5f967dcf
+Num programa C, as declarações que se referem ao mesmo objeto ou função em translation units diferentes não precisam usar o mesmo tipo. Só precisam usar tipos suficientemente parecidos, formalmente chamados de compatible types. O mesmo vale para chamadas de função e acessos por lvalue: os tipos dos argumentos devem ser compatíveis com os tipos dos parâmetros, e o tipo da expressão lvalue deve ser compatível com o tipo do objeto acessado.
+
+[c-language-type.Compatible_types.2] 09dad530b0
+Os tipos `T` e `U` são compatíveis se
+
+[c-language-type.Compatible_types.3] 14b7f9434a
+- são o mesmo tipo (mesmo nome ou aliases introduzidos por um [`typedef`](1))
+- são versões cvr-qualified da mesma forma de tipos não qualificados compatíveis
+- são tipos ponteiro e apontam para compatible types
+- são tipos array e
+
+[c-language-type.Compatible_types.4] 003e82e3d9
+- os tipos de elemento deles são compatíveis e
+- se os dois têm tamanho constante, o tamanho é o mesmo. Observação: arrays de tamanho desconhecido são compatíveis com qualquer array de tipo de elemento compatível. Um VLA é compatível com qualquer array de tipo de elemento compatível. (desde C99)
+
+[c-language-type.Compatible_types.5] 0b9fa45a31
+- são os dois tipos struct/union/enumeration e
+
+[c-language-type.Compatible_types.6] 16f34a325f
+- (C99) se um é declarado com uma tag, o outro também deve ser declarado com a mesma tag.
+- se os dois são tipos completos, os membros devem corresponder exatamente em número, ser declarados com compatible types e ter os mesmos nomes.
+- além disso, se são enumerations, os membros correspondentes também devem ter os mesmos valores.
+- além disso, se são structs ou unions,
+
+[c-language-type.Compatible_types.7] 04e6362eb9
+- Os membros correspondentes devem ser declarados na mesma ordem (só structs)
+- Os [bit-fields](1) correspondentes devem ter as mesmas larguras.
+
+[c-language-type.Compatible_types.8] 17581b5137
+- um é um enumerated type e o outro é o underlying type dessa enumeration
+- são tipos função e
+
+[c-language-type.Compatible_types.9] 17ee8b3dcf
+- os tipos de retorno deles são compatíveis
+- os dois usam listas de parâmetros, o número de parâmetros (incluindo o uso da reticência) é o mesmo, e os parâmetros correspondentes, depois dos ajustes de tipo de array para ponteiro e de função para ponteiro e depois de tirar os qualifiers de nível mais alto, têm compatible types
+
+[c-language-type.Compatible_types.10] 128b0fd105
+- um é uma definição no estilo antigo (sem parâmetros), o outro tem uma lista de parâmetros, a lista de parâmetros não usa reticência e cada parâmetro é compatível (depois do ajuste de tipo dos parâmetros de função) com o parâmetro correspondente no estilo antigo depois das default argument promotions (até C23)
+- um é uma declaração no estilo antigo (sem parâmetros), o outro tem uma lista de parâmetros, a lista de parâmetros não usa reticência e nenhum parâmetro (depois do ajuste de tipo dos parâmetros de função) é afetado pelas default argument promotions (até C23)
+
+[c-language-type.Compatible_types.11] 09a1e1666b
+O tipo `char` não é compatível com `signed char` nem com `unsigned char`.
+
+[c-language-type.Compatible_types.12] 09fbe9f4dd
+Se duas declarações se referem ao mesmo objeto ou função e não usam compatible types, o comportamento do programa é indefinido.
+
+[c-language-type.Compatible_types.15] 1ccdaa1ff7
+Observação: C++ não tem o conceito de compatible types. Um programa C que declara, em translation units diferentes, dois compatible types mas não idênticos não é um programa C++ válido.
+
+[c-language-type.Composite_types.0] 1dae4b9237
+Tipos compostos
+
+[c-language-type.Composite_types.1] 1273e5486d
+Um tipo composto pode ser construído a partir de dois compatible types; é um tipo compatível com os dois tipos que satisfaz as seguintes condições:
+
+[c-language-type.Composite_types.2] 04c413e3c3
+- Se os dois tipos são tipos array, valem as seguintes regras:
+
+[c-language-type.Composite_types.3] 0d243e7b36
+- Se um tipo é um array de tamanho constante conhecido, o tipo composto é um array desse tamanho.
+
+[c-language-type.Composite_types.4] 11883de068
+- Caso contrário, se um tipo é um VLA cujo tamanho é especificado por uma expressão que não é avaliada, um programa que precise do tipo composto dos dois tipos tem undefined behavior. (desde C99)
+- Caso contrário, se um tipo é um VLA de tamanho especificado, o tipo composto é um VLA desse tamanho. (desde C99)
+- Caso contrário, se um tipo é um VLA de tamanho não especificado, o tipo composto é um VLA de tamanho não especificado. (desde C99)
+
+[c-language-type.Composite_types.5] 093482eefe
+- Caso contrário, os dois tipos são arrays de tamanho desconhecido, e o tipo composto é um array de tamanho desconhecido.
+
+[c-language-type.Composite_types.6] 129a9aef88
+O tipo de elemento do tipo composto é o tipo composto dos dois tipos de elemento.
+
+[c-language-type.Composite_types.7] 05e3b077e4
+- Se só um dos tipos é um tipo função com lista de tipos de parâmetros (um prototype de função), o tipo composto é um prototype de função com essa lista de tipos de parâmetros. (até C23)
+
+[c-language-type.Composite_types.8] 06508f367a
+- Se os dois tipos são tipos função com listas de tipos de parâmetros, o tipo de cada parâmetro na lista de tipos de parâmetros composta é o tipo composto dos parâmetros correspondentes.
+
+[c-language-type.Composite_types.9] 1163b21da6
+Essas regras se aplicam recursivamente aos tipos dos quais os dois tipos são derivados.
+
+[c-language-type.Composite_types.11] 18f89d6c53
+Para um identificador com [linkage](1) internal ou external declarado num scope em que uma declaração anterior desse identificador está visível, se a declaração anterior especifica internal ou external linkage, o tipo do identificador na declaração posterior passa a ser o tipo composto.
+
+[c-language-type.Incomplete_types.0] 0a0b2e4d8f
+Incomplete types
+
+[c-language-type.Incomplete_types.1] 17bbdaab69
+Um incomplete type é um tipo de objeto que não tem informação suficiente para determinar o tamanho dos objetos desse tipo. Um incomplete type pode ser completado em algum ponto da translation unit.
+
+[c-language-type.Incomplete_types.2] 007ccbe09d
+Os seguintes tipos são incompletos:
+
+[c-language-type.Incomplete_types.3] 0899018a24
+- o tipo `void`. Esse tipo não pode ser completado.
+- tipo array de tamanho desconhecido. Pode ser completado por uma declaração posterior que especifique o tamanho.
+
+[c-language-type.Incomplete_types.5] 022a62c77a
+- tipo struct ou union de conteúdo desconhecido. Pode ser completado por uma declaração da mesma struct ou union que defina o conteúdo dela mais adiante, no mesmo scope.
+
+[c-language-type.Type_names.0] 084eeae0ce
+Nomes de tipo
+
+[c-language-type.Type_names.1] 0678483f27
+Pode ser preciso dar nome a um tipo num contexto que não seja a [declaração](1). Nessas situações, usa-se um nome de tipo, que é, gramaticalmente, exatamente o mesmo que uma lista de type-specifiers e type-qualifiers seguida do declarator (veja [declarações](1)) que seria usado para declarar um único objeto ou função desse tipo, exceto que o identificador é omitido:
+
+[c-language-type.Type_names.3] 0515f0c0db
+Exceto que os parênteses redundantes em volta do identificador têm significado num type-name e representam "função sem especificação de parâmetros":
+
+[c-language-type.Type_names.5] 00a47a86af
+Os nomes de tipo são usados nas seguintes situações:
+
+[c-language-type.Type_names.6] 10cdf7a972
+- [cast](1)
+- [sizeof](2)
+
+[c-language-type.Type_names.7] 096a5aa6aa
+- [compound literal](1) (desde C99)
+
+[c-language-type.Type_names.8] 0053294db9
+- [generic selection](1) (desde C11)
+- [`_Alignof`](2) (até C23) [`alignof`](2) (desde C23) (desde C11)
+- [`_Alignas`](3) (até C23) [`alignas`](3) (desde C23) (desde C11)
+- [_Atomic](4) (quando usado como type specifier) (desde C11)
+
+[c-language-type.Type_names.9] 073098c6c2
+Um nome de tipo pode introduzir um novo tipo:
+
+[c-language-type.See_also.1] 193d646b01
+- [Documentação de C++](1) sobre tipos

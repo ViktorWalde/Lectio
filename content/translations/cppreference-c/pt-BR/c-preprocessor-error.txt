@@ -1,0 +1,20 @@
+[title] 0fff13fa12
+Diretivas de diagnóstico
+
+[c-preprocessor-error.intro.0] 1d8dbc0e37
+Mostra a mensagem de erro dada e torna o programa ill-formed, ou mostra a mensagem de aviso dada sem afetar a validade do programa (desde C23).
+
+[c-preprocessor-error.Explanation.1] 03d7054505
+1) Ao encontrar a diretiva `#error`, a implementação mostra a mensagem `diagnostic-message` e torna o programa ill-formed (a compilação para).
+
+[c-preprocessor-error.Explanation.2] 012627a4f4
+2) Igual a `(1)`, exceto que a validade do programa não é afetada e a compilação continua.
+
+[c-preprocessor-error.Explanation.3] 1c4b18c12b
+`diagnostic-message` pode ter várias palavras, não necessariamente entre aspas.
+
+[c-preprocessor-error.Notes.1] 1cbe8776e1
+Antes da padronização no C23, `#warning` já era oferecida por muitos compiladores, em todos os modos, como extensão conforme.
+
+[c-preprocessor-error.See_also.1] 0f31b1e0df
+- [Documentação de C++](1) sobre as diretivas de diagnóstico

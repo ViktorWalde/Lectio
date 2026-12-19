@@ -1,0 +1,20 @@
+[title] 1610bada45
+Funções
+
+[c-language-functions.intro.0] 04f7f4dc36
+Uma função é uma construção da linguagem C que associa um [compound statement](1) (o corpo da função) a um [identificador](2) (o nome da função). Todo programa em C começa a execução pela [função main](3), que termina ou chama outras funções, definidas pelo usuário ou da biblioteca.
+
+[c-language-functions.intro.2] 1e3762b766
+Uma função é introduzida por uma [declaração de função](1) ou por uma [definição de função](2).
+
+[c-language-functions.intro.3] 1f215460a8
+Funções podem receber zero ou mais parâmetros, inicializados a partir dos argumentos de um [operador de chamada de função](1), e podem devolver um valor a quem as chamou por meio do [statement return](2).
+
+[c-language-functions.intro.5] 0b01b4d748
+O corpo de uma função vem numa [definição de função](1). Toda função não [inline](2) (desde C99) usada numa expressão (a não ser que [não avaliada](3)) deve ser [definida uma única vez](4) num programa.
+
+[c-language-functions.intro.6] 0f589c8bb0
+Não existem funções aninhadas (exceto onde extensões não padronizadas do compilador as permitem): toda definição de função deve aparecer em file scope, e as funções não têm acesso às variáveis locais de quem as chamou:
+
+[c-language-functions.See_also.1] 19210a212f
+- [Documentação de C++](1) sobre declaração de funções

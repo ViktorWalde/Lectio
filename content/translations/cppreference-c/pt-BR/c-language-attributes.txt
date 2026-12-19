@@ -1,0 +1,96 @@
+[title] 01b1ae7688
+Sequência de attribute specifiers (desde C23)
+
+[c-language-attributes.intro.0] 1f218b4c3b
+Introduz attributes implementation-defined para tipos, objetos, expressões etc.
+
+[c-language-attributes.Syntax.2] 187fd0c190
+Formalmente, a sintaxe é
+
+[c-language-attributes.Syntax.4] 15493408cb
+onde `attribute-list` é uma sequência, separada por vírgulas, de zero ou mais `attribute-token` s
+
+[c-language-attributes.Syntax.6] 012e22db27
+onde `attribute-prefix` é um `identifier` e `argument-list` é uma sequência de tokens em que parênteses, colchetes e chaves estão balanceados (`balanced-token-sequence`).
+
+[c-language-attributes.Syntax.7] 1f979f11e3
+1) attribute padrão, como `[[fallthrough]]`
+
+[c-language-attributes.Syntax.8] 0486c731bb
+2) attribute com namespace, como `[[gnu::unused]]`
+
+[c-language-attributes.Syntax.9] 1c61774dfd
+3) attribute padrão com argumentos, como `[[deprecated("reason")]]`
+
+[c-language-attributes.Syntax.10] 07b5925b51
+4) attribute com namespace e lista de argumentos, como `[[gnu::nonnull(1)]]`
+
+[c-language-attributes.Explanation.1] 0ef0ef523d
+Os attributes oferecem uma sintaxe padrão unificada para as extensões da linguagem implementation-defined, como as extensões `__attribute__((...))` da GNU e da IBM, a extensão `__declspec()` da Microsoft etc.
+
+[c-language-attributes.Explanation.2] 00a50a69b7
+Um attribute pode ser usado em quase todo lugar do programa C e pode ser aplicado a quase tudo: a tipos, variáveis, funções, nomes, blocos de código e translation units inteiras, embora cada attribute só seja válido onde a implementação o permite: `[[expect_true]]` poderia ser um attribute que só pode ser usado com um `if`, e não com uma declaração de classe. `[[omp::parallel()]]` poderia ser um attribute que se aplica a um bloco de código ou a um loop `for`, mas não ao tipo `int` etc. (note que esses dois attributes são exemplos fictícios; veja abaixo os attributes padrão e alguns fora da norma)
+
+[c-language-attributes.Explanation.3] 11aff9c4cd
+Nas declarações, os attributes podem aparecer antes da declaração inteira e logo depois do nome da entidade declarada; nesse caso, eles são combinados. Na maioria das outras situações, os attributes se aplicam à entidade imediatamente anterior.
+
+[c-language-attributes.Explanation.4] 122805bf0a
+Dois tokens de colchete esquerdo seguidos (`[[`) só podem aparecer ao introduzir um attribute-specifier ou dentro do argumento de um attribute.
+
+[c-language-attributes.Explanation.5] 0754527c4d
+Além dos attributes padrão listados abaixo, as implementações podem aceitar quaisquer attributes fora da norma, com implementation-defined behavior. Todos os attributes que a implementação não conhece são ignorados sem causar erro.
+
+[c-language-attributes.Explanation.6] 0c5cdecba2
+Todo `standard-attribute` é reservado para a padronização. Isto é, todo attribute fora da norma tem como prefixo um `attribute-prefix` fornecido pela implementação, por exemplo, `[[gnu::may_alias]]` e `[[clang::no_sanitize]]`.
+
+[c-language-attributes.Standard_attributes.0] 185dde0942
+Attributes padrão
+
+[c-language-attributes.Standard_attributes.1] 197ca7dde1
+Só os seguintes attributes são definidos pela norma de C. Todo attribute padrão cujo nome tem a forma `attr` também pode ser escrito como `__attr__`, sem mudar o significado.
+
+[c-language-attributes.Standard_attributes.2] 18d4ed77df
+- [`[[deprecated]]`](1) (C23) [`[[deprecated("reason")]]`](1) (C23) – indica que o uso do nome ou da entidade declarada com esse attribute é permitido, mas desaconselhado por algum `reason` (attribute specifier)
+- [`[[fallthrough]]`](2) (C23) – indica que a passagem direta do label de case anterior é intencional e não deve ser diagnosticada por um compilador que avisa sobre fall-through (attribute specifier)
+- [`[[nodiscard]]`](3) (C23) [`[[nodiscard("reason")]]`](3) (C23) – incentiva o compilador a emitir um aviso se o valor de retorno for descartado (attribute specifier)
+- [`[[maybe_unused]]`](4) (C23) – suprime os avisos do compilador sobre entidades não usadas, se houver (attribute specifier)
+- [`[[noreturn]]`](5) (C23) [`[[_Noreturn]]`](5) (C23) (obsoleto) – indica que a função não retorna (attribute specifier)
+- [`[[unsequenced]]`](6) (C23) – indica que uma função é sem estado, sem efeitos, idempotente e independente (attribute specifier)
+- [`[[reproducible]]`](6) (C23) – indica que uma função é sem efeitos e idempotente (attribute specifier)
+
+[c-language-attributes.Attribute_testing.0] 1b28c59542
+Teste de attributes
+
+[c-language-attributes.Attribute_testing.2] 16b4015a4e
+Verifica a presença de um attribute token com o nome dado por `attribute-token`.
+
+[c-language-attributes.Attribute_testing.3] 0c24d349cc
+Para os attributes padrão, ele expande para o ano e o mês em que o attribute foi acrescentado ao working draft (veja a tabela abaixo); a presença de attributes específicos de fabricante é indicada por uma integer constant diferente de zero.
+
+[c-language-attributes.Attribute_testing.4] 00a3a1dde9
+`__has_c_attribute` pode ser expandido na expressão de [`#if`](1) e [`#elif`](1). Ele é tratado como macro definida por [`#ifdef`](1), [`#ifndef`](1) e [`defined`](1), mas não pode ser usado em nenhum outro lugar.
+
+[c-language-attributes.Attribute_testing.5] 0a48ea2238
+attribute-token => attribute-token
+Attribute => Attribute
+Value => Valor
+Standard => Norma
+deprecated => deprecated
+[[deprecated]] => [[deprecated]]
+fallthrough => fallthrough
+[[fallthrough]] => [[fallthrough]]
+nodiscard => nodiscard
+[[nodiscard]] => [[nodiscard]]
+noreturn => noreturn
+[[noreturn]] => [[noreturn]]
+unsequenced => unsequenced
+[[unsequenced]] => [[unsequenced]]
+reproducible => reproducible
+[[reproducible]] => [[reproducible]]
+
+[c-language-attributes.See_also.1] 0956cca80b
+- [Documentação de C++](1) sobre a sequência de attribute specifiers
+
+[c-language-attributes.External_links.1] 125d373cc0
+Attributes in GCC => Attributes no GCC
+Attributes in Clang => Attributes no Clang

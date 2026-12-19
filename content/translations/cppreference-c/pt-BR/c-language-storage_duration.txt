@@ -1,0 +1,120 @@
+[title] 1555410d7b
+Storage-class specifiers
+
+[c-language-storage_duration.intro.0] 0cc7ab237b
+Especificam a storage duration e o linkage de objetos e funções:
+
+[c-language-storage_duration.intro.1] 15639ca6dc
+- `auto` - automatic storage duration e no linkage
+- `register` - automatic storage duration e no linkage; não se pode tomar o endereço dessa variável
+- `static` - static storage duration e internal linkage (a não ser em block scope)
+- `extern` - static storage duration e external linkage (a não ser que já tenha sido declarado internal)
+
+[c-language-storage_duration.intro.2] 11a66c5fe6
+- `_Thread_local` (até C23) `thread_local` (desde C23) - thread storage duration (desde C11)
+
+[c-language-storage_duration.Explanation.1] 1f446c244f
+Os storage-class specifiers aparecem em [declarações](1) e em expressões [compound literal](2) (desde C23). No máximo um specifier pode ser usado, exceto que `_Thread_local` (até C23) [`thread_local`](3) (desde C23) pode ser combinado com `static` ou `extern` para ajustar o linkage (desde C11). Os storage-class specifiers determinam duas propriedades independentes dos nomes que declaram: storage duration e linkage.
+
+[c-language-storage_duration.Explanation.2] 1dfdd8155f
+1) O specifier `auto` só é permitido em objetos declarados em block scope (exceto em listas de parâmetros de função). Ele indica automatic storage duration e no linkage, que são o padrão para esse tipo de declaração.
+
+[c-language-storage_duration.Explanation.3] 05357db754
+2) O specifier `register` só é permitido em objetos declarados em block scope, incluindo listas de parâmetros de função. Ele indica automatic storage duration e no linkage (que é o padrão para esse tipo de declaração), mas, além disso, sugere ao otimizador guardar o valor dessa variável num registrador da CPU, se possível. Aconteça ou não essa otimização, variáveis declaradas `register` não podem ser usadas como argumentos do [operador de endereço](1), não podem usar [`_Alignas`](2) (até C23) [`alignas`](2) (desde C23) (desde C11), e arrays `register` não podem ser convertidos em ponteiros.
+
+[c-language-storage_duration.Explanation.4] 1762603d9d
+3) O specifier `static` especifica tanto static storage duration (a não ser que combinado com `_Thread_local`) (desde C11) quanto internal linkage (a não ser que usado em block scope). Ele pode ser usado com funções em file scope e com variáveis tanto em file scope quanto em block scope, mas não em listas de parâmetros de função.
+
+[c-language-storage_duration.Explanation.5] 010e892b05
+4) O specifier `extern` especifica static storage duration (a não ser que combinado com `_Thread_local` (até C23) [`thread_local`](1) (desde C23)) (desde C11) e external linkage. Ele pode ser usado em declarações de funções e de objetos, tanto em file scope quanto em block scope (excluindo as listas de parâmetros de função). Se `extern` aparece na redeclaração de um identificador que já foi declarado com internal linkage, o linkage continua internal. Caso contrário (se a declaração anterior era external, sem linkage ou não está em scope), o linkage é external.
+
+[c-language-storage_duration.Explanation.6] 0354b6bae7
+5) `_Thread_local` (até C23) [`thread_local`](1) (desde C23) indica thread storage duration. Não pode ser usado em declarações de função. Se é usado na declaração de um objeto, deve estar presente em todas as declarações do mesmo objeto. Se é usado numa declaração em block scope, deve ser combinado com `static` ou `extern` para decidir o linkage. (desde C11)
+
+[c-language-storage_duration.Explanation.7] 06dd7a6fe6
+Se nenhum storage-class specifier é dado, os padrões são:
+
+[c-language-storage_duration.Explanation.8] 0d2fae5cd7
+`extern` para todas as funções
+
+[c-language-storage_duration.Explanation.9] 1838beebcd
+`extern` para objetos em file scope
+
+[c-language-storage_duration.Explanation.10] 06aba132b1
+`auto` para objetos em block scope
+
+[c-language-storage_duration.Explanation.11] 01d523f1b4
+Em qualquer struct ou union declarada com um storage-class specifier, a storage duration (mas não o linkage) se aplica aos membros, recursivamente.
+
+[c-language-storage_duration.Explanation.12] 099f49a81e
+Declarações de função em block scope podem usar `extern` ou nenhum specifier. Declarações de função em file scope podem usar `extern` ou `static`.
+
+[c-language-storage_duration.Explanation.13] 1e79e20f6e
+Parâmetros de função não podem usar nenhum storage-class specifier além de `register`. Note que `static` tem significado especial em parâmetros de função de tipo array.
+
+[c-language-storage_duration.Storage_duration.0] 1a96537236
+Storage duration
+
+[c-language-storage_duration.Storage_duration.1] 044152bb2b
+Todo [objeto](1) tem uma propriedade chamada storage duration, que limita o [lifetime](2) do objeto. Há quatro tipos de storage duration em C:
+
+[c-language-storage_duration.Storage_duration.2] 1d06cd5654
+- automatic storage duration. O armazenamento é alocado ao entrar no [bloco](1) em que o objeto foi declarado e liberado ao sair dele por qualquer meio ([goto](2), [return](3), chegando ao fim). Uma exceção são os [VLAs](4): o armazenamento deles é alocado quando a declaração é executada, não na entrada do bloco, e liberado quando a declaração sai de scope, não na saída do bloco (desde C99). Se o bloco é executado de forma recursiva, uma nova alocação é feita a cada nível de recursão. Todos os parâmetros de função e os objetos não `static` em block scope têm essa storage duration, assim como os [compound literals](5) usados em block scope (até C23)
+- static storage duration. A storage duration é toda a execução do programa, e o valor guardado no objeto é inicializado uma única vez, antes da [função main](6). Todos os objetos declarados `static` e todos os objetos com internal ou external linkage que não são declarados `_Thread_local` (até C23) [`thread_local`](7) (desde C23) (desde C11) têm essa storage duration.
+
+[c-language-storage_duration.Storage_duration.3] 12f1ce20c7
+- thread storage duration. A storage duration é toda a execução da thread em que o objeto foi criado, e o valor guardado no objeto é inicializado quando a thread começa. Cada thread tem seu próprio objeto, distinto. Se a thread que executa a expressão que acessa esse objeto não é a thread que executou a inicialização dele, o comportamento é implementation-defined. Todos os objetos declarados `_Thread_local` (até C23) [`thread_local`](1) (desde C23) têm essa storage duration. (desde C11)
+
+[c-language-storage_duration.Storage_duration.4] 0e35035acb
+- allocated storage duration. O armazenamento é alocado e liberado sob demanda, com as funções de [alocação dinâmica de memória](1).
+
+[c-language-storage_duration.Linkage.0] 0998fedea2
+Linkage
+
+[c-language-storage_duration.Linkage.1] 09971e0d57
+Linkage é a possibilidade de um identificador (variável ou função) ser referenciado em outros scopes. Se uma variável ou função com o mesmo identificador é declarada em vários scopes, mas não pode ser referenciada a partir de todos eles, várias instâncias da variável são geradas. Os seguintes linkages são reconhecidos:
+
+[c-language-storage_duration.Linkage.2] 0b2d71bd0f
+- no linkage. A variável ou função só pode ser referenciada no scope em que está (block scope). Todas as variáveis em block scope que não são declaradas `extern` têm esse linkage, assim como todos os parâmetros de função e todos os identificadores que não são funções nem variáveis.
+
+[c-language-storage_duration.Linkage.3] 022891b4ed
+- internal linkage. A variável ou função pode ser referenciada em todos os scopes da translation unit atual. Todas as variáveis em file scope declaradas `static` ou `constexpr` (desde C23) têm esse linkage, assim como todas as funções em file scope declaradas `static` (declarações de função static só são permitidas em file scope).
+
+[c-language-storage_duration.Linkage.4] 049a60d034
+- external linkage. A variável ou função pode ser referenciada a partir de quaisquer outras translation units do programa inteiro. Todas as variáveis em file scope que não são declaradas `static` nem `constexpr` (desde C23) têm esse linkage, assim como todas as declarações de função em file scope que não são declaradas `static`, todas as declarações de função em block scope e, além disso, todas as variáveis ou funções declaradas `extern`, a não ser que uma declaração anterior com internal linkage esteja visível nesse ponto.
+
+[c-language-storage_duration.Linkage.5] 0a780f11ce
+Se o mesmo identificador aparece com internal e external linkage na mesma translation unit, o comportamento é indefinido. Isso é possível quando se usam [tentative definitions](1).
+
+[c-language-storage_duration.Linkage_and_libraries.0] 190cff1ab7
+Linkage e bibliotecas
+
+[c-language-storage_duration.Linkage_and_libraries.1] 1efab7a7ad
+Declarações com external linkage costumam ser disponibilizadas em headers, para que todas as translation units que fazem [#include](1) do arquivo possam se referir ao mesmo identificador, definido em outro lugar.
+
+[c-language-storage_duration.Linkage_and_libraries.2] 1267a3a418
+Qualquer declaração com internal linkage que aparece num header resulta num objeto separado e distinto em cada translation unit que inclui esse arquivo.
+
+[c-language-storage_duration.Linkage_and_libraries.3] 0794002d45
+Interface da biblioteca, header "flib.h":
+
+[c-language-storage_duration.Linkage_and_libraries.5] 16a926aa28
+Implementação da biblioteca, arquivo-fonte "flib.c":
+
+[c-language-storage_duration.Linkage_and_libraries.7] 1adf9fd660
+Código da aplicação, arquivo-fonte "main.c":
+
+[c-language-storage_duration.Notes.1] 19d889e655
+A palavra-chave `_Thread_local` costuma ser usada por meio da macro de conveniência [`thread_local`](1), definida no header [`<threads.h>`](2). (até C23)
+
+[c-language-storage_duration.Notes.2] 1277194fed
+Os specifiers [`typedef`](1) e [`constexpr`](2) (desde C23) aparecem formalmente como storage-class specifiers na gramática da linguagem C, mas não especificam armazenamento.
+
+[c-language-storage_duration.Notes.3] 19cb0addd3
+O specifier auto também é usado para inferência de tipo. (desde C23)
+
+[c-language-storage_duration.Notes.4] 0323bbd158
+Nomes em file scope que são `const` e não `extern` têm external linkage em C (como padrão de todas as declarações em file scope), mas internal linkage em C++.
+
+[c-language-storage_duration.See_also.1] 1a358e36da
+- [Documentação de C++](1) sobre os storage-class specifiers

@@ -1,0 +1,116 @@
+[title] 1884bfe340
+Operadores de comparação
+
+[c-language-operator_comparison.intro.0] 01df9680d5
+Os operadores de comparação são operadores binários que testam uma condição e devolvem 1 se a condição é logicamente verdadeira e 0 se é falsa.
+
+[c-language-operator_comparison.intro.1] 1c1c02b769
+equal to => igual a
+a is equal to b => a é igual a b
+not equal to => diferente de
+a is not equal to b => a é diferente de b
+less than => menor que
+a is less than b => a é menor que b
+greater than => maior que
+a is greater than b => a é maior que b
+less than or equal to => menor ou igual a
+a is less than or equal to b => a é menor ou igual a b
+greater than or equal to => maior ou igual a
+a is greater than or equal to b => a é maior ou igual a b
+
+[c-language-operator_comparison.Relational_operators.0] 05767d308c
+Operadores relacionais
+
+[c-language-operator_comparison.Relational_operators.1] 1cbbf10cec
+As expressões com operadores relacionais têm a forma
+
+[c-language-operator_comparison.Relational_operators.3] 0f823fb3c2
+1) expressão "menor que"
+
+[c-language-operator_comparison.Relational_operators.4] 0c3fcaa22c
+2) expressão "maior que"
+
+[c-language-operator_comparison.Relational_operators.5] 1127c6d245
+3) expressão "menor ou igual"
+
+[c-language-operator_comparison.Relational_operators.6] 09f686ba2b
+4) expressão "maior ou igual"
+
+[c-language-operator_comparison.Relational_operators.8] 1f7cdcba34
+- `lhs`, `rhs` – expressões que têm ambas tipo real ou ambas tipo ponteiro para objeto
+
+[c-language-operator_comparison.Relational_operators.9] 0b39996e04
+O tipo de qualquer expressão com operador relacional é `int`, e o valor dela (que não é lvalue) é `1` quando a relação especificada é verdadeira e `0` quando não é.
+
+[c-language-operator_comparison.Relational_operators.10] 0ad14d7bc2
+Se `lhs` e `rhs` são expressões de qualquer [tipo real](1), então
+
+[c-language-operator_comparison.Relational_operators.11] 111e7a2e49
+- são feitas as [usual arithmetic conversions](1)
+- os valores dos operandos depois da conversão são comparados no sentido matemático usual (exceto que zeros positivo e negativo são iguais na comparação e que qualquer comparação que envolva um valor NaN devolve zero)
+
+[c-language-operator_comparison.Relational_operators.12] 1c07843091
+Note que números complexos e imaginários não podem ser comparados com esses operadores.
+
+[c-language-operator_comparison.Relational_operators.13] 187148dcaa
+Se `lhs` e `rhs` são expressões de tipo ponteiro, os dois devem ser ponteiros para objetos de [compatible types](1), exceto que as qualificações dos objetos apontados são ignoradas.
+
+[c-language-operator_comparison.Relational_operators.14] 1734bfb309
+- um ponteiro para um objeto que não é elemento de um array é tratado como se apontasse para um elemento de um array de um elemento
+- se dois ponteiros apontam para o mesmo objeto, ou os dois apontam uma posição depois do fim do mesmo array, eles são iguais na comparação
+- se dois ponteiros apontam para elementos diferentes do mesmo array, o que aponta para o elemento de índice maior é o maior na comparação.
+- se um ponteiro aponta para um elemento de um array e o outro aponta uma posição depois do fim do mesmo array, o ponteiro depois do fim é o maior na comparação
+- se os dois ponteiros apontam para membros da mesma [struct](1), o ponteiro para o membro declarado depois na definição da struct é maior na comparação que o ponteiro para o membro declarado antes.
+- ponteiros para membros da mesma union são iguais na comparação
+- todas as outras comparações de ponteiros causam undefined behavior
+
+[c-language-operator_comparison.Equality_operators.0] 0992709089
+Operadores de igualdade
+
+[c-language-operator_comparison.Equality_operators.1] 0d8b38f574
+As expressões com operadores de igualdade têm a forma
+
+[c-language-operator_comparison.Equality_operators.3] 04df603e83
+1) expressão "igual a"
+
+[c-language-operator_comparison.Equality_operators.4] 1d502f21fc
+2) expressão "diferente de"
+
+[c-language-operator_comparison.Equality_operators.6] 157a2711cc
+- `lhs`, `rhs` – expressões que: têm ambas quaisquer [tipos aritméticos](1) (incluindo complexos e imaginários); têm ambas tipo [`nullptr_t`](2); uma tem tipo [`nullptr_t`](2) e a outra é uma null pointer constant (desde C23); são ambas ponteiros para objetos ou funções de tipos [compatíveis](3), ignorando os qualifiers dos tipos apontados; uma é ponteiro para objeto e a outra é ponteiro para `void` (possivelmente qualificado); uma é ponteiro para objeto ou função e a outra é uma null pointer constant como [`NULL`](4) ou `nullptr` (desde C23)
+
+[c-language-operator_comparison.Equality_operators.7] 1e8f38401b
+O tipo de qualquer expressão com operador de igualdade é `int`, e o valor dela (que não é lvalue) é `1` quando a relação especificada é verdadeira e `0` quando não é.
+
+[c-language-operator_comparison.Equality_operators.8] 049439dd5d
+- se os dois operandos têm tipos aritméticos, são feitas as [usual arithmetic conversions](1), e os valores resultantes são comparados no sentido matemático usual (exceto que zeros positivo e negativo são iguais na comparação e que qualquer comparação que envolva um valor NaN, incluindo a igualdade com ele mesmo, devolve zero). Em particular, valores de tipo complexo são iguais se as partes reais são iguais e as partes imaginárias são iguais.
+
+[c-language-operator_comparison.Equality_operators.9] 1459db1018
+- dois valores [`nullptr_t`](1), ou um valor [`nullptr_t`](1) e uma null pointer constant, são iguais na comparação (desde C23)
+
+[c-language-operator_comparison.Equality_operators.10] 073544ad4a
+- se um operando é ponteiro e o outro é uma null pointer constant, a null pointer constant é primeiro [convertida](1) para o tipo do ponteiro (o que dá um valor null pointer), e os dois ponteiros são comparados como descrito abaixo
+- se um operando é ponteiro e o outro é ponteiro para void, o ponteiro que não é void é [convertido](1) para ponteiro para void, e os dois ponteiros são comparados como descrito abaixo
+- dois ponteiros são iguais na comparação se qualquer das condições a seguir é verdadeira:
+
+[c-language-operator_comparison.Equality_operators.11] 1b3abdf6be
+- os dois são valores null pointer do tipo deles
+- os dois são ponteiros para o mesmo objeto ou a mesma função
+- um aponta para um objeto struct/union/array e o outro para o primeiro membro/qualquer membro/primeiro elemento dele
+- os dois apontam uma posição depois do último elemento do mesmo array
+- um está uma posição depois do fim de um array, e o outro está no início de outro array (do mesmo tipo) que vem logo depois do primeiro num array maior ou numa struct sem padding
+
+[c-language-operator_comparison.Equality_operators.12] 0aa4897e29
+(como nos operadores relacionais, ponteiros para objetos que não são elementos de nenhum array se comportam como ponteiros para elementos de arrays de tamanho 1)
+
+[c-language-operator_comparison.Notes.1] 0c17347bb5
+Objetos de tipo struct não são comparados automaticamente, e compará-los com [`memcmp`](1) não é confiável, porque os bytes de padding podem ter qualquer valor.
+
+[c-language-operator_comparison.Notes.2] 16dde76d36
+Como a comparação de ponteiros funciona com ponteiros para void, a macro [`NULL`](1) pode ser definida como `(void*)0` em C, embora isso seja inválido em C++, onde ponteiros para void não são convertidos implicitamente para ponteiros com tipo
+
+[c-language-operator_comparison.Notes.3] 0a24394f19
+É preciso cuidado ao comparar a igualdade de valores de ponto flutuante, porque os resultados de muitas operações não podem ser representados exatamente e precisam ser arredondados. Na prática, os números de ponto flutuante costumam ser comparados com uma tolerância de uma ou mais unidades na última casa.
+
+[c-language-operator_comparison.See_also.3] 1433d2773d
+- [Documentação de C++](1) sobre os operadores de comparação

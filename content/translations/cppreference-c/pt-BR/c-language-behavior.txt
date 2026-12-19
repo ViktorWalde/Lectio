@@ -1,0 +1,89 @@
+[title] 0f30614328
+Undefined behavior
+
+[c-language-behavior.intro.0] 17e9e7ad62
+A norma da linguagem C especifica com precisão o [comportamento observável](1) dos programas em C, exceto os das seguintes categorias:
+
+[c-language-behavior.intro.1] 08d097e193
+- undefined behavior - não há restrições ao comportamento do programa. Exemplos de undefined behavior são acessos à memória fora dos limites de um array, overflow de inteiro com sinal, desreferência de null pointer, modificação do mesmo escalar [mais de uma vez](1) numa expressão sem sequence points, acesso a um objeto por meio de um ponteiro de outro tipo etc. Os compiladores não são obrigados a diagnosticar undefined behavior (embora muitas situações simples sejam diagnosticadas), e o programa compilado não é obrigado a fazer nada que faça sentido.
+
+[c-language-behavior.intro.2] 064a073eee
+- unspecified behavior - dois ou mais comportamentos são permitidos, e a implementação não é obrigada a documentar os efeitos de cada um. Por exemplo, a [ordem de avaliação](1), se [string literals](2) idênticas são distintas etc. Cada unspecified behavior dá um resultado dentre um conjunto de resultados válidos e pode dar um resultado diferente quando repetido no mesmo programa.
+
+[c-language-behavior.intro.3] 01971daae5
+- implementation-defined behavior - unspecified behavior em que cada implementação documenta como a escolha é feita. Por exemplo, o número de bits de um byte, ou se o deslocamento à direita de inteiros com sinal é aritmético ou lógico.
+
+[c-language-behavior.intro.4] 10f4bf235e
+- locale-specific behavior - implementation-defined behavior que depende do [locale escolhido no momento](1). Por exemplo, se [`islower`](2) devolve verdadeiro para algum caractere além das 26 letras latinas minúsculas.
+
+[c-language-behavior.intro.5] 02ea9c444e
+(Observação: programas [estritamente conformes](1) não dependem de nenhum unspecified, undefined ou implementation-defined behavior)
+
+[c-language-behavior.intro.6] 1d8f80762d
+Os compiladores são obrigados a emitir mensagens de diagnóstico (erros ou avisos) para todo programa que viola alguma regra de sintaxe ou restrição semântica de C, mesmo que o comportamento dele seja especificado como indefinido ou implementation-defined, ou que o compilador ofereça uma extensão da linguagem que permita aceitar esse programa. Fora isso, diagnósticos de undefined behavior não são obrigatórios.
+
+[c-language-behavior.UB_and_optimization.0] 08547e21ad
+UB e otimização
+
+[c-language-behavior.UB_and_optimization.1] 1e35f925cf
+Como programas C corretos não têm undefined behavior, os compiladores podem produzir resultados inesperados quando um programa que de fato tem UB é compilado com otimização ligada:
+
+[c-language-behavior.Signed_overflow.0] 0c36f79290
+Overflow com sinal
+
+[c-language-behavior.Signed_overflow.2] 1a5d7df348
+pode ser compilado como ([demo](1))
+
+[c-language-behavior.Access_out_of_bounds.0] 079b4e7922
+Acesso fora dos limites
+
+[c-language-behavior.Access_out_of_bounds.2] 17ecd1386b
+Pode ser compilado como ([demo](1))
+
+[c-language-behavior.Uninitialized_scalar.0] 06933e1c80
+Escalar não inicializado
+
+[c-language-behavior.Uninitialized_scalar.2] 1c59b5d160
+Pode produzir a seguinte saída (observada com uma versão mais antiga do gcc):
+
+[c-language-behavior.Uninitialized_scalar.5] 17ecd1386b
+Pode ser compilado como ([demo](1))
+
+[c-language-behavior.Invalid_scalar.0] 1aa0ca0cc7
+Escalar inválido
+
+[c-language-behavior.Invalid_scalar.2] 17ecd1386b
+Pode ser compilado como ([demo](1))
+
+[c-language-behavior.Null_pointer_dereference.0] 02587b7a63
+Desreferência de null pointer
+
+[c-language-behavior.Null_pointer_dereference.2] 1a5d7df348
+pode ser compilado como ([demo](1))
+
+[c-language-behavior.Access_to_pointer_passed_to_realloc.0] 1865db0cc8
+Acesso a ponteiro passado para [`realloc`](1)
+
+[c-language-behavior.Access_to_pointer_passed_to_realloc.1] 1d2c8715aa
+Escolha o clang para ver a saída mostrada
+
+[c-language-behavior.Infinite_loop_without_side-effects.0] 0815f6fc00
+Loop infinito sem side effects
+
+[c-language-behavior.Infinite_loop_without_side-effects.1] 1d2c8715aa
+Escolha o clang para ver a saída mostrada
+
+[c-language-behavior.References.3] 1b22fa9c6c
+- 4 Conformance (p: TBD)
+
+[c-language-behavior.See_also.1] 0b4643531a
+- [Documentação de C++](1) sobre undefined behavior
+
+[c-language-behavior.External_links.1] 1850d41eb1
+What Every C Programmer Should Know About Undefined Behavior #1/3 => What Every C Programmer Should Know About Undefined Behavior #1/3
+What Every C Programmer Should Know About Undefined Behavior #2/3 => What Every C Programmer Should Know About Undefined Behavior #2/3
+What Every C Programmer Should Know About Undefined Behavior #3/3 => What Every C Programmer Should Know About Undefined Behavior #3/3
+Undefined behavior can result in time travel (among other things, but time travel is the funkiest) => Undefined behavior can result in time travel (among other things, but time travel is the funkiest)
+Understanding Integer Overflow in C/C++ => Understanding Integer Overflow in C/C++
+Undefined Behavior and Fermat’s Last Theorem => Undefined Behavior and Fermat’s Last Theorem
+Fun with NULL pointers, part 1 (local exploit in Linux 2.6.30 caused by UB due to null pointer dereference) => Fun with NULL pointers, part 1 (exploit local no Linux 2.6.30 causado por UB numa desreferência de null pointer)
