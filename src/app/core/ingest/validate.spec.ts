@@ -8,7 +8,7 @@ const cppreference = SOURCE_CATALOG.find((s) => s.id === 'cppreference')!;
 
 function work(overrides: Partial<Work> = {}): Work {
   return {
-    ...CPPREFERENCE_C.work,
+    ...CPPREFERENCE_C.work['pt-BR'],
     sections: [
       {
         id: 'c-language-pointer',
@@ -31,13 +31,16 @@ function work(overrides: Partial<Work> = {}): Work {
 }
 
 describe('validação da obra gerada', () => {
-  it('a obra do piloto, com crédito e licença da fonte, passa', () => {
+  it('a obra do piloto, com crédito e licença da fonte, passa nas duas edições', () => {
     expect(validateWork(work(), cppreference)).toEqual([]);
+    const original = { ...work(), ...CPPREFERENCE_C.work.en };
+    expect(validateWork(original, cppreference)).toEqual([]);
   });
 
   it('o plano do piloto aponta para uma fonte do catálogo, com a licença dela', () => {
     expect(cppreference.id).toBe(CPPREFERENCE_C.sourceId);
-    expect(CPPREFERENCE_C.work.licenseCode).toBe(cppreference.license);
+    expect(CPPREFERENCE_C.work['pt-BR'].licenseCode).toBe(cppreference.license);
+    expect(CPPREFERENCE_C.work.en.licenseCode).toBe(cppreference.license);
     expect(CPPREFERENCE_C.archive.sha256).toMatch(/^[0-9a-f]{64}$/);
   });
 

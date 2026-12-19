@@ -1,0 +1,29 @@
+[title] 055af1a81c
+Nome de arquivo e informação de linha
+
+[c-preprocessor-line.intro.0] 0e199dc116
+Muda o número de linha e o nome de arquivo atuais no pré-processador.
+
+[c-preprocessor-line.Explanation.1] 04fad9780b
+1) Muda o número de linha atual do pré-processador para `lineno`. A partir desse ponto, as ocorrências da macro `__LINE__` se expandem para `lineno` mais o número de linhas de código-fonte encontradas desde então.
+
+[c-preprocessor-line.Explanation.2] 0012734f72
+2) Também muda o nome de arquivo atual do pré-processador para `filename`. A partir desse ponto, as ocorrências da macro `__FILE__` produzem `filename`.
+
+[c-preprocessor-line.Explanation.3] 0ce1d29e5a
+Quaisquer preprocessing tokens (macros constantes ou expressões) são permitidos como argumentos de `#line`, desde que se expandam para um inteiro decimal válido, opcionalmente seguido de uma string de caracteres válida.
+
+[c-preprocessor-line.Explanation.4] 0d27cd2879
+`lineno` deve ser uma sequência de pelo menos um dígito decimal (senão o programa é ill-formed) e é sempre interpretado como decimal (mesmo se começar com `0`).
+
+[c-preprocessor-line.Explanation.5] 016571ba98
+Se `lineno` é `0` ou maior que `32767` (até C99) `2147483647` (desde C99), o comportamento é indefinido.
+
+[c-preprocessor-line.Notes.1] 1a02a05889
+Essa diretiva é usada por algumas ferramentas de geração automática de código, que produzem arquivos-fonte em C a partir de um arquivo escrito em outra linguagem. Nesse caso, diretivas `#line` podem ser inseridas no arquivo C gerado, com os números de linha e o nome do arquivo-fonte original (editável por pessoas).
+
+[c-preprocessor-line.Notes.2] 0f18df4201
+O número de linha que segue a diretiva `#line __LINE__` não é especificado (há dois valores possíveis para a expansão de `__LINE__` nesse caso: o número de fins de linha vistos até ali, ou esse número mais o fim de linha que encerra a diretiva `#line`). Isso resulta do [DR 464](1), que se aplica retroativamente.
+
+[c-preprocessor-line.See_also.1] 1acbd28cf3
+- [Documentação de C++](1) sobre nome de arquivo e informação de linha

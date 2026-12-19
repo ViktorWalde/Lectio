@@ -1,25 +1,25 @@
 {
  "id": "linguagem-c-expressoes",
  "slug": "linguagem-c-expressoes",
- "title": "Expressões em C",
- "subtitle": "Linguagem C · volume 2 de 8",
- "author": "Colaboradores do cppreference.com",
+ "title": "C expressions",
+ "subtitle": "C language · volume 2 of 8",
+ "author": "cppreference.com contributors",
  "format": "documentation",
- "versionLabel": "cppreference, arquivo de 2025-02-09",
+ "versionLabel": "cppreference, archive of 2025-02-09",
  "language": "en",
  "spineColor": "#34495E",
  "spineAccent": "#A9C3D6",
  "topics": [
   "C",
-  "Linguagem"
+  "Language"
  ],
- "summary": "Operadores, constantes, literais, conversões implícitas, ordem de avaliação e precedência. Referência em inglês, com apresentação e exercícios em português.",
+ "summary": "Operators, constants, string literals, implicit conversions, order of evaluation and precedence.",
  "licenseCode": "CC-BY-SA-3.0",
  "sourceUrl": "https://en.cppreference.com/w/c/language",
- "attribution": "\"C language\", do cppreference.com, pelos colaboradores do site, sob a licença CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Original: https://en.cppreference.com/w/c/language, arquivo offline de 2025-02-09. Adaptado para o Lectiolume: o texto foi dividido em volumes por assunto e convertido para os blocos do leitor; a navegação do site e os avisos editoriais foram retirados; os links levam à página no Lectiolume ou no site; o botão de execução dos exemplos abre o Compiler Explorer. A apresentação e os exercícios de cada volume foram escritos para o Lectiolume e seguem a mesma licença.",
+ "attribution": "\"C language\", from cppreference.com, by the site's contributors, under the CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/) license. Original: https://en.cppreference.com/w/c/language, offline archive of 2025-02-09. Adapted for Lectiolume: the text was split into volumes by topic and converted to the reader's blocks; the site navigation and editorial notices were removed; links lead to the page in Lectiolume or on the site; the Run button opens the examples in Compiler Explorer. The overview, the exercises and the Lectiolume notes were written for Lectiolume and are under the same license.",
  "series": {
   "id": "linguagem-c",
-  "title": "Linguagem C",
+  "title": "C language",
   "volume": 2,
   "volumes": 8
  },
@@ -27,7 +27,7 @@
   {
    "id": "apresentacao-expressoes",
    "order": 1,
-   "title": "Apresentação",
+   "title": "Overview",
    "estimatedMin": 3,
    "blocks": [
     {
@@ -35,27 +35,27 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Uma expressão é uma conta: operadores aplicados a operandos. Este volume começa pela "
+       "text": "An expression is a computation: operators applied to operands. This volume starts with the "
       },
       {
-       "text": "visão geral",
+       "text": "overview",
        "link": {
         "workId": "linguagem-c-expressoes",
         "sectionId": "c-language-expressions"
        }
       },
       {
-       "text": " e pelas "
+       "text": " and the "
       },
       {
-       "text": "categorias de valor",
+       "text": "value categories",
        "link": {
         "workId": "linguagem-c-expressoes",
         "sectionId": "c-language-value_category"
        }
       },
       {
-       "text": " (o que pode ficar à esquerda de uma atribuição), passa pelas constantes e literais e chega aos operadores, um grupo por página."
+       "text": " (what an lvalue is), goes through constants and literals and then reaches the operators, one group per page."
       }
      ]
     },
@@ -64,51 +64,51 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Três páginas evitam a maior parte dos erros: a "
+       "text": "Three pages prevent most mistakes: the "
       },
       {
-       "text": "tabela de precedência",
+       "text": "precedence table",
        "link": {
         "workId": "linguagem-c-expressoes",
         "sectionId": "c-language-operator_precedence"
        }
       },
       {
-       "text": ", as "
+       "text": ", the "
       },
       {
-       "text": "conversões implícitas",
+       "text": "implicit conversions",
        "link": {
         "workId": "linguagem-c-expressoes",
         "sectionId": "c-language-conversion"
        }
       },
       {
-       "text": " (por que "
+       "text": " (why "
       },
       {
        "text": "-1 < 1u",
        "code": true
       },
       {
-       "text": " é falso) e a "
+       "text": " is false) and the "
       },
       {
-       "text": "ordem de avaliação",
+       "text": "order of evaluation",
        "link": {
         "workId": "linguagem-c-expressoes",
         "sectionId": "c-language-eval_order"
        }
       },
       {
-       "text": ", que explica por que "
+       "text": ", which explains why "
       },
       {
        "text": "i = i++ + 1",
        "code": true
       },
       {
-       "text": " não tem resultado definido."
+       "text": " has no defined result."
       }
      ]
     },
@@ -116,10 +116,10 @@
      "id": "apresentacao-expressoes.intro.2",
      "type": "callout",
      "calloutKind": "tip",
-     "calloutTitle": "Como ler",
+     "calloutTitle": "How to read",
      "segments": [
       {
-       "text": "Os cartões levam a cada página, na ordem sugerida. O texto das páginas é o da referência do cppreference.com, em inglês; esta apresentação, a linha de cada cartão e os exercícios foram escritos para o Lectiolume. Os subtítulos abrem e fecham com um toque, e as partes de consulta (referências à norma, relatórios de defeito) já começam fechadas. Exemplos completos têm o botão Executar, que abre o código no Compiler Explorer."
+       "text": "The cards lead to each page, in the suggested order. The pages are the cppreference.com reference; this overview, the line on each card and the exercises were written for Lectiolume. Headings open and close with a tap, and the reference parts (citations of the standard, defect reports) start closed. Complete examples have the Run button, which opens the code in Compiler Explorer."
       }
      ]
     },
@@ -129,7 +129,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Páginas"
+       "text": "Pages"
       }
      ]
     },
@@ -141,7 +141,7 @@
        "title": "Expressions",
        "text": [
         {
-         "text": "O que é uma expressão, os grupos de operadores e as expressões que não são avaliadas, como o operando de "
+         "text": "What an expression is, the groups of operators and the expressions that are not evaluated, such as the operand of "
         },
         {
          "text": "sizeof",
@@ -160,7 +160,14 @@
        "title": "Value categories",
        "text": [
         {
-         "text": "Lvalues e não-lvalues: o que designa um objeto e pode receber atribuição."
+         "text": "Lvalues and non-lvalues: an lvalue designates an object, and only a modifiable lvalue (not "
+        },
+        {
+         "text": "const",
+         "code": true
+        },
+        {
+         "text": ", not an array) can be assigned to."
         }
        ],
        "link": {
@@ -172,7 +179,7 @@
        "title": "Order of evaluation",
        "text": [
         {
-         "text": "O que a linguagem garante, e o que não garante, sobre a ordem em que os operandos são calculados."
+         "text": "What the language guarantees, and what it does not, about the order in which operands are computed: sequence points and side effects."
         }
        ],
        "link": {
@@ -184,21 +191,21 @@
        "title": "Integer constant",
        "text": [
         {
-         "text": "Inteiros no código em decimal, octal, hexadecimal ou binário, os sufixos como "
+         "text": "Integers in code in decimal, octal, hexadecimal or binary, suffixes such as "
         },
         {
          "text": "u",
          "code": true
         },
         {
-         "text": " e "
+         "text": " and "
         },
         {
          "text": "ll",
          "code": true
         },
         {
-         "text": " e o tipo que cada um recebe."
+         "text": ", and the type each one gets."
         }
        ],
        "link": {
@@ -210,7 +217,7 @@
        "title": "Floating constant",
        "text": [
         {
-         "text": "Números de ponto flutuante no código, como "
+         "text": "Floating-point numbers in code, such as "
         },
         {
          "text": "1.5",
@@ -224,28 +231,28 @@
          "code": true
         },
         {
-         "text": " e "
+         "text": " and "
         },
         {
          "text": "0x1p4",
          "code": true
         },
         {
-         "text": ", e os sufixos "
+         "text": ", and the "
         },
         {
          "text": "f",
          "code": true
         },
         {
-         "text": " e "
+         "text": " and "
         },
         {
          "text": "l",
          "code": true
         },
         {
-         "text": "."
+         "text": " suffixes."
         }
        ],
        "link": {
@@ -257,14 +264,14 @@
        "title": "Character constant",
        "text": [
         {
-         "text": "Caracteres entre aspas simples, como "
+         "text": "Character constants in single quotes, such as "
         },
         {
          "text": "'a'",
          "code": true
         },
         {
-         "text": ", e os prefixos "
+         "text": ", and the "
         },
         {
          "text": "u8",
@@ -285,14 +292,14 @@
          "code": true
         },
         {
-         "text": " e "
+         "text": " and "
         },
         {
          "text": "L",
          "code": true
         },
         {
-         "text": "."
+         "text": " prefixes."
         }
        ],
        "link": {
@@ -304,7 +311,7 @@
        "title": "Escape sequences",
        "text": [
         {
-         "text": "As sequências com barra invertida, como "
+         "text": "Backslash escape sequences, such as "
         },
         {
          "text": "\\n",
@@ -318,14 +325,14 @@
          "code": true
         },
         {
-         "text": " e "
+         "text": " and "
         },
         {
          "text": "\\x41",
          "code": true
         },
         {
-         "text": ", dentro de caracteres e strings."
+         "text": ", inside characters and strings."
         }
        ],
        "link": {
@@ -341,14 +348,14 @@
          "code": true
         },
         {
-         "text": " e "
+         "text": " and "
         },
         {
          "text": "false",
          "code": true
         },
         {
-         "text": ", que no C23 viraram palavras-chave."
+         "text": ", which became keywords in C23."
         }
        ],
        "link": {
@@ -364,7 +371,7 @@
          "code": true
         },
         {
-         "text": ", a constante de ponteiro nulo do C23, com tipo próprio."
+         "text": ", the C23 null pointer constant, with its own type."
         }
        ],
        "link": {
@@ -376,7 +383,7 @@
        "title": "String literals",
        "text": [
         {
-         "text": "Strings entre aspas duplas: o tipo, a junção de literais vizinhos e por que não se deve alterá-los."
+         "text": "String literals in double quotes: their type, how adjacent literals are joined and why they must not be modified."
         }
        ],
        "link": {
@@ -388,7 +395,7 @@
        "title": "Compound literals (since C99)",
        "text": [
         {
-         "text": "Objetos sem nome criados no meio de uma expressão, como "
+         "text": "Compound literals: unnamed objects created in the middle of an expression, such as "
         },
         {
          "text": "(int[]){1, 2, 3}",
@@ -407,14 +414,14 @@
        "title": "Constant expressions",
        "text": [
         {
-         "text": "Expressões calculadas na compilação, exigidas em tamanhos de array, rótulos "
+         "text": "Constant expressions, computed at compile time: required for the size of arrays that are not VLAs, for "
         },
         {
          "text": "case",
          "code": true
         },
         {
-         "text": " e inicializadores estáticos."
+         "text": " labels and for initializers of static objects."
         }
        ],
        "link": {
@@ -426,7 +433,7 @@
        "title": "Implicit conversions",
        "text": [
         {
-         "text": "As conversões que acontecem sozinhas: promoção de inteiros, conversões aritméticas usuais, de array para ponteiro."
+         "text": "The conversions that happen on their own: integer promotion, the usual arithmetic conversions and array-to-pointer conversion."
         }
        ],
        "link": {
@@ -463,14 +470,14 @@
          "code": true
         },
         {
-         "text": " e "
+         "text": " and "
         },
         {
          "text": "->",
          "code": true
         },
         {
-         "text": ": índice, indireção, endereço e acesso a membros."
+         "text": ": subscript, indirection, address-of and member access."
         }
        ],
        "link": {
@@ -493,14 +500,14 @@
          "code": true
         },
         {
-         "text": " e "
+         "text": " and "
         },
         {
          "text": "||",
          "code": true
         },
         {
-         "text": ", com avaliação em curto-circuito."
+         "text": ", with short-circuit evaluation."
         }
        ],
        "link": {
@@ -544,21 +551,21 @@
          "code": true
         },
         {
-         "text": " e "
+         "text": " and "
         },
         {
          "text": "!=",
          "code": true
         },
         {
-         "text": ", que dão um "
+         "text": ", which yield an "
         },
         {
          "text": "int",
          "code": true
         },
         {
-         "text": " valendo 0 ou 1."
+         "text": " that is 0 or 1."
         }
        ],
        "link": {
@@ -570,7 +577,7 @@
        "title": "Arithmetic operators",
        "text": [
         {
-         "text": "Soma, multiplicação, divisão, resto, operações bit a bit e deslocamentos, com as regras de estouro."
+         "text": "Addition, multiplication, division, remainder, bitwise operations and shifts, with the overflow rules."
         }
        ],
        "link": {
@@ -582,21 +589,21 @@
        "title": "Assignment operators",
        "text": [
         {
-         "text": "A atribuição "
+         "text": "Assignment "
         },
         {
          "text": "=",
          "code": true
         },
         {
-         "text": " e as compostas, como "
+         "text": " and compound assignment, such as "
         },
         {
          "text": "+=",
          "code": true
         },
         {
-         "text": " e "
+         "text": " and "
         },
         {
          "text": "<<=",
@@ -619,14 +626,14 @@
          "code": true
         },
         {
-         "text": " e "
+         "text": " and "
         },
         {
          "text": "--",
          "code": true
         },
         {
-         "text": ", antes e depois do operando, e o valor que cada forma devolve."
+         "text": ", before and after the operand, and the value each form yields."
         }
        ],
        "link": {
@@ -638,14 +645,14 @@
        "title": "Other operators",
        "text": [
         {
-         "text": "Chamada de função, operador vírgula, operador condicional "
+         "text": "Function call, the comma operator, the conditional operator "
         },
         {
          "text": "?:",
          "code": true
         },
         {
-         "text": " e os demais."
+         "text": " and the rest."
         }
        ],
        "link": {
@@ -661,7 +668,7 @@
          "code": true
         },
         {
-         "text": ": o tamanho em bytes de um tipo ou de uma expressão."
+         "text": ": the size in bytes of a type or an expression."
         }
        ],
        "link": {
@@ -670,7 +677,7 @@
        }
       },
       {
-       "title": "_Alignof (since C11)(deprecated in C23), alignof (since C23) operator",
+       "title": "_Alignof (since C11) (deprecated in C23), alignof (since C23) operator",
        "text": [
         {
          "text": "_Alignof",
@@ -684,7 +691,7 @@
          "code": true
         },
         {
-         "text": " no C23): o alinhamento que um tipo exige."
+         "text": " in C23): the alignment a type requires."
         }
        ],
        "link": {
@@ -696,14 +703,14 @@
        "title": "cast operator",
        "text": [
         {
-         "text": "Conversão explícita com "
+         "text": "The cast, an explicit conversion with "
         },
         {
-         "text": "(tipo)",
+         "text": "(type)",
          "code": true
         },
         {
-         "text": ", e o que ela pode e não pode converter."
+         "text": ", and what it can and cannot convert."
         }
        ],
        "link": {
@@ -715,7 +722,7 @@
        "title": "C Operator Precedence",
        "text": [
         {
-         "text": "Precedência e associatividade de todos os operadores numa tabela. Vale ter à mão."
+         "text": "Precedence and associativity of every operator in one table. Worth keeping at hand."
         }
        ],
        "link": {
@@ -731,7 +738,7 @@
          "code": true
         },
         {
-         "text": ": escolhe uma expressão conforme o tipo, na compilação."
+         "text": ": picks an expression by type, at compile time."
         }
        ],
        "link": {
@@ -747,7 +754,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Depois"
+       "text": "Next"
       }
      ]
     },
@@ -756,23 +763,23 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "No fim do volume, os "
+       "text": "At the end of the volume, the "
       },
       {
-       "text": "exercícios",
+       "text": "exercises",
        "link": {
         "workId": "linguagem-c-expressoes",
         "sectionId": "exercicios-expressoes"
        }
       },
       {
-       "text": " conferem o que ficou."
+       "text": " check what stuck."
       },
       {
-       "text": " Em seguida: "
+       "text": " Next up: "
       },
       {
-       "text": "Comandos em C",
+       "text": "C statements",
        "link": {
         "workId": "linguagem-c-comandos",
         "sectionId": "apresentacao-comandos"
@@ -783,14 +790,13 @@
       }
      ]
     }
-   ],
-   "language": "pt-BR"
+   ]
   },
   {
    "id": "c-language-expressions",
    "order": 2,
    "title": "Expressions",
-   "estimatedMin": 3,
+   "estimatedMin": 4,
    "blocks": [
     {
      "id": "c-language-expressions.intro.0",
@@ -894,33 +900,25 @@
     {
      "id": "c-language-expressions.Operators.1",
      "type": "table",
-     "tableHeaders": [
-      "Common operators",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
-     ],
+     "tableCaption": "Common operators",
      "tableRows": [
       [
        "assignment",
-       "increment decrement",
+       "increment\ndecrement",
        "arithmetic",
        "logical",
        "comparison",
-       "member access",
+       "member\naccess",
        "other"
       ],
       [
-       "a = b a += b a -= b a *= b a /= b a %= b a &= b a |= b a ^= b a <<= b a >>= b",
-       "++a --a a++ a--",
-       "+a -a a + b a - b a * b a / b a % b ~a a & b a | b a ^ b a << b a >> b",
-       "!a a && b a || b",
-       "a == b a != b a < b a > b a <= b a >= b",
-       "a[b] *a &a a->b a.b",
-       "a(...) a, b (type) a a ? b : c sizeof _Alignof (since C11) (until C23) alignof (since C23)"
+       "a = b\na += b\na -= b\na *= b\na /= b\na %= b\na &= b\na |= b\na ^= b\na <<= b\na >>= b",
+       "++a\n--a\na++\na--",
+       "+a\n-a\na + b\na - b\na * b\na / b\na % b\n~a\na & b\na | b\na ^ b\na << b\na >> b",
+       "!a\na && b\na || b",
+       "a == b\na != b\na < b\na > b\na <= b\na >= b",
+       "a[b]\n*a\n&a\na->b\na.b",
+       "a(...)\na, b\n(type) a\na ? b : c\nsizeof\n_Alignof (since C11) (until C23)\nalignof (since C23)"
       ]
      ]
     },
@@ -1017,18 +1015,9 @@
         }
        },
        {
-        "text": " can be evaluated at compile time and used in compile-time context (non-VLA(since C99)array sizes, static initializers, etc)"
+        "text": " can be evaluated at compile time and used in compile-time context (non-VLA (since C99) array sizes, static initializers, etc)"
        }
       ]
-     ]
-    },
-    {
-     "id": "c-language-expressions.Other.3",
-     "type": "paragraph",
-     "segments": [
-      {
-       "text": "(since C11)"
-      }
      ]
     },
     {
@@ -1044,22 +1033,13 @@
         }
        },
        {
-        "text": " can execute different expressions depending on the types of the arguments"
+        "text": " can execute different expressions depending on the types of the arguments (since C11)"
        }
       ]
      ]
     },
     {
-     "id": "c-language-expressions.Other.5",
-     "type": "paragraph",
-     "segments": [
-      {
-       "text": "(since C99)"
-      }
-     ]
-    },
-    {
-     "id": "c-language-expressions.Other.4",
+     "id": "c-language-expressions.Other.3",
      "type": "list",
      "listItems": [
       [
@@ -1072,6 +1052,9 @@
         "link": {
          "url": "https://en.cppreference.com/w/c/numeric/math/math_errhandling"
         }
+       },
+       {
+        "text": " (since C99)"
        }
       ],
       [
@@ -1125,7 +1108,7 @@
         }
        },
        {
-        "text": " control the way floating-point arithmetic are executed."
+        "text": " control the way floating-point arithmetic are executed. (since C99)"
        }
       ]
      ]
@@ -1324,7 +1307,7 @@
         "code": true
        },
        {
-        "text": ",(since C23) "
+        "text": ", (since C23) "
        },
        {
         "text": "char16_t",
@@ -1338,7 +1321,7 @@
         "code": true
        },
        {
-        "text": ", or(since C11) "
+        "text": ", or (since C11) "
        },
        {
         "text": "wchar_t",
@@ -1378,15 +1361,6 @@
      ]
     },
     {
-     "id": "c-language-expressions.Constants_and_literals.4",
-     "type": "paragraph",
-     "segments": [
-      {
-       "text": "(since C23)"
-      }
-     ]
-    },
-    {
      "id": "c-language-expressions.Constants_and_literals.3",
      "type": "list",
      "listItems": [
@@ -1423,6 +1397,9 @@
        {
         "text": "bool",
         "code": true
+       },
+       {
+        "text": " (since C23)"
        }
       ],
       [
@@ -1446,12 +1423,15 @@
         "link": {
          "url": "https://en.cppreference.com/w/c/types/nullptr_t"
         }
+       },
+       {
+        "text": " (since C23)"
        }
       ]
      ]
     },
     {
-     "id": "c-language-expressions.Constants_and_literals.5",
+     "id": "c-language-expressions.Constants_and_literals.4",
      "type": "list",
      "listItems": [
       [
@@ -1477,7 +1457,7 @@
         "code": true
        },
        {
-        "text": "(since C23), "
+        "text": " (since C23), "
        },
        {
         "text": "char16_t[]",
@@ -1491,7 +1471,7 @@
         "code": true
        },
        {
-        "text": ",(since C11) or "
+        "text": ", (since C11) or "
        },
        {
         "text": "wchar_t[]",
@@ -1504,16 +1484,7 @@
      ]
     },
     {
-     "id": "c-language-expressions.Constants_and_literals.7",
-     "type": "paragraph",
-     "segments": [
-      {
-       "text": "(since C99)"
-      }
-     ]
-    },
-    {
-     "id": "c-language-expressions.Constants_and_literals.6",
+     "id": "c-language-expressions.Constants_and_literals.5",
      "type": "list",
      "listItems": [
       [
@@ -1525,7 +1496,7 @@
         }
        },
        {
-        "text": " are values of struct, union, or array type directly embedded in program code"
+        "text": " are values of struct, union, or array type directly embedded in program code (since C99)"
        }
       ]
      ]
@@ -1566,7 +1537,7 @@
        }
       },
       {
-       "text": " are expressions that are not evaluated (unless they are VLAs)(since C99). Thus, "
+       "text": " are expressions that are not evaluated (unless they are VLAs) (since C99). Thus, "
       },
       {
        "text": "size_t n = sizeof(printf(\"%d\", 4));",
@@ -1596,7 +1567,7 @@
        }
       },
       {
-       "text": "(until C23)"
+       "text": " (until C23) "
       },
       {
        "text": "alignof",
@@ -1607,7 +1578,7 @@
        }
       },
       {
-       "text": "(since C23) operator, the controlling expression of a "
+       "text": " (since C23) operator, the controlling expression of a "
       },
       {
        "text": "generic selection",
@@ -1624,14 +1595,14 @@
        "code": true
       },
       {
-       "text": "(until C23)"
+       "text": " (until C23) "
       },
       {
        "text": "alignof",
        "code": true
       },
       {
-       "text": "(since C23) are also expressions that are not evaluated. (since C11)"
+       "text": " (since C23) are also expressions that are not evaluated. (since C11)"
       }
      ]
     },
@@ -1666,7 +1637,8 @@
         "text": "6.5 Expressions (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-expressions.References.3",
@@ -1677,7 +1649,8 @@
         "text": "6.6 Constant expressions (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-expressions.References.4",
@@ -1699,7 +1672,8 @@
         "text": "6.5 Expressions (p: 55-75)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-expressions.References.6",
@@ -1710,7 +1684,8 @@
         "text": "6.6 Constant expressions (p: 76-77)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-expressions.References.7",
@@ -1732,7 +1707,8 @@
         "text": "6.5 Expressions (p: 76-105)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-expressions.References.9",
@@ -1743,7 +1719,8 @@
         "text": "6.6 Constant expressions (p: 106-107)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-expressions.References.10",
@@ -1765,7 +1742,8 @@
         "text": "6.5 Expressions (p: 67-94)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-expressions.References.12",
@@ -1776,7 +1754,8 @@
         "text": "6.6 Constant expressions (p: 95-96)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-expressions.References.13",
@@ -1798,7 +1777,8 @@
         "text": "3.3 EXPRESSIONS"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-expressions.References.15",
@@ -1809,7 +1789,8 @@
         "text": "3.4 CONSTANT EXPRESSIONS"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-expressions.See_also.0",
@@ -2408,7 +2389,8 @@
         "text": " operator"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-value_category.Non-lvalue_object_expressions.5",
@@ -2527,7 +2509,8 @@
         "text": "6.3.2.1 Lvalues, arrays, and function designators (p: 40)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-value_category.References.3",
@@ -2549,7 +2532,8 @@
         "text": "6.3.2.1 Lvalues, arrays, and function designators (p: 54-55)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-value_category.References.5",
@@ -2571,7 +2555,8 @@
         "text": "6.3.2.1 Lvalues, arrays, and function designators (p: 46)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-value_category.References.7",
@@ -2593,7 +2578,8 @@
         "text": "3.2.2.1 Lvalues and function designators"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-value_category.See_also.0",
@@ -2744,7 +2730,7 @@
         }
        },
        {
-        "text": " lvalue, modification (writing) to an object, atomic synchronization(since C11), modifying a file, modifying the floating-point environment (if supported), or calling a function that does any of those operations."
+        "text": " lvalue, modification (writing) to an object, atomic synchronization (since C11), modifying a file, modifying the floating-point environment (if supported), or calling a function that does any of those operations."
        }
       ]
      ]
@@ -2808,41 +2794,32 @@
      ]
     },
     {
-     "id": "c-language-eval_order.Ordering.4",
-     "type": "paragraph",
-     "segments": [
-      {
-       "text": "(since C11)"
-      }
-     ]
-    },
-    {
      "id": "c-language-eval_order.Ordering.3",
      "type": "list",
      "listItems": [
       [
        {
-        "text": "If evaluation A is sequenced before evaluation B, then evaluation of A will be complete before evaluation of B begins."
+        "text": "If evaluation A is sequenced before evaluation B, then evaluation of A will be complete before evaluation of B begins. (since C11)"
        }
       ],
       [
        {
-        "text": "If A is not sequenced before B and B is sequenced before A, then evaluation of B will be complete before evaluation of A begins."
+        "text": "If A is not sequenced before B and B is sequenced before A, then evaluation of B will be complete before evaluation of A begins. (since C11)"
        }
       ],
       [
        {
-        "text": "If A is not sequenced before B and B is not sequenced before A, then two possibilities exist:"
+        "text": "If A is not sequenced before B and B is not sequenced before A, then two possibilities exist: (since C11)"
        }
       ],
       [
        {
-        "text": "– evaluations of A and B are unsequenced: they may be performed in any order and may overlap (within a single thread of execution, the compiler may interleave the CPU instructions that comprise A and B)"
+        "text": "– evaluations of A and B are unsequenced: they may be performed in any order and may overlap (within a single thread of execution, the compiler may interleave the CPU instructions that comprise A and B) (since C11)"
        }
       ],
       [
        {
-        "text": "– evaluations of A and B are indeterminably-sequenced: they may be performed in any order but may not overlap: either A will be complete before B, or B will be complete before A. The order may be the opposite the next time the same expression is evaluated."
+        "text": "– evaluations of A and B are indeterminably-sequenced: they may be performed in any order but may not overlap: either A will be complete before B, or B will be complete before A. The order may be the opposite the next time the same expression is evaluated. (since C11)"
        }
       ]
      ]
@@ -3786,7 +3763,7 @@
         "code": true
        },
        {
-        "text": ")(since C99)"
+        "text": ") (since C99)"
        }
       ],
       [
@@ -3812,7 +3789,8 @@
         "text": ") (since C23)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-integer_constant.Syntax.6",
@@ -3949,6 +3927,7 @@
     {
      "id": "c-language-integer_constant.The_type_of_the_integer_constant.2",
      "type": "table",
+     "tableCaption": "Types allowed for integer constants",
      "tableHeaders": [
       "suffix",
       "decimal bases",
@@ -3957,43 +3936,43 @@
      "tableRows": [
       [
        "no suffix",
-       "int long int unsigned long int (until C99) long long int (since C99)",
-       "int unsigned int long int unsigned long int long long int(since C99) unsigned long long int(since C99)"
+       "int\nlong int\nunsigned long int (until C99)\nlong long int (since C99)",
+       "int\nunsigned int\nlong int\nunsigned long int\nlong long int (since C99)\nunsigned long long int (since C99)"
       ],
       [
        "u or U",
-       "unsigned int unsigned long int unsigned long long int(since C99)",
-       "unsigned int unsigned long int unsigned long long int(since C99)"
+       "unsigned int\nunsigned long int\nunsigned long long int (since C99)",
+       "unsigned int\nunsigned long int\nunsigned long long int (since C99)"
       ],
       [
        "l or L",
-       "long int unsigned long int(until C99) long long int(since C99)",
-       "long int unsigned long int long long int(since C99) unsigned long long int(since C99)"
+       "long int\nunsigned long int (until C99)\nlong long int (since C99)",
+       "long int\nunsigned long int\nlong long int (since C99)\nunsigned long long int (since C99)"
       ],
       [
        "both l/L and u/U",
-       "unsigned long int unsigned long long int(since C99)",
-       "unsigned long int unsigned long long int(since C99)"
+       "unsigned long int\nunsigned long long int (since C99)",
+       "unsigned long int\nunsigned long long int (since C99)"
       ],
       [
        "ll or LL",
-       "long long int(since C99)",
-       "long long int(since C99) unsigned long long int(since C99)"
+       "long long int (since C99)",
+       "long long int (since C99)\nunsigned long long int (since C99)"
       ],
       [
        "both ll/LL and u/U",
-       "unsigned long long int(since C99)",
-       "unsigned long long int(since C99)"
+       "unsigned long long int (since C99)",
+       "unsigned long long int (since C99)"
       ],
       [
        "wb or WB",
-       "_BitInt(N) where the width N is the smallest N greater than 1 which can accommodate the value and the sign bit(since C23)",
-       "_BitInt(N) where the width N is the smallest N greater than 1 which can accommodate the value and the sign bit(since C23)"
+       "_BitInt(N) where the width N is the smallest N greater than 1 which can accommodate the value and the sign bit (since C23)",
+       "_BitInt(N) where the width N is the smallest N greater than 1 which can accommodate the value and the sign bit (since C23)"
       ],
       [
        "both wb/WB and u/U",
-       "unsigned _BitInt(N) where the width N is the smallest N greater than 0 which can accommodate the value(since C23)",
-       "unsigned _BitInt(N) where the width N is the smallest N greater than 0 which can accommodate the value(since C23)"
+       "unsigned _BitInt(N) where the width N is the smallest N greater than 0 which can accommodate the value (since C23)",
+       "unsigned _BitInt(N) where the width N is the smallest N greater than 0 which can accommodate the value (since C23)"
       ]
      ]
     },
@@ -4030,7 +4009,7 @@
        "code": true
       },
       {
-       "text": "(since C23) and the compiler supports extended integer types (such as "
+       "text": " (since C23) and the compiler supports extended integer types (such as "
       },
       {
        "text": "__int128",
@@ -4105,7 +4084,7 @@
        "code": true
       },
       {
-       "text": ")(since C99)."
+       "text": ") (since C99)."
       }
      ]
     },
@@ -4330,7 +4309,8 @@
         "text": "6.4.4.1 Integer constants (p: 57-60)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-integer_constant.References.3",
@@ -4352,7 +4332,8 @@
         "text": "6.4.4.1 Integer constants (p: 45-46)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-integer_constant.References.5",
@@ -4374,7 +4355,8 @@
         "text": "6.4.4.1 Integer constants (p: 62-64)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-integer_constant.References.7",
@@ -4396,7 +4378,8 @@
         "text": "6.4.4.1 Integer constants (p: 54-56)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-integer_constant.References.9",
@@ -4418,7 +4401,8 @@
         "text": "3.1.3.2 Integer constants"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-integer_constant.See_also.0",
@@ -5073,7 +5057,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Floating constants of decimal floating-point type that have the same numerical value \\(\\small x\\)x but different quantum exponents, e.g. "
+       "text": "Floating constants of decimal floating-point type that have the same numerical value x but different quantum exponents, e.g. "
       },
       {
        "text": "1230.dd",
@@ -5103,14 +5087,14 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "The quantum exponent \\(\\small q\\)q of a floating constant of a decimal floating-point type is determined in the manner that \\(\\small 10^q\\)10q represents 1 at the place of last digit of the "
+       "text": "The quantum exponent q of a floating constant of a decimal floating-point type is determined in the manner that 10^q represents 1 at the place of last digit of the "
       },
       {
        "text": "significand",
        "code": true
       },
       {
-       "text": " when possible. If the quantum exponent \\(\\small q\\)q and the coefficient \\(\\small c = x\\cdot 10^{-q}\\)c=x·10-q determined above cannot represented exactly in the type of the floating constant, \\(\\small q\\)q is increased as needed within the limit of the type, and \\(\\small c\\)c is reduced correspondingly, with needed rounding. The rounding may result in zero or infinity. If (the possibly rounded) \\(\\small c\\)c is still out of the permitted range after \\(\\small q\\)q reaches the maximum value, the resulted floating constant has value positive infinity."
+       "text": " when possible. If the quantum exponent q and the coefficient c=x·10^(-q) determined above cannot represented exactly in the type of the floating constant, q is increased as needed within the limit of the type, and c is reduced correspondingly, with needed rounding. The rounding may result in zero or infinity. If (the possibly rounded) c is still out of the permitted range after q reaches the maximum value, the resulted floating constant has value positive infinity."
       }
      ]
     },
@@ -5196,7 +5180,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Letters in the floating constants are case-insensitive, except that uppercase and lowercase cannot be both used in suffixes for decimal floating-point types(since C23): "
+       "text": "Letters in the floating constants are case-insensitive, except that uppercase and lowercase cannot be both used in suffixes for decimal floating-point types (since C23): "
       },
       {
        "text": "0x1.ep+3",
@@ -5245,7 +5229,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Unlike integers, not every floating value can be represented directly by decimal or even hexadecimal(since C99) constant syntax: macros "
+       "text": "Unlike integers, not every floating value can be represented directly by decimal or even hexadecimal (since C99) constant syntax: macros "
       },
       {
        "text": "NAN",
@@ -5275,7 +5259,7 @@
        }
       },
       {
-       "text": " offer ways to generate those special values(since C99). Note that "
+       "text": " offer ways to generate those special values (since C99). Note that "
       },
       {
        "text": "0x1.FFFFFEp128f",
@@ -5389,7 +5373,8 @@
         "text": "6.4.4.2 Floating constants (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-floating_constant.References.3",
@@ -5411,7 +5396,8 @@
         "text": "6.4.4.2 Floating constants (p: 47-48)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-floating_constant.References.5",
@@ -5433,7 +5419,8 @@
         "text": "6.4.4.2 Floating constants (p: 65-66)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-floating_constant.References.7",
@@ -5455,7 +5442,8 @@
         "text": "6.4.4.2 Floating constants (p: 57-58)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-floating_constant.References.9",
@@ -5477,7 +5465,8 @@
         "text": "3.1.3.1 Floating constants"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-floating_constant.See_also.0",
@@ -5529,7 +5518,7 @@
      "id": "c-language-character_constant.Syntax.1",
      "type": "code",
      "language": "c",
-     "codeContent": "'c-char '   (1)\nu8'c-char '   (2) (since C23)\nu'c-char '   (3) (since C11)\nU'c-char '   (4) (since C11)\nL'c-char '   (5)\n'c-char-sequence '   (6)\nL'c-char-sequence '   (7)\nu'c-char-sequence '   (8) (since C11)(removed in C23)\nU'c-char-sequence '   (9) (since C11)(removed in C23)"
+     "codeContent": "'c-char '   (1)\nu8'c-char '   (2) (since C23)\nu'c-char '   (3) (since C11)\nU'c-char '   (4) (since C11)\nL'c-char '   (5)\n'c-char-sequence '   (6)\nL'c-char-sequence '   (7)\nu'c-char-sequence '   (8) (since C11) (removed in C23)\nU'c-char-sequence '   (9) (since C11) (removed in C23)"
     },
     {
      "id": "c-language-character_constant.Syntax.2",
@@ -5684,16 +5673,8 @@
         "text": "."
        }
       ]
-     ]
-    },
-    {
-     "id": "c-language-character_constant.Syntax.6",
-     "type": "paragraph",
-     "segments": [
-      {
-       "text": "(since C99)"
-      }
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-character_constant.Syntax.5",
@@ -5725,13 +5706,14 @@
         }
        },
        {
-        "text": "."
+        "text": ". (since C99)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
-     "id": "c-language-character_constant.Syntax.7",
+     "id": "c-language-character_constant.Syntax.6",
      "type": "list",
      "listItems": [
       [
@@ -5753,7 +5735,7 @@
      ]
     },
     {
-     "id": "c-language-character_constant.Syntax.8",
+     "id": "c-language-character_constant.Syntax.7",
      "type": "paragraph",
      "segments": [
       {
@@ -5818,7 +5800,7 @@
      ]
     },
     {
-     "id": "c-language-character_constant.Syntax.9",
+     "id": "c-language-character_constant.Syntax.8",
      "type": "paragraph",
      "segments": [
       {
@@ -5862,7 +5844,7 @@
      ]
     },
     {
-     "id": "c-language-character_constant.Syntax.10",
+     "id": "c-language-character_constant.Syntax.9",
      "type": "paragraph",
      "segments": [
       {
@@ -5923,7 +5905,7 @@
      ]
     },
     {
-     "id": "c-language-character_constant.Syntax.11",
+     "id": "c-language-character_constant.Syntax.10",
      "type": "paragraph",
      "segments": [
       {
@@ -5977,7 +5959,7 @@
      ]
     },
     {
-     "id": "c-language-character_constant.Syntax.12",
+     "id": "c-language-character_constant.Syntax.11",
      "type": "paragraph",
      "segments": [
       {
@@ -6035,7 +6017,7 @@
      ]
     },
     {
-     "id": "c-language-character_constant.Syntax.13",
+     "id": "c-language-character_constant.Syntax.12",
      "type": "paragraph",
      "segments": [
       {
@@ -6086,7 +6068,7 @@
      ]
     },
     {
-     "id": "c-language-character_constant.Syntax.14",
+     "id": "c-language-character_constant.Syntax.13",
      "type": "paragraph",
      "segments": [
       {
@@ -6147,7 +6129,7 @@
      ]
     },
     {
-     "id": "c-language-character_constant.Syntax.15",
+     "id": "c-language-character_constant.Syntax.14",
      "type": "paragraph",
      "segments": [
       {
@@ -6170,7 +6152,7 @@
      ]
     },
     {
-     "id": "c-language-character_constant.Syntax.16",
+     "id": "c-language-character_constant.Syntax.15",
      "type": "paragraph",
      "segments": [
       {
@@ -6193,7 +6175,7 @@
      ]
     },
     {
-     "id": "c-language-character_constant.Syntax.17",
+     "id": "c-language-character_constant.Syntax.16",
      "type": "paragraph",
      "segments": [
       {
@@ -6216,7 +6198,7 @@
      ]
     },
     {
-     "id": "c-language-character_constant.Syntax.18",
+     "id": "c-language-character_constant.Syntax.17",
      "type": "paragraph",
      "segments": [
       {
@@ -6458,7 +6440,8 @@
         "text": "6.4.4.4 Character constants (p: 48-50)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-character_constant.References.3",
@@ -6480,7 +6463,8 @@
         "text": "6.4.4.4 Character constants (p: 67-70)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-character_constant.References.5",
@@ -6502,7 +6486,8 @@
         "text": "6.4.4.4 Character constants (p: 59-61)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-character_constant.References.7",
@@ -6524,7 +6509,8 @@
         "text": "3.1.3.4 Character constants"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-character_constant.See_also.0",
@@ -6604,16 +6590,11 @@
      "id": "c-language-escape.intro.2",
      "type": "table",
      "tableHeaders": [
-      "Escape sequence",
-      "Description",
-      "Representation"
+      "Escape\nsequence · Simple escape sequences",
+      "Description · Simple escape sequences",
+      "Representation · Simple escape sequences"
      ],
      "tableRows": [
-      [
-       "Simple escape sequences",
-       "",
-       ""
-      ],
       [
        "\\'",
        "single quote",
@@ -6671,8 +6652,8 @@
       ],
       [
        "Numeric escape sequences",
-       "",
-       ""
+       "Numeric escape sequences",
+       "Numeric escape sequences"
       ],
       [
        "\\nnn",
@@ -6686,17 +6667,17 @@
       ],
       [
        "Universal character names",
-       "",
-       ""
+       "Universal character names",
+       "Universal character names"
       ],
       [
        "\\unnnn (since C99)",
-       "Unicode value in allowed range; may result in several code units",
+       "Unicode value in allowed range;\nmay result in several code units",
        "code point U+nnnn"
       ],
       [
        "\\Unnnnnnnn (since C99)",
-       "Unicode value in allowed range; may result in several code units",
+       "Unicode value in allowed range;\nmay result in several code units",
        "code point U+nnnnnnnn"
       ]
      ]
@@ -6788,7 +6769,7 @@
        "code": true
       },
       {
-       "text": ", i.e. not a Unicode code point(since C23), the program is ill-formed. In other words, members of "
+       "text": ", i.e. not a Unicode code point (since C23), the program is ill-formed. In other words, members of "
       },
       {
        "text": "basic source character set",
@@ -6892,7 +6873,7 @@
        "code": true
       },
       {
-       "text": "(since C23), "
+       "text": " (since C23), "
       },
       {
        "text": "char16_t",
@@ -6906,7 +6887,7 @@
        "code": true
       },
       {
-       "text": "(since C11), or "
+       "text": " (since C11), or "
       },
       {
        "text": "wchar_t",
@@ -6922,7 +6903,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "A universal character name in a narrow string literal or a 16-bit string literal(since C11) may map to more than one code unit, e.g. "
+       "text": "A universal character name in a narrow string literal or a 16-bit string literal (since C11) may map to more than one code unit, e.g. "
       },
       {
        "text": "\\U0001f34c",
@@ -6957,7 +6938,7 @@
        "code": true
       },
       {
-       "text": ")(since C11). (since C99)"
+       "text": ") (since C11). (since C99)"
       }
      ]
     },
@@ -7114,7 +7095,8 @@
         "text": "5.2.2 Character display semantics (p: 18-19)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-escape.References.3",
@@ -7125,7 +7107,8 @@
         "text": "6.4.3 Universal Character names (p: 44)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-escape.References.4",
@@ -7136,7 +7119,8 @@
         "text": "6.4.4.4 Character constants (p: 48-50)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-escape.References.5",
@@ -7158,7 +7142,8 @@
         "text": "5.2.2 Character display semantics (p: 24-25)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-escape.References.7",
@@ -7169,7 +7154,8 @@
         "text": "6.4.3 Universal Character names (p: 61)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-escape.References.8",
@@ -7180,7 +7166,8 @@
         "text": "6.4.4.4 Character constants (p: 67-70)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-escape.References.9",
@@ -7202,7 +7189,8 @@
         "text": "5.2.2 Character display semantics (p: 19-20)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-escape.References.11",
@@ -7213,7 +7201,8 @@
         "text": "6.4.3 Universal Character names (p: 53)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-escape.References.12",
@@ -7224,7 +7213,8 @@
         "text": "6.4.4.4 Character constants (p: 59-61)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-escape.References.13",
@@ -7246,7 +7236,8 @@
         "text": "2.2.2 Character display semantics"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-escape.References.15",
@@ -7257,7 +7248,8 @@
         "text": "3.1.3.4 Character constants"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-escape.See_also.0",
@@ -7538,7 +7530,8 @@
         "text": "6.4.4.6 Predefined constants (p: 66)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-bool_constant.See_also.0",
@@ -7769,7 +7762,8 @@
         "text": "6.4.4.6 Predefined constants (p: 66)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-nullptr.See_also.0",
@@ -7900,7 +7894,7 @@
         "code": true
        },
        {
-        "text": ", and newline), or character escape, hex escape, octal escape, or universal character name(since C99) as defined in "
+        "text": ", and newline), or character escape, hex escape, octal escape, or universal character name (since C99) as defined in "
        },
        {
         "text": "escape sequences",
@@ -7964,14 +7958,14 @@
        "code": true
       },
       {
-       "text": "(until C23)"
+       "text": " (until C23) "
       },
       {
        "text": "char8_t[N]",
        "code": true
       },
       {
-       "text": "(since C23), where "
+       "text": " (since C23), where "
       },
       {
        "text": "N",
@@ -7985,14 +7979,14 @@
        "code": true
       },
       {
-       "text": "(until C23)"
+       "text": " (until C23) "
       },
       {
        "text": "char8_t",
        "code": true
       },
       {
-       "text": "(since C23) element in the array is initialized from the next multibyte character in "
+       "text": " (since C23) element in the array is initialized from the next multibyte character in "
       },
       {
        "text": "s-char-sequence",
@@ -8532,7 +8526,8 @@
         "text": "6.4.5 String literals (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-string_literal.References.3",
@@ -8554,7 +8549,8 @@
         "text": "6.4.5 String literals (p: 50-52)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-string_literal.References.5",
@@ -8576,7 +8572,8 @@
         "text": "6.4.5 String literals (p: 70-72)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-string_literal.References.7",
@@ -8598,7 +8595,8 @@
         "text": "6.4.5 String literals (p: 62-63)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-string_literal.References.9",
@@ -8620,7 +8618,8 @@
         "text": "3.1.4 String literals"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-string_literal.See_also.0",
@@ -8681,7 +8680,7 @@
      "id": "c-language-compound_literal.Syntax.1",
      "type": "code",
      "language": "c",
-     "codeContent": "( storage-class-specifiers (optional)(since C23) type ) { initializer-list }   (since C99)\n( storage-class-specifiers (optional)(since C23) type ) { initializer-list , }   (since C99)\n( storage-class-specifiers (optional) type ) { }   (since C23)"
+     "codeContent": "( storage-class-specifiers (optional) (since C23) type ) { initializer-list }   (since C99)\n( storage-class-specifiers (optional) (since C23) type ) { initializer-list , }   (since C99)\n( storage-class-specifiers (optional) type ) { }   (since C23)"
     },
     {
      "id": "c-language-compound_literal.Syntax.2",
@@ -9125,7 +9124,8 @@
         "text": "6.5.2.5 Compound literals (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-compound_literal.References.3",
@@ -9147,7 +9147,8 @@
         "text": "6.5.2.5 Compound literals (p: 61-63)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-compound_literal.References.5",
@@ -9169,7 +9170,8 @@
         "text": "6.5.2.5 Compound literals (p: 85-87)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-compound_literal.References.7",
@@ -9191,7 +9193,8 @@
         "text": "6.5.2.5 Compound literals (p: 75-77)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     }
    ],
    "sourceUrl": "https://en.cppreference.com/w/c/language/compound_literal"
@@ -9487,7 +9490,7 @@
         }
        },
        {
-        "text": " operators can only cast arithmetic types to integer types unless they are part of an operand to a sizeof , _Alignof(since C11)(until C23), alignas(since C23) or typeof/typeof_unqual(since C23) operator."
+        "text": " operators can only cast arithmetic types to integer types unless they are part of an operand to a sizeof , _Alignof (since C11) (until C23), alignas (since C23) or typeof/typeof_unqual (since C23) operator."
        }
       ],
       [
@@ -9539,18 +9542,9 @@
         }
        },
        {
-        "text": " operators whose operands are not VLA(since C99)"
+        "text": " operators whose operands are not VLA (since C99)"
        }
       ]
-     ]
-    },
-    {
-     "id": "c-language-constant_expression.Integer_constant_expression.4",
-     "type": "paragraph",
-     "segments": [
-      {
-       "text": "(since C11)"
-      }
      ]
     },
     {
@@ -9559,33 +9553,24 @@
      "listItems": [
       [
        {
-        "text": "_Alignof(until C23)alignas(since C23) operators"
+        "text": "_Alignof (until C23) alignas (since C23) operators (since C11)"
        }
       ]
      ]
     },
     {
-     "id": "c-language-constant_expression.Integer_constant_expression.6",
-     "type": "paragraph",
-     "segments": [
-      {
-       "text": "(since C23)"
-      }
-     ]
-    },
-    {
-     "id": "c-language-constant_expression.Integer_constant_expression.5",
+     "id": "c-language-constant_expression.Integer_constant_expression.4",
      "type": "list",
      "listItems": [
       [
        {
-        "text": "named and compound literal constants that are of integer type or that are of arithmetic type and are the immediate operands of casts"
+        "text": "named and compound literal constants that are of integer type or that are of arithmetic type and are the immediate operands of casts (since C23)"
        }
       ]
      ]
     },
     {
-     "id": "c-language-constant_expression.Integer_constant_expression.7",
+     "id": "c-language-constant_expression.Integer_constant_expression.5",
      "type": "paragraph",
      "segments": [
       {
@@ -9594,7 +9579,7 @@
      ]
     },
     {
-     "id": "c-language-constant_expression.Integer_constant_expression.8",
+     "id": "c-language-constant_expression.Integer_constant_expression.6",
      "type": "list",
      "listItems": [
       [
@@ -9645,7 +9630,7 @@
       ],
       [
        {
-        "text": "The size of a non-VLA(since C99) array"
+        "text": "The size of a non-VLA (since C99) array"
        }
       ],
       [
@@ -9666,16 +9651,7 @@
      ]
     },
     {
-     "id": "c-language-constant_expression.Integer_constant_expression.10",
-     "type": "paragraph",
-     "segments": [
-      {
-       "text": "(since C99)"
-      }
-     ]
-    },
-    {
-     "id": "c-language-constant_expression.Integer_constant_expression.9",
+     "id": "c-language-constant_expression.Integer_constant_expression.7",
      "type": "list",
      "listItems": [
       [
@@ -9688,21 +9664,15 @@
          "workId": "linguagem-c-inicializacao",
          "sectionId": "c-language-array_initialization"
         }
+       },
+       {
+        "text": " (since C99)"
        }
       ]
      ]
     },
     {
-     "id": "c-language-constant_expression.Integer_constant_expression.12",
-     "type": "paragraph",
-     "segments": [
-      {
-       "text": "(since C11)"
-      }
-     ]
-    },
-    {
-     "id": "c-language-constant_expression.Integer_constant_expression.11",
+     "id": "c-language-constant_expression.Integer_constant_expression.8",
      "type": "list",
      "listItems": [
       [
@@ -9716,6 +9686,9 @@
          "workId": "linguagem-c-declaracoes",
          "sectionId": "c-language-_Static_assert"
         }
+       },
+       {
+        "text": " (since C11)"
        }
       ],
       [
@@ -9731,7 +9704,7 @@
         }
        },
        {
-        "text": "(until C23)"
+        "text": " (until C23) "
        },
        {
         "text": "alignof",
@@ -9742,22 +9715,13 @@
         }
        },
        {
-        "text": "(since C23)"
+        "text": " (since C23) (since C11)"
        }
       ]
      ]
     },
     {
-     "id": "c-language-constant_expression.Integer_constant_expression.14",
-     "type": "paragraph",
-     "segments": [
-      {
-       "text": "(since C23)"
-      }
-     ]
-    },
-    {
-     "id": "c-language-constant_expression.Integer_constant_expression.13",
+     "id": "c-language-constant_expression.Integer_constant_expression.9",
      "type": "list",
      "listItems": [
       [
@@ -9769,7 +9733,7 @@
         "code": true
        },
        {
-        "text": ")"
+        "text": ") (since C23)"
        }
       ]
      ]
@@ -9816,7 +9780,7 @@
        "code": true
       },
       {
-       "text": " storage-class specifier(since C23) must be either string literals or expressions that may be one of the following"
+       "text": " storage-class specifier (since C23) must be either string literals or expressions that may be one of the following"
       }
      ]
     },
@@ -9895,7 +9859,7 @@
         }
        },
        {
-        "text": " operators must be converting arithmetic types to other arithmetic types unless they are part of an operand to a sizeof , _Alignof(since C11)(until C23), alignof(since C23) or typeof/typeof_unqual(since C23) operator"
+        "text": " operators must be converting arithmetic types to other arithmetic types unless they are part of an operand to a sizeof , _Alignof (since C11) (until C23), alignof (since C23) or typeof/typeof_unqual (since C23) operator"
        }
       ],
       [
@@ -9944,19 +9908,11 @@
         }
        },
        {
-        "text": " operators whose operands are not VLA(since C99)"
+        "text": " operators whose operands are not VLA (since C99)"
        }
       ]
-     ]
-    },
-    {
-     "id": "c-language-constant_expression.Static_initializer.5",
-     "type": "paragraph",
-     "segments": [
-      {
-       "text": "(since C11)"
-      }
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-constant_expression.Static_initializer.4",
@@ -9972,7 +9928,7 @@
         }
        },
        {
-        "text": "(until C23)"
+        "text": " (until C23) "
        },
        {
         "text": "alignof",
@@ -9983,33 +9939,26 @@
         }
        },
        {
-        "text": "(since C23) operators"
+        "text": " (since C23) operators (since C11)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
-     "id": "c-language-constant_expression.Static_initializer.7",
-     "type": "paragraph",
-     "segments": [
-      {
-       "text": "(since C23)"
-      }
-     ]
-    },
-    {
-     "id": "c-language-constant_expression.Static_initializer.6",
+     "id": "c-language-constant_expression.Static_initializer.5",
      "type": "list",
      "listItems": [
       [
        {
-        "text": "named or compound literal constants of arithmetic type"
+        "text": "named or compound literal constants of arithmetic type (since C23)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
-     "id": "c-language-constant_expression.Static_initializer.8",
+     "id": "c-language-constant_expression.Static_initializer.6",
      "type": "paragraph",
      "segments": [
       {
@@ -10028,7 +9977,7 @@
      ]
     },
     {
-     "id": "c-language-constant_expression.Static_initializer.9",
+     "id": "c-language-constant_expression.Static_initializer.7",
      "type": "paragraph",
      "segments": [
       {
@@ -10037,7 +9986,7 @@
      ]
     },
     {
-     "id": "c-language-constant_expression.Static_initializer.10",
+     "id": "c-language-constant_expression.Static_initializer.8",
      "type": "list",
      "listItems": [
       [
@@ -10067,10 +10016,11 @@
         "text": " or a function designator, converted to a pointer either"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
-     "id": "c-language-constant_expression.Static_initializer.11",
+     "id": "c-language-constant_expression.Static_initializer.9",
      "type": "list",
      "listItems": [
       [
@@ -10095,10 +10045,11 @@
         }
        }
       ]
-     ]
+     ],
+     "indent": 2
     },
     {
-     "id": "c-language-constant_expression.Static_initializer.12",
+     "id": "c-language-constant_expression.Static_initializer.10",
      "type": "paragraph",
      "segments": [
       {
@@ -10107,7 +10058,7 @@
      ]
     },
     {
-     "id": "c-language-constant_expression.Static_initializer.13",
+     "id": "c-language-constant_expression.Static_initializer.11",
      "type": "paragraph",
      "segments": [
       {
@@ -10116,7 +10067,7 @@
      ]
     },
     {
-     "id": "c-language-constant_expression.Static_initializer.14",
+     "id": "c-language-constant_expression.Static_initializer.12",
      "type": "list",
      "listItems": [
       [
@@ -10162,10 +10113,11 @@
         "text": " and has an object type"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
-     "id": "c-language-constant_expression.Static_initializer.15",
+     "id": "c-language-constant_expression.Static_initializer.13",
      "type": "paragraph",
      "segments": [
       {
@@ -10181,7 +10133,7 @@
      ]
     },
     {
-     "id": "c-language-constant_expression.Static_initializer.16",
+     "id": "c-language-constant_expression.Static_initializer.14",
      "type": "paragraph",
      "segments": [
       {
@@ -10190,7 +10142,7 @@
      ]
     },
     {
-     "id": "c-language-constant_expression.Static_initializer.17",
+     "id": "c-language-constant_expression.Static_initializer.15",
      "type": "list",
      "listItems": [
       [
@@ -10224,10 +10176,11 @@
         "text": " member access operator to a compound literal constant of structure or union type, even recursively."
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
-     "id": "c-language-constant_expression.Static_initializer.18",
+     "id": "c-language-constant_expression.Static_initializer.16",
      "type": "paragraph",
      "segments": [
       {
@@ -10243,7 +10196,7 @@
      ]
     },
     {
-     "id": "c-language-constant_expression.Static_initializer.19",
+     "id": "c-language-constant_expression.Static_initializer.17",
      "type": "paragraph",
      "segments": [
       {
@@ -10252,7 +10205,7 @@
      ]
     },
     {
-     "id": "c-language-constant_expression.Static_initializer.20",
+     "id": "c-language-constant_expression.Static_initializer.18",
      "type": "paragraph",
      "segments": [
       {
@@ -10261,13 +10214,13 @@
      ]
     },
     {
-     "id": "c-language-constant_expression.Static_initializer.21",
+     "id": "c-language-constant_expression.Static_initializer.19",
      "type": "code",
      "language": "c",
      "codeContent": "static int i = 2 || 1 / 0; // initializes i to value 1"
     },
     {
-     "id": "c-language-constant_expression.Static_initializer.22",
+     "id": "c-language-constant_expression.Static_initializer.20",
      "type": "paragraph",
      "segments": [
       {
@@ -10396,7 +10349,8 @@
         "text": "6.6 Constant expressions (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-constant_expression.References.3",
@@ -10418,7 +10372,8 @@
         "text": "6.6 Constant expressions (p: 76-77)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-constant_expression.References.5",
@@ -10440,7 +10395,8 @@
         "text": "6.6 Constant expressions (p: 106-107)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-constant_expression.References.7",
@@ -10462,7 +10418,8 @@
         "text": "6.6 Constant expressions (p: 95-96)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-constant_expression.References.9",
@@ -10484,7 +10441,8 @@
         "text": "3.4 CONSTANT EXPRESSIONS"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-constant_expression.See_also.0",
@@ -10990,7 +10948,8 @@
         "text": "Otherwise, if the type of either operand is _Decimal32, the other operand is converted to _Decimal32."
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-conversion.Usual_arithmetic_conversions.6",
@@ -11041,16 +11000,8 @@
         "code": true
        }
       ]
-     ]
-    },
-    {
-     "id": "c-language-conversion.Usual_arithmetic_conversions.9",
-     "type": "paragraph",
-     "segments": [
-      {
-       "text": "(since C99)"
-      }
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-conversion.Usual_arithmetic_conversions.8",
@@ -11066,6 +11017,9 @@
         "link": {
          "url": "https://en.cppreference.com/w/c/numeric/complex/complex"
         }
+       },
+       {
+        "text": " (since C99)"
        }
       ],
       [
@@ -11078,12 +11032,16 @@
         "link": {
          "url": "https://en.cppreference.com/w/c/numeric/complex/imaginary"
         }
+       },
+       {
+        "text": " (since C99)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
-     "id": "c-language-conversion.Usual_arithmetic_conversions.10",
+     "id": "c-language-conversion.Usual_arithmetic_conversions.9",
      "type": "paragraph",
      "segments": [
       {
@@ -11119,7 +11077,7 @@
      ]
     },
     {
-     "id": "c-language-conversion.Usual_arithmetic_conversions.11",
+     "id": "c-language-conversion.Usual_arithmetic_conversions.10",
      "type": "list",
      "listItems": [
       [
@@ -11131,19 +11089,11 @@
         "code": true
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
-     "id": "c-language-conversion.Usual_arithmetic_conversions.13",
-     "type": "paragraph",
-     "segments": [
-      {
-       "text": "(since C99)"
-      }
-     ]
-    },
-    {
-     "id": "c-language-conversion.Usual_arithmetic_conversions.12",
+     "id": "c-language-conversion.Usual_arithmetic_conversions.11",
      "type": "list",
      "listItems": [
       [
@@ -11156,6 +11106,9 @@
         "link": {
          "url": "https://en.cppreference.com/w/c/numeric/complex/complex"
         }
+       },
+       {
+        "text": " (since C99)"
        }
       ],
       [
@@ -11168,12 +11121,16 @@
         "link": {
          "url": "https://en.cppreference.com/w/c/numeric/complex/imaginary"
         }
+       },
+       {
+        "text": " (since C99)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
-     "id": "c-language-conversion.Usual_arithmetic_conversions.14",
+     "id": "c-language-conversion.Usual_arithmetic_conversions.12",
      "type": "paragraph",
      "segments": [
       {
@@ -11209,7 +11166,7 @@
      ]
     },
     {
-     "id": "c-language-conversion.Usual_arithmetic_conversions.15",
+     "id": "c-language-conversion.Usual_arithmetic_conversions.13",
      "type": "list",
      "listItems": [
       [
@@ -11224,19 +11181,11 @@
         "text": " (the only real type possible is float, which remains as-is)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
-     "id": "c-language-conversion.Usual_arithmetic_conversions.17",
-     "type": "paragraph",
-     "segments": [
-      {
-       "text": "(since C99)"
-      }
-     ]
-    },
-    {
-     "id": "c-language-conversion.Usual_arithmetic_conversions.16",
+     "id": "c-language-conversion.Usual_arithmetic_conversions.14",
      "type": "list",
      "listItems": [
       [
@@ -11249,6 +11198,9 @@
         "link": {
          "url": "https://en.cppreference.com/w/c/numeric/complex/complex"
         }
+       },
+       {
+        "text": " (since C99)"
        }
       ],
       [
@@ -11261,12 +11213,16 @@
         "link": {
          "url": "https://en.cppreference.com/w/c/numeric/complex/imaginary"
         }
+       },
+       {
+        "text": " (since C99)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
-     "id": "c-language-conversion.Usual_arithmetic_conversions.18",
+     "id": "c-language-conversion.Usual_arithmetic_conversions.15",
      "type": "paragraph",
      "segments": [
       {
@@ -11275,7 +11231,7 @@
      ]
     },
     {
-     "id": "c-language-conversion.Usual_arithmetic_conversions.19",
+     "id": "c-language-conversion.Usual_arithmetic_conversions.16",
      "type": "list",
      "listItems": [
       [
@@ -11290,7 +11246,7 @@
       ],
       [
        {
-        "text": "– If the types have the same signedness (both signed or both unsigned), the operand whose type has the lesser conversion rank1 is implicitly converted2 to the other type."
+        "text": "– If the types have the same signedness (both signed or both unsigned), the operand whose type has the lesser conversion rank¹ is implicitly converted² to the other type."
        }
       ],
       [
@@ -11318,34 +11274,37 @@
         "text": "– – – Else, both operands undergo implicit conversion to the unsigned type counterpart of the signed operand's type."
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
-     "id": "c-language-conversion.Usual_arithmetic_conversions.20",
+     "id": "c-language-conversion.Usual_arithmetic_conversions.17",
      "type": "paragraph",
      "segments": [
       {
        "text": "1. Refer to \"integer promotions\" below for the rules on ranking."
       }
-     ]
+     ],
+     "indent": 3
     },
     {
-     "id": "c-language-conversion.Usual_arithmetic_conversions.21",
+     "id": "c-language-conversion.Usual_arithmetic_conversions.18",
      "type": "paragraph",
      "segments": [
       {
        "text": "2. Refer to \"integer conversions\" under \"implicit conversion semantics\" below."
       }
-     ]
+     ],
+     "indent": 3
     },
     {
-     "id": "c-language-conversion.Usual_arithmetic_conversions.22",
+     "id": "c-language-conversion.Usual_arithmetic_conversions.19",
      "type": "code",
      "language": "c",
      "codeContent": "1.f + 20000001; // int is converted to float, giving 20000000.00\n                // addition and then rounding to float gives 20000000.00\n\n(char)'a' + 1L; // first, char 'a', which is 97, is promoted to int\n                // different types: int and long\n                // same signedness: both signed\n                // different rank: long is of greater rank than int\n                // therefore, int 97 is converted to long 97\n                // the result is 97 + 1 = 98 of type signed long\n\n2u - 10; // different types: unsigned int and signed int\n         // different signedness\n         // same rank\n         // therefore, signed int 10 is converted to unsigned int 10\n         // since the arithmetic operation is performed for unsigned integers\n         // (see \"Arithmetic operators\" topic), the calculation performed is (2 - 10)\n         // modulo (2 raised to n), where n is the number of value bits of unsigned int\n         // if unsigned int is 32-bit long and there is no padding bits in its object\n         // representation, then the result is (-8) modulo (2 raised to 32) = 4294967288\n         // of type unsigned int\n\n5UL - 2ULL; // different types: unsigned long and unsigned long long\n            // same signedness\n            // different rank: rank of unsigned long long is greater\n            // therefore, unsigned long 5 is converted to unsigned long long 5\n            // since the arithmetic operation is performed for unsigned integers\n            // (see \"Arithmetic operators\" topic),\n            // if unsigned long long is 64-bit long, then\n            // the result is (5 - 2) modulo (2 raised to 64) = 3 of type\n            // unsigned long long\n\n0UL - 1LL; // different types: unsigned long and signed long long\n           // different signedness\n           // different rank: rank of signed long long is greater.\n           // if ULONG_MAX > LLONG_MAX, then signed long long cannot represent all\n           // unsigned long therefore, this is the last case: both operands are converted\n           // to unsigned long long unsigned long 0 is converted to unsigned long long 0\n           // long long 1 is converted to unsigned long long 1 since the arithmetic\n           // operation is performed for unsigned integers\n           // (see \"Arithmetic operators\" topic),\n           // if unsigned long long is 64-bit long, then\n           // the calculation is (0 - 1) modulo (2 raised to 64)\n           // thus, the result is 18446744073709551615 (ULLONG_MAX) of type\n           // unsigned long long"
     },
     {
-     "id": "c-language-conversion.Usual_arithmetic_conversions.23",
+     "id": "c-language-conversion.Usual_arithmetic_conversions.20",
      "type": "paragraph",
      "segments": [
       {
@@ -11354,7 +11313,7 @@
      ]
     },
     {
-     "id": "c-language-conversion.Usual_arithmetic_conversions.24",
+     "id": "c-language-conversion.Usual_arithmetic_conversions.21",
      "type": "list",
      "listItems": [
       [
@@ -11380,13 +11339,13 @@
      ]
     },
     {
-     "id": "c-language-conversion.Usual_arithmetic_conversions.25",
+     "id": "c-language-conversion.Usual_arithmetic_conversions.22",
      "type": "code",
      "language": "c",
      "codeContent": "double complex z = 1 + 2*I;\ndouble f = 3.0;\nz + f; // z remains as-is, f is converted to double, the result is double complex"
     },
     {
-     "id": "c-language-conversion.Usual_arithmetic_conversions.26",
+     "id": "c-language-conversion.Usual_arithmetic_conversions.23",
      "type": "paragraph",
      "segments": [
       {
@@ -11405,7 +11364,7 @@
      ]
     },
     {
-     "id": "c-language-conversion.Usual_arithmetic_conversions.27",
+     "id": "c-language-conversion.Usual_arithmetic_conversions.24",
      "type": "paragraph",
      "segments": [
       {
@@ -11414,7 +11373,7 @@
      ]
     },
     {
-     "id": "c-language-conversion.Usual_arithmetic_conversions.28",
+     "id": "c-language-conversion.Usual_arithmetic_conversions.25",
      "type": "paragraph",
      "segments": [
       {
@@ -11962,14 +11921,14 @@
        "code": true
       },
       {
-       "text": "(until C23)"
+       "text": " (until C23) "
       },
       {
        "text": "bool",
        "code": true
       },
       {
-       "text": "(since C23), "
+       "text": " (since C23), "
       },
       {
        "text": "int",
@@ -12061,7 +12020,10 @@
      "type": "code",
      "language": "c",
      "codeContent": "int main(void)\n{\n    void f(); // old-style function declaration\n              // since C23, void f(...) has the same behavior wrt promotions\n    char x = 'a'; // integer conversion from int to char\n    f(x); // integer promotion from char back to int\n}\n\nvoid f(x) int x; {} // the function expects int",
-     "runnable": true
+     "runnable": true,
+     "runWith": {
+      "options": "-std=c17"
+     }
     },
     {
      "id": "c-language-conversion.Integer_promotions.6",
@@ -12137,7 +12099,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "3) the rank of any standard integer type is greater than the rank of any extended integer type or bit-precise integer type(since C23) of the same size (that is, rank of "
+       "text": "3) the rank of any standard integer type is greater than the rank of any extended integer type or bit-precise integer type (since C23) of the same size (that is, rank of "
       },
       {
        "text": "__int64",
@@ -12215,14 +12177,14 @@
        "code": true
       },
       {
-       "text": "(until C23)"
+       "text": " (until C23) "
       },
       {
        "text": "bool",
        "code": true
       },
       {
-       "text": "(since C23) is less than the rank of any other standard integer type"
+       "text": " (since C23) is less than the rank of any other standard integer type"
       }
      ]
     },
@@ -12368,14 +12330,14 @@
        "code": true
       },
       {
-       "text": "(until C23)"
+       "text": " (until C23) "
       },
       {
        "text": "bool",
        "code": true
       },
       {
-       "text": "(since C23). The values that compare equal to an integer constant expression of value zero(until C23)are a zero (for arithmetic types), null (for pointer types) or have a type of "
+       "text": " (since C23). The values that compare equal to an integer constant expression of value zero (until C23) are a zero (for arithmetic types), null (for pointer types) or have a type of "
       },
       {
        "text": "nullptr_t",
@@ -12385,35 +12347,35 @@
        }
       },
       {
-       "text": "(since C23) are converted to "
+       "text": " (since C23) are converted to "
       },
       {
        "text": "0",
        "code": true
       },
       {
-       "text": "(until C23)"
+       "text": " (until C23) "
       },
       {
        "text": "false",
        "code": true
       },
       {
-       "text": "(since C23), all other values are converted to "
+       "text": " (since C23), all other values are converted to "
       },
       {
        "text": "1",
        "code": true
       },
       {
-       "text": "(until C23)"
+       "text": " (until C23) "
       },
       {
        "text": "true",
        "code": true
       },
       {
-       "text": "(since C23)."
+       "text": " (since C23)."
       }
      ]
     },
@@ -12453,7 +12415,7 @@
       ],
       [
        {
-        "text": "otherwise, if the target type is unsigned, the value 2b , where b is the number of value bits in the target type, is repeatedly subtracted or added to the source value until the result fits in the target type. In other words, unsigned integers implement modulo arithmetic."
+        "text": "otherwise, if the target type is unsigned, the value 2^b, where b is the number of value bits in the target type, is repeatedly subtracted or added to the source value until the result fits in the target type. In other words, unsigned integers implement modulo arithmetic."
        }
       ],
       [
@@ -12513,7 +12475,8 @@
         "text": "otherwise, the behavior is undefined"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-conversion.Real_floating-integer_conversions.4",
@@ -12856,14 +12819,14 @@
        "code": true
       },
       {
-       "text": "(until C23)"
+       "text": " (until C23) "
       },
       {
        "text": "bool",
        "code": true
       },
       {
-       "text": "(since C23), in which case boolean conversion rules apply."
+       "text": " (since C23), in which case boolean conversion rules apply."
       }
      ]
     },
@@ -13136,14 +13099,14 @@
        "code": true
       },
       {
-       "text": "(until C23)"
+       "text": " (until C23) "
       },
       {
        "text": "bool",
        "code": true
       },
       {
-       "text": "(since C23) and (since C99)from integer constant expression with the value zero to pointer), between pointers to objects (except where either to or from is a pointer to void) and conversions between pointers to functions (except when the functions have compatible types) are never implicit and require a "
+       "text": " (since C23) and (since C99) from integer constant expression with the value zero to pointer), between pointers to objects (except where either to or from is a pointer to void) and conversions between pointers to functions (except when the functions have compatible types) are never implicit and require a "
       },
       {
        "text": "cast operator",
@@ -13197,7 +13160,8 @@
         "text": "6.3 Conversions (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-conversion.References.3",
@@ -13219,7 +13183,8 @@
         "text": "6.3 Conversions (p: 37-41)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-conversion.References.5",
@@ -13241,7 +13206,8 @@
         "text": "6.3 Conversions (p: 50-56)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-conversion.References.7",
@@ -13263,7 +13229,8 @@
         "text": "6.3 Conversions (p: 42-48)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-conversion.References.9",
@@ -13285,7 +13252,8 @@
         "text": "3.2 Conversions"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-conversion.See_also.0",
@@ -14442,7 +14410,8 @@
         "text": "6.5.2.1 Array subscripting (p: 57-58)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_member_access.References.3",
@@ -14453,7 +14422,8 @@
         "text": "6.5.2.3 Structure and union members (p: 58-59)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_member_access.References.4",
@@ -14464,7 +14434,8 @@
         "text": "6.5.3.2 Address and indirection operators (p: 59-61)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_member_access.References.5",
@@ -14486,7 +14457,8 @@
         "text": "6.5.2.1 Array subscripting (p: 80)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_member_access.References.7",
@@ -14497,7 +14469,8 @@
         "text": "6.5.2.3 Structure and union members (p: 82-84)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_member_access.References.8",
@@ -14508,7 +14481,8 @@
         "text": "6.5.3.2 Address and indirection operators (p: 88-89)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_member_access.References.9",
@@ -14530,7 +14504,8 @@
         "text": "6.5.2.1 Array subscripting (p: 70)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_member_access.References.11",
@@ -14541,7 +14516,8 @@
         "text": "6.5.2.3 Structure and union members (p: 72-74)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_member_access.References.12",
@@ -14552,7 +14528,8 @@
         "text": "6.5.3.2 Address and indirection operators (p: 78-79)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_member_access.References.13",
@@ -14574,7 +14551,8 @@
         "text": "3.3.2.1 Array subscripting"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_member_access.References.15",
@@ -14585,7 +14563,8 @@
         "text": "3.3.2.3 Structure and union members"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_member_access.References.16",
@@ -14596,7 +14575,8 @@
         "text": "3.3.3.2 Address and indirection operators"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_member_access.See_also.0",
@@ -14626,33 +14606,25 @@
     {
      "id": "c-language-operator_member_access.See_also.2",
      "type": "table",
-     "tableHeaders": [
-      "Common operators",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
-     ],
+     "tableCaption": "Common operators",
      "tableRows": [
       [
        "assignment",
-       "increment decrement",
+       "increment\ndecrement",
        "arithmetic",
        "logical",
        "comparison",
-       "member access",
+       "member\naccess",
        "other"
       ],
       [
-       "a = b a += b a -= b a *= b a /= b a %= b a &= b a |= b a ^= b a <<= b a >>= b",
-       "++a --a a++ a--",
-       "+a -a a + b a - b a * b a / b a % b ~a a & b a | b a ^ b a << b a >> b",
-       "!a a && b a || b",
-       "a == b a != b a < b a > b a <= b a >= b",
-       "a[b] *a &a a->b a.b",
-       "a(...) a, b (type) a a ? b : c sizeof _Alignof (since C11) (until C23) alignof (since C23)"
+       "a = b\na += b\na -= b\na *= b\na /= b\na %= b\na &= b\na |= b\na ^= b\na <<= b\na >>= b",
+       "++a\n--a\na++\na--",
+       "+a\n-a\na + b\na - b\na * b\na / b\na % b\n~a\na & b\na | b\na ^ b\na << b\na >> b",
+       "!a\na && b\na || b",
+       "a == b\na != b\na < b\na > b\na <= b\na >= b",
+       "a[b]\n*a\n&a\na->b\na.b",
+       "a(...)\na, b\n(type) a\na ? b : c\nsizeof\n_Alignof (since C11) (until C23)\nalignof (since C23)"
       ]
      ]
     },
@@ -15252,7 +15224,8 @@
         "text": "6.5.3.3 Unary arithmetic operators (p: 89)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_logical.References.3",
@@ -15263,7 +15236,8 @@
         "text": "6.5.13 Logical AND operator (p: 99)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_logical.References.4",
@@ -15274,7 +15248,8 @@
         "text": "6.5.14 Logical OR operator (p: 99)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_logical.References.5",
@@ -15296,7 +15271,8 @@
         "text": "6.5.3.3 Unary arithmetic operators (p: 79)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_logical.References.7",
@@ -15307,7 +15283,8 @@
         "text": "6.5.13 Logical AND operator (p: 89)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_logical.References.8",
@@ -15318,7 +15295,8 @@
         "text": "6.5.14 Logical OR operator (p: 89)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_logical.References.9",
@@ -15340,7 +15318,8 @@
         "text": "3.3.3.3 Unary arithmetic operators"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_logical.References.11",
@@ -15351,7 +15330,8 @@
         "text": "3.3.13 Logical AND operator"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_logical.References.12",
@@ -15362,7 +15342,8 @@
         "text": "3.3.14 Logical OR operator"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_logical.See_Also.0",
@@ -15390,33 +15371,25 @@
     {
      "id": "c-language-operator_logical.See_Also.2",
      "type": "table",
-     "tableHeaders": [
-      "Common operators",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
-     ],
+     "tableCaption": "Common operators",
      "tableRows": [
       [
        "assignment",
-       "increment decrement",
+       "increment\ndecrement",
        "arithmetic",
        "logical",
        "comparison",
-       "member access",
+       "member\naccess",
        "other"
       ],
       [
-       "a = b a += b a -= b a *= b a /= b a %= b a &= b a |= b a ^= b a <<= b a >>= b",
-       "++a --a a++ a--",
-       "+a -a a + b a - b a * b a / b a % b ~a a & b a | b a ^ b a << b a >> b",
-       "!a a && b a || b",
-       "a == b a != b a < b a > b a <= b a >= b",
-       "a[b] *a &a a->b a.b",
-       "a(...) a, b (type) a a ? b : c sizeof _Alignof (since C11) (until C23) alignof (since C23)"
+       "a = b\na += b\na -= b\na *= b\na /= b\na %= b\na &= b\na |= b\na ^= b\na <<= b\na >>= b",
+       "++a\n--a\na++\na--",
+       "+a\n-a\na + b\na - b\na * b\na / b\na % b\n~a\na & b\na | b\na ^ b\na << b\na >> b",
+       "!a\na && b\na || b",
+       "a == b\na != b\na < b\na > b\na <= b\na >= b",
+       "a[b]\n*a\n&a\na->b\na.b",
+       "a(...)\na, b\n(type) a\na ? b : c\nsizeof\n_Alignof (since C11) (until C23)\nalignof (since C23)"
       ]
      ]
     },
@@ -15927,7 +15900,7 @@
         "code": true
        },
        {
-        "text": "(since C23)"
+        "text": " (since C23)"
        }
       ]
      ]
@@ -15985,15 +15958,6 @@
      ]
     },
     {
-     "id": "c-language-operator_comparison.Equality_operators.10",
-     "type": "paragraph",
-     "segments": [
-      {
-       "text": "(since C23)"
-      }
-     ]
-    },
-    {
      "id": "c-language-operator_comparison.Equality_operators.9",
      "type": "list",
      "listItems": [
@@ -16019,13 +15983,13 @@
         }
        },
        {
-        "text": " value and a null pointer constant compare equal"
+        "text": " value and a null pointer constant compare equal (since C23)"
        }
       ]
      ]
     },
     {
-     "id": "c-language-operator_comparison.Equality_operators.11",
+     "id": "c-language-operator_comparison.Equality_operators.10",
      "type": "list",
      "listItems": [
       [
@@ -16066,7 +16030,7 @@
      ]
     },
     {
-     "id": "c-language-operator_comparison.Equality_operators.12",
+     "id": "c-language-operator_comparison.Equality_operators.11",
      "type": "list",
      "listItems": [
       [
@@ -16094,10 +16058,11 @@
         "text": "one is one past the end of an array, and the other is at the start of a different array (of the same type) that follows the first in a larger array or in a struct with no padding"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
-     "id": "c-language-operator_comparison.Equality_operators.13",
+     "id": "c-language-operator_comparison.Equality_operators.12",
      "type": "paragraph",
      "segments": [
       {
@@ -16207,7 +16172,8 @@
         "text": "6.5.8 Relational operators (p: 68-69)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_comparison.References.3",
@@ -16218,7 +16184,8 @@
         "text": "6.5.9 Equality operators (p: 69-70)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_comparison.References.4",
@@ -16240,7 +16207,8 @@
         "text": "6.5.8 Relational operators (p: 95-96)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_comparison.References.6",
@@ -16251,7 +16219,8 @@
         "text": "6.5.9 Equality operators (p: 96-97)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_comparison.References.7",
@@ -16273,7 +16242,8 @@
         "text": "6.5.8 Relational operators (p: 85-86)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_comparison.References.9",
@@ -16284,7 +16254,8 @@
         "text": "6.5.9 Equality operators (p: 86-87)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_comparison.References.10",
@@ -16306,7 +16277,8 @@
         "text": "3.3.8 Relational operators"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_comparison.References.12",
@@ -16317,7 +16289,8 @@
         "text": "3.3.9 Equality operators"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_comparison.See_also.0",
@@ -16345,33 +16318,25 @@
     {
      "id": "c-language-operator_comparison.See_also.2",
      "type": "table",
-     "tableHeaders": [
-      "Common operators",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
-     ],
+     "tableCaption": "Common operators",
      "tableRows": [
       [
        "assignment",
-       "increment decrement",
+       "increment\ndecrement",
        "arithmetic",
        "logical",
        "comparison",
-       "member access",
+       "member\naccess",
        "other"
       ],
       [
-       "a = b a += b a -= b a *= b a /= b a %= b a &= b a |= b a ^= b a <<= b a >>= b",
-       "++a --a a++ a--",
-       "+a -a a + b a - b a * b a / b a % b ~a a & b a | b a ^ b a << b a >> b",
-       "!a a && b a || b",
-       "a == b a != b a < b a > b a <= b a >= b",
-       "a[b] *a &a a->b a.b",
-       "a(...) a, b (type) a a ? b : c sizeof _Alignof (since C11) (until C23) alignof (since C23)"
+       "a = b\na += b\na -= b\na *= b\na /= b\na %= b\na &= b\na |= b\na ^= b\na <<= b\na >>= b",
+       "++a\n--a\na++\na--",
+       "+a\n-a\na + b\na - b\na * b\na / b\na % b\n~a\na & b\na | b\na ^ b\na << b\na >> b",
+       "!a\na && b\na || b",
+       "a == b\na != b\na < b\na > b\na <= b\na >= b",
+       "a[b]\n*a\n&a\na->b\na.b",
+       "a(...)\na, b\n(type) a\na ? b : c\nsizeof\n_Alignof (since C11) (until C23)\nalignof (since C23)"
       ]
      ]
     },
@@ -16515,7 +16480,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Unsigned integer arithmetic is always performed modulo 2n where n is the number of bits in that particular integer. E.g. for "
+       "text": "Unsigned integer arithmetic is always performed modulo 2ⁿ where n is the number of bits in that particular integer. E.g. for "
       },
       {
        "text": "unsigned int",
@@ -17003,7 +16968,8 @@
         "text": "one is a pointer to complete object type, the other has integer type"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_arithmetic.Additive_operators.5",
@@ -17078,7 +17044,8 @@
         "text": " types, ignoring qualifiers"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_arithmetic.Arithmetic_addition_and_subtraction.0",
@@ -17189,7 +17156,8 @@
         "text": " is raised"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_arithmetic.Arithmetic_addition_and_subtraction.4",
@@ -17308,7 +17276,8 @@
         "code": true
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_arithmetic.Pointer_arithmetic.3",
@@ -17388,7 +17357,8 @@
         "text": " (which is a signed integer type, typically half as large as the size of the largest object that can be declared)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_arithmetic.Pointer_arithmetic.6",
@@ -17750,7 +17720,7 @@
      "listItems": [
       [
        {
-        "text": "when the type after usual arithmetic conversions is an integer type, the result is the algebraic quotient (not a fraction), rounded in implementation-defined direction(until C99)truncated towards zero(since C99)"
+        "text": "when the type after usual arithmetic conversions is an integer type, the result is the algebraic quotient (not a fraction), rounded in implementation-defined direction (until C99) truncated towards zero (since C99)"
        }
       ],
       [
@@ -17852,7 +17822,7 @@
        "code": true
       },
       {
-       "text": ", in which case the value may be calculated as if by (x+iy)/(u+iv) = [(xu+yv)+i(yu-xv)]/(u2 +v2 ), as the programmer assumes the responsibility of limiting the range of the operands and dealing with the infinities."
+       "text": ", in which case the value may be calculated as if by (x+iy)/(u+iv) = [(xu+yv)+i(yu-xv)]/(u²+v²), as the programmer assumes the responsibility of limiting the range of the operands and dealing with the infinities."
       }
      ]
     },
@@ -18401,7 +18371,7 @@
        "code": true
       },
       {
-       "text": " is the value of LHS * 2RHS , reduced modulo maximum value of the return type plus 1 (that is, bitwise left shift is performed and the bits that get shifted out of the destination type are discarded). For signed "
+       "text": " is the value of LHS * 2^RHS, reduced modulo maximum value of the return type plus 1 (that is, bitwise left shift is performed and the bits that get shifted out of the destination type are discarded). For signed "
       },
       {
        "text": "lhs",
@@ -18415,7 +18385,7 @@
        "code": true
       },
       {
-       "text": " is LHS * 2RHS if it is representable in the promoted type of "
+       "text": " is LHS * 2^RHS if it is representable in the promoted type of "
       },
       {
        "text": "lhs",
@@ -18452,7 +18422,7 @@
        "code": true
       },
       {
-       "text": " is the integer part of LHS / 2RHS . For negative "
+       "text": " is the integer part of LHS / 2^RHS. For negative "
       },
       {
        "text": "LHS",
@@ -18530,7 +18500,8 @@
         "text": "6.5.3.3 Unary arithmetic operators (p: 64)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_arithmetic.References.3",
@@ -18541,7 +18512,8 @@
         "text": "6.5.5 Multiplicative operators (p: 66)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_arithmetic.References.4",
@@ -18552,7 +18524,8 @@
         "text": "6.5.6 Additive operators (p: 66-68)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_arithmetic.References.5",
@@ -18563,7 +18536,8 @@
         "text": "6.5.7 Bitwise shift operators (p: 68)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_arithmetic.References.6",
@@ -18574,7 +18548,8 @@
         "text": "6.5.10 Bitwise AND operator (p: 70)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_arithmetic.References.7",
@@ -18585,7 +18560,8 @@
         "text": "6.5.11 Bitwise exclusive OR operator (p: 70)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_arithmetic.References.8",
@@ -18596,7 +18572,8 @@
         "text": "6.5.12 Bitwise inclusive OR operator (p: 70-71)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_arithmetic.References.9",
@@ -18618,7 +18595,8 @@
         "text": "6.5.3.3 Unary arithmetic operators (p: 89)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_arithmetic.References.11",
@@ -18629,7 +18607,8 @@
         "text": "6.5.5 Multiplicative operators (p: 92)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_arithmetic.References.12",
@@ -18640,7 +18619,8 @@
         "text": "6.5.6 Additive operators (p: 92-94)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_arithmetic.References.13",
@@ -18651,7 +18631,8 @@
         "text": "6.5.7 Bitwise shift operators (p: 94-95)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_arithmetic.References.14",
@@ -18662,7 +18643,8 @@
         "text": "6.5.10 Bitwise AND operator (p: 97)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_arithmetic.References.15",
@@ -18673,7 +18655,8 @@
         "text": "6.5.11 Bitwise exclusive OR operator (p: 98)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_arithmetic.References.16",
@@ -18684,7 +18667,8 @@
         "text": "6.5.12 Bitwise inclusive OR operator (p: 98)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_arithmetic.References.17",
@@ -18706,7 +18690,8 @@
         "text": "6.5.3.3 Unary arithmetic operators (p: 79)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_arithmetic.References.19",
@@ -18717,7 +18702,8 @@
         "text": "6.5.5 Multiplicative operators (p: 82)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_arithmetic.References.20",
@@ -18728,7 +18714,8 @@
         "text": "6.5.6 Additive operators (p: 82-84)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_arithmetic.References.21",
@@ -18739,7 +18726,8 @@
         "text": "6.5.7 Bitwise shift operators (p: 84-85)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_arithmetic.References.22",
@@ -18750,7 +18738,8 @@
         "text": "6.5.10 Bitwise AND operator (p: 87)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_arithmetic.References.23",
@@ -18761,7 +18750,8 @@
         "text": "6.5.11 Bitwise exclusive OR operator (p: 88)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_arithmetic.References.24",
@@ -18772,7 +18762,8 @@
         "text": "6.5.12 Bitwise inclusive OR operator (p: 88)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_arithmetic.References.25",
@@ -18794,7 +18785,8 @@
         "text": "3.3.3.3 Unary arithmetic operators"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_arithmetic.References.27",
@@ -18805,7 +18797,8 @@
         "text": "3.3.5 Multiplicative operators"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_arithmetic.References.28",
@@ -18816,7 +18809,8 @@
         "text": "3.3.6 Additive operators"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_arithmetic.References.29",
@@ -18827,7 +18821,8 @@
         "text": "3.3.7 Bitwise shift operators"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_arithmetic.References.30",
@@ -18838,7 +18833,8 @@
         "text": "3.3.10 Bitwise AND operator"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_arithmetic.References.31",
@@ -18849,7 +18845,8 @@
         "text": "3.3.11 Bitwise exclusive OR operator"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_arithmetic.References.32",
@@ -18860,7 +18857,8 @@
         "text": "3.3.12 Bitwise inclusive OR operator"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_arithmetic.See_also.0",
@@ -18888,33 +18886,25 @@
     {
      "id": "c-language-operator_arithmetic.See_also.2",
      "type": "table",
-     "tableHeaders": [
-      "Common operators",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
-     ],
+     "tableCaption": "Common operators",
      "tableRows": [
       [
        "assignment",
-       "increment decrement",
+       "increment\ndecrement",
        "arithmetic",
        "logical",
        "comparison",
-       "member access",
+       "member\naccess",
        "other"
       ],
       [
-       "a = b a += b a -= b a *= b a /= b a %= b a &= b a |= b a ^= b a <<= b a >>= b",
-       "++a --a a++ a--",
-       "+a -a a + b a - b a * b a / b a % b ~a a & b a | b a ^ b a << b a >> b",
-       "!a a && b a || b",
-       "a == b a != b a < b a > b a <= b a >= b",
-       "a[b] *a &a a->b a.b",
-       "a(...) a, b (type) a a ? b : c sizeof _Alignof (since C11) (until C23) alignof (since C23)"
+       "a = b\na += b\na -= b\na *= b\na /= b\na %= b\na &= b\na |= b\na ^= b\na <<= b\na >>= b",
+       "++a\n--a\na++\na--",
+       "+a\n-a\na + b\na - b\na * b\na / b\na % b\n~a\na & b\na | b\na ^ b\na << b\na >> b",
+       "!a\na && b\na || b",
+       "a == b\na != b\na < b\na > b\na <= b\na >= b",
+       "a[b]\n*a\n&a\na->b\na.b",
+       "a(...)\na, b\n(type) a\na ? b : c\nsizeof\n_Alignof (since C11) (until C23)\nalignof (since C23)"
       ]
      ]
     },
@@ -19389,7 +19379,7 @@
         }
        },
        {
-        "text": "(since C11)"
+        "text": " (since C11)"
        }
       ],
       [
@@ -19466,7 +19456,7 @@
         }
        },
        {
-        "text": "(since C99)-qualified or "
+        "text": " (since C99)-qualified or "
        },
        {
         "text": "atomic",
@@ -19476,7 +19466,7 @@
         }
        },
        {
-        "text": "(since C11)."
+        "text": " (since C11)."
        }
       ],
       [
@@ -19485,7 +19475,7 @@
         "code": true
        },
        {
-        "text": " is a (possibly qualified or atomic(since C11)) pointer and "
+        "text": " is a (possibly qualified or atomic (since C11)) pointer and "
        },
        {
         "text": "rhs",
@@ -19512,19 +19502,11 @@
         }
        },
        {
-        "text": " value(since C23)"
+        "text": " value (since C23)"
        }
       ]
-     ]
-    },
-    {
-     "id": "c-language-operator_assignment.Simple_assignment.11",
-     "type": "paragraph",
-     "segments": [
-      {
-       "text": "(since C99)"
-      }
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_assignment.Simple_assignment.10",
@@ -19536,7 +19518,7 @@
         "code": true
        },
        {
-        "text": " has type (possibly qualified or atomic(since C11)) "
+        "text": " has type (possibly qualified or atomic (since C11)) "
        },
        {
         "text": "_Bool",
@@ -19560,22 +19542,14 @@
         }
        },
        {
-        "text": " value(since C23)"
+        "text": " value (since C23) (since C99)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
-     "id": "c-language-operator_assignment.Simple_assignment.13",
-     "type": "paragraph",
-     "segments": [
-      {
-       "text": "(since C23)"
-      }
-     ]
-    },
-    {
-     "id": "c-language-operator_assignment.Simple_assignment.12",
+     "id": "c-language-operator_assignment.Simple_assignment.11",
      "type": "list",
      "listItems": [
       [
@@ -19609,9 +19583,13 @@
         "link": {
          "url": "https://en.cppreference.com/w/c/types/nullptr_t"
         }
+       },
+       {
+        "text": " (since C23)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_assignment.Notes.0",
@@ -20130,7 +20108,8 @@
         "text": "6.5.16 Assignment operators (p: 72-73)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_assignment.References.3",
@@ -20152,7 +20131,8 @@
         "text": "6.5.16 Assignment operators (p: 101-104)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_assignment.References.5",
@@ -20174,7 +20154,8 @@
         "text": "6.5.16 Assignment operators (p: 91-93)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_assignment.References.7",
@@ -20196,7 +20177,8 @@
         "text": "3.3.16 Assignment operators"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_assignment.See_Also.0",
@@ -20224,33 +20206,25 @@
     {
      "id": "c-language-operator_assignment.See_Also.2",
      "type": "table",
-     "tableHeaders": [
-      "Common operators",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
-     ],
+     "tableCaption": "Common operators",
      "tableRows": [
       [
        "assignment",
-       "increment decrement",
+       "increment\ndecrement",
        "arithmetic",
        "logical",
        "comparison",
-       "member access",
+       "member\naccess",
        "other"
       ],
       [
-       "a = b a += b a -= b a *= b a /= b a %= b a &= b a |= b a ^= b a <<= b a >>= b",
-       "++a --a a++ a--",
-       "+a -a a + b a - b a * b a / b a % b ~a a & b a | b a ^ b a << b a >> b",
-       "!a a && b a || b",
-       "a == b a != b a < b a > b a <= b a >= b",
-       "a[b] *a &a a->b a.b",
-       "a(...) a, b (type) a a ? b : c sizeof _Alignof (since C11) (until C23) alignof (since C23)"
+       "a = b\na += b\na -= b\na *= b\na /= b\na %= b\na &= b\na |= b\na ^= b\na <<= b\na >>= b",
+       "++a\n--a\na++\na--",
+       "+a\n-a\na + b\na - b\na * b\na / b\na % b\n~a\na & b\na | b\na ^ b\na << b\na >> b",
+       "!a\na && b\na || b",
+       "a == b\na != b\na < b\na > b\na <= b\na >= b",
+       "a[b]\n*a\n&a\na->b\na.b",
+       "a(...)\na, b\n(type) a\na ? b : c\nsizeof\n_Alignof (since C11) (until C23)\nalignof (since C23)"
       ]
      ]
     },
@@ -20695,7 +20669,8 @@
         "text": "6.5.2.4 Postfix increment and decrement operators (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_incdec.References.3",
@@ -20706,7 +20681,8 @@
         "text": "6.5.3.1 Prefix increment and decrement operators (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_incdec.References.4",
@@ -20728,7 +20704,8 @@
         "text": "6.5.2.4 Postfix increment and decrement operators (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_incdec.References.6",
@@ -20739,7 +20716,8 @@
         "text": "6.5.3.1 Prefix increment and decrement operators (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_incdec.References.7",
@@ -20761,7 +20739,8 @@
         "text": "6.5.2.4 Postfix increment and decrement operators (p: 85)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_incdec.References.9",
@@ -20772,7 +20751,8 @@
         "text": "6.5.3.1 Prefix increment and decrement operators (p: 88)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_incdec.References.10",
@@ -20794,7 +20774,8 @@
         "text": "6.5.2.4 Postfix increment and decrement operators (p: 75)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_incdec.References.12",
@@ -20805,7 +20786,8 @@
         "text": "6.5.3.1 Prefix increment and decrement operators (p: 78)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_incdec.References.13",
@@ -20827,7 +20809,8 @@
         "text": "3.3.2.4 Postfix increment and decrement operators"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_incdec.References.15",
@@ -20838,7 +20821,8 @@
         "text": "3.3.3.1 Prefix increment and decrement operators"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_incdec.See_also.0",
@@ -20866,33 +20850,25 @@
     {
      "id": "c-language-operator_incdec.See_also.2",
      "type": "table",
-     "tableHeaders": [
-      "Common operators",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
-     ],
+     "tableCaption": "Common operators",
      "tableRows": [
       [
        "assignment",
-       "increment decrement",
+       "increment\ndecrement",
        "arithmetic",
        "logical",
        "comparison",
-       "member access",
+       "member\naccess",
        "other"
       ],
       [
-       "a = b a += b a -= b a *= b a /= b a %= b a &= b a |= b a ^= b a <<= b a >>= b",
-       "++a --a a++ a--",
-       "+a -a a + b a - b a * b a / b a % b ~a a & b a | b a ^ b a << b a >> b",
-       "!a a && b a || b",
-       "a == b a != b a < b a > b a <= b a >= b",
-       "a[b] *a &a a->b a.b",
-       "a(...) a, b (type) a a ? b : c sizeof _Alignof (since C11) (until C23) alignof (since C23)"
+       "a = b\na += b\na -= b\na *= b\na /= b\na %= b\na &= b\na |= b\na ^= b\na <<= b\na >>= b",
+       "++a\n--a\na++\na--",
+       "+a\n-a\na + b\na - b\na * b\na / b\na % b\n~a\na & b\na | b\na ^ b\na << b\na >> b",
+       "!a\na && b\na || b",
+       "a == b\na != b\na < b\na > b\na <= b\na >= b",
+       "a[b]\n*a\n&a\na->b\na.b",
+       "a(...)\na, b\n(type) a\na ? b : c\nsizeof\n_Alignof (since C11) (until C23)\nalignof (since C23)"
       ]
      ]
     },
@@ -21214,7 +21190,8 @@
         "text": "."
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_other.Call_to_a_function_with_a_prototype.7",
@@ -21323,7 +21300,10 @@
      "type": "code",
      "language": "c",
      "codeContent": "void f(); // no prototype\nint main(void)\n{\n    f(1, 1.0f); // UB unless f is defined to take an int and a double\n}\nvoid f(int a, double c) {}",
-     "runnable": true
+     "runnable": true,
+     "runWith": {
+      "options": "-std=c17"
+     }
     },
     {
      "id": "c-language-operator_other.Call_to_a_function_without_a_prototype.6",
@@ -21375,7 +21355,8 @@
         "text": "pointers to void and pointers to (possibly cvr-qualified) character types are considered compatible"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_other.Notes.0",
@@ -21528,8 +21509,7 @@
      "id": "c-language-operator_other.Notes.10",
      "type": "code",
      "language": "c",
-     "codeContent": "main()\n{\n    int n = atoi(\"123\"); // implicitly declares atoi as int atoi()\n}",
-     "runnable": true
+     "codeContent": "main()\n{\n    int n = atoi(\"123\"); // implicitly declares atoi as int atoi()\n}"
     },
     {
      "id": "c-language-operator_other.Comma_operator.0",
@@ -22016,15 +21996,6 @@
      ]
     },
     {
-     "id": "c-language-operator_other.Conditional_operator.8",
-     "type": "paragraph",
-     "segments": [
-      {
-       "text": "(since C23)"
-      }
-     ]
-    },
-    {
      "id": "c-language-operator_other.Conditional_operator.7",
      "type": "list",
      "listItems": [
@@ -22040,13 +22011,13 @@
         }
        },
        {
-        "text": " type"
+        "text": " type (since C23)"
        }
       ]
      ]
     },
     {
-     "id": "c-language-operator_other.Conditional_operator.9",
+     "id": "c-language-operator_other.Conditional_operator.8",
      "type": "list",
      "listItems": [
       [
@@ -22071,7 +22042,7 @@
         }
        },
        {
-        "text": " value(since C23)"
+        "text": " value (since C23)"
        }
       ],
       [
@@ -22082,7 +22053,7 @@
      ]
     },
     {
-     "id": "c-language-operator_other.Conditional_operator.10",
+     "id": "c-language-operator_other.Conditional_operator.9",
      "type": "paragraph",
      "segments": [
       {
@@ -22108,7 +22079,7 @@
      ]
     },
     {
-     "id": "c-language-operator_other.Conditional_operator.11",
+     "id": "c-language-operator_other.Conditional_operator.10",
      "type": "paragraph",
      "segments": [
       {
@@ -22135,7 +22106,7 @@
      ]
     },
     {
-     "id": "c-language-operator_other.Conditional_operator.12",
+     "id": "c-language-operator_other.Conditional_operator.11",
      "type": "paragraph",
      "segments": [
       {
@@ -22154,7 +22125,7 @@
      ]
     },
     {
-     "id": "c-language-operator_other.Conditional_operator.13",
+     "id": "c-language-operator_other.Conditional_operator.12",
      "type": "paragraph",
      "segments": [
       {
@@ -22171,7 +22142,7 @@
      ]
     },
     {
-     "id": "c-language-operator_other.Conditional_operator.14",
+     "id": "c-language-operator_other.Conditional_operator.13",
      "type": "paragraph",
      "segments": [
       {
@@ -22180,7 +22151,7 @@
      ]
     },
     {
-     "id": "c-language-operator_other.Conditional_operator.15",
+     "id": "c-language-operator_other.Conditional_operator.14",
      "type": "paragraph",
      "segments": [
       {
@@ -22189,7 +22160,7 @@
      ]
     },
     {
-     "id": "c-language-operator_other.Conditional_operator.16",
+     "id": "c-language-operator_other.Conditional_operator.15",
      "type": "paragraph",
      "segments": [
       {
@@ -22203,12 +22174,12 @@
        }
       },
       {
-       "text": " value(since C23), the type is the type of that pointer"
+       "text": " value (since C23), the type is the type of that pointer"
       }
      ]
     },
     {
-     "id": "c-language-operator_other.Conditional_operator.17",
+     "id": "c-language-operator_other.Conditional_operator.16",
      "type": "paragraph",
      "segments": [
       {
@@ -22248,7 +22219,7 @@
      ]
     },
     {
-     "id": "c-language-operator_other.Conditional_operator.18",
+     "id": "c-language-operator_other.Conditional_operator.17",
      "type": "paragraph",
      "segments": [
       {
@@ -22257,7 +22228,7 @@
      ]
     },
     {
-     "id": "c-language-operator_other.Conditional_operator.19",
+     "id": "c-language-operator_other.Conditional_operator.18",
      "type": "paragraph",
      "segments": [
       {
@@ -22286,7 +22257,7 @@
      ]
     },
     {
-     "id": "c-language-operator_other.Conditional_operator.20",
+     "id": "c-language-operator_other.Conditional_operator.19",
      "type": "code",
      "language": "c",
      "codeContent": "#define ICE(x) (sizeof(*(1 ? ((void*)((x) * 0l)) : (int*)1)))\n\n// if x is an Integer Constant Expression then macro expands to\n\nsizeof(*(1 ? NULL : (int *) 1))  // (void *)((x)*0l)) -> NULL\n\n// according to point (4) this further converts into\n\nsizeof(int)\n\n// if x is not an Integer Constant Expression then macro expands to\n// according to point (6)\n\n(sizeof(*(void *)(x))           // Error due incomplete type"
@@ -22527,7 +22498,8 @@
         "text": "6.5.2.2 Function calls (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_other.References.3",
@@ -22538,7 +22510,8 @@
         "text": "6.5.3.4 The sizeof and _Alignof operators (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_other.References.4",
@@ -22549,7 +22522,8 @@
         "text": "6.5.4 Cast operators (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_other.References.5",
@@ -22560,7 +22534,8 @@
         "text": "6.5.15 Conditional operator (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_other.References.6",
@@ -22571,7 +22546,8 @@
         "text": "6.5.17 Comma operator (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_other.References.7",
@@ -22582,7 +22558,8 @@
         "text": "6.7.3.5 Typeof specifiers (p: 115-118)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_other.References.8",
@@ -22604,7 +22581,8 @@
         "text": "6.5.2.2 Function calls (p: 58-59)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_other.References.10",
@@ -22615,7 +22593,8 @@
         "text": "6.5.3.4 The sizeof and _Alignof operators (p: 64-65)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_other.References.11",
@@ -22626,7 +22605,8 @@
         "text": "6.5.4 Cast operators (p: 65-66)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_other.References.12",
@@ -22637,7 +22617,8 @@
         "text": "6.5.15 Conditional operator (p: 71-72)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_other.References.13",
@@ -22648,7 +22629,8 @@
         "text": "6.5.17 Comma operator (p: 75)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_other.References.14",
@@ -22670,7 +22652,8 @@
         "text": "6.5.2.2 Function calls (p: 81-82)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_other.References.16",
@@ -22681,7 +22664,8 @@
         "text": "6.5.3.4 The sizeof and _Alignof operators (p: 90-91)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_other.References.17",
@@ -22692,7 +22676,8 @@
         "text": "6.5.4 Cast operators (p: 91)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_other.References.18",
@@ -22703,7 +22688,8 @@
         "text": "6.5.15 Conditional operator (p: 100)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_other.References.19",
@@ -22714,7 +22700,8 @@
         "text": "6.5.17 Comma operator (p: 105)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_other.References.20",
@@ -22736,7 +22723,8 @@
         "text": "6.5.2.2 Function calls (p: 71-72)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_other.References.22",
@@ -22747,7 +22735,8 @@
         "text": "6.5.3.4 The sizeof operator (p: 80-81)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_other.References.23",
@@ -22758,7 +22747,8 @@
         "text": "6.5.4 Cast operators (p: 81)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_other.References.24",
@@ -22769,7 +22759,8 @@
         "text": "6.5.15 Conditional operator (p: 90-91)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_other.References.25",
@@ -22780,7 +22771,8 @@
         "text": "6.5.17 Comma operator (p: 94)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_other.References.26",
@@ -22802,7 +22794,8 @@
         "text": "3.3.2.2 Function calls"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_other.References.28",
@@ -22813,7 +22806,8 @@
         "text": "3.3.3.4 The sizeof operator"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_other.References.29",
@@ -22824,7 +22818,8 @@
         "text": "3.3.4 Cast operators"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_other.References.30",
@@ -22835,7 +22830,8 @@
         "text": "3.3.15 Conditional operator"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_other.References.31",
@@ -22846,7 +22842,8 @@
         "text": "3.3.17 Comma operator"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_other.See_also.0",
@@ -22876,33 +22873,25 @@
     {
      "id": "c-language-operator_other.See_also.2",
      "type": "table",
-     "tableHeaders": [
-      "Common operators",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
-     ],
+     "tableCaption": "Common operators",
      "tableRows": [
       [
        "assignment",
-       "increment decrement",
+       "increment\ndecrement",
        "arithmetic",
        "logical",
        "comparison",
-       "member access",
+       "member\naccess",
        "other"
       ],
       [
-       "a = b a += b a -= b a *= b a /= b a %= b a &= b a |= b a ^= b a <<= b a >>= b",
-       "++a --a a++ a--",
-       "+a -a a + b a - b a * b a / b a % b ~a a & b a | b a ^ b a << b a >> b",
-       "!a a && b a || b",
-       "a == b a != b a < b a > b a <= b a >= b",
-       "a[b] *a &a a->b a.b",
-       "a(...) a, b (type) a a ? b : c sizeof _Alignof (since C11) (until C23) alignof (since C23)"
+       "a = b\na += b\na -= b\na *= b\na /= b\na %= b\na &= b\na |= b\na ^= b\na <<= b\na >>= b",
+       "++a\n--a\na++\na--",
+       "+a\n-a\na + b\na - b\na * b\na / b\na % b\n~a\na & b\na | b\na ^ b\na << b\na >> b",
+       "!a\na && b\na || b",
+       "a == b\na != b\na < b\na > b\na <= b\na >= b",
+       "a[b]\n*a\n&a\na->b\na.b",
+       "a(...)\na, b\n(type) a\na ? b : c\nsizeof\n_Alignof (since C11) (until C23)\nalignof (since C23)"
       ]
      ]
     },
@@ -23238,7 +23227,7 @@
        }
       },
       {
-       "text": ",(since C99)"
+       "text": ", (since C99) "
       },
       {
        "text": "expression",
@@ -23321,7 +23310,7 @@
        "code": true
       },
       {
-       "text": " including VLA(since C99) may be determined with the expression "
+       "text": " including VLA (since C99) may be determined with the expression "
       },
       {
        "text": "sizeof a / sizeof a[0]",
@@ -23431,7 +23420,8 @@
         "text": "6.5.3.4 The sizeof and alignof operators (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-sizeof.References.3",
@@ -23453,7 +23443,8 @@
         "text": "6.5.3.4 The sizeof and _Alignof operators (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-sizeof.References.5",
@@ -23475,7 +23466,8 @@
         "text": "6.5.3.4 The sizeof and _Alignof operators (p: 90-91)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-sizeof.References.7",
@@ -23497,7 +23489,8 @@
         "text": "6.5.3.4 The sizeof operator (p: 80-81)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-sizeof.References.9",
@@ -23519,7 +23512,8 @@
         "text": "3.3.3.4 The sizeof operator"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-sizeof.See_also.0",
@@ -23561,7 +23555,7 @@
   {
    "id": "c-language-_Alignof",
    "order": 23,
-   "title": "_Alignof (since C11)(deprecated in C23), alignof (since C23) operator",
+   "title": "_Alignof (since C11) (deprecated in C23), alignof (since C23) operator",
    "estimatedMin": 2,
    "blocks": [
     {
@@ -23587,7 +23581,7 @@
      "id": "c-language-_Alignof.Syntax.1",
      "type": "code",
      "language": "c",
-     "codeContent": "_Alignof( type-name )   (since C11)(deprecated in C23)\nalignof( type-name )   (since C23)"
+     "codeContent": "_Alignof( type-name )   (since C11) (deprecated in C23)\nalignof( type-name )   (since C23)"
     },
     {
      "id": "c-language-_Alignof.Syntax.2",
@@ -23756,14 +23750,14 @@
        "code": true
       },
       {
-       "text": "(until C23)"
+       "text": " (until C23) "
       },
       {
        "text": "alignof",
        "code": true
       },
       {
-       "text": "(since C23) with expressions is allowed by some C compilers as a non-standard extension."
+       "text": " (since C23) with expressions is allowed by some C compilers as a non-standard extension."
       }
      ]
     },
@@ -23895,7 +23889,8 @@
         "text": "6.5.3.4 The sizeof and alignof operators (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-_Alignof.References.3",
@@ -23917,7 +23912,8 @@
         "text": "6.5.3.4 The sizeof and _Alignof operators (p: 64-65)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-_Alignof.References.5",
@@ -23939,7 +23935,8 @@
         "text": "6.5.3.4 The sizeof and _Alignof operators (p: 90-91)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-_Alignof.See_also.0",
@@ -23977,7 +23974,7 @@
         }
        },
        {
-        "text": "(until C23)"
+        "text": " (until C23) "
        },
        {
         "text": "alignas",
@@ -23988,7 +23985,7 @@
         }
        },
        {
-        "text": "(since C23) – sets alignment requirements of an object (specifier)"
+        "text": " (since C23) – sets alignment requirements of an object (specifier)"
        }
       ],
       [
@@ -24678,7 +24675,8 @@
         "text": "6.5.4 Cast operators (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-cast.References.3",
@@ -24700,7 +24698,8 @@
         "text": "6.5.4 Cast operators (p: 65-66)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-cast.References.5",
@@ -24722,7 +24721,8 @@
         "text": "6.5.4 Cast operators (p: 91)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-cast.References.7",
@@ -24744,7 +24744,8 @@
         "text": "6.5.4 Cast operators (p: 81)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-cast.References.9",
@@ -24766,7 +24767,8 @@
         "text": "3.3.4 Cast operators"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-cast.See_also.0",
@@ -24830,34 +24832,34 @@
        "Left-to-right"
       ],
       [
-       "",
+       "1",
        "()",
        "Function call",
-       ""
+       "Left-to-right"
       ],
       [
-       "",
+       "1",
        "[]",
        "Array subscripting",
-       ""
+       "Left-to-right"
       ],
       [
-       "",
+       "1",
        ".",
        "Structure and union member access",
-       ""
+       "Left-to-right"
       ],
       [
-       "",
+       "1",
        "->",
        "Structure and union member access through pointer",
-       ""
+       "Left-to-right"
       ],
       [
-       "",
+       "1",
        "(type){list}",
-       "Compound literal(C99)",
-       ""
+       "Compound literal (C99)",
+       "Left-to-right"
       ],
       [
        "2",
@@ -24866,46 +24868,46 @@
        "Right-to-left"
       ],
       [
-       "",
+       "2",
        "+ -",
        "Unary plus and minus",
-       ""
+       "Right-to-left"
       ],
       [
-       "",
+       "2",
        "! ~",
        "Logical NOT and bitwise NOT",
-       ""
+       "Right-to-left"
       ],
       [
-       "",
+       "2",
        "(type)",
        "Cast",
-       ""
+       "Right-to-left"
       ],
       [
-       "",
+       "2",
        "*",
        "Indirection (dereference)",
-       ""
+       "Right-to-left"
       ],
       [
-       "",
+       "2",
        "&",
        "Address-of",
-       ""
+       "Right-to-left"
       ],
       [
-       "",
+       "2",
        "sizeof",
        "Size-of[note 2]",
-       ""
+       "Right-to-left"
       ],
       [
-       "",
+       "2",
        "_Alignof",
-       "Alignment requirement(C11)",
-       ""
+       "Alignment requirement (C11)",
+       "Right-to-left"
       ],
       [
        "3",
@@ -24917,61 +24919,61 @@
        "4",
        "+ -",
        "Addition and subtraction",
-       ""
+       "Left-to-right"
       ],
       [
        "5",
        "<< >>",
        "Bitwise left shift and right shift",
-       ""
+       "Left-to-right"
       ],
       [
        "6",
        "< <=",
        "For relational operators < and ≤ respectively",
-       ""
+       "Left-to-right"
       ],
       [
-       "",
+       "6",
        "> >=",
        "For relational operators > and ≥ respectively",
-       ""
+       "Left-to-right"
       ],
       [
        "7",
        "== !=",
        "For relational = and ≠ respectively",
-       ""
+       "Left-to-right"
       ],
       [
        "8",
        "&",
        "Bitwise AND",
-       ""
+       "Left-to-right"
       ],
       [
        "9",
        "^",
        "Bitwise XOR (exclusive or)",
-       ""
+       "Left-to-right"
       ],
       [
        "10",
        "|",
        "Bitwise OR (inclusive or)",
-       ""
+       "Left-to-right"
       ],
       [
        "11",
        "&&",
        "Logical AND",
-       ""
+       "Left-to-right"
       ],
       [
        "12",
        "||",
        "Logical OR",
-       ""
+       "Left-to-right"
       ],
       [
        "13",
@@ -24983,31 +24985,31 @@
        "14[note 4]",
        "=",
        "Simple assignment",
-       ""
+       "Right-to-left"
       ],
       [
-       "",
+       "14[note 4]",
        "+= -=",
        "Assignment by sum and difference",
-       ""
+       "Right-to-left"
       ],
       [
-       "",
+       "14[note 4]",
        "*= /= %=",
        "Assignment by product, quotient, and remainder",
-       ""
+       "Right-to-left"
       ],
       [
-       "",
+       "14[note 4]",
        "<<= >>=",
        "Assignment by bitwise left shift and right shift",
-       ""
+       "Right-to-left"
       ],
       [
-       "",
+       "14[note 4]",
        "&= ^= |=",
        "Assignment by bitwise AND, XOR, and OR",
-       ""
+       "Right-to-left"
       ],
       [
        "15",
@@ -25331,7 +25333,8 @@
         "text": "A.2.1 Expressions"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_precedence.References.3",
@@ -25353,7 +25356,8 @@
         "text": "A.2.1 Expressions"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_precedence.References.5",
@@ -25375,7 +25379,8 @@
         "text": "A.2.1 Expressions"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_precedence.References.7",
@@ -25397,7 +25402,8 @@
         "text": "A.1.2.1 Expressions"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-operator_precedence.See_also.0",
@@ -25428,33 +25434,25 @@
     {
      "id": "c-language-operator_precedence.See_also.2",
      "type": "table",
-     "tableHeaders": [
-      "Common operators",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
-     ],
+     "tableCaption": "Common operators",
      "tableRows": [
       [
        "assignment",
-       "increment decrement",
+       "increment\ndecrement",
        "arithmetic",
        "logical",
        "comparison",
-       "member access",
+       "member\naccess",
        "other"
       ],
       [
-       "a = b a += b a -= b a *= b a /= b a %= b a &= b a |= b a ^= b a <<= b a >>= b",
-       "++a --a a++ a--",
-       "+a -a a + b a - b a * b a / b a % b ~a a & b a | b a ^ b a << b a >> b",
-       "!a a && b a || b",
-       "a == b a != b a < b a > b a <= b a >= b",
-       "a[b] *a &a a->b a.b",
-       "a(...) a, b (type) a a ? b : c sizeof _Alignof (since C11) (until C23) alignof (since C23)"
+       "a = b\na += b\na -= b\na *= b\na /= b\na %= b\na &= b\na |= b\na ^= b\na <<= b\na >>= b",
+       "++a\n--a\na++\na--",
+       "+a\n-a\na + b\na - b\na * b\na / b\na % b\n~a\na & b\na | b\na ^ b\na << b\na >> b",
+       "!a\na && b\na || b",
+       "a == b\na != b\na < b\na > b\na <= b\na >= b",
+       "a[b]\n*a\n&a\na->b\na.b",
+       "a(...)\na, b\n(type) a\na ? b : c\nsizeof\n_Alignof (since C11) (until C23)\nalignof (since C23)"
       ]
      ]
     },
@@ -26093,7 +26091,8 @@
         "text": "6.5.1.1 Generic selection (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-generic.References.3",
@@ -26115,7 +26114,8 @@
         "text": "6.5.1.1 Generic selection (p: 56-57)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-generic.References.5",
@@ -26137,7 +26137,8 @@
         "text": "6.5.1.1 Generic selection (p: 78-79)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-generic.See_also.0",
@@ -26172,7 +26173,7 @@
   {
    "id": "exercicios-expressoes",
    "order": 27,
-   "title": "Exercícios",
+   "title": "Exercises",
    "estimatedMin": 1,
    "blocks": [
     {
@@ -26180,7 +26181,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Escolha uma alternativa para ver a resposta e a explicação. Nada é guardado: dá para refazer quando quiser."
+       "text": "Pick an answer to see whether it is right and why. Nothing is saved: you can try again whenever you like."
       }
      ]
     },
@@ -26190,7 +26191,7 @@
      "quiz": {
       "prompt": [
        {
-        "text": "Quanto vale "
+        "text": "What is the value of "
        },
        {
         "text": "7 / 2 * 2",
@@ -26229,39 +26230,39 @@
         "code": true
        },
        {
-        "text": " e "
+        "text": " and "
        },
        {
         "text": "*",
         "code": true
        },
        {
-        "text": " têm a mesma precedência e associam da esquerda para a direita: "
+        "text": " have the same precedence and associate left to right: "
        },
        {
         "text": "(7 / 2) * 2",
         "code": true
        },
        {
-        "text": ". Entre inteiros, "
+        "text": ". Between integers, "
        },
        {
         "text": "7 / 2",
         "code": true
        },
        {
-        "text": " é 3 (a divisão descarta a parte fracionária), e "
+        "text": " is 3 (the division discards the fractional part), and "
        },
        {
         "text": "3 * 2",
         "code": true
        },
        {
-        "text": " é 6."
+        "text": " is 6."
        }
       ],
       "review": {
-       "label": "Rever o assunto",
+       "label": "Review the topic",
        "link": {
         "workId": "linguagem-c-expressoes",
         "sectionId": "c-language-operator_arithmetic"
@@ -26275,76 +26276,83 @@
      "quiz": {
       "prompt": [
        {
-        "text": "O que é impresso, com "
+        "text": "What is printed, with a 32-bit "
        },
        {
         "text": "int",
         "code": true
        },
        {
-        "text": " de 32 bits?"
+        "text": "?"
        }
       ],
       "options": [
        [
         {
-         "text": "menor",
+         "text": "less",
          "code": true
         }
        ],
        [
         {
-         "text": "maior ou igual",
+         "text": "greater or equal",
          "code": true
         }
        ],
        [
         {
-         "text": "Nada: o código não compila"
+         "text": "Nothing: the code does not compile"
         }
        ],
        [
         {
-         "text": "Depende da ordem de avaliação"
+         "text": "It depends on the order of evaluation"
         }
        ]
       ],
       "answer": 1,
       "explanation": [
        {
-        "text": "Nas conversões aritméticas usuais, o "
+        "text": "In the usual arithmetic conversions, the "
        },
        {
         "text": "int",
         "code": true
        },
        {
-        "text": " vira "
+        "text": " becomes "
        },
        {
         "text": "unsigned int",
         "code": true
        },
        {
-        "text": ": -1 passa a ser 4294967295, o maior valor sem sinal, que não é menor que 1. Compiladores avisam disso com "
+        "text": ": -1 turns into 4294967295, the largest unsigned value, which is not less than 1. Compilers warn about it with "
        },
        {
         "text": "-Wsign-compare",
         "code": true
        },
        {
-        "text": "."
+        "text": ", which GCC enables with "
+       },
+       {
+        "text": "-Wextra",
+        "code": true
+       },
+       {
+        "text": " in C."
        }
       ],
       "review": {
-       "label": "Rever o assunto",
+       "label": "Review the topic",
        "link": {
         "workId": "linguagem-c-expressoes",
         "sectionId": "c-language-conversion",
         "blockId": "c-language-conversion.Usual_arithmetic_conversions.0"
        }
       },
-      "code": "unsigned int u = 1;\nint i = -1;\nif (i < u) puts(\"menor\");\nelse puts(\"maior ou igual\");",
+      "code": "unsigned int u = 1;\nint i = -1;\nif (i < u) puts(\"less\");\nelse puts(\"greater or equal\");",
       "codeLanguage": "c"
      }
     },
@@ -26354,7 +26362,7 @@
      "quiz": {
       "prompt": [
        {
-        "text": "Qual destas expressões tem comportamento indefinido?"
+        "text": "Which of these expressions has undefined behavior?"
        }
       ],
       "options": [
@@ -26386,7 +26394,7 @@
       "answer": 2,
       "explanation": [
        {
-        "text": "Em "
+        "text": "In "
        },
        {
         "text": "a[i] = i++",
@@ -26400,25 +26408,25 @@
         "code": true
        },
        {
-        "text": " é lido no índice e alterado pelo "
+        "text": " is read in the subscript and modified by the side effect of "
        },
        {
         "text": "i++",
         "code": true
        },
        {
-        "text": " sem ordem entre os dois: comportamento indefinido. O operador vírgula põe as duas partes em ordem, e em "
+        "text": " with no ordering between them: undefined behavior. The comma operator orders its two parts, and in "
        },
        {
         "text": "f() + g()",
         "code": true
        },
        {
-        "text": " só a ordem das chamadas não é especificada, o que não é indefinido."
+        "text": " only the order of the calls is unspecified, which is not undefined."
        }
       ],
       "review": {
-       "label": "Rever o assunto",
+       "label": "Review the topic",
        "link": {
         "workId": "linguagem-c-expressoes",
         "sectionId": "c-language-eval_order"
@@ -26432,21 +26440,21 @@
      "quiz": {
       "prompt": [
        {
-        "text": "Em "
+        "text": "In "
        },
        {
         "text": "p && *p == 0",
         "code": true
        },
        {
-        "text": ", o que acontece se "
+        "text": ", what happens if "
        },
        {
         "text": "p",
         "code": true
        },
        {
-        "text": " for um ponteiro nulo?"
+        "text": " is a null pointer?"
        }
       ],
       "options": [
@@ -26456,7 +26464,7 @@
          "code": true
         },
         {
-         "text": " é avaliado mesmo assim, e o programa pode quebrar"
+         "text": " is evaluated anyway, and the program may crash"
         }
        ],
        [
@@ -26465,28 +26473,31 @@
          "code": true
         },
         {
-         "text": " não é avaliado: "
+         "text": " is not evaluated: "
         },
         {
          "text": "&&",
          "code": true
         },
         {
-         "text": " para no primeiro operando falso"
+         "text": " stops at the first false operand"
         }
        ],
        [
         {
-         "text": "Depende do compilador"
+         "text": "It depends on the compiler"
         }
        ],
        [
         {
-         "text": "É erro de compilação usar ponteiro com "
+         "text": "Using a pointer with "
         },
         {
          "text": "&&",
          "code": true
+        },
+        {
+         "text": " is a compile error"
         }
        ]
       ],
@@ -26497,11 +26508,11 @@
         "code": true
        },
        {
-        "text": " avalia primeiro o operando da esquerda e, se ele é falso (aqui, o ponteiro nulo), não avalia o da direita. Por isso esse padrão é o jeito comum de testar o ponteiro antes de usá-lo."
+        "text": " evaluates the left operand first and, if it is false (here, the null pointer), does not evaluate the right one. That is why this pattern is the usual way to test a pointer before using it."
        }
       ],
       "review": {
-       "label": "Rever o assunto",
+       "label": "Review the topic",
        "link": {
         "workId": "linguagem-c-expressoes",
         "sectionId": "c-language-operator_logical"
@@ -26515,14 +26526,14 @@
      "quiz": {
       "prompt": [
        {
-        "text": "Qual é o tipo de "
+        "text": "What is the type of "
        },
        {
         "text": "'a'",
         "code": true
        },
        {
-        "text": " em C?"
+        "text": " in C?"
        }
       ],
       "options": [
@@ -26554,39 +26565,39 @@
       "answer": 1,
       "explanation": [
        {
-        "text": "Em C, uma constante de caractere comum como "
+        "text": "In C, a plain character constant such as "
        },
        {
         "text": "'a'",
         "code": true
        },
        {
-        "text": " tem tipo "
+        "text": " has type "
        },
        {
         "text": "int",
         "code": true
        },
        {
-        "text": " (em C++ é "
+        "text": " (in C++ it is "
        },
        {
         "text": "char",
         "code": true
        },
        {
-        "text": "). Por isso "
+        "text": "). That is why "
        },
        {
         "text": "sizeof 'a'",
         "code": true
        },
        {
-        "text": " costuma dar 4 em C."
+        "text": " is usually 4 in C."
        }
       ],
       "review": {
-       "label": "Rever o assunto",
+       "label": "Review the topic",
        "link": {
         "workId": "linguagem-c-expressoes",
         "sectionId": "c-language-character_constant"
@@ -26600,7 +26611,7 @@
      "quiz": {
       "prompt": [
        {
-        "text": "Quanto vale "
+        "text": "What is the value of "
        },
        {
         "text": "n",
@@ -26623,7 +26634,7 @@
        ],
        [
         {
-         "text": "O tamanho de um ponteiro dividido por 4"
+         "text": "The size of a pointer divided by 4"
         }
        ],
        [
@@ -26635,25 +26646,25 @@
       "answer": 0,
       "explanation": [
        {
-        "text": "Aqui "
+        "text": "Here "
        },
        {
         "text": "a",
         "code": true
        },
        {
-        "text": " é o próprio array: "
+        "text": " is the array itself: "
        },
        {
         "text": "sizeof a",
         "code": true
        },
        {
-        "text": " é o tamanho dele inteiro em bytes, e dividir pelo tamanho de um elemento dá o número de elementos. Numa função que recebe o array como parâmetro o truque falha, porque lá o parâmetro é um ponteiro."
+        "text": " is its whole size in bytes, and dividing by the size of one element gives the number of elements. In a function that takes the array as a parameter the trick fails, because there the parameter is a pointer."
        }
       ],
       "review": {
-       "label": "Rever o assunto",
+       "label": "Review the topic",
        "link": {
         "workId": "linguagem-c-expressoes",
         "sectionId": "c-language-sizeof"
@@ -26663,8 +26674,19 @@
       "codeLanguage": "c"
      }
     }
-   ],
-   "language": "pt-BR"
+   ]
+  }
+ ],
+ "editions": [
+  {
+   "language": "pt-BR",
+   "kind": "translation",
+   "file": "cppreference-c/expressoes.pt-BR.json"
+  },
+  {
+   "language": "en",
+   "kind": "original",
+   "file": "cppreference-c/expressoes.en.json"
   }
  ]
 }

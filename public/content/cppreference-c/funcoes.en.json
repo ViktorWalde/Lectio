@@ -1,25 +1,25 @@
 {
  "id": "linguagem-c-funcoes",
  "slug": "linguagem-c-funcoes",
- "title": "Funções em C",
- "subtitle": "Linguagem C · volume 6 de 8",
- "author": "Colaboradores do cppreference.com",
+ "title": "C functions",
+ "subtitle": "C language · volume 6 of 8",
+ "author": "cppreference.com contributors",
  "format": "documentation",
- "versionLabel": "cppreference, arquivo de 2025-02-09",
+ "versionLabel": "cppreference, archive of 2025-02-09",
  "language": "en",
  "spineColor": "#34495E",
  "spineAccent": "#A9C3D6",
  "topics": [
   "C",
-  "Linguagem"
+  "Language"
  ],
- "summary": "Declaração e definição de funções, protótipos, passagem por valor, inline, _Noreturn e argumentos variáveis. Referência em inglês, com apresentação e exercícios em português.",
+ "summary": "Declaring and defining functions, prototypes, pass by value, inline, _Noreturn and variadic functions.",
  "licenseCode": "CC-BY-SA-3.0",
  "sourceUrl": "https://en.cppreference.com/w/c/language",
- "attribution": "\"C language\", do cppreference.com, pelos colaboradores do site, sob a licença CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Original: https://en.cppreference.com/w/c/language, arquivo offline de 2025-02-09. Adaptado para o Lectiolume: o texto foi dividido em volumes por assunto e convertido para os blocos do leitor; a navegação do site e os avisos editoriais foram retirados; os links levam à página no Lectiolume ou no site; o botão de execução dos exemplos abre o Compiler Explorer. A apresentação e os exercícios de cada volume foram escritos para o Lectiolume e seguem a mesma licença.",
+ "attribution": "\"C language\", from cppreference.com, by the site's contributors, under the CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/) license. Original: https://en.cppreference.com/w/c/language, offline archive of 2025-02-09. Adapted for Lectiolume: the text was split into volumes by topic and converted to the reader's blocks; the site navigation and editorial notices were removed; links lead to the page in Lectiolume or on the site; the Run button opens the examples in Compiler Explorer. The overview, the exercises and the Lectiolume notes were written for Lectiolume and are under the same license.",
  "series": {
   "id": "linguagem-c",
-  "title": "Linguagem C",
+  "title": "C language",
   "volume": 6,
   "volumes": 8
  },
@@ -27,7 +27,7 @@
   {
    "id": "apresentacao-funcoes",
    "order": 1,
-   "title": "Apresentação",
+   "title": "Overview",
    "estimatedMin": 1,
    "blocks": [
     {
@@ -35,37 +35,37 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Uma função dá nome a um bloco de comandos (o corpo) e a uma lista de parâmetros. A "
+       "text": "A function gives a name to a block of statements (the body) and to a list of parameters. The "
       },
       {
-       "text": "visão geral",
+       "text": "overview",
        "link": {
         "workId": "linguagem-c-funcoes",
         "sectionId": "c-language-functions"
        }
       },
       {
-       "text": " e as páginas de "
+       "text": " and the pages on "
       },
       {
-       "text": "declaração",
+       "text": "declaration",
        "link": {
         "workId": "linguagem-c-funcoes",
         "sectionId": "c-language-function_declaration"
        }
       },
       {
-       "text": " e "
+       "text": " and "
       },
       {
-       "text": "definição",
+       "text": "definition",
        "link": {
         "workId": "linguagem-c-funcoes",
         "sectionId": "c-language-function_definition"
        }
       },
       {
-       "text": " cobrem o essencial: protótipos, parâmetros e o fato de que, em C, todo argumento é passado por valor. Para alterar um objeto de quem chamou, a função recebe um ponteiro para ele."
+       "text": " cover the essentials: prototypes, parameters and the fact that, in C, every argument is passed by value. To change an object that belongs to the caller, the function takes a pointer to it."
       }
      ]
     },
@@ -74,7 +74,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "As outras três páginas são mais específicas: "
+       "text": "The other three pages are more specific: "
       },
       {
        "text": "inline",
@@ -96,24 +96,24 @@
        }
       },
       {
-       "text": " e os "
+       "text": " and "
       },
       {
-       "text": "argumentos variáveis",
+       "text": "variadic functions",
        "link": {
         "workId": "linguagem-c-funcoes",
         "sectionId": "c-language-variadic"
        }
       },
       {
-       "text": " de funções como "
+       "text": " such as "
       },
       {
        "text": "printf",
        "code": true
       },
       {
-       "text": ", com "
+       "text": ", with "
       },
       {
        "text": "va_start",
@@ -127,7 +127,7 @@
        "code": true
       },
       {
-       "text": " e "
+       "text": " and "
       },
       {
        "text": "va_end",
@@ -142,10 +142,10 @@
      "id": "apresentacao-funcoes.intro.2",
      "type": "callout",
      "calloutKind": "tip",
-     "calloutTitle": "Como ler",
+     "calloutTitle": "How to read",
      "segments": [
       {
-       "text": "Os cartões levam a cada página, na ordem sugerida. O texto das páginas é o da referência do cppreference.com, em inglês; esta apresentação, a linha de cada cartão e os exercícios foram escritos para o Lectiolume. Os subtítulos abrem e fecham com um toque, e as partes de consulta (referências à norma, relatórios de defeito) já começam fechadas. Exemplos completos têm o botão Executar, que abre o código no Compiler Explorer."
+       "text": "The cards lead to each page, in the suggested order. The pages are the cppreference.com reference; this overview, the line on each card and the exercises were written for Lectiolume. Headings open and close with a tap, and the reference parts (citations of the standard, defect reports) start closed. Complete examples have the Run button, which opens the code in Compiler Explorer."
       }
      ]
     },
@@ -155,7 +155,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Páginas"
+       "text": "Pages"
       }
      ]
     },
@@ -167,7 +167,7 @@
        "title": "Functions",
        "text": [
         {
-         "text": "O que é uma função em C, e por que os argumentos são sempre cópias."
+         "text": "What a function is in C, and why arguments are always copies."
         }
        ],
        "link": {
@@ -179,21 +179,21 @@
        "title": "Function declarations",
        "text": [
         {
-         "text": "Protótipos, a lista de parâmetros e a diferença entre "
+         "text": "Prototypes, the parameter list and the difference between "
         },
         {
          "text": "f()",
          "code": true
         },
         {
-         "text": " e "
+         "text": " and "
         },
         {
          "text": "f(void)",
          "code": true
         },
         {
-         "text": " antes do C23."
+         "text": " before C23."
         }
        ],
        "link": {
@@ -205,14 +205,14 @@
        "title": "Function definitions",
        "text": [
         {
-         "text": "O corpo da função, os parâmetros como variáveis locais e o identificador "
+         "text": "The function body, parameters as local variables and the "
         },
         {
          "text": "__func__",
          "code": true
         },
         {
-         "text": "."
+         "text": " identifier."
         }
        ],
        "link": {
@@ -228,7 +228,7 @@
          "code": true
         },
         {
-         "text": ": a sugestão de expandir a chamada no lugar, e as regras de ligação que vêm com ela."
+         "text": ": the hint to expand the call in place, and the linkage rules that come with it."
         }
        ],
        "link": {
@@ -237,28 +237,35 @@
        }
       },
       {
-       "title": "_Noreturn function specifier (since C11)(deprecated in C23)",
+       "title": "_Noreturn function specifier (since C11) (deprecated in C23)",
        "text": [
         {
          "text": "_Noreturn",
          "code": true
         },
         {
-         "text": ": funções que não retornam, como "
+         "text": ": functions that do not return, such as "
         },
         {
          "text": "exit",
          "code": true
         },
         {
-         "text": " e "
+         "text": " and "
         },
         {
          "text": "abort",
          "code": true
         },
         {
-         "text": "."
+         "text": ". Deprecated in C23, which uses the "
+        },
+        {
+         "text": "[[noreturn]]",
+         "code": true
+        },
+        {
+         "text": " attribute."
         }
        ],
        "link": {
@@ -270,21 +277,21 @@
        "title": "Variadic arguments",
        "text": [
         {
-         "text": "Funções com número variável de argumentos, como "
+         "text": "Variadic functions, which take a variable number of arguments, such as "
         },
         {
          "text": "printf",
          "code": true
         },
         {
-         "text": ", e as macros de "
+         "text": ", and the "
         },
         {
          "text": "<stdarg.h>",
          "code": true
         },
         {
-         "text": "."
+         "text": " macros."
         }
        ],
        "link": {
@@ -300,7 +307,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Depois"
+       "text": "Next"
       }
      ]
     },
@@ -309,23 +316,23 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "No fim do volume, os "
+       "text": "At the end of the volume, the "
       },
       {
-       "text": "exercícios",
+       "text": "exercises",
        "link": {
         "workId": "linguagem-c-funcoes",
         "sectionId": "exercicios-funcoes"
        }
       },
       {
-       "text": " conferem o que ficou."
+       "text": " check what stuck."
       },
       {
-       "text": " Em seguida: "
+       "text": " Next up: "
       },
       {
-       "text": "O pré-processador de C",
+       "text": "The C preprocessor",
        "link": {
         "workId": "linguagem-c-preprocessador",
         "sectionId": "apresentacao-preprocessador"
@@ -336,8 +343,7 @@
       }
      ]
     }
-   ],
-   "language": "pt-BR"
+   ]
   },
   {
    "id": "c-language-functions",
@@ -481,7 +487,7 @@
        }
       },
       {
-       "text": "(since C99) function that is used in an expression (unless "
+       "text": " (since C99) function that is used in an expression (unless "
       },
       {
        "text": "unevaluated",
@@ -554,7 +560,8 @@
         "text": "6.7.7.4 Function declarators (including prototypes) (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-functions.References.3",
@@ -565,7 +572,8 @@
         "text": "6.9.2 Function definitions (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-functions.References.4",
@@ -587,7 +595,8 @@
         "text": "6.7.6.3 Function declarators (including prototypes) (p: 96-98)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-functions.References.6",
@@ -598,7 +607,8 @@
         "text": "6.9.1 Function definitions (p: 113-115)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-functions.References.7",
@@ -620,7 +630,8 @@
         "text": "6.7.6.3 Function declarators (including prototypes) (p: 133-136)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-functions.References.9",
@@ -631,7 +642,8 @@
         "text": "6.9.1 Function definitions (p: 156-158)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-functions.References.10",
@@ -653,7 +665,8 @@
         "text": "6.7.5.3 Function declarators (including prototypes) (p: 118-121)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-functions.References.12",
@@ -664,7 +677,8 @@
         "text": "6.9.1 Function definitions (p: 141-143)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-functions.References.13",
@@ -686,7 +700,8 @@
         "text": "3.5.4.3 Function declarators (including prototypes)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-functions.References.15",
@@ -697,7 +712,8 @@
         "text": "3.7.1 Function definitions"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-functions.See_also.0",
@@ -891,7 +907,7 @@
         "code": true
        },
        {
-        "text": " – (C23)an optional list of "
+        "text": " – (C23) an optional list of "
        },
        {
         "text": "attributes",
@@ -963,7 +979,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "3) Non-prototype function declaration. This declaration does not introduce a prototype(until C23). A new style function declaration equivalent to the "
+       "text": "3) Non-prototype function declaration. This declaration does not introduce a prototype (until C23). A new style function declaration equivalent to the "
       },
       {
        "text": "parameter-list",
@@ -977,7 +993,7 @@
        "code": true
       },
       {
-       "text": "(since C23)."
+       "text": " (since C23)."
       }
      ]
     },
@@ -1103,8 +1119,7 @@
      "id": "c-language-function_declaration.Explanation.6",
      "type": "code",
      "language": "c",
-     "codeContent": "int main(void)\n{\n    int f(int); // external linkage, block scope\n    f(1); // definition needs to be available somewhere in the program\n}",
-     "runnable": true
+     "codeContent": "int main(void)\n{\n    int f(int); // external linkage, block scope\n    f(1); // definition needs to be available somewhere in the program\n}"
     },
     {
      "id": "c-language-function_declaration.Explanation.7",
@@ -1121,7 +1136,7 @@
        }
       },
       {
-       "text": "(until C23) do not need to be named:"
+       "text": " (until C23) do not need to be named:"
       }
      ]
     },
@@ -1163,7 +1178,7 @@
      "listItems": [
       [
        {
-        "text": "the identifier in the declarator is optional (except if this function declaration is part of a function definition)(until C23)"
+        "text": "the identifier in the declarator is optional (except if this function declaration is part of a function definition) (until C23)"
        }
       ]
      ]
@@ -1214,7 +1229,7 @@
      "listItems": [
       [
        {
-        "text": "any parameter of array type is adjusted to the corresponding pointer type, which may be qualified if there are qualifiers between the square brackets of the array declarator(since C99)"
+        "text": "any parameter of array type is adjusted to the corresponding pointer type, which may be qualified if there are qualifiers between the square brackets of the array declarator (since C99)"
        }
       ]
      ]
@@ -1262,7 +1277,7 @@
         "code": true
        },
        {
-        "text": "(since C23), see "
+        "text": " (since C23), see "
        },
        {
         "text": "variadic functions",
@@ -1335,7 +1350,7 @@
       ],
       [
        {
-        "text": "parameters may have incomplete type and may use the VLA notation [*](since C99) (except that in a "
+        "text": "parameters may have incomplete type and may use the VLA notation [*] (since C99) (except that in a "
        },
        {
         "text": "function definition",
@@ -1447,8 +1462,7 @@
      "id": "c-language-function_declaration.Notes.2",
      "type": "code",
      "language": "c",
-     "codeContent": "int f(void); // declaration: takes no parameters\nint g(); // declaration: takes unknown parameters\n\nint main(void) {\n    f(1); // compile-time error\n    g(2); // undefined behavior\n}\n\nint f(void) { return 1; } // actual definition\nint g(a,b,c,d) int a,b,c,d; { return 2; } // actual definition",
-     "runnable": true
+     "codeContent": "int f(void); // declaration: takes no parameters\nint g(); // declaration: takes unknown parameters\n\nint main(void) {\n    f(1); // compile-time error\n    g(2); // undefined behavior\n}\n\nint f(void) { return 1; } // actual definition\nint g(a,b,c,d) int a,b,c,d; { return 2; } // actual definition"
     },
     {
      "id": "c-language-function_declaration.Notes.3",
@@ -1580,7 +1594,8 @@
         "text": "6.7.6.3 Function declarators (including prototypes) (p: 96-98)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-function_declaration.References.3",
@@ -1602,7 +1617,8 @@
         "text": "6.7.6.3 Function declarators (including prototypes) (p: 133-136)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-function_declaration.References.5",
@@ -1624,7 +1640,8 @@
         "text": "6.7.5.3 Function declarators (including prototypes) (p: 118-121)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-function_declaration.References.7",
@@ -1646,7 +1663,8 @@
         "text": "3.5.4.3 Function declarators (including prototypes)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-function_declaration.See_also.0",
@@ -1737,7 +1755,7 @@
         "code": true
        },
        {
-        "text": " – (C23)an optional list of "
+        "text": " – (C23) an optional list of "
        },
        {
         "text": "attributes",
@@ -2149,8 +2167,7 @@
      "id": "c-language-function_definition.Explanation.8",
      "type": "code",
      "language": "c",
-     "codeContent": "int main(int ac, char **av)\n{\n    ac = 2; // parameters are lvalues\n    av = (char *[]){\"abc\", \"def\", NULL};\n    f(ac, av);\n}",
-     "runnable": true
+     "codeContent": "int main(int ac, char **av)\n{\n    ac = 2; // parameters are lvalues\n    av = (char *[]){\"abc\", \"def\", NULL};\n    f(ac, av);\n}"
     },
     {
      "id": "c-language-function_definition.Explanation.9",
@@ -2423,7 +2440,8 @@
         "text": "6.9.1 Function definitions (p: 113-115)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-function_definition.References.3",
@@ -2445,7 +2463,8 @@
         "text": "6.9.1 Function definitions (p: 156-158)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-function_definition.References.5",
@@ -2467,7 +2486,8 @@
         "text": "6.9.1 Function definitions (p: 141-143)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-function_definition.References.7",
@@ -2489,7 +2509,8 @@
         "text": "3.7.1 Function definitions"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-function_definition.See_also.0",
@@ -2877,8 +2898,7 @@
      "id": "c-language-inline.Example.6",
      "type": "code",
      "language": "c",
-     "codeContent": "#include <stdio.h>\n#include \"test.h\"\n\nextern int f(void);\n\nint main(void)\n{\n    printf(\"%d\\n\", sum(1, 2) + f());\n}",
-     "runnable": true
+     "codeContent": "#include <stdio.h>\n#include \"test.h\"\n\nextern int f(void);\n\nint main(void)\n{\n    printf(\"%d\\n\", sum(1, 2) + f());\n}"
     },
     {
      "id": "c-language-inline.Example.7",
@@ -2941,7 +2961,8 @@
         "text": "6.7.4 Function specifiers (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-inline.References.3",
@@ -2963,7 +2984,8 @@
         "text": "6.7.4 Function specifiers (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-inline.References.5",
@@ -2985,7 +3007,8 @@
         "text": "6.7.4 Function specifiers (p: 125-127)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-inline.References.7",
@@ -3007,7 +3030,8 @@
         "text": "6.7.4 Function specifiers (p: 112-113)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-inline.See_also.0",
@@ -3049,7 +3073,7 @@
   {
    "id": "c-language-_Noreturn",
    "order": 6,
-   "title": "_Noreturn function specifier (since C11)(deprecated in C23)",
+   "title": "_Noreturn function specifier (since C11) (deprecated in C23)",
    "estimatedMin": 1,
    "blocks": [
     {
@@ -3075,7 +3099,7 @@
      "id": "c-language-_Noreturn.Syntax.1",
      "type": "code",
      "language": "c",
-     "codeContent": "_Noreturn function_declaration   (since C11)(deprecated in C23)"
+     "codeContent": "_Noreturn function_declaration   (since C11) (deprecated in C23)"
     },
     {
      "id": "c-language-_Noreturn.Explanation.0",
@@ -3371,7 +3395,8 @@
         "text": "6.7.4 Function specifiers (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-_Noreturn.References.3",
@@ -3382,7 +3407,8 @@
         "text": "7.23 _Noreturn <stdnoreturn.h> (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-_Noreturn.References.4",
@@ -3404,7 +3430,8 @@
         "text": "6.7.4 Function specifiers (p: 90-91)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-_Noreturn.References.6",
@@ -3415,7 +3442,8 @@
         "text": "7.23 _Noreturn <stdnoreturn.h> (p: 263)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-_Noreturn.References.7",
@@ -3437,7 +3465,8 @@
         "text": "6.7.4 Function specifiers (p: 125-127)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-_Noreturn.References.9",
@@ -3448,7 +3477,8 @@
         "text": "7.23 _Noreturn <stdnoreturn.h> (p: 361)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-_Noreturn.See_also.0",
@@ -3474,7 +3504,7 @@
         }
        },
        {
-        "text": "(C23) "
+        "text": " (C23) "
        },
        {
         "text": "[[_Noreturn]]",
@@ -3485,7 +3515,7 @@
         }
        },
        {
-        "text": "(C23)(deprecated) – indicates that the function does not return (attribute specifier)"
+        "text": " (C23) (deprecated) – indicates that the function does not return (attribute specifier)"
        }
       ],
       [
@@ -3545,7 +3575,7 @@
        "code": true
       },
       {
-       "text": " which must appear last in the parameter list and must follow at least one named parameter(until C23). The ellipsis parameter and the proceeding parameter must be delimited by "
+       "text": " which must appear last in the parameter list and must follow at least one named parameter (until C23). The ellipsis parameter and the proceeding parameter must be delimited by "
       },
       {
        "text": ",",
@@ -3832,7 +3862,8 @@
         "text": "6.7.6.3/9 Function declarators (including prototypes) (p: 96)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-variadic.References.3",
@@ -3843,7 +3874,8 @@
         "text": "7.16 Variable arguments <stdarg.h> (p: 197-199)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-variadic.References.4",
@@ -3865,7 +3897,8 @@
         "text": "6.7.6.3/9 Function declarators (including prototypes) (p: 133)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-variadic.References.6",
@@ -3876,7 +3909,8 @@
         "text": "7.16 Variable arguments <stdarg.h> (p: 269-272)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-variadic.References.7",
@@ -3898,7 +3932,8 @@
         "text": "6.7.5.3/9 Function declarators (including prototypes) (p: 119)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-variadic.References.9",
@@ -3909,7 +3944,8 @@
         "text": "7.15 Variable arguments <stdarg.h> (p: 249-252)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-variadic.References.10",
@@ -3931,7 +3967,8 @@
         "text": "3.5.4.3/5 Function declarators (including prototypes)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-variadic.References.12",
@@ -3942,7 +3979,8 @@
         "text": "4.8 VARIABLE ARGUMENTS <stdarg.h>"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-variadic.See_also.0",
@@ -3977,7 +4015,7 @@
   {
    "id": "exercicios-funcoes",
    "order": 8,
-   "title": "Exercícios",
+   "title": "Exercises",
    "estimatedMin": 1,
    "blocks": [
     {
@@ -3985,7 +4023,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Escolha uma alternativa para ver a resposta e a explicação. Nada é guardado: dá para refazer quando quiser."
+       "text": "Pick an answer to see whether it is right and why. Nothing is saved: you can try again whenever you like."
       }
      ]
     },
@@ -3995,7 +4033,7 @@
      "quiz": {
       "prompt": [
        {
-        "text": "O que é impresso?"
+        "text": "What is printed?"
        }
       ],
       "options": [
@@ -4016,45 +4054,45 @@
        ],
        [
         {
-         "text": "Depende do compilador"
+         "text": "It depends on the compiler"
         }
        ]
       ],
       "answer": 0,
       "explanation": [
        {
-        "text": "Em C, os argumentos são passados por valor: "
+        "text": "In C, arguments are passed by value: "
        },
        {
         "text": "n",
         "code": true
        },
        {
-        "text": " é uma cópia de "
+        "text": " is a copy of "
        },
        {
         "text": "x",
         "code": true
        },
        {
-        "text": ". Para alterar "
+        "text": ". To change "
        },
        {
         "text": "x",
         "code": true
        },
        {
-        "text": ", a função teria de receber "
+        "text": ", the function would have to take an "
        },
        {
         "text": "int *",
         "code": true
        },
        {
-        "text": " e ser chamada com "
+        "text": " and be called as "
        },
        {
-        "text": "dobra(&x)",
+        "text": "twice(&x)",
         "code": true
        },
        {
@@ -4062,13 +4100,13 @@
        }
       ],
       "review": {
-       "label": "Rever o assunto",
+       "label": "Review the topic",
        "link": {
         "workId": "linguagem-c-funcoes",
         "sectionId": "c-language-functions"
        }
       },
-      "code": "#include <stdio.h>\n\nvoid dobra(int n) { n = n * 2; }\n\nint main(void) {\n    int x = 5;\n    dobra(x);\n    printf(\"%d\\n\", x);\n}",
+      "code": "#include <stdio.h>\n\nvoid twice(int n) { n = n * 2; }\n\nint main(void) {\n    int x = 5;\n    twice(x);\n    printf(\"%d\\n\", x);\n}",
       "codeLanguage": "c"
      }
     },
@@ -4078,14 +4116,14 @@
      "quiz": {
       "prompt": [
        {
-        "text": "Antes do C23, o que "
+        "text": "Before C23, what did "
        },
        {
         "text": "int f();",
         "code": true
        },
        {
-        "text": " dizia sobre os parâmetros de "
+        "text": " say about the parameters of "
        },
        {
         "text": "f",
@@ -4098,31 +4136,31 @@
       "options": [
        [
         {
-         "text": "Que "
+         "text": "That "
         },
         {
          "text": "f",
          "code": true
         },
         {
-         "text": " não recebe parâmetros"
+         "text": " takes no parameters"
         }
        ],
        [
         {
-         "text": "Nada: era uma declaração sem protótipo, e as chamadas não eram conferidas"
+         "text": "Nothing: it was a declaration without a prototype, and calls were not checked"
         }
        ],
        [
         {
-         "text": "Que "
+         "text": "That "
         },
         {
          "text": "f",
          "code": true
         },
         {
-         "text": " recebe um "
+         "text": " takes an "
         },
         {
          "text": "int",
@@ -4131,42 +4169,42 @@
        ],
        [
         {
-         "text": "Que "
+         "text": "That "
         },
         {
          "text": "f",
          "code": true
         },
         {
-         "text": " é variádica"
+         "text": " is variadic"
         }
        ]
       ],
       "answer": 1,
       "explanation": [
        {
-        "text": "Até o C17, "
+        "text": "Up to C17, "
        },
        {
         "text": "()",
         "code": true
        },
        {
-        "text": " numa declaração queria dizer “parâmetros não informados”, e o compilador não conferia as chamadas; “nenhum parâmetro” se escrevia "
+        "text": " in a declaration meant “parameters not specified”, and the compiler did not check the calls; “no parameters” was written "
        },
        {
         "text": "(void)",
         "code": true
        },
        {
-        "text": ". No C23, "
+        "text": ". In C23, "
        },
        {
         "text": "()",
         "code": true
        },
        {
-        "text": " passou a significar o mesmo que "
+        "text": " means the same as "
        },
        {
         "text": "(void)",
@@ -4177,7 +4215,7 @@
        }
       ],
       "review": {
-       "label": "Rever o assunto",
+       "label": "Review the topic",
        "link": {
         "workId": "linguagem-c-funcoes",
         "sectionId": "c-language-function_declaration"
@@ -4191,67 +4229,67 @@
      "quiz": {
       "prompt": [
        {
-        "text": "Num parâmetro, como é tratado "
+        "text": "In a parameter, how is "
        },
        {
         "text": "int v[10]",
         "code": true
        },
        {
-        "text": "?"
+        "text": " treated?"
        }
       ],
       "options": [
        [
         {
-         "text": "Como um array de 10 "
+         "text": "As an array of 10 "
         },
         {
          "text": "int",
          "code": true
         },
         {
-         "text": ", copiado na chamada"
+         "text": ", copied at the call"
         }
        ],
        [
         {
-         "text": "Como um ponteiro para "
+         "text": "As a pointer to "
         },
         {
          "text": "int",
          "code": true
         },
         {
-         "text": "; o 10 não conta"
+         "text": "; the 10 does not count"
         }
        ],
        [
         {
-         "text": "Como um array de tamanho variável"
+         "text": "As a VLA"
         }
        ],
        [
         {
-         "text": "Não é tratado: arrays não podem ser parâmetros"
+         "text": "It is not: arrays cannot be parameters"
         }
        ]
       ],
       "answer": 1,
       "explanation": [
        {
-        "text": "Um parâmetro declarado como array é ajustado para ponteiro para o elemento. Por isso, dentro da função, "
+        "text": "A parameter declared as an array is adjusted to a pointer to the element type. That is why, inside the function, "
        },
        {
         "text": "sizeof v",
         "code": true
        },
        {
-        "text": " dá o tamanho de um ponteiro, não o do array."
+        "text": " gives the size of a pointer, not of the array."
        }
       ],
       "review": {
-       "label": "Rever o assunto",
+       "label": "Review the topic",
        "link": {
         "workId": "linguagem-c-declaracoes",
         "sectionId": "c-language-array"
@@ -4265,77 +4303,77 @@
      "quiz": {
       "prompt": [
        {
-        "text": "Para que serve "
+        "text": "What is "
        },
        {
         "text": "va_end",
         "code": true
        },
        {
-        "text": " numa função variádica?"
+        "text": " for in a variadic function?"
        }
       ],
       "options": [
        [
         {
-         "text": "Devolve o último argumento"
+         "text": "It returns the last argument"
         }
        ],
        [
         {
-         "text": "Encerra o uso da "
+         "text": "It ends the use of the "
         },
         {
          "text": "va_list",
          "code": true
         },
         {
-         "text": " aberta com "
+         "text": " started with "
         },
         {
          "text": "va_start",
          "code": true
         },
         {
-         "text": ", e precisa ser chamada antes de a função retornar"
+         "text": ", and must be called before the function returns"
         }
        ],
        [
         {
-         "text": "Conta quantos argumentos foram passados"
+         "text": "It counts how many arguments were passed"
         }
        ],
        [
         {
-         "text": "É opcional e não faz nada"
+         "text": "It is optional and does nothing"
         }
        ]
       ],
       "answer": 1,
       "explanation": [
        {
-        "text": "Cada "
+        "text": "Each "
        },
        {
         "text": "va_start",
         "code": true
        },
        {
-        "text": " (ou "
+        "text": " (or "
        },
        {
         "text": "va_copy",
         "code": true
        },
        {
-        "text": ") precisa de um "
+        "text": ") needs a "
        },
        {
         "text": "va_end",
         "code": true
        },
        {
-        "text": " na mesma função. A linguagem não informa quantos argumentos vieram: a função descobre por outro meio, como o texto de formato do "
+        "text": " in the same function. The language does not say how many arguments were passed: the function finds out some other way, such as the format string of "
        },
        {
         "text": "printf",
@@ -4346,7 +4384,7 @@
        }
       ],
       "review": {
-       "label": "Rever o assunto",
+       "label": "Review the topic",
        "link": {
         "workId": "linguagem-c-funcoes",
         "sectionId": "c-language-variadic"
@@ -4360,14 +4398,7 @@
      "quiz": {
       "prompt": [
        {
-        "text": "Qual destas funções da biblioteca padrão é declarada como "
-       },
-       {
-        "text": "_Noreturn",
-        "code": true
-       },
-       {
-        "text": "?"
+        "text": "Which of these standard library functions never returns to its caller?"
        }
       ],
       "options": [
@@ -4403,11 +4434,32 @@
         "code": true
        },
        {
-        "text": " encerra o programa e nunca volta para quem a chamou. Saber disso deixa o compilador otimizar o código depois da chamada e avisar de caminhos impossíveis."
+        "text": " ends the program. That is why it is declared with "
+       },
+       {
+        "text": "_Noreturn",
+        "code": true
+       },
+       {
+        "text": " (in C23, with the "
+       },
+       {
+        "text": "[[noreturn]]",
+        "code": true
+       },
+       {
+        "text": " attribute, which replaced "
+       },
+       {
+        "text": "_Noreturn",
+        "code": true
+       },
+       {
+        "text": ", now deprecated). With that mark, the compiler does not need to prepare for the call to return, and it warns if a function marked that way has a path that returns."
        }
       ],
       "review": {
-       "label": "Rever o assunto",
+       "label": "Review the topic",
        "link": {
         "workId": "linguagem-c-funcoes",
         "sectionId": "c-language-_Noreturn"
@@ -4415,8 +4467,19 @@
       }
      }
     }
-   ],
-   "language": "pt-BR"
+   ]
+  }
+ ],
+ "editions": [
+  {
+   "language": "pt-BR",
+   "kind": "translation",
+   "file": "cppreference-c/funcoes.pt-BR.json"
+  },
+  {
+   "language": "en",
+   "kind": "original",
+   "file": "cppreference-c/funcoes.en.json"
   }
  ]
 }

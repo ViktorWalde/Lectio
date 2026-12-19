@@ -1,0 +1,3045 @@
+{
+ "id": "linguagem-c-inicializacao",
+ "slug": "linguagem-c-inicializacao",
+ "title": "Inicialização em C",
+ "subtitle": "Linguagem C · volume 5 de 8",
+ "author": "Colaboradores do cppreference.com",
+ "format": "documentation",
+ "versionLabel": "cppreference, arquivo de 2025-02-09",
+ "language": "pt-BR",
+ "spineColor": "#34495E",
+ "spineAccent": "#A9C3D6",
+ "topics": [
+  "C",
+  "Linguagem"
+ ],
+ "summary": "Como dar valor inicial a escalares, arrays, structs e unions, com designated initializers e a regra do zero. Em português, com o original em inglês a um toque.",
+ "licenseCode": "CC-BY-SA-3.0",
+ "sourceUrl": "https://en.cppreference.com/w/c/language",
+ "attribution": "\"C language\", do cppreference.com, pelos colaboradores do site, sob a licença CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Original: https://en.cppreference.com/w/c/language, arquivo offline de 2025-02-09. Adaptado para o Lectiolume: o texto foi traduzido para o português por tradução automática, ainda sem revisão humana, mantendo os termos técnicos em inglês; foi dividido em volumes por assunto e convertido para os blocos do leitor; a navegação do site e os avisos editoriais foram retirados; os links levam à página no Lectiolume ou no site; o botão de execução dos exemplos abre o Compiler Explorer. A apresentação, os exercícios e as notas do Lectiolume foram escritos para o Lectiolume e seguem a mesma licença.",
+ "series": {
+  "id": "linguagem-c",
+  "title": "Linguagem C",
+  "volume": 5,
+  "volumes": 8
+ },
+ "sections": [
+  {
+   "id": "apresentacao-inicializacao",
+   "order": 1,
+   "title": "Apresentação",
+   "estimatedMin": 1,
+   "blocks": [
+    {
+     "id": "apresentacao-inicializacao.intro.0",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Inicializar é dar o primeiro valor a um objeto na própria declaração. A "
+      },
+      {
+       "text": "página geral",
+       "link": {
+        "workId": "linguagem-c-inicializacao",
+        "sectionId": "c-language-initialization"
+       }
+      },
+      {
+       "text": " responde à pergunta que mais importa: quanto vale um objeto sem initializer. Os de static ou thread storage duration começam em zero; os de automatic storage duration ficam com valor indeterminado."
+      }
+     ]
+    },
+    {
+     "id": "apresentacao-inicializacao.intro.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "As outras três páginas tratam de cada caso: "
+      },
+      {
+       "text": "escalares",
+       "link": {
+        "workId": "linguagem-c-inicializacao",
+        "sectionId": "c-language-scalar_initialization"
+       }
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "arrays",
+       "link": {
+        "workId": "linguagem-c-inicializacao",
+        "sectionId": "c-language-array_initialization"
+       }
+      },
+      {
+       "text": " (inclusive a partir de uma string literal) e "
+      },
+      {
+       "text": "structs e unions",
+       "link": {
+        "workId": "linguagem-c-inicializacao",
+        "sectionId": "c-language-struct_initialization"
+       }
+      },
+      {
+       "text": ", com os designated initializers "
+      },
+      {
+       "text": ".campo = valor",
+       "code": true
+      },
+      {
+       "text": " e "
+      },
+      {
+       "text": "[índice] = valor",
+       "code": true
+      },
+      {
+       "text": ". São quatro páginas curtas: dá para ler o volume de uma vez."
+      }
+     ]
+    },
+    {
+     "id": "apresentacao-inicializacao.intro.2",
+     "type": "callout",
+     "calloutKind": "tip",
+     "calloutTitle": "Como ler",
+     "segments": [
+      {
+       "text": "Os cartões levam a cada página, na ordem sugerida. As páginas são a tradução automática da referência do cppreference.com, ainda sem revisão, e o original em inglês fica a um toque, no ícone de idioma; esta apresentação, a linha de cada cartão e os exercícios foram escritos para o Lectiolume. Os subtítulos abrem e fecham com um toque, e as partes de consulta (referências à norma, defect reports) já começam fechadas. Exemplos completos têm o botão Executar, que abre o código no Compiler Explorer."
+      }
+     ]
+    },
+    {
+     "id": "apresentacao-inicializacao.paginas.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Páginas"
+      }
+     ]
+    },
+    {
+     "id": "apresentacao-inicializacao.paginas.1",
+     "type": "cards",
+     "cards": [
+      {
+       "title": "Inicialização",
+       "text": [
+        {
+         "text": "Quando e como um objeto recebe o primeiro valor, e o que acontece sem initializer."
+        }
+       ],
+       "link": {
+        "workId": "linguagem-c-inicializacao",
+        "sectionId": "c-language-initialization"
+       }
+      },
+      {
+       "title": "Inicialização de escalares",
+       "text": [
+        {
+         "text": "Inicializar números e ponteiros, com ou sem chaves."
+        }
+       ],
+       "link": {
+        "workId": "linguagem-c-inicializacao",
+        "sectionId": "c-language-scalar_initialization"
+       }
+      },
+      {
+       "title": "Inicialização de arrays",
+       "text": [
+        {
+         "text": "Listas entre chaves, string literals que inicializam arrays de caracteres e designators de índice."
+        }
+       ],
+       "link": {
+        "workId": "linguagem-c-inicializacao",
+        "sectionId": "c-language-array_initialization"
+       }
+      },
+      {
+       "title": "Inicialização de structs e unions",
+       "text": [
+        {
+         "text": "Membros em ordem ou pelo nome ("
+        },
+        {
+         "text": ".x = 1",
+         "code": true
+        },
+        {
+         "text": "), structs aninhadas e unions."
+        }
+       ],
+       "link": {
+        "workId": "linguagem-c-inicializacao",
+        "sectionId": "c-language-struct_initialization"
+       }
+      }
+     ]
+    },
+    {
+     "id": "apresentacao-inicializacao.depois.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Depois"
+      }
+     ]
+    },
+    {
+     "id": "apresentacao-inicializacao.depois.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "No fim do volume, os "
+      },
+      {
+       "text": "exercícios",
+       "link": {
+        "workId": "linguagem-c-inicializacao",
+        "sectionId": "exercicios-inicializacao"
+       }
+      },
+      {
+       "text": " conferem o que ficou."
+      },
+      {
+       "text": " Em seguida: "
+      },
+      {
+       "text": "Funções em C",
+       "link": {
+        "workId": "linguagem-c-funcoes",
+        "sectionId": "apresentacao-funcoes"
+       }
+      },
+      {
+       "text": "."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c-language-initialization",
+   "order": 2,
+   "title": "Inicialização",
+   "estimatedMin": 4,
+   "blocks": [
+    {
+     "id": "c-language-initialization.intro.0",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "A "
+      },
+      {
+       "text": "declaração",
+       "link": {
+        "workId": "linguagem-c-declaracoes",
+        "sectionId": "c-language-declarations"
+       }
+      },
+      {
+       "text": " de um objeto pode dar o valor inicial dele, pelo processo chamado inicialização."
+      }
+     ]
+    },
+    {
+     "id": "c-language-initialization.intro.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Para cada "
+      },
+      {
+       "text": "declarator",
+       "link": {
+        "workId": "linguagem-c-declaracoes",
+        "sectionId": "c-language-declarations"
+       }
+      },
+      {
+       "text": ", o initializer, se não for omitido, pode ser um dos seguintes:"
+      }
+     ]
+    },
+    {
+     "id": "c-language-initialization.intro.2",
+     "type": "code",
+     "language": "c",
+     "codeContent": "= expression   (1)\n= { initializer-list }   (2)\n= { }   (3) (since C23)"
+    },
+    {
+     "id": "c-language-initialization.intro.3",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "onde "
+      },
+      {
+       "text": "initializer-list",
+       "code": true
+      },
+      {
+       "text": " é uma lista não vazia de "
+      },
+      {
+       "text": "initializer",
+       "code": true
+      },
+      {
+       "text": " s separados por vírgula (com uma vírgula final opcional), em que cada initializer tem uma de três formas possíveis:"
+      }
+     ]
+    },
+    {
+     "id": "c-language-initialization.intro.4",
+     "type": "code",
+     "language": "c",
+     "codeContent": "expression   (1)\n{ initializer-list }   (2)\n{ }   (3) (since C23)\ndesignator-list = initializer   (4) (since C99)"
+    },
+    {
+     "id": "c-language-initialization.intro.5",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "onde "
+      },
+      {
+       "text": "designator-list",
+       "code": true
+      },
+      {
+       "text": " é uma lista de designators de array da forma "
+      },
+      {
+       "text": "[",
+       "code": true
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": "constant-expression",
+       "code": true
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": "]",
+       "code": true
+      },
+      {
+       "text": " ou de designators de membro de struct/union da forma "
+      },
+      {
+       "text": ".",
+       "code": true
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": "identifier",
+       "code": true
+      },
+      {
+       "text": " ; veja "
+      },
+      {
+       "text": "inicialização de arrays",
+       "link": {
+        "workId": "linguagem-c-inicializacao",
+        "sectionId": "c-language-array_initialization"
+       }
+      },
+      {
+       "text": " e "
+      },
+      {
+       "text": "inicialização de structs",
+       "link": {
+        "workId": "linguagem-c-inicializacao",
+        "sectionId": "c-language-struct_initialization"
+       }
+      },
+      {
+       "text": ". (desde C99)"
+      }
+     ]
+    },
+    {
+     "id": "c-language-initialization.intro.6",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Observação: além dos initializers, uma "
+      },
+      {
+       "text": "initializer-list",
+       "code": true
+      },
+      {
+       "text": " entre chaves pode aparecer em "
+      },
+      {
+       "text": "compound literals",
+       "link": {
+        "workId": "linguagem-c-expressoes",
+        "sectionId": "c-language-compound_literal"
+       }
+      },
+      {
+       "text": ", que são expressões da forma:"
+      }
+     ]
+    },
+    {
+     "id": "c-language-initialization.intro.7",
+     "type": "code",
+     "language": "c",
+     "codeContent": "( type ) { initializer-list }\n( type ) { }   (since C23)"
+    },
+    {
+     "id": "c-language-initialization.Explanation.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Explicação"
+      }
+     ]
+    },
+    {
+     "id": "c-language-initialization.Explanation.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "O initializer especifica o valor inicial guardado num objeto."
+      }
+     ]
+    },
+    {
+     "id": "c-language-initialization.Explicit_initialization.0",
+     "type": "heading",
+     "headingLevel": 4,
+     "segments": [
+      {
+       "text": "Inicialização explícita"
+      }
+     ]
+    },
+    {
+     "id": "c-language-initialization.Explicit_initialization.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Se há initializer, veja"
+      }
+     ]
+    },
+    {
+     "id": "c-language-initialization.Explicit_initialization.2",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "inicialização de escalares",
+        "link": {
+         "workId": "linguagem-c-inicializacao",
+         "sectionId": "c-language-scalar_initialization"
+        }
+       },
+       {
+        "text": ", para a inicialização de tipos escalares"
+       }
+      ],
+      [
+       {
+        "text": "inicialização de arrays",
+        "link": {
+         "workId": "linguagem-c-inicializacao",
+         "sectionId": "c-language-array_initialization"
+        }
+       },
+       {
+        "text": ", para a inicialização de tipos array"
+       }
+      ],
+      [
+       {
+        "text": "inicialização de structs",
+        "link": {
+         "workId": "linguagem-c-inicializacao",
+         "sectionId": "c-language-struct_initialization"
+        }
+       },
+       {
+        "text": ", para a inicialização de tipos struct e union."
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-initialization.Implicit_initialization.0",
+     "type": "heading",
+     "headingLevel": 4,
+     "segments": [
+      {
+       "text": "Inicialização implícita"
+      }
+     ]
+    },
+    {
+     "id": "c-language-initialization.Implicit_initialization.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Se não há initializer:"
+      }
+     ]
+    },
+    {
+     "id": "c-language-initialization.Implicit_initialization.2",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "objetos com automatic "
+       },
+       {
+        "text": "storage duration",
+        "link": {
+         "workId": "linguagem-c-declaracoes",
+         "sectionId": "c-language-storage_duration"
+        }
+       },
+       {
+        "text": " são inicializados com valores indeterminados (que podem ser "
+       },
+       {
+        "text": "trap representations",
+        "link": {
+         "workId": "linguagem-c-basicos",
+         "sectionId": "c-language-object"
+        }
+       },
+       {
+        "text": ")"
+       }
+      ],
+      [
+       {
+        "text": "objetos com static e thread-local "
+       },
+       {
+        "text": "storage duration",
+        "link": {
+         "workId": "linguagem-c-declaracoes",
+         "sectionId": "c-language-storage_duration"
+        }
+       },
+       {
+        "text": " recebem empty initialization"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-initialization.Empty_initialization.0",
+     "type": "heading",
+     "headingLevel": 4,
+     "segments": [
+      {
+       "text": "Empty initialization"
+      }
+     ]
+    },
+    {
+     "id": "c-language-initialization.Empty_initialization.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Um objeto recebe empty initialization se for inicializado explicitamente pelo initializer "
+      },
+      {
+       "text": "= {}",
+       "code": true
+      },
+      {
+       "text": ". (desde C23)"
+      }
+     ]
+    },
+    {
+     "id": "c-language-initialization.Empty_initialization.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Em alguns casos, um objeto recebe empty initialization se não for inicializado explicitamente, isto é:"
+      }
+     ]
+    },
+    {
+     "id": "c-language-initialization.Empty_initialization.3",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "ponteiros são inicializados com o valor de null pointer do tipo deles"
+       }
+      ],
+      [
+       {
+        "text": "objetos de tipos inteiros são inicializados com zero sem sinal"
+       }
+      ],
+      [
+       {
+        "text": "objetos de tipos de ponto flutuante são inicializados com zero positivo"
+       }
+      ],
+      [
+       {
+        "text": "todos os elementos de arrays, todos os membros de structs e o primeiro membro de unions recebem empty initialization, recursivamente, e todos os padding bits são inicializados com zero"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-initialization.Empty_initialization.4",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "(nas plataformas em que os valores de null pointer e os zeros de ponto flutuante são representados com todos os bits em zero, essa forma de inicialização dos objetos estáticos costuma ser implementada pondo-os na seção .bss da imagem do programa)"
+      }
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-language-initialization.Notes.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Notas"
+      }
+     ]
+    },
+    {
+     "id": "c-language-initialization.Notes.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Ao inicializar um objeto com static ou thread-local "
+      },
+      {
+       "text": "storage duration",
+       "link": {
+        "workId": "linguagem-c-declaracoes",
+        "sectionId": "c-language-storage_duration"
+       }
+      },
+      {
+       "text": ", toda "
+      },
+      {
+       "text": "expression",
+       "code": true
+      },
+      {
+       "text": " no initializer deve ser uma "
+      },
+      {
+       "text": "constant expression",
+       "link": {
+        "workId": "linguagem-c-expressoes",
+        "sectionId": "c-language-constant_expression"
+       }
+      },
+      {
+       "text": " ou uma "
+      },
+      {
+       "text": "string literal",
+       "link": {
+        "workId": "linguagem-c-expressoes",
+        "sectionId": "c-language-string_literal"
+       }
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "id": "c-language-initialization.Notes.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Initializers não podem ser usados em declarações de objetos de incomplete type, de VLAs e de objetos de block scope com linkage."
+      }
+     ]
+    },
+    {
+     "id": "c-language-initialization.Notes.3",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Os valores iniciais dos parâmetros de função são estabelecidos como se por atribuição a partir dos argumentos de uma "
+      },
+      {
+       "text": "chamada de função",
+       "link": {
+        "workId": "linguagem-c-expressoes",
+        "sectionId": "c-language-operator_other",
+        "blockId": "c-language-operator_other.Function_call.0"
+       }
+      },
+      {
+       "text": ", e não por inicialização."
+      }
+     ]
+    },
+    {
+     "id": "c-language-initialization.Notes.4",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Se um valor indeterminado é usado como argumento de qualquer chamada da biblioteca padrão, o comportamento é indefinido. Fora isso, o resultado de qualquer expressão que envolva valores indeterminados é um valor indeterminado (por exemplo, com "
+      },
+      {
+       "text": "int n;",
+       "code": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "n",
+       "code": true
+      },
+      {
+       "text": " pode não ser igual a si mesmo na comparação e pode parecer mudar de valor em leituras seguidas)"
+      }
+     ]
+    },
+    {
+     "id": "c-language-initialization.Notes.5",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Não há em C uma construção especial que corresponda à "
+      },
+      {
+       "text": "value initialization",
+       "link": {
+        "url": "https://en.cppreference.com/w/cpp/language/value_initialization"
+       }
+      },
+      {
+       "text": " do C++; no entanto, "
+      },
+      {
+       "text": "= {0}",
+       "code": true
+      },
+      {
+       "text": " (ou "
+      },
+      {
+       "text": "(T){0}",
+       "code": true
+      },
+      {
+       "text": " em compound literals) (desde C99) pode ser usado no lugar dela, já que a norma de C não permite structs vazias, unions vazias nem arrays de tamanho zero. (até C23)"
+      }
+     ]
+    },
+    {
+     "id": "c-language-initialization.Notes.6",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "O initializer vazio "
+      },
+      {
+       "text": "= {}",
+       "code": true
+      },
+      {
+       "text": " (ou "
+      },
+      {
+       "text": "(T){}",
+       "code": true
+      },
+      {
+       "text": " em compound literals) pode ser usado para obter a mesma semântica da "
+      },
+      {
+       "text": "value initialization",
+       "link": {
+        "url": "https://en.cppreference.com/w/cpp/language/value_initialization"
+       }
+      },
+      {
+       "text": " do C++. (desde C23)"
+      }
+     ]
+    },
+    {
+     "id": "c-language-initialization.Example.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Exemplo"
+      }
+     ]
+    },
+    {
+     "id": "c-language-initialization.Example.1",
+     "type": "code",
+     "language": "c",
+     "codeContent": "#include <stdlib.h>\nint a[2]; // initializes a to {0, 0}\nint main(void)\n{\n    int i;          // initializes i to an indeterminate value\n    static int j;   // initializes j to 0\n    int k = 1;      // initializes k to 1\n\n    // initializes int x[3] to 1,3,5\n    // initializes int* p to &x[0]\n    int x[] = { 1, 3, 5 }, *p = x;\n\n    // initializes w (an array of two structs) to\n    // { { {1,0,0}, 0}, { {2,0,0}, 0} }\n    struct {int a[3], b;} w[] = {[0].a = {1}, [1].a[0] = 2};\n\n    // function call expression can be used for a local variable\n    char* ptr = malloc(10);\n    free(ptr);\n\n//  Error: objects with static storage duration require constant initializers\n//  static char* ptr = malloc(10);\n\n//  Error: VLA cannot be initialized\n//  int vla[n] = {0};\n}",
+     "runnable": true
+    },
+    {
+     "id": "c-language-initialization.References.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Referências"
+      }
+     ],
+     "collapsed": true
+    },
+    {
+     "id": "c-language-initialization.References.1",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Norma C17 (ISO/IEC 9899:2018):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-initialization.References.2",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.7.9 Initialization (p: 100-105)"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-language-initialization.References.3",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Norma C11 (ISO/IEC 9899:2011):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-initialization.References.4",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.7.9 Initialization (p: 139-144)"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-language-initialization.References.5",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Norma C99 (ISO/IEC 9899:1999):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-initialization.References.6",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.7.8 Initialization (p: 125-130)"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-language-initialization.References.7",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Norma C89/C90 (ISO/IEC 9899:1990):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-initialization.References.8",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.5.7 Initialization"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-language-initialization.See_also.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Veja também"
+      }
+     ]
+    },
+    {
+     "id": "c-language-initialization.See_also.1",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Documentação de C++",
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/language/initialization"
+        }
+       },
+       {
+        "text": " sobre inicialização"
+       }
+      ]
+     ]
+    }
+   ],
+   "sourceUrl": "https://en.cppreference.com/w/c/language/initialization"
+  },
+  {
+   "id": "c-language-scalar_initialization",
+   "order": 3,
+   "title": "Inicialização de escalares",
+   "estimatedMin": 2,
+   "blocks": [
+    {
+     "id": "c-language-scalar_initialization.intro.0",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Ao "
+      },
+      {
+       "text": "inicializar",
+       "link": {
+        "workId": "linguagem-c-inicializacao",
+        "sectionId": "c-language-initialization"
+       }
+      },
+      {
+       "text": " um objeto de "
+      },
+      {
+       "text": "tipo escalar",
+       "link": {
+        "workId": "linguagem-c-basicos",
+        "sectionId": "c-language-type",
+        "blockId": "c-language-type.Type_groups.0"
+       }
+      },
+      {
+       "text": ", o initializer deve ser uma única expressão"
+      }
+     ]
+    },
+    {
+     "id": "c-language-scalar_initialization.intro.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "O initializer de um escalar (um objeto de tipo inteiro, incluindo booleanos e enumerated types; de tipo de ponto flutuante, incluindo complexos e imaginários; ou de tipo ponteiro, incluindo ponteiro para função) deve ser uma única expressão, opcionalmente entre chaves, ou um initializer vazio (desde C23):"
+      }
+     ]
+    },
+    {
+     "id": "c-language-scalar_initialization.intro.2",
+     "type": "code",
+     "language": "c",
+     "codeContent": "= expression   (1)\n= { expression }   (2)\n= { }   (3) (since C23)"
+    },
+    {
+     "id": "c-language-scalar_initialization.intro.3",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "1,2) A expressão é avaliada, e o valor dela, depois da "
+      },
+      {
+       "text": "conversão como se por atribuição",
+       "link": {
+        "workId": "linguagem-c-expressoes",
+        "sectionId": "c-language-conversion"
+       }
+      },
+      {
+       "text": " para o tipo do objeto, passa a ser o valor inicial do objeto inicializado."
+      }
+     ]
+    },
+    {
+     "id": "c-language-scalar_initialization.intro.4",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "3) O objeto recebe "
+      },
+      {
+       "text": "empty initialization",
+       "link": {
+        "workId": "linguagem-c-inicializacao",
+        "sectionId": "c-language-initialization",
+        "blockId": "c-language-initialization.Empty_initialization.0"
+       }
+      },
+      {
+       "text": ", isto é, é inicializado com o zero numérico, num objeto de tipo aritmético ou enumeration, ou com o valor de null pointer, num objeto de tipo ponteiro."
+      }
+     ]
+    },
+    {
+     "id": "c-language-scalar_initialization.Notes.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Notas"
+      }
+     ]
+    },
+    {
+     "id": "c-language-scalar_initialization.Notes.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Por causa das regras que valem para as conversões como se por atribuição, os qualifiers "
+      },
+      {
+       "text": "const",
+       "code": true,
+       "link": {
+        "workId": "linguagem-c-declaracoes",
+        "sectionId": "c-language-const"
+       }
+      },
+      {
+       "text": " e "
+      },
+      {
+       "text": "volatile",
+       "code": true,
+       "link": {
+        "workId": "linguagem-c-declaracoes",
+        "sectionId": "c-language-volatile"
+       }
+      },
+      {
+       "text": " do tipo declarado são ignorados ao determinar para qual tipo converter a "
+      },
+      {
+       "text": "expression",
+       "code": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "id": "c-language-scalar_initialization.Notes.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Veja "
+      },
+      {
+       "text": "inicialização",
+       "link": {
+        "workId": "linguagem-c-inicializacao",
+        "sectionId": "c-language-initialization"
+       }
+      },
+      {
+       "text": " para as regras que valem quando não se usa initializer."
+      }
+     ]
+    },
+    {
+     "id": "c-language-scalar_initialization.Notes.3",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Como em todas as outras inicializações, "
+      },
+      {
+       "text": "expression",
+       "code": true
+      },
+      {
+       "text": " deve ser uma "
+      },
+      {
+       "text": "constant expression",
+       "link": {
+        "workId": "linguagem-c-expressoes",
+        "sectionId": "c-language-constant_expression"
+       }
+      },
+      {
+       "text": " ao inicializar objetos com static ou thread-local "
+      },
+      {
+       "text": "storage duration",
+       "link": {
+        "workId": "linguagem-c-declaracoes",
+        "sectionId": "c-language-storage_duration"
+       }
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "id": "c-language-scalar_initialization.Notes.4",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "A "
+      },
+      {
+       "text": "expression",
+       "code": true
+      },
+      {
+       "text": " não pode ser um "
+      },
+      {
+       "text": "operador vírgula",
+       "link": {
+        "workId": "linguagem-c-expressoes",
+        "sectionId": "c-language-operator_other",
+        "blockId": "c-language-operator_other.Comma_operator.0"
+       }
+      },
+      {
+       "text": " (a não ser entre parênteses), porque a vírgula no nível mais alto seria interpretada como o começo do declarator seguinte."
+      }
+     ]
+    },
+    {
+     "id": "c-language-scalar_initialization.Notes.5",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Ao inicializar objetos de tipo de ponto flutuante, todos os cálculos dos objetos com automatic "
+      },
+      {
+       "text": "storage duration",
+       "link": {
+        "workId": "linguagem-c-declaracoes",
+        "sectionId": "c-language-storage_duration"
+       }
+      },
+      {
+       "text": " são feitos como se na execução e são afetados pelo "
+      },
+      {
+       "text": "arredondamento atual",
+       "link": {
+        "url": "https://en.cppreference.com/w/c/numeric/fenv/FE_round"
+       }
+      },
+      {
+       "text": "; os erros de ponto flutuante são informados como especificado em "
+      },
+      {
+       "text": "math_errhandling",
+       "code": true,
+       "link": {
+        "url": "https://en.cppreference.com/w/c/numeric/math/math_errhandling"
+       }
+      },
+      {
+       "text": ". Nos objetos com static e thread-local storage duration, os cálculos são feitos como se na compilação, e nenhuma exceção é gerada:"
+      }
+     ]
+    },
+    {
+     "id": "c-language-scalar_initialization.Notes.6",
+     "type": "code",
+     "language": "c",
+     "codeContent": "void f(void)\n{\n#pragma STDC FENV_ACCESS ON\n    static float v = 1.1e75; // does not raise exceptions: static init\n\n    float u[] = { 1.1e75 }; // raises FE_INEXACT\n    float w = 1.1e75;       // raises FE_INEXACT\n\n    double x = 1.1e75; // may raise FE_INEXACT (depends on FLT_EVAL_METHOD)\n    float y = 1.1e75f; // may raise FE_INEXACT (depends on FLT_EVAL_METHOD)\n\n    long double z = 1.1e75; // does not raise exceptions (conversion is exact)\n}"
+    },
+    {
+     "id": "c-language-scalar_initialization.Example.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Exemplo"
+      }
+     ]
+    },
+    {
+     "id": "c-language-scalar_initialization.Example.1",
+     "type": "code",
+     "language": "c",
+     "codeContent": "#include <stdbool.h>\nint main(void)\n{\n    bool b = true;\n    const double d = 3.14;\n    int k = 3.15; // conversion from double to int\n    int n = {12}, // optional braces\n       *p = &n,   // non-constant expression OK for automatic variable\n       (*fp)(void) = main;\n    enum {RED, BLUE} e = RED; // enumerations are scalar types as well\n}",
+     "runnable": true
+    },
+    {
+     "id": "c-language-scalar_initialization.References.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Referências"
+      }
+     ],
+     "collapsed": true
+    },
+    {
+     "id": "c-language-scalar_initialization.References.1",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Norma C17 (ISO/IEC 9899:2018):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-scalar_initialization.References.2",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.7.9/11 Initialization (p: 101)"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-language-scalar_initialization.References.3",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Norma C11 (ISO/IEC 9899:2011):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-scalar_initialization.References.4",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.7.9/11 Initialization (p: 140)"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-language-scalar_initialization.References.5",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Norma C99 (ISO/IEC 9899:1999):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-scalar_initialization.References.6",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.7.8/11 Initialization (p: 126)"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-language-scalar_initialization.References.7",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Norma C89/C90 (ISO/IEC 9899:1990):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-scalar_initialization.References.8",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.5.7 Initialization"
+       }
+      ]
+     ],
+     "indent": 1
+    }
+   ],
+   "sourceUrl": "https://en.cppreference.com/w/c/language/scalar_initialization"
+  },
+  {
+   "id": "c-language-array_initialization",
+   "order": 4,
+   "title": "Inicialização de arrays",
+   "estimatedMin": 6,
+   "blocks": [
+    {
+     "id": "c-language-array_initialization.intro.0",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Ao "
+      },
+      {
+       "text": "inicializar",
+       "link": {
+        "workId": "linguagem-c-inicializacao",
+        "sectionId": "c-language-initialization"
+       }
+      },
+      {
+       "text": " um objeto de tipo "
+      },
+      {
+       "text": "array",
+       "link": {
+        "workId": "linguagem-c-declaracoes",
+        "sectionId": "c-language-array"
+       }
+      },
+      {
+       "text": ", o initializer deve ser uma "
+      },
+      {
+       "text": "string literal",
+       "link": {
+        "workId": "linguagem-c-expressoes",
+        "sectionId": "c-language-string_literal"
+       }
+      },
+      {
+       "text": " (opcionalmente entre chaves) ou uma lista entre chaves de initializers dos elementos do array:"
+      }
+     ]
+    },
+    {
+     "id": "c-language-array_initialization.intro.1",
+     "type": "code",
+     "language": "c",
+     "codeContent": "= string-literal   (1)\n= { expression , ... }   (2) (until C99)\n= { designator(optional) expression , ... }   (2) (since C99)\n= { }   (3) (since C23)"
+    },
+    {
+     "id": "c-language-array_initialization.intro.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "1) initializer string literal, para arrays de caracteres e de caracteres largos"
+      }
+     ]
+    },
+    {
+     "id": "c-language-array_initialization.intro.3",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "2) lista de expressões constantes (até C99) separadas por vírgula, que são os initializers dos elementos do array, opcionalmente com designators de array da forma "
+      },
+      {
+       "text": "[",
+       "code": true
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": "constant-expression",
+       "code": true
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": "]",
+       "code": true
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": "=",
+       "code": true
+      },
+      {
+       "text": " (desde C99)"
+      }
+     ]
+    },
+    {
+     "id": "c-language-array_initialization.intro.4",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "3) o initializer vazio aplica empty initialization a todos os elementos do array"
+      }
+     ]
+    },
+    {
+     "id": "c-language-array_initialization.intro.5",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Arrays de tamanho conhecido e arrays de tamanho desconhecido podem ser inicializados, mas VLAs não (desde C99) (até C23). Um VLA só pode receber empty initialization. (desde C23)"
+      }
+     ]
+    },
+    {
+     "id": "c-language-array_initialization.intro.6",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Todos os elementos do array que não são inicializados explicitamente recebem "
+      },
+      {
+       "text": "empty initialization",
+       "link": {
+        "workId": "linguagem-c-inicializacao",
+        "sectionId": "c-language-initialization",
+        "blockId": "c-language-initialization.Empty_initialization.0"
+       }
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "id": "c-language-array_initialization.Initialization_from_strings.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Inicialização a partir de strings"
+      }
+     ]
+    },
+    {
+     "id": "c-language-array_initialization.Initialization_from_strings.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Uma "
+      },
+      {
+       "text": "string literal",
+       "link": {
+        "workId": "linguagem-c-expressoes",
+        "sectionId": "c-language-string_literal"
+       }
+      },
+      {
+       "text": " (opcionalmente entre chaves) pode ser usada como initializer de um array de tipo correspondente:"
+      }
+     ]
+    },
+    {
+     "id": "c-language-array_initialization.Initialization_from_strings.2",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "string literals comuns e string literals UTF-8 (desde C11) podem inicializar arrays de qualquer tipo caractere ("
+       },
+       {
+        "text": "char",
+        "code": true
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "signed char",
+        "code": true
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "unsigned char",
+        "code": true
+       },
+       {
+        "text": ")"
+       }
+      ],
+      [
+       {
+        "text": "wide string literals com prefixo L podem ser usadas para inicializar arrays de qualquer compatible type (ignorando as cv-qualifications) com "
+       },
+       {
+        "text": "wchar_t",
+        "code": true
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-array_initialization.Initialization_from_strings.3",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "wide string literals com prefixo u podem ser usadas para inicializar arrays de qualquer compatible type (ignorando as cv-qualifications) com "
+       },
+       {
+        "text": "char16_t",
+        "code": true
+       },
+       {
+        "text": " (desde C11)"
+       }
+      ],
+      [
+       {
+        "text": "wide string literals com prefixo U podem ser usadas para inicializar arrays de qualquer compatible type (ignorando as cv-qualifications) com "
+       },
+       {
+        "text": "char32_t",
+        "code": true
+       },
+       {
+        "text": " (desde C11)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-array_initialization.Initialization_from_strings.4",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Os bytes sucessivos da string literal, ou os caracteres largos sucessivos da wide string literal, incluindo o byte ou caractere nulo do fim, inicializam os elementos do array:"
+      }
+     ]
+    },
+    {
+     "id": "c-language-array_initialization.Initialization_from_strings.5",
+     "type": "code",
+     "language": "c",
+     "codeContent": "char str[] = \"abc\"; // str has type char[4] and holds 'a', 'b', 'c', '\\0'\nwchar_t wstr[4] = L\"猫\"; // str has type wchar_t[4] and holds L'猫', '\\0', '\\0', '\\0'"
+    },
+    {
+     "id": "c-language-array_initialization.Initialization_from_strings.6",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Se o tamanho do array é conhecido, ele pode ser uma unidade menor que o tamanho da string literal; nesse caso, o caractere nulo do fim é ignorado:"
+      }
+     ]
+    },
+    {
+     "id": "c-language-array_initialization.Initialization_from_strings.7",
+     "type": "code",
+     "language": "c",
+     "codeContent": "char str[3] = \"abc\"; // str has type char[3] and holds 'a', 'b', 'c'"
+    },
+    {
+     "id": "c-language-array_initialization.Initialization_from_strings.8",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Note que o conteúdo de um array assim pode ser modificado, ao contrário do que acontece ao acessar uma string literal diretamente com "
+      },
+      {
+       "text": "char* str = \"abc\";",
+       "code": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "id": "c-language-array_initialization.Initialization_from_brace-enclosed_lists.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Inicialização a partir de listas entre chaves"
+      }
+     ]
+    },
+    {
+     "id": "c-language-array_initialization.Initialization_from_brace-enclosed_lists.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Quando um array é inicializado com uma lista de initializers entre chaves, o primeiro initializer da lista inicializa o elemento de índice zero (a não ser que haja um designator) (desde C99), e cada initializer seguinte sem designator (desde C99) inicializa o elemento de índice uma unidade maior que o do elemento inicializado pelo initializer anterior."
+      }
+     ]
+    },
+    {
+     "id": "c-language-array_initialization.Initialization_from_brace-enclosed_lists.2",
+     "type": "code",
+     "language": "c",
+     "codeContent": "int x[] = {1,2,3}; // x has type int[3] and holds 1,2,3\nint y[5] = {1,2,3}; // y has type int[5] and holds 1,2,3,0,0\nint z[4] = {1}; // z has type int[4] and holds 1,0,0,0\nint w[3] = {0}; // w has type int[3] and holds all zeroes"
+    },
+    {
+     "id": "c-language-array_initialization.Initialization_from_brace-enclosed_lists.3",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "É um erro fornecer mais initializers que elementos ao inicializar um array de tamanho conhecido (exceto ao inicializar arrays de caracteres a partir de string literals)."
+      }
+     ]
+    },
+    {
+     "id": "c-language-array_initialization.Initialization_from_brace-enclosed_lists.4",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Um designator faz o initializer seguinte inicializar o elemento do array indicado pelo designator. A inicialização então segue em ordem, a partir do elemento seguinte ao indicado pelo designator. (desde C99)"
+      }
+     ]
+    },
+    {
+     "id": "c-language-array_initialization.Initialization_from_brace-enclosed_lists.5",
+     "type": "code",
+     "language": "c",
+     "codeContent": "int n[5] = {[4]=5,[0]=1,2,3,4}; // holds 1,2,3,4,5\n\nint a[MAX] = { // starts initializing a[0] = 1, a[1] = 3, ...\n    1, 3, 5, 7, 9, [MAX-5] = 8, 6, 4, 2, 0\n};\n// for MAX=6,  array holds 1,8,6,4,2,0\n// for MAX=13, array holds 1,3,5,7,9,0,0,0,8,6,4,2,0 (\"sparse array\")"
+    },
+    {
+     "id": "c-language-array_initialization.Initialization_from_brace-enclosed_lists.6",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Ao inicializar um array de tamanho desconhecido, o maior índice para o qual há um initializer determina o tamanho do array declarado."
+      }
+     ]
+    },
+    {
+     "id": "c-language-array_initialization.Nested_arrays.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Arrays aninhados"
+      }
+     ]
+    },
+    {
+     "id": "c-language-array_initialization.Nested_arrays.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Se os elementos de um array são arrays, structs ou unions, os initializers correspondentes na lista entre chaves são quaisquer initializers válidos para esses membros, exceto que as chaves deles podem ser omitidas da seguinte forma:"
+      }
+     ]
+    },
+    {
+     "id": "c-language-array_initialization.Nested_arrays.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Se o initializer aninhado começa com uma chave de abertura, todo o initializer aninhado, até a chave de fechamento, inicializa o elemento correspondente do array:"
+      }
+     ]
+    },
+    {
+     "id": "c-language-array_initialization.Nested_arrays.3",
+     "type": "code",
+     "language": "c",
+     "codeContent": "int y[4][3] = { // array of 4 arrays of 3 ints each (4x3 matrix)\n    { 1 },      // row 0 initialized to {1, 0, 0}\n    { 0, 1 },   // row 1 initialized to {0, 1, 0}\n    { [2]=1 },  // row 2 initialized to {0, 0, 1}\n};              // row 3 initialized to {0, 0, 0}"
+    },
+    {
+     "id": "c-language-array_initialization.Nested_arrays.4",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Se o initializer aninhado não começa com uma chave de abertura, só são tirados da lista os initializers necessários para os elementos ou membros do subarray, struct ou union; os initializers que sobram ficam para inicializar o próximo elemento do array:"
+      }
+     ]
+    },
+    {
+     "id": "c-language-array_initialization.Nested_arrays.5",
+     "type": "code",
+     "language": "c",
+     "codeContent": "int y[4][3] = {    // array of 4 arrays of 3 ints each (4x3 matrix)\n1, 3, 5, 2, 4, 6, 3, 5, 7 // row 0 initialized to {1, 3, 5}\n};                        // row 1 initialized to {2, 4, 6}\n                          // row 2 initialized to {3, 5, 7}\n                          // row 3 initialized to {0, 0, 0}\n\nstruct { int a[3], b; } w[] = { { 1 }, 2 }; // array of structs\n   // { 1 } is taken to be a fully-braced initializer for element #0 of the array\n   // that element is initialized to { {1, 0, 0}, 0}\n   // 2 is taken to be the first initialized for element #1 of the array\n   // that element is initialized { {2, 0, 0}, 0}"
+    },
+    {
+     "id": "c-language-array_initialization.Nested_arrays.6",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Designators de array podem ser aninhados; a constant expression entre colchetes dos arrays aninhados vem depois da constant expression entre colchetes do array externo: (desde C99)"
+      }
+     ]
+    },
+    {
+     "id": "c-language-array_initialization.Nested_arrays.7",
+     "type": "code",
+     "language": "c",
+     "codeContent": "int y[4][3] = {[0][0]=1, [1][1]=1, [2][0]=1};  // row 0 initialized to {1, 0, 0}\n                                               // row 1 initialized to {0, 1, 0}\n                                               // row 2 initialized to {1, 0, 0}\n                                               // row 3 initialized to {0, 0, 0}"
+    },
+    {
+     "id": "c-language-array_initialization.Notes.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Notas"
+      }
+     ]
+    },
+    {
+     "id": "c-language-array_initialization.Notes.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "A "
+      },
+      {
+       "text": "ordem de avaliação",
+       "link": {
+        "workId": "linguagem-c-expressoes",
+        "sectionId": "c-language-eval_order"
+       }
+      },
+      {
+       "text": " das subexpressões num initializer de array é indeterminately sequenced em C (mas não em C++, desde o C++11):"
+      }
+     ]
+    },
+    {
+     "id": "c-language-array_initialization.Notes.2",
+     "type": "code",
+     "language": "c",
+     "codeContent": "int n = 1;\nint a[2] = {n++, n++}; // unspecified, but well-defined behavior,\n                       // n is incremented twice (in arbitrary order)\n                       // a initialized to {1, 2} and to {2, 1} are both valid\nputs((char[4]){'0'+n} + n++); // undefined behavior:\n                              // increment and read from n are unsequenced"
+    },
+    {
+     "id": "c-language-array_initialization.Notes.3",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Em C, a lista entre chaves de um initializer não pode ser vazia. O C++ permite lista vazia: (até C23)"
+      }
+     ]
+    },
+    {
+     "id": "c-language-array_initialization.Notes.4",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Um initializer vazio pode ser usado para inicializar um array: (desde C23)"
+      }
+     ]
+    },
+    {
+     "id": "c-language-array_initialization.Notes.5",
+     "type": "code",
+     "language": "c",
+     "codeContent": "int a[3] = {0}; // valid C and C++ way to zero-out a block-scope array\nint a[3] = {}; // valid C++ way to zero-out a block-scope array; valid in C since C23"
+    },
+    {
+     "id": "c-language-array_initialization.Notes.6",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Como em todas as outras "
+      },
+      {
+       "text": "inicializações",
+       "link": {
+        "workId": "linguagem-c-inicializacao",
+        "sectionId": "c-language-initialization"
+       }
+      },
+      {
+       "text": ", toda expressão da lista de initializers deve ser uma "
+      },
+      {
+       "text": "constant expression",
+       "link": {
+        "workId": "linguagem-c-expressoes",
+        "sectionId": "c-language-constant_expression"
+       }
+      },
+      {
+       "text": " ao inicializar arrays com static ou thread-local "
+      },
+      {
+       "text": "storage duration",
+       "link": {
+        "workId": "linguagem-c-declaracoes",
+        "sectionId": "c-language-storage_duration"
+       }
+      },
+      {
+       "text": ":"
+      }
+     ]
+    },
+    {
+     "id": "c-language-array_initialization.Notes.7",
+     "type": "code",
+     "language": "c",
+     "codeContent": "static char* p[2] = {malloc(1), malloc(2)}; // error"
+    },
+    {
+     "id": "c-language-array_initialization.Example.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Exemplo"
+      }
+     ]
+    },
+    {
+     "id": "c-language-array_initialization.Example.1",
+     "type": "code",
+     "language": "c",
+     "codeContent": "int main(void)\n{\n    // The following four array declarations are the same\n    short q1[4][3][2] = {\n        { 1 },\n        { 2, 3 },\n        { 4, 5, 6 }\n    };\n\n    short q2[4][3][2] = {1, 0, 0, 0, 0, 0, 2, 3, 0, 0, 0, 0, 4, 5, 6};\n\n    short q3[4][3][2] = {\n        {\n            { 1 },\n        },\n        {\n            { 2, 3 },\n        },\n        {\n            { 4, 5 },\n            { 6 },\n        }\n    };\n\n    short q4[4][3][2] = {1, [1]=2, 3, [2]=4, 5, 6};\n\n\n    // Character names can be associated with enumeration constants\n    // using arrays with designators:\n    enum { RED, GREEN, BLUE };\n    const char *nm[] = {\n        [RED] = \"red\",\n        [GREEN] = \"green\",\n        [BLUE] = \"blue\",\n    };\n}",
+     "runnable": true
+    },
+    {
+     "id": "c-language-array_initialization.References.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Referências"
+      }
+     ],
+     "collapsed": true
+    },
+    {
+     "id": "c-language-array_initialization.References.1",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Norma C17 (ISO/IEC 9899:2018):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-array_initialization.References.2",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.7.9/12-39 Initialization (p: 101-105)"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-language-array_initialization.References.3",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Norma C11 (ISO/IEC 9899:2011):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-array_initialization.References.4",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.7.9/12-38 Initialization (p: 140-144)"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-language-array_initialization.References.5",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Norma C99 (ISO/IEC 9899:1999):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-array_initialization.References.6",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.7.8/12-38 Initialization (p: 126-130)"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-language-array_initialization.References.7",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Norma C89/C90 (ISO/IEC 9899:1990):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-array_initialization.References.8",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.5.7 Initialization"
+       }
+      ]
+     ],
+     "indent": 1
+    }
+   ],
+   "sourceUrl": "https://en.cppreference.com/w/c/language/array_initialization"
+  },
+  {
+   "id": "c-language-struct_initialization",
+   "order": 5,
+   "title": "Inicialização de structs e unions",
+   "estimatedMin": 6,
+   "blocks": [
+    {
+     "id": "c-language-struct_initialization.intro.0",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Ao "
+      },
+      {
+       "text": "inicializar",
+       "link": {
+        "workId": "linguagem-c-inicializacao",
+        "sectionId": "c-language-initialization"
+       }
+      },
+      {
+       "text": " um objeto de tipo "
+      },
+      {
+       "text": "struct",
+       "link": {
+        "workId": "linguagem-c-declaracoes",
+        "sectionId": "c-language-struct"
+       }
+      },
+      {
+       "text": " ou "
+      },
+      {
+       "text": "union",
+       "link": {
+        "workId": "linguagem-c-declaracoes",
+        "sectionId": "c-language-union"
+       }
+      },
+      {
+       "text": ", o initializer deve ser uma lista não vazia, (até C23) entre chaves, de initializers dos membros, separados por vírgula:"
+      }
+     ]
+    },
+    {
+     "id": "c-language-struct_initialization.intro.1",
+     "type": "code",
+     "language": "c",
+     "codeContent": "= { expression , ... }   (1) (until C99)\n= { designator(optional) expression , ... }   (2) (since C99)\n= { }   (3) (since C23)"
+    },
+    {
+     "id": "c-language-struct_initialization.intro.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "onde o "
+      },
+      {
+       "text": "designator",
+       "code": true
+      },
+      {
+       "text": " é uma sequência (separada por espaços ou junta) de designators de membro individuais, da forma "
+      },
+      {
+       "text": ".",
+       "code": true
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": "member",
+       "code": true
+      },
+      {
+       "text": ", e de "
+      },
+      {
+       "text": "designators de array",
+       "link": {
+        "workId": "linguagem-c-inicializacao",
+        "sectionId": "c-language-array_initialization"
+       }
+      },
+      {
+       "text": ", da forma "
+      },
+      {
+       "text": "[",
+       "code": true
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": "index",
+       "code": true
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": "]",
+       "code": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "id": "c-language-struct_initialization.intro.3",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Todos os membros que não são inicializados explicitamente recebem "
+      },
+      {
+       "text": "empty initialization",
+       "link": {
+        "workId": "linguagem-c-inicializacao",
+        "sectionId": "c-language-initialization",
+        "blockId": "c-language-initialization.Empty_initialization.0"
+       }
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "id": "c-language-struct_initialization.Explanation.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Explicação"
+      }
+     ]
+    },
+    {
+     "id": "c-language-struct_initialization.Explanation.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Ao inicializar uma "
+      },
+      {
+       "text": "union",
+       "link": {
+        "workId": "linguagem-c-declaracoes",
+        "sectionId": "c-language-union"
+       }
+      },
+      {
+       "text": ", a lista de initializers deve ter um único membro, que inicializa o primeiro membro da union, a não ser que se use um designated initializer (desde C99)."
+      }
+     ]
+    },
+    {
+     "id": "c-language-struct_initialization.Explanation.2",
+     "type": "code",
+     "language": "c",
+     "codeContent": "union { int x; char c[4]; }\n  u = {1},           // makes u.x active with value 1\n u2 = { .c={'\\1'} }; // makes u2.c active with value {'\\1','\\0','\\0','\\0'}"
+    },
+    {
+     "id": "c-language-struct_initialization.Explanation.3",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Ao inicializar uma "
+      },
+      {
+       "text": "struct",
+       "link": {
+        "workId": "linguagem-c-declaracoes",
+        "sectionId": "c-language-struct"
+       }
+      },
+      {
+       "text": ", o primeiro initializer da lista inicializa o primeiro membro declarado (a não ser que haja um designator) (desde C99), e todos os initializers seguintes sem designator (desde C99) inicializam os membros da struct declarados depois daquele inicializado pela expressão anterior."
+      }
+     ]
+    },
+    {
+     "id": "c-language-struct_initialization.Explanation.4",
+     "type": "code",
+     "language": "c",
+     "codeContent": "struct point {double x,y,z;} p = {1.2, 1.3}; // p.x=1.2, p.y=1.3, p.z=0.0\ndiv_t answer = {.quot = 2, .rem = -1 };      // order of elements in div_t may vary"
+    },
+    {
+     "id": "c-language-struct_initialization.Explanation.5",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Um designator faz o initializer seguinte inicializar o membro da struct indicado pelo designator. A inicialização então segue na ordem de declaração, a partir do elemento declarado logo depois do indicado pelo designator. (desde C99)"
+      }
+     ]
+    },
+    {
+     "id": "c-language-struct_initialization.Explanation.6",
+     "type": "code",
+     "language": "c",
+     "codeContent": "struct {int sec,min,hour,day,mon,year;} z\n   = {.day=31,12,2014,.sec=30,15,17}; // initializes z to {30,15,17,31,12,2014}"
+    },
+    {
+     "id": "c-language-struct_initialization.Explanation.7",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "É um erro fornecer mais initializers que membros."
+      }
+     ]
+    },
+    {
+     "id": "c-language-struct_initialization.Nested_initialization.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Inicialização aninhada"
+      }
+     ]
+    },
+    {
+     "id": "c-language-struct_initialization.Nested_initialization.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Se os membros da struct ou union são arrays, structs ou unions, os initializers correspondentes na lista entre chaves são quaisquer initializers válidos para esses membros, exceto que as chaves deles podem ser omitidas da seguinte forma:"
+      }
+     ]
+    },
+    {
+     "id": "c-language-struct_initialization.Nested_initialization.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Se o initializer aninhado começa com uma chave de abertura, todo o initializer aninhado, até a chave de fechamento, inicializa o objeto membro correspondente. Cada chave de abertura estabelece um novo objeto atual. Os membros do objeto atual são inicializados na ordem natural, a não ser que se usem designators (desde C99): elementos de array na ordem dos índices, membros de struct na ordem de declaração, e só o primeiro membro declarado de qualquer union. Os subobjetos do objeto atual que não foram inicializados explicitamente até a chave de fechamento recebem "
+      },
+      {
+       "text": "empty initialization",
+       "link": {
+        "workId": "linguagem-c-inicializacao",
+        "sectionId": "c-language-initialization",
+        "blockId": "c-language-initialization.Empty_initialization.0"
+       }
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "id": "c-language-struct_initialization.Nested_initialization.3",
+     "type": "code",
+     "language": "c",
+     "codeContent": "struct example {\n    struct addr_t {\n       uint32_t port;\n    } addr;\n    union {\n       uint8_t a8[4];\n       uint16_t a16[2];\n    } in_u;\n};\nstruct example ex = { // start of initializer list for struct example\n                     { // start of initializer list for ex.addr\n                        80 // initialized struct's only member\n                     }, // end of initializer list for ex.addr\n                     { // start of initializer-list for ex.in_u\n                        {127,0,0,1} // initializes first element of the union\n                     } };"
+    },
+    {
+     "id": "c-language-struct_initialization.Nested_initialization.4",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Se o initializer aninhado não começa com uma chave de abertura, só são tirados da lista os initializers necessários para os elementos ou membros do array, struct ou union membro; os initializers que sobram ficam para inicializar o próximo membro da struct:"
+      }
+     ]
+    },
+    {
+     "id": "c-language-struct_initialization.Nested_initialization.5",
+     "type": "code",
+     "language": "c",
+     "codeContent": "struct example ex = {80, 127, 0, 0, 1}; // 80 initializes ex.addr.port\n                                        // 127 initializes ex.in_u.a8[0]\n                                        // 0 initializes ex.in_u.a8[1]\n                                        // 0 initializes ex.in_u.a8[2]\n                                        // 1 initializes ex.in_u.a8[3]"
+    },
+    {
+     "id": "c-language-struct_initialization.Nested_initialization.6",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Quando os designators são aninhados, os designators dos membros vêm depois dos designators das structs, unions ou arrays que os contêm. Dentro de qualquer lista de initializers aninhada entre chaves, o designator mais externo se refere ao objeto atual e seleciona o subobjeto a inicializar só dentro do objeto atual. (desde C99)"
+      }
+     ]
+    },
+    {
+     "id": "c-language-struct_initialization.Nested_initialization.7",
+     "type": "code",
+     "language": "c",
+     "codeContent": "struct example ex2 = { // current object is ex2, designators are for members of example\n                       .in_u.a8[0]=127, 0, 0, 1, .addr=80};\nstruct example ex3 = {80, .in_u={ // changes current object to the union ex.in_u\n                           127,\n                           .a8[2]=1 // this designator refers to the member of in_u\n                      } };"
+    },
+    {
+     "id": "c-language-struct_initialization.Nested_initialization.8",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Se algum subobjeto é inicializado explicitamente duas vezes (o que pode acontecer quando se usam designators), vale o initializer que aparece depois na lista (o initializer anterior pode não ser avaliado):"
+      }
+     ]
+    },
+    {
+     "id": "c-language-struct_initialization.Nested_initialization.9",
+     "type": "code",
+     "language": "c",
+     "codeContent": "struct {int n;} s = {printf(\"a\\n\"), // this may be printed or skipped\n                     .n=printf(\"b\\n\")}; // always printed"
+    },
+    {
+     "id": "c-language-struct_initialization.Nested_initialization.10",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Embora todo subobjeto não inicializado seja inicializado implicitamente, a inicialização implícita de um subobjeto nunca substitui a inicialização explícita do mesmo subobjeto, se ela apareceu antes na lista de initializers (escolha o clang para ver a saída correta):"
+      }
+     ]
+    },
+    {
+     "id": "c-language-struct_initialization.Nested_initialization.11",
+     "type": "code",
+     "language": "c",
+     "codeContent": "#include <stdio.h>\ntypedef struct { int k; int l; int a[2]; } T;\ntypedef struct { int i;  T t; } S;\nT x = {.l = 43, .k = 42, .a[1] = 19, .a[0] = 18 };\n // x initialized to {42, 43, {18, 19} }\nint main(void)\n{\n    S l = { 1,          // initializes l.i to 1\n           .t = x,      // initializes l.t to {42, 43, {18, 19} }\n           .t.l = 41,   // changes l.t to {42, 41, {18, 19} }\n           .t.a[1] = 17 // changes l.t to {42, 41, {18, 17} }\n          };\n    printf(\"l.t.k is %d\\n\", l.t.k); // .t = x sets l.t.k to 42 explicitly\n                                    // .t.l = 41 would zero out l.t.k implicitly\n}",
+     "runnable": true,
+     "runWith": {
+      "compiler": "clang"
+     }
+    },
+    {
+     "id": "c-language-struct_initialization.Nested_initialization.11.nota",
+     "type": "callout",
+     "calloutKind": "note",
+     "calloutTitle": "Nota do Lectiolume",
+     "segments": [
+      {
+       "text": "O botão Executar compila este exemplo com o Clang, como o texto acima sugere. O GCC imprime "
+      },
+      {
+       "text": "l.t.k is 0",
+       "code": true
+      },
+      {
+       "text": ": ele deixa "
+      },
+      {
+       "text": ".t.l = 41",
+       "code": true
+      },
+      {
+       "text": " descartar o valor que "
+      },
+      {
+       "text": ".t = x",
+       "code": true
+      },
+      {
+       "text": " deu a "
+      },
+      {
+       "text": "l.t.k",
+       "code": true
+      },
+      {
+       "text": ", a sobrescrita implícita que o texto acima proíbe."
+      }
+     ]
+    },
+    {
+     "id": "c-language-struct_initialization.Nested_initialization.12",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Saída:"
+      }
+     ]
+    },
+    {
+     "id": "c-language-struct_initialization.Nested_initialization.13",
+     "type": "code",
+     "language": "text",
+     "codeContent": "l.t.k is 42"
+    },
+    {
+     "id": "c-language-struct_initialization.Nested_initialization.14",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "No entanto, quando um initializer começa com uma chave de abertura, o objeto atual dele é inteiramente reinicializado, e quaisquer initializers explícitos anteriores de qualquer subobjeto dele são ignorados:"
+      }
+     ]
+    },
+    {
+     "id": "c-language-struct_initialization.Nested_initialization.15",
+     "type": "code",
+     "language": "c",
+     "codeContent": "struct fred { char s[4]; int n; };\nstruct fred x[ ] = { { { \"abc\" }, 1 }, // inits x[0] to { {'a','b','c','\\0'}, 1 }\n                      [0].s[0] = 'q'   // changes x[0] to { {'q','b','c','\\0'}, 1 }\n                   };\nstruct fred y[ ] = { { { \"abc\" }, 1 }, // inits y[0] to { {'a','b','c','\\0'}, 1 }\n                     [0] = { // current object is now the entire y[0] object\n                             .s[0] = 'q'\n                            } // replaces y[0] with { {'q','\\0','\\0','\\0'}, 0 }\n                    };"
+    },
+    {
+     "id": "c-language-struct_initialization.Notes.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Notas"
+      }
+     ]
+    },
+    {
+     "id": "c-language-struct_initialization.Notes.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "A lista de initializers pode ter uma vírgula no fim, que é ignorada."
+      }
+     ]
+    },
+    {
+     "id": "c-language-struct_initialization.Notes.2",
+     "type": "code",
+     "language": "c",
+     "codeContent": "struct {double x,y;} p = {1.0,\n                          2.0, // trailing comma OK\n                          };"
+    },
+    {
+     "id": "c-language-struct_initialization.Notes.3",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Em C, a lista de initializers entre chaves não pode ser vazia (note que o C++ permite listas vazias, e note também que uma "
+      },
+      {
+       "text": "struct",
+       "link": {
+        "workId": "linguagem-c-declaracoes",
+        "sectionId": "c-language-struct"
+       }
+      },
+      {
+       "text": " em C não pode ser vazia): (até C23)"
+      }
+     ]
+    },
+    {
+     "id": "c-language-struct_initialization.Notes.4",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "A lista de initializers pode ser vazia em C, como em C++: (desde C23)"
+      }
+     ]
+    },
+    {
+     "id": "c-language-struct_initialization.Notes.5",
+     "type": "code",
+     "language": "c",
+     "codeContent": "struct {int n;} s = {0}; // OK\nstruct {int n;} s = {}; // Error until C23: initializer-list cannot be empty\n                        // OK since C23: s.n is initialized to 0\nstruct {} s = {}; // Error: struct cannot be empty"
+    },
+    {
+     "id": "c-language-struct_initialization.Notes.6",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Toda expressão da lista de initializers deve ser uma "
+      },
+      {
+       "text": "constant expression",
+       "link": {
+        "workId": "linguagem-c-expressoes",
+        "sectionId": "c-language-constant_expression"
+       }
+      },
+      {
+       "text": " ao inicializar aggregates de qualquer storage duration. (até C99)"
+      }
+     ]
+    },
+    {
+     "id": "c-language-struct_initialization.Notes.7",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Como em todas as outras "
+      },
+      {
+       "text": "inicializações",
+       "link": {
+        "workId": "linguagem-c-inicializacao",
+        "sectionId": "c-language-initialization"
+       }
+      },
+      {
+       "text": ", toda expressão da lista de initializers deve ser uma "
+      },
+      {
+       "text": "constant expression",
+       "link": {
+        "workId": "linguagem-c-expressoes",
+        "sectionId": "c-language-constant_expression"
+       }
+      },
+      {
+       "text": " ao inicializar aggregates com static ou thread-local (desde C11) "
+      },
+      {
+       "text": "storage duration",
+       "link": {
+        "workId": "linguagem-c-declaracoes",
+        "sectionId": "c-language-storage_duration"
+       }
+      },
+      {
+       "text": ": (desde C99)"
+      }
+     ]
+    },
+    {
+     "id": "c-language-struct_initialization.Notes.8",
+     "type": "code",
+     "language": "c",
+     "codeContent": "static struct {char* p} s = {malloc(1)}; // error"
+    },
+    {
+     "id": "c-language-struct_initialization.Notes.9",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "A "
+      },
+      {
+       "text": "ordem de avaliação",
+       "link": {
+        "workId": "linguagem-c-expressoes",
+        "sectionId": "c-language-eval_order"
+       }
+      },
+      {
+       "text": " das subexpressões em qualquer initializer é indeterminately sequenced (mas não em C++, desde o C++11):"
+      }
+     ]
+    },
+    {
+     "id": "c-language-struct_initialization.Notes.10",
+     "type": "code",
+     "language": "c",
+     "codeContent": "int n = 1;\nstruct {int x,y;} p = {n++, n++}; // unspecified, but well-defined behavior:\n                                  // n is incremented twice in arbitrary order\n                                  // p equal {1,2} and {2,1} are both valid"
+    },
+    {
+     "id": "c-language-struct_initialization.Example.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Exemplo"
+      }
+     ]
+    },
+    {
+     "id": "c-language-struct_initialization.Example.1",
+     "type": "code",
+     "language": "c",
+     "codeContent": "#include <stdio.h>\n#include <time.h>\n\nint main(void)\n{\n    char buff[70];\n    // designated initializers simplify the use of structs whose\n    // order of members is unspecified\n    struct tm my_time = { .tm_year=2012-1900, .tm_mon=9, .tm_mday=9,\n                          .tm_hour=8, .tm_min=10, .tm_sec=20 };\n    strftime(buff, sizeof buff, \"%A %c\", &my_time);\n    puts(buff);\n}",
+     "runnable": true
+    },
+    {
+     "id": "c-language-struct_initialization.Example.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Saída possível:"
+      }
+     ]
+    },
+    {
+     "id": "c-language-struct_initialization.Example.3",
+     "type": "code",
+     "language": "text",
+     "codeContent": "Sunday Sun Oct  9 08:10:20 2012"
+    },
+    {
+     "id": "c-language-struct_initialization.References.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Referências"
+      }
+     ],
+     "collapsed": true
+    },
+    {
+     "id": "c-language-struct_initialization.References.1",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Norma C17 (ISO/IEC 9899:2018):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-struct_initialization.References.2",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.7.9/12-39 Initialization (p: 101-105)"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-language-struct_initialization.References.3",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Norma C11 (ISO/IEC 9899:2011):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-struct_initialization.References.4",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.7.9/12-38 Initialization (p: 140-144)"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-language-struct_initialization.References.5",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Norma C99 (ISO/IEC 9899:1999):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-struct_initialization.References.6",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.7.8/12-38 Initialization (p: 126-130)"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-language-struct_initialization.References.7",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Norma C89/C90 (ISO/IEC 9899:1990):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-struct_initialization.References.8",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.5.7 Initialization"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-language-struct_initialization.See_also.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Veja também"
+      }
+     ]
+    },
+    {
+     "id": "c-language-struct_initialization.See_also.1",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Documentação de C++",
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/language/aggregate_initialization"
+        }
+       },
+       {
+        "text": " sobre aggregate initialization"
+       }
+      ]
+     ]
+    }
+   ],
+   "sourceUrl": "https://en.cppreference.com/w/c/language/struct_initialization"
+  },
+  {
+   "id": "exercicios-inicializacao",
+   "order": 6,
+   "title": "Exercícios",
+   "estimatedMin": 1,
+   "blocks": [
+    {
+     "id": "exercicios-inicializacao.intro.0",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Escolha uma alternativa para ver a resposta e a explicação. Nada é guardado: dá para refazer quando quiser."
+      }
+     ]
+    },
+    {
+     "id": "exercicios-inicializacao.perguntas.0",
+     "type": "quiz",
+     "quiz": {
+      "prompt": [
+       {
+        "text": "Que valores tem "
+       },
+       {
+        "text": "a",
+        "code": true
+       },
+       {
+        "text": " depois de "
+       },
+       {
+        "text": "int a[5] = {1, 2};",
+        "code": true
+       },
+       {
+        "text": "?"
+       }
+      ],
+      "options": [
+       [
+        {
+         "text": "1, 2",
+         "code": true
+        },
+        {
+         "text": " e lixo de memória no resto"
+        }
+       ],
+       [
+        {
+         "text": "1, 2, 0, 0, 0",
+         "code": true
+        }
+       ],
+       [
+        {
+         "text": "1, 2, 2, 2, 2",
+         "code": true
+        }
+       ],
+       [
+        {
+         "text": "Nenhum: faltam três valores e o código não compila"
+        }
+       ]
+      ],
+      "answer": 1,
+      "explanation": [
+       {
+        "text": "Quando a lista tem menos valores que o array, os elementos que sobram são inicializados como os objetos de static storage duration: com zero."
+       }
+      ],
+      "review": {
+       "label": "Rever o assunto",
+       "link": {
+        "workId": "linguagem-c-inicializacao",
+        "sectionId": "c-language-array_initialization"
+       }
+      }
+     }
+    },
+    {
+     "id": "exercicios-inicializacao.perguntas.1",
+     "type": "quiz",
+     "quiz": {
+      "prompt": [
+       {
+        "text": "Quanto vale "
+       },
+       {
+        "text": "int x;",
+        "code": true
+       },
+       {
+        "text": ", declarada dentro de uma função e sem initializer?"
+       }
+      ],
+      "options": [
+       [
+        {
+         "text": "0"
+        }
+       ],
+       [
+        {
+         "text": "Valor indeterminado: lê-lo antes de atribuir é um erro"
+        }
+       ],
+       [
+        {
+         "text": "-1"
+        }
+       ],
+       [
+        {
+         "text": "O último valor guardado naquele endereço, garantido"
+        }
+       ]
+      ],
+      "answer": 1,
+      "explanation": [
+       {
+        "text": "Objetos de automatic storage duration sem initializer ficam com valor indeterminado, e ler esse valor é um erro (em muitos casos, undefined behavior). Variáveis globais e "
+       },
+       {
+        "text": "static",
+        "code": true
+       },
+       {
+        "text": ", ao contrário, começam em zero."
+       }
+      ],
+      "review": {
+       "label": "Rever o assunto",
+       "link": {
+        "workId": "linguagem-c-inicializacao",
+        "sectionId": "c-language-initialization"
+       }
+      }
+     }
+    },
+    {
+     "id": "exercicios-inicializacao.perguntas.2",
+     "type": "quiz",
+     "quiz": {
+      "prompt": [
+       {
+        "text": "Quantos elementos tem "
+       },
+       {
+        "text": "s",
+        "code": true
+       },
+       {
+        "text": " em "
+       },
+       {
+        "text": "char s[] = \"abc\";",
+        "code": true
+       },
+       {
+        "text": "?"
+       }
+      ],
+      "options": [
+       [
+        {
+         "text": "3"
+        }
+       ],
+       [
+        {
+         "text": "4"
+        }
+       ],
+       [
+        {
+         "text": "8"
+        }
+       ],
+       [
+        {
+         "text": "Nenhum: "
+        },
+        {
+         "text": "s",
+         "code": true
+        },
+        {
+         "text": " é um ponteiro"
+        }
+       ]
+      ],
+      "answer": 1,
+      "explanation": [
+       {
+        "text": "O array recebe os caracteres da string literal e o terminador nulo "
+       },
+       {
+        "text": "'\\0'",
+        "code": true
+       },
+       {
+        "text": ": 4 elementos. Já "
+       },
+       {
+        "text": "char *p = \"abc\";",
+        "code": true
+       },
+       {
+        "text": " seria só um ponteiro para o literal."
+       }
+      ],
+      "review": {
+       "label": "Rever o assunto",
+       "link": {
+        "workId": "linguagem-c-inicializacao",
+        "sectionId": "c-language-array_initialization"
+       }
+      }
+     }
+    },
+    {
+     "id": "exercicios-inicializacao.perguntas.3",
+     "type": "quiz",
+     "quiz": {
+      "prompt": [
+       {
+        "text": "Quanto vale "
+       },
+       {
+        "text": "p.y",
+        "code": true
+       },
+       {
+        "text": "?"
+       }
+      ],
+      "options": [
+       [
+        {
+         "text": "Indeterminado"
+        }
+       ],
+       [
+        {
+         "text": "0"
+        }
+       ],
+       [
+        {
+         "text": "3"
+        }
+       ],
+       [
+        {
+         "text": "Nenhum: a ordem dos campos foi trocada e o código não compila"
+        }
+       ]
+      ],
+      "answer": 1,
+      "explanation": [
+       {
+        "text": "Designated initializers podem vir em qualquer ordem, e os membros não citados ficam com zero, como em toda inicialização entre chaves."
+       }
+      ],
+      "review": {
+       "label": "Rever o assunto",
+       "link": {
+        "workId": "linguagem-c-inicializacao",
+        "sectionId": "c-language-struct_initialization"
+       }
+      },
+      "code": "struct ponto { int x, y, z; };\nstruct ponto p = { .z = 3, .x = 1 };",
+      "codeLanguage": "c"
+     }
+    },
+    {
+     "id": "exercicios-inicializacao.perguntas.4",
+     "type": "quiz",
+     "quiz": {
+      "prompt": [
+       {
+        "text": "Qual destas declarações de um array local zera todos os elementos?"
+       }
+      ],
+      "options": [
+       [
+        {
+         "text": "int v[100];",
+         "code": true
+        }
+       ],
+       [
+        {
+         "text": "int v[100] = {0};",
+         "code": true
+        }
+       ],
+       [
+        {
+         "text": "int v[100] = 0;",
+         "code": true
+        }
+       ],
+       [
+        {
+         "text": "int v[100] = {1};",
+         "code": true
+        }
+       ]
+      ],
+      "answer": 1,
+      "explanation": [
+       {
+        "text": "Com "
+       },
+       {
+        "text": "{0}",
+        "code": true
+       },
+       {
+        "text": ", o primeiro elemento recebe 0 e os outros são zerados pela regra da lista incompleta. Sem initializer, um array local fica indeterminado; "
+       },
+       {
+        "text": "= 0",
+        "code": true
+       },
+       {
+        "text": " sem chaves não vale para array; e "
+       },
+       {
+        "text": "{1}",
+        "code": true
+       },
+       {
+        "text": " põe 1 no primeiro. No C23, "
+       },
+       {
+        "text": "= {}",
+        "code": true
+       },
+       {
+        "text": " também zera tudo."
+       }
+      ],
+      "review": {
+       "label": "Rever o assunto",
+       "link": {
+        "workId": "linguagem-c-inicializacao",
+        "sectionId": "c-language-array_initialization"
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "editions": [
+  {
+   "language": "pt-BR",
+   "kind": "translation",
+   "file": "cppreference-c/inicializacao.pt-BR.json"
+  },
+  {
+   "language": "en",
+   "kind": "original",
+   "file": "cppreference-c/inicializacao.en.json"
+  }
+ ]
+}

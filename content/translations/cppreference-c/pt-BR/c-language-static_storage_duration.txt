@@ -1,0 +1,11 @@
+[title] 1c8b79692a
+Static storage duration
+
+[c-language-static_storage_duration.intro.0] 054c532b6b
+Um objeto cujo identificador é declarado sem o storage-class specifier `_Thread_local`, e com [linkage](1) external ou internal ou com o storage-class specifier `static`, tem static storage duration. O lifetime dele é toda a execução do programa, e o valor guardado nele é inicializado uma única vez, antes do início do programa.
+
+[c-language-static_storage_duration.Notes.1] 0dc77cad26
+Como o valor guardado é inicializado uma única vez, um objeto com static storage duration pode servir para medir as chamadas de uma função.
+
+[c-language-static_storage_duration.Notes.2] 1c36883d4d
+O outro uso da palavra-chave `static` é em [file scope](1).

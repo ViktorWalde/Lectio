@@ -1,25 +1,25 @@
 {
  "id": "linguagem-c-basicos",
  "slug": "linguagem-c-basicos",
- "title": "Conceitos básicos de C",
- "subtitle": "Linguagem C · volume 1 de 8",
- "author": "Colaboradores do cppreference.com",
+ "title": "C basic concepts",
+ "subtitle": "C language · volume 1 of 8",
+ "author": "cppreference.com contributors",
  "format": "documentation",
- "versionLabel": "cppreference, arquivo de 2025-02-09",
+ "versionLabel": "cppreference, archive of 2025-02-09",
  "language": "en",
  "spineColor": "#34495E",
  "spineAccent": "#A9C3D6",
  "topics": [
   "C",
-  "Linguagem"
+  "Language"
  ],
- "summary": "Como o código vira programa, nomes, escopo, tempo de vida, tipos, objetos, a função main e comportamento indefinido. Referência em inglês, com apresentação e exercícios em português.",
+ "summary": "How source code becomes a program, identifiers, scope, lifetime, types, objects, the main function and undefined behavior.",
  "licenseCode": "CC-BY-SA-3.0",
  "sourceUrl": "https://en.cppreference.com/w/c/language",
- "attribution": "\"C language\", do cppreference.com, pelos colaboradores do site, sob a licença CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Original: https://en.cppreference.com/w/c/language, arquivo offline de 2025-02-09. Adaptado para o Lectiolume: o texto foi dividido em volumes por assunto e convertido para os blocos do leitor; a navegação do site e os avisos editoriais foram retirados; os links levam à página no Lectiolume ou no site; o botão de execução dos exemplos abre o Compiler Explorer. A apresentação e os exercícios de cada volume foram escritos para o Lectiolume e seguem a mesma licença.",
+ "attribution": "\"C language\", from cppreference.com, by the site's contributors, under the CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/) license. Original: https://en.cppreference.com/w/c/language, offline archive of 2025-02-09. Adapted for Lectiolume: the text was split into volumes by topic and converted to the reader's blocks; the site navigation and editorial notices were removed; links lead to the page in Lectiolume or on the site; the Run button opens the examples in Compiler Explorer. The overview, the exercises and the Lectiolume notes were written for Lectiolume and are under the same license.",
  "series": {
   "id": "linguagem-c",
-  "title": "Linguagem C",
+  "title": "C language",
   "volume": 1,
   "volumes": 8
  },
@@ -27,65 +27,65 @@
   {
    "id": "apresentacao-basicos",
    "order": 1,
-   "title": "Apresentação",
-   "estimatedMin": 3,
+   "title": "Overview",
+   "estimatedMin": 2,
    "blocks": [
     {
      "id": "apresentacao-basicos.intro.0",
      "type": "paragraph",
      "segments": [
       {
-       "text": "Este volume reúne os conceitos que o resto da referência usa o tempo todo: como o arquivo-fonte passa pelas "
+       "text": "This volume gathers the concepts that the rest of the reference uses all the time: how the source file goes through the "
       },
       {
-       "text": "fases de tradução",
+       "text": "translation phases",
        "link": {
         "workId": "linguagem-c-basicos",
         "sectionId": "c-language-translation_phases"
        }
       },
       {
-       "text": ", o que é um "
+       "text": ", what an "
       },
       {
-       "text": "identificador",
+       "text": "identifier",
        "link": {
         "workId": "linguagem-c-basicos",
         "sectionId": "c-language-identifier"
        }
       },
       {
-       "text": " e onde ele vale ("
+       "text": " is and where it is valid (its "
       },
       {
-       "text": "escopo",
+       "text": "scope",
        "link": {
         "workId": "linguagem-c-basicos",
         "sectionId": "c-language-scope"
        }
       },
       {
-       "text": "), por quanto tempo um objeto existe ("
+       "text": "), how long an object exists (its "
       },
       {
-       "text": "tempo de vida",
+       "text": "lifetime",
        "link": {
         "workId": "linguagem-c-basicos",
         "sectionId": "c-language-lifetime"
        }
       },
       {
-       "text": ") e como os "
+       "text": ") and how "
       },
       {
-       "text": "tipos",
+       "text": "types",
        "link": {
         "workId": "linguagem-c-basicos",
         "sectionId": "c-language-type"
        }
       },
       {
-       "text": " se organizam."
+       "text": " are organized."
       }
      ]
     },
@@ -94,14 +94,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Numa primeira leitura, comece pela "
-      },
-      {
-       "text": "função ",
-       "link": {
-        "workId": "linguagem-c-basicos",
-        "sectionId": "c-language-main_function"
-       }
+       "text": "On a first read, start with the "
       },
       {
        "text": "main",
@@ -112,37 +105,44 @@
        }
       },
       {
-       "text": ", siga por escopo, tempo de vida e "
+       "text": " function",
+       "link": {
+        "workId": "linguagem-c-basicos",
+        "sectionId": "c-language-main_function"
+       }
       },
       {
-       "text": "tipos aritméticos",
+       "text": ", go on to scope, lifetime and "
+      },
+      {
+       "text": "arithmetic types",
        "link": {
         "workId": "linguagem-c-basicos",
         "sectionId": "c-language-arithmetic_types"
        }
       },
       {
-       "text": ", e deixe o "
+       "text": ", and keep the "
       },
       {
-       "text": "modelo de memória",
+       "text": "memory model",
        "link": {
         "workId": "linguagem-c-basicos",
         "sectionId": "c-language-memory_model"
        }
       },
       {
-       "text": " e a tabela ASCII para consulta. Guarde desde já a ideia de "
+       "text": " and the ASCII chart for reference. Learn the idea of "
       },
       {
-       "text": "comportamento indefinido",
+       "text": "undefined behavior",
        "link": {
         "workId": "linguagem-c-basicos",
         "sectionId": "c-language-behavior"
        }
       },
       {
-       "text": ": um programa que o comete pode fazer qualquer coisa, inclusive parecer que funciona."
+       "text": " early: a program that has it may do anything, including appear to work."
       }
      ]
     },
@@ -150,10 +150,10 @@
      "id": "apresentacao-basicos.intro.2",
      "type": "callout",
      "calloutKind": "tip",
-     "calloutTitle": "Como ler",
+     "calloutTitle": "How to read",
      "segments": [
       {
-       "text": "Os cartões levam a cada página, na ordem sugerida. O texto das páginas é o da referência do cppreference.com, em inglês; esta apresentação, a linha de cada cartão e os exercícios foram escritos para o Lectiolume. Os subtítulos abrem e fecham com um toque, e as partes de consulta (referências à norma, relatórios de defeito) já começam fechadas. Exemplos completos têm o botão Executar, que abre o código no Compiler Explorer."
+       "text": "The cards lead to each page, in the suggested order. The pages are the cppreference.com reference; this overview, the line on each card and the exercises were written for Lectiolume. Headings open and close with a tap, and the reference parts (citations of the standard, defect reports) start closed. Complete examples have the Run button, which opens the code in Compiler Explorer."
       }
      ]
     },
@@ -163,7 +163,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Páginas"
+       "text": "Pages"
       }
      ]
     },
@@ -175,7 +175,7 @@
        "title": "Basic concepts",
        "text": [
         {
-         "text": "O vocabulário que a referência usa, ponto de partida para os termos das outras páginas."
+         "text": "The vocabulary the reference uses, a starting point for the terms on the other pages."
         }
        ],
        "link": {
@@ -187,21 +187,18 @@
        "title": "Comments",
        "text": [
         {
-         "text": "Comentários "
-        },
-        {
          "text": "/* */",
          "code": true
         },
         {
-         "text": " e "
+         "text": " and "
         },
         {
          "text": "//",
          "code": true
         },
         {
-         "text": ", e por que os do primeiro tipo não se aninham."
+         "text": " comments, and why the first kind does not nest."
         }
        ],
        "link": {
@@ -213,7 +210,7 @@
        "title": "ASCII Chart",
        "text": [
         {
-         "text": "A tabela ASCII completa, em decimal, octal e hexadecimal. Para consulta."
+         "text": "The full ASCII chart, in decimal, octal and hexadecimal. For reference."
         }
        ],
        "link": {
@@ -225,7 +222,7 @@
        "title": "Character sets and encodings",
        "text": [
         {
-         "text": "Os caracteres que todo compilador aceita no código-fonte e como os textos são codificados."
+         "text": "The characters every compiler accepts in source code and how text is encoded."
         }
        ],
        "link": {
@@ -237,7 +234,7 @@
        "title": "Phases of translation",
        "text": [
         {
-         "text": "As oito fases que levam o arquivo-fonte até o programa: emenda de linhas, pré-processamento, tradução e ligação."
+         "text": "The eight translation phases from source file to program: line splicing, preprocessing, translation and linking."
         }
        ],
        "link": {
@@ -249,21 +246,21 @@
        "title": "Alternative operators and tokens",
        "text": [
         {
-         "text": "Grafias alternativas de operadores, como "
+         "text": "Alternative spellings of operators, such as "
         },
         {
          "text": "and",
          "code": true
         },
         {
-         "text": " e "
+         "text": " and "
         },
         {
          "text": "<:",
          "code": true
         },
         {
-         "text": ", para teclados sem alguns símbolos."
+         "text": ", for keyboards that lack some symbols."
         }
        ],
        "link": {
@@ -275,7 +272,7 @@
        "title": "Punctuation",
        "text": [
         {
-         "text": "Cada símbolo de pontuação da linguagem e onde ele aparece."
+         "text": "Every punctuator in the language and where it appears."
         }
        ],
        "link": {
@@ -287,7 +284,7 @@
        "title": "Identifier",
        "text": [
         {
-         "text": "Que nomes são válidos e quais ficam reservados para o compilador e a biblioteca."
+         "text": "Which identifiers are valid and which are reserved for the compiler and the library."
         }
        ],
        "link": {
@@ -299,7 +296,7 @@
        "title": "Scope",
        "text": [
         {
-         "text": "Onde um nome pode ser usado: escopo de bloco, de arquivo, de função e de protótipo."
+         "text": "Where an identifier can be used: block scope, file scope, function scope and function prototype scope."
         }
        ],
        "link": {
@@ -311,7 +308,7 @@
        "title": "Lifetime",
        "text": [
         {
-         "text": "Quando um objeto passa a existir e quando deixa de existir."
+         "text": "Lifetime: when an object starts to exist and when it stops."
         }
        ],
        "link": {
@@ -323,7 +320,7 @@
        "title": "Lookup and name spaces",
        "text": [
         {
-         "text": "Como o compilador acha a declaração de um nome, e por que rótulos, tags e membros não se misturam."
+         "text": "How the compiler finds the declaration of a name (lookup), and why labels, tags and members do not clash."
         }
        ],
        "link": {
@@ -335,7 +332,7 @@
        "title": "Type",
        "text": [
         {
-         "text": "A classificação dos tipos e os tipos compatíveis, compostos e incompletos."
+         "text": "How types are classified, and compatible, composite and incomplete types."
         }
        ],
        "link": {
@@ -347,7 +344,7 @@
        "title": "Arithmetic types",
        "text": [
         {
-         "text": "Os tipos de números e caracteres ("
+         "text": "The number and character types ("
         },
         {
          "text": "bool",
@@ -361,7 +358,7 @@
          "code": true
         },
         {
-         "text": ", inteiros, ponto flutuante, complexos) e a faixa de valores de cada um."
+         "text": ", integers, floating-point, complex) and the range of values of each."
         }
        ],
        "link": {
@@ -373,7 +370,7 @@
        "title": "Objects and alignment",
        "text": [
         {
-         "text": "O que é um objeto, como ele fica na memória, o tipo efetivo, a regra de aliasing estrito e o alinhamento."
+         "text": "What an object is, object representation, effective type, the strict aliasing rule and alignment."
         }
        ],
        "link": {
@@ -385,14 +382,14 @@
        "title": "Main function",
        "text": [
         {
-         "text": "Onde o programa começa: as formas válidas de "
+         "text": "Where the program starts: the valid forms of "
         },
         {
          "text": "main",
          "code": true
         },
         {
-         "text": ", os argumentos e o valor de retorno."
+         "text": ", its arguments and its return value."
         }
        ],
        "link": {
@@ -404,7 +401,7 @@
        "title": "As-if rule",
        "text": [
         {
-         "text": "A regra que deixa o compilador otimizar à vontade, desde que o comportamento observável não mude."
+         "text": "The as-if rule, which lets the compiler optimize freely as long as the observable behavior does not change."
         }
        ],
        "link": {
@@ -416,7 +413,7 @@
        "title": "Undefined behavior",
        "text": [
         {
-         "text": "Comportamento indefinido, não especificado e definido pela implementação, e o que o otimizador faz com eles."
+         "text": "Undefined, unspecified and implementation-defined behavior, and what the optimizer does with them."
         }
        ],
        "link": {
@@ -428,7 +425,7 @@
        "title": "Memory model",
        "text": [
         {
-         "text": "Bytes, posições de memória e corridas de dados entre threads."
+         "text": "The memory model: bytes, memory locations and data races between threads."
         }
        ],
        "link": {
@@ -440,7 +437,7 @@
        "title": "C keywords",
        "text": [
         {
-         "text": "As palavras reservadas, cada uma com o link da página que a explica."
+         "text": "The keywords, each one linked to the page that explains it."
         }
        ],
        "link": {
@@ -456,7 +453,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Depois"
+       "text": "Next"
       }
      ]
     },
@@ -465,23 +462,23 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "No fim do volume, os "
+       "text": "At the end of the volume, the "
       },
       {
-       "text": "exercícios",
+       "text": "exercises",
        "link": {
         "workId": "linguagem-c-basicos",
         "sectionId": "exercicios-basicos"
        }
       },
       {
-       "text": " conferem o que ficou."
+       "text": " check what stuck."
       },
       {
-       "text": " Em seguida: "
+       "text": " Next up: "
       },
       {
-       "text": "Expressões em C",
+       "text": "C expressions",
        "link": {
         "workId": "linguagem-c-expressoes",
         "sectionId": "apresentacao-expressoes"
@@ -492,8 +489,7 @@
       }
      ]
     }
-   ],
-   "language": "pt-BR"
+   ]
   },
   {
    "id": "c-language-basic_concepts",
@@ -1272,7 +1268,8 @@
         "text": "6.4.9 Comments (p: 54)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-comment.References.3",
@@ -1294,7 +1291,8 @@
         "text": "6.4.9 Comments (p: 75)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-comment.References.5",
@@ -1316,7 +1314,8 @@
         "text": "6.4.9 Comments (p: 66)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-comment.References.7",
@@ -1338,7 +1337,8 @@
         "text": "3.1.9 Comments"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-comment.See_also.0",
@@ -2336,7 +2336,7 @@
       [
        "U+0041 .. U+005A",
        "Latin capital letter A .. Z",
-       "A B C D E F G H I J K L M N O P Q R S T U V W X Y Z"
+       "A B C D E F G H I J K L M\nN O P Q R S T U V W X Y Z"
       ],
       [
        "U+005B",
@@ -2366,7 +2366,7 @@
       [
        "U+0061 .. U+007A",
        "Latin small letter a .. z",
-       "a b c d e f g h i j k l m n o p q r s t u v w x y z"
+       "a b c d e f g h i j k l m\nn o p q r s t u v w x y z"
       ],
       [
        "U+007B",
@@ -2593,7 +2593,7 @@
        "code": true
       },
       {
-       "text": "-prefixed character constant or(since C23) string literal. (since C11)"
+       "text": "-prefixed character constant or (since C23) string literal. (since C11)"
       }
      ]
     },
@@ -2602,7 +2602,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "An implementation-defined encoding(until C23)The UTF-16 encoding(since C23) is used for mapping characters of the execution character set to a "
+       "text": "An implementation-defined encoding (until C23) The UTF-16 encoding (since C23) is used for mapping characters of the execution character set to a "
       },
       {
        "text": "u",
@@ -2618,7 +2618,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "An implementation-defined encoding(until C23)The UTF-32 encoding(since C23) is used for mapping characters of the execution character set to a "
+       "text": "An implementation-defined encoding (until C23) The UTF-32 encoding (since C23) is used for mapping characters of the execution character set to a "
       },
       {
        "text": "U",
@@ -2709,7 +2709,8 @@
       {
        "text": "The source character set is a multibyte character set which includes the basic source character set as a single-byte subset, consisting of the following 96 characters:"
       }
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-translation_phases.Phase_1.3",
@@ -2802,7 +2803,7 @@
        }
       },
       {
-       "text": " are replaced by corresponding single-character representations.(until C23)"
+       "text": " are replaced by corresponding single-character representations. (until C23)"
       }
      ]
     },
@@ -3088,7 +3089,7 @@
         }
        },
        {
-        "text": "(since C23) directive, in "
+        "text": " (since C23) directive, in "
        },
        {
         "text": "__has_include",
@@ -3110,7 +3111,7 @@
         }
        },
        {
-        "text": " expressions(since C23) and in implementation-defined locations within a "
+        "text": " expressions (since C23) and in implementation-defined locations within a "
        },
        {
         "text": "#pragma",
@@ -3264,7 +3265,7 @@
        "code": true
       },
       {
-       "text": " to specify the encodings of the execution character set in the string literals and character constants that don't have an encoding prefix(since C11)."
+       "text": " to specify the encodings of the execution character set in the string literals and character constants that don't have an encoding prefix (since C11)."
       }
      ]
     },
@@ -3366,7 +3367,8 @@
         "text": "5.1.1.2 Translation phases (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-translation_phases.References.3",
@@ -3377,7 +3379,8 @@
         "text": "5.2.1 Character sets (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-translation_phases.References.4",
@@ -3388,7 +3391,8 @@
         "text": "6.4 Lexical elements (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-translation_phases.References.5",
@@ -3410,7 +3414,8 @@
         "text": "5.1.1.2 Translation phases (p: 9-10)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-translation_phases.References.7",
@@ -3421,7 +3426,8 @@
         "text": "5.2.1 Character sets (p: 17)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-translation_phases.References.8",
@@ -3432,7 +3438,8 @@
         "text": "6.4 Lexical elements (p: 41-54)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-translation_phases.References.9",
@@ -3454,7 +3461,8 @@
         "text": "5.1.1.2 Translation phases (p: 10-11)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-translation_phases.References.11",
@@ -3465,7 +3473,8 @@
         "text": "5.2.1 Character sets (p: 22-24)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-translation_phases.References.12",
@@ -3476,7 +3485,8 @@
         "text": "6.4 Lexical elements (p: 57-75)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-translation_phases.References.13",
@@ -3498,7 +3508,8 @@
         "text": "5.1.1.2 Translation phases (p: 9-10)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-translation_phases.References.15",
@@ -3509,7 +3520,8 @@
         "text": "5.2.1 Character sets (p: 17-19)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-translation_phases.References.16",
@@ -3520,7 +3532,8 @@
         "text": "6.4 Lexical elements (p: 49-66)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-translation_phases.References.17",
@@ -3542,7 +3555,8 @@
         "text": "2.1.1.2 Translation phases"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-translation_phases.References.19",
@@ -3553,7 +3567,8 @@
         "text": "2.2.1 Character sets"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-translation_phases.References.20",
@@ -3564,7 +3579,8 @@
         "text": "3.1 Lexical elements"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-translation_phases.See_also.0",
@@ -4124,7 +4140,10 @@
      "type": "code",
      "language": "c",
      "codeContent": "%:include <stdio.h>\n%:include <stdlib.h>\n??=include <iso646.h>\n\nint main(int argc, char** argv)\n??<\n    if (argc > 1 and argv<:1:> not_eq NULL)\n    <%\n       printf(\"Hello %s??/n\", argv<:1:>);\n    %>\n    else\n    <%\n       printf(\"Hello %s??/n\", argc? argv??(42??'42??) : __FILE__);\n    %>\n\n    return EXIT_SUCCESS;\n??>",
-     "runnable": true
+     "runnable": true,
+     "runWith": {
+      "options": "-std=c17"
+     }
     },
     {
      "id": "c-language-operator_alternative.Example.3",
@@ -4558,7 +4577,7 @@
         }
        },
        {
-        "text": "(since C11) , "
+        "text": " (since C11) , "
        },
        {
         "text": "typeof",
@@ -4580,7 +4599,7 @@
         }
        },
        {
-        "text": "(since C23) expression, delimit the operand."
+        "text": " (since C23) expression, delimit the operand."
        }
       ],
       [
@@ -4797,7 +4816,7 @@
         "code": true
        },
        {
-        "text": "(since C23) preprocessing operator."
+        "text": " (since C23) preprocessing operator."
        }
       ],
       [
@@ -5000,7 +5019,8 @@
         "code": true
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-punctuators..3B.3",
@@ -6261,7 +6281,8 @@
         }
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-punctuators..3E.0",
@@ -6426,7 +6447,8 @@
         }
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-punctuators..3C.3D.0",
@@ -6799,7 +6821,7 @@
         }
        },
        {
-        "text": "(since C99)"
+        "text": " (since C99)"
        }
       ],
       [
@@ -6894,7 +6916,8 @@
         "text": " list (since C23)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-punctuators..2C.3",
@@ -6963,7 +6986,8 @@
         "text": "6.4.6 Punctuators (p: 68-69)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-punctuators.References.3",
@@ -6985,7 +7009,8 @@
         "text": "6.4.6 Punctuators (p: 52-53)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-punctuators.References.5",
@@ -7007,7 +7032,8 @@
         "text": "6.4.6 Punctuators (p: 72-73)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-punctuators.References.7",
@@ -7029,7 +7055,8 @@
         "text": "6.4.6 Punctuators (p: 63-64)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-punctuators.References.9",
@@ -7051,7 +7078,8 @@
         "text": "3.1.6 Punctuators"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-punctuators.See_also.0",
@@ -7130,7 +7158,7 @@
        }
       },
       {
-       "text": " notation(since C99), of class "
+       "text": " notation (since C99), of class "
       },
       {
        "text": "XID_Continue",
@@ -7139,7 +7167,7 @@
        }
       },
       {
-       "text": "(since C23). A valid identifier must begin with a non-digit character (Latin letter, underscore, or Unicode non-digit character(since C99)(until C23), or Unicode character of class "
+       "text": " (since C23). A valid identifier must begin with a non-digit character (Latin letter, underscore, or Unicode non-digit character (since C99) (until C23), or Unicode character of class "
       },
       {
        "text": "XID_Start",
@@ -7148,7 +7176,7 @@
        }
       },
       {
-       "text": ")(since C23)). Identifiers are case-sensitive (lowercase and uppercase letters are distinct). Every identifier must conform to "
+       "text": ") (since C23)). Identifiers are case-sensitive (lowercase and uppercase letters are distinct). Every identifier must conform to "
       },
       {
        "text": "Normalization Form C",
@@ -7157,7 +7185,7 @@
        }
       },
       {
-       "text": ".(since C23)"
+       "text": ". (since C23)"
       }
      ]
     },
@@ -7431,7 +7459,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "All other identifiers are available. Identifiers that are not reserved or potentially reserved(since C23) can be used with no fear of unexpected collisions when moving programs from one compiler and library to another."
+       "text": "All other identifiers are available. Identifiers that are not reserved or potentially reserved (since C23) can be used with no fear of unexpected collisions when moving programs from one compiler and library to another."
       }
      ]
     },
@@ -7515,7 +7543,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Following identifiers are reserved or potentially reserved(since C23) for the implementation or future use by the standard library."
+       "text": "Following identifiers are reserved or potentially reserved (since C23) for the implementation or future use by the standard library."
       }
      ]
     },
@@ -7525,7 +7553,7 @@
      "listItems": [
       [
        {
-        "text": "function names, all of which are potentially reserved(since C23)"
+        "text": "function names, all of which are potentially reserved (since C23)"
        }
       ],
       [
@@ -7712,7 +7740,7 @@
         "code": true
        },
        {
-        "text": "(since C23) and their -f and -l suffixed variants, in "
+        "text": " (since C23) and their -f and -l suffixed variants, in "
        },
        {
         "text": "<complex.h>",
@@ -7761,7 +7789,7 @@
         }
        },
        {
-        "text": "(since C95)"
+        "text": " (since C95)"
        }
       ],
       [
@@ -7780,7 +7808,7 @@
         "code": true
        },
        {
-        "text": "(since C23) followed by a lowercase letter, in "
+        "text": " (since C23) followed by a lowercase letter, in "
        },
        {
         "text": "<stdlib.h>",
@@ -7800,7 +7828,7 @@
         }
        },
        {
-        "text": "(since C23)"
+        "text": " (since C23)"
        }
       ],
       [
@@ -7914,7 +7942,7 @@
       ],
       [
        {
-        "text": "typedef names, all of which are potentially reserved(since C23)"
+        "text": "typedef names, all of which are potentially reserved (since C23)"
        }
       ],
       [
@@ -8172,7 +8200,7 @@
         "code": true
        },
        {
-        "text": "(since C23), or "
+        "text": " (since C23), or "
        },
        {
         "text": "_C",
@@ -8189,7 +8217,7 @@
         }
        },
        {
-        "text": "; these identifiers are potentially reserved(since C23) (since C99)"
+        "text": "; these identifiers are potentially reserved (since C23) (since C99)"
        }
       ],
       [
@@ -8225,7 +8253,7 @@
         }
        },
        {
-        "text": "; these identifiers are potentially reserved(since C23) (since C99)"
+        "text": "; these identifiers are potentially reserved (since C23) (since C99)"
        }
       ],
       [
@@ -8358,12 +8386,12 @@
         }
        },
        {
-        "text": "; these identifiers are potentially reserved(since C23) (since C11)"
+        "text": "; these identifiers are potentially reserved (since C23) (since C11)"
        }
       ],
       [
        {
-        "text": "enumeration constants, all of which are potentially reserved(since C23)"
+        "text": "enumeration constants, all of which are potentially reserved (since C23)"
        }
       ],
       [
@@ -8499,81 +8527,63 @@
      ]
     },
     {
-     "id": "c-language-identifier.Translation_limits.3",
-     "type": "paragraph",
-     "segments": [
-      {
-       "text": "(until C99)"
-      }
-     ]
-    },
-    {
      "id": "c-language-identifier.Translation_limits.2",
      "type": "list",
      "listItems": [
       [
        {
-        "text": "31 significant initial characters in an internal identifier or a macro name"
+        "text": "31 significant initial characters in an internal identifier or a macro name (until C99)"
        }
       ],
       [
        {
-        "text": "6 significant initial characters in an external identifier"
+        "text": "6 significant initial characters in an external identifier (until C99)"
        }
       ],
       [
        {
-        "text": "511 external identifiers in one translation unit"
+        "text": "511 external identifiers in one translation unit (until C99)"
        }
       ],
       [
        {
-        "text": "127 identifiers with block scope declared in one block"
+        "text": "127 identifiers with block scope declared in one block (until C99)"
        }
       ],
       [
        {
-        "text": "1024 macro identifiers simultaneously defined in one preprocessing translation unit"
+        "text": "1024 macro identifiers simultaneously defined in one preprocessing translation unit (until C99)"
        }
       ]
      ]
     },
     {
-     "id": "c-language-identifier.Translation_limits.5",
-     "type": "paragraph",
-     "segments": [
-      {
-       "text": "(since C99)"
-      }
-     ]
-    },
-    {
-     "id": "c-language-identifier.Translation_limits.4",
+     "id": "c-language-identifier.Translation_limits.3",
      "type": "list",
      "listItems": [
       [
        {
-        "text": "63 significant initial characters in an internal identifier or a macro name"
+        "text": "63 significant initial characters in an internal identifier or a macro name (since C99)"
        }
       ],
       [
        {
-        "text": "31 significant initial characters in an external identifier"
+        "text": "31 significant initial characters in an external identifier (since C99)"
        }
       ],
       [
        {
-        "text": "4095 external identifiers in one translation unit"
+        "text": "4095 external identifiers in one translation unit (since C99)"
        }
       ],
       [
        {
-        "text": "511 identifiers with block scope declared in one block"
+        "text": "511 identifiers with block scope declared in one block (since C99)"
        }
       ],
       [
        {
-        "text": "4095 macro identifiers simultaneously defined in one preprocessing translation unit"
+        "text": "4095 macro identifiers simultaneously defined in one preprocessing translation unit (since C99)"
        }
       ]
      ]
@@ -8609,7 +8619,8 @@
         "text": "5.2.5.2 Translation limits (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-identifier.References.3",
@@ -8620,7 +8631,8 @@
         "text": "6.4.2 Identifiers (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-identifier.References.4",
@@ -8631,7 +8643,8 @@
         "text": "6.10.10 Predefined macro names (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-identifier.References.5",
@@ -8642,7 +8655,8 @@
         "text": "6.11.7 Predefined macro names (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-identifier.References.6",
@@ -8653,7 +8667,8 @@
         "text": "7.33 Future library directions (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-identifier.References.7",
@@ -8664,7 +8679,8 @@
         "text": "K.3.1.2 Reserved identifiers (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-identifier.References.8",
@@ -8686,7 +8702,8 @@
         "text": "5.2.4.1 Translation limits (p: 19-20)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-identifier.References.10",
@@ -8697,7 +8714,8 @@
         "text": "6.4.2 Identifiers (p: 43)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-identifier.References.11",
@@ -8708,7 +8726,8 @@
         "text": "6.10.8 Predefined macro names (p: 127-129)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-identifier.References.12",
@@ -8719,7 +8738,8 @@
         "text": "6.11.9 Predefined macro names (p: 130)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-identifier.References.13",
@@ -8730,7 +8750,8 @@
         "text": "7.31 Future library directions (p: 332-333)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-identifier.References.14",
@@ -8741,7 +8762,8 @@
         "text": "K.3.1.2 Reserved identifiers (p: 425)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-identifier.References.15",
@@ -8763,7 +8785,8 @@
         "text": "5.2.4.1 Translation limits (p: 25-26)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-identifier.References.17",
@@ -8774,7 +8797,8 @@
         "text": "6.4.2 Identifiers (p: 59-60)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-identifier.References.18",
@@ -8785,7 +8809,8 @@
         "text": "6.10.8 Predefined macro names (p: 175-176)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-identifier.References.19",
@@ -8796,7 +8821,8 @@
         "text": "6.11.9 Predefined macro names (p: 179)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-identifier.References.20",
@@ -8807,7 +8833,8 @@
         "text": "7.31 Future library directions (p: 455-457)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-identifier.References.21",
@@ -8818,7 +8845,8 @@
         "text": "K.3.1.2 Reserved identifiers (p: 584)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-identifier.References.22",
@@ -8840,7 +8868,8 @@
         "text": "5.2.4.1 Translation limits (p: 20-21)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-identifier.References.24",
@@ -8851,7 +8880,8 @@
         "text": "6.4.2 Identifiers (p: 51-52)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-identifier.References.25",
@@ -8862,7 +8892,8 @@
         "text": "6.10.8 Predefined macro names (p: 160-161)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-identifier.References.26",
@@ -8873,7 +8904,8 @@
         "text": "6.11.9 Predefined macro names (p: 163)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-identifier.References.27",
@@ -8884,7 +8916,8 @@
         "text": "7.26 Future library directions (p: 401-402)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-identifier.References.28",
@@ -8906,7 +8939,8 @@
         "text": "2.2.4.1 Translation limits"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-identifier.References.30",
@@ -8917,7 +8951,8 @@
         "text": "3.1.2 Identifiers"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-identifier.References.31",
@@ -8928,7 +8963,8 @@
         "text": "3.8.8 Predefined macro names"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-identifier.See_also.0",
@@ -9037,7 +9073,8 @@
         "text": "function prototype scope"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-scope.Nested_scopes.0",
@@ -9150,7 +9187,7 @@
        }
       },
       {
-       "text": " statement(since C99), or within the parameter list of a "
+       "text": " statement (since C99), or within the parameter list of a "
       },
       {
        "text": "function definition",
@@ -9539,7 +9576,8 @@
         "text": "6.2.1 Scopes of identifiers, type names, and compound literals (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-scope.References.3",
@@ -9561,7 +9599,8 @@
         "text": "6.2.1 Scopes of identifiers (p: 28-29)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-scope.References.5",
@@ -9583,7 +9622,8 @@
         "text": "6.2.1 Scopes of identifiers (p: 35-36)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-scope.References.7",
@@ -9605,7 +9645,8 @@
         "text": "6.2.1 Scopes of identifiers (p: 29-30)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-scope.References.9",
@@ -9627,7 +9668,8 @@
         "text": "3.1.2.1 Scopes of identifiers"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-scope.See_also.0",
@@ -9680,7 +9722,7 @@
        }
       },
       {
-       "text": " in C exists, has a constant address, retains its last-stored value (except when the value is indeterminate), and, for VLA, retains its size(since C99) over a portion of program execution known as this object's lifetime."
+       "text": " in C exists, has a constant address, retains its last-stored value (except when the value is indeterminate), and, for VLA, retains its size (since C99) over a portion of program execution known as this object's lifetime."
       }
      ]
     },
@@ -9812,7 +9854,7 @@
        }
       },
       {
-       "text": "(until C11)when the containing full expression or full declarator ends(since C11)."
+       "text": " (until C11) when the containing full expression or full declarator ends (since C11)."
       }
      ]
     },
@@ -9863,7 +9905,8 @@
         "text": "6.2.4 Storage durations of objects (p: 30)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-lifetime.References.3",
@@ -9885,7 +9928,8 @@
         "text": "6.2.4 Storage durations of objects (p: 38-39)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-lifetime.References.5",
@@ -9907,7 +9951,8 @@
         "text": "6.2.4 Storage durations of objects (p: 32)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-lifetime.References.7",
@@ -9929,7 +9974,8 @@
         "text": "3.1.2.4 Storage durations of objects"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-lifetime.See_also.0",
@@ -10423,7 +10469,8 @@
         "text": "6.2.3 Name spaces of identifiers (p: 29-30)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-name_space.References.3",
@@ -10445,7 +10492,8 @@
         "text": "6.2.3 Name spaces of identifiers (p: 37)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-name_space.References.5",
@@ -10467,7 +10515,8 @@
         "text": "6.2.3 Name spaces of identifiers (p: 31)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-name_space.References.7",
@@ -10489,7 +10538,8 @@
         "text": "3.1.2.3 Name spaces of identifiers"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-name_space.See_also.0",
@@ -10648,7 +10698,8 @@
         "text": "signed integer types"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-type.Type_classification.4",
@@ -10691,19 +10742,11 @@
         "code": true
        },
        {
-        "text": "(since C99)"
+        "text": " (since C99)"
        }
       ]
-     ]
-    },
-    {
-     "id": "c-language-type.Type_classification.6",
-     "type": "paragraph",
-     "segments": [
-      {
-       "text": "(since C23)"
-      }
-     ]
+     ],
+     "indent": 2
     },
     {
      "id": "c-language-type.Type_classification.5",
@@ -10718,22 +10761,14 @@
         "code": true
        },
        {
-        "text": " where N is an integer constant expression that specifies the number of bits that are used to represent the type, including the sign bit. Each value of N designates a distinct type."
+        "text": " where N is an integer constant expression that specifies the number of bits that are used to represent the type, including the sign bit. Each value of N designates a distinct type. (since C23)"
        }
       ]
-     ]
+     ],
+     "indent": 2
     },
     {
-     "id": "c-language-type.Type_classification.8",
-     "type": "paragraph",
-     "segments": [
-      {
-       "text": "(since C99)"
-      }
-     ]
-    },
-    {
-     "id": "c-language-type.Type_classification.7",
+     "id": "c-language-type.Type_classification.6",
      "type": "list",
      "listItems": [
       [
@@ -10743,12 +10778,16 @@
        {
         "text": "__int128",
         "code": true
+       },
+       {
+        "text": " (since C99)"
        }
       ]
-     ]
+     ],
+     "indent": 2
     },
     {
-     "id": "c-language-type.Type_classification.9",
+     "id": "c-language-type.Type_classification.7",
      "type": "list",
      "listItems": [
       [
@@ -10756,10 +10795,11 @@
         "text": "unsigned integer types"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
-     "id": "c-language-type.Type_classification.10",
+     "id": "c-language-type.Type_classification.8",
      "type": "list",
      "listItems": [
       [
@@ -10771,7 +10811,7 @@
         "code": true
        },
        {
-        "text": ",(since C99) "
+        "text": ", (since C99) "
        },
        {
         "text": "unsigned char",
@@ -10806,22 +10846,14 @@
         "code": true
        },
        {
-        "text": "(since C99)"
+        "text": " (since C99)"
        }
       ]
-     ]
+     ],
+     "indent": 2
     },
     {
-     "id": "c-language-type.Type_classification.12",
-     "type": "paragraph",
-     "segments": [
-      {
-       "text": "(since C23)"
-      }
-     ]
-    },
-    {
-     "id": "c-language-type.Type_classification.11",
+     "id": "c-language-type.Type_classification.9",
      "type": "list",
      "listItems": [
       [
@@ -10854,22 +10886,14 @@
         "code": true
        },
        {
-        "text": " which does not have a corresponding bit-precise signed integer type."
+        "text": " which does not have a corresponding bit-precise signed integer type. (since C23)"
        }
       ]
-     ]
+     ],
+     "indent": 2
     },
     {
-     "id": "c-language-type.Type_classification.14",
-     "type": "paragraph",
-     "segments": [
-      {
-       "text": "(since C99)"
-      }
-     ]
-    },
-    {
-     "id": "c-language-type.Type_classification.13",
+     "id": "c-language-type.Type_classification.10",
      "type": "list",
      "listItems": [
       [
@@ -10879,12 +10903,16 @@
        {
         "text": "__uint128",
         "code": true
+       },
+       {
+        "text": " (since C99)"
        }
       ]
-     ]
+     ],
+     "indent": 2
     },
     {
-     "id": "c-language-type.Type_classification.15",
+     "id": "c-language-type.Type_classification.11",
      "type": "list",
      "listItems": [
       [
@@ -10892,10 +10920,11 @@
         "text": "floating-point types"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
-     "id": "c-language-type.Type_classification.16",
+     "id": "c-language-type.Type_classification.12",
      "type": "list",
      "listItems": [
       [
@@ -10921,19 +10950,11 @@
         "code": true
        }
       ]
-     ]
+     ],
+     "indent": 2
     },
     {
-     "id": "c-language-type.Type_classification.18",
-     "type": "paragraph",
-     "segments": [
-      {
-       "text": "(since C23)"
-      }
-     ]
-    },
-    {
-     "id": "c-language-type.Type_classification.17",
+     "id": "c-language-type.Type_classification.13",
      "type": "list",
      "listItems": [
       [
@@ -10957,21 +10978,16 @@
        {
         "text": "_Decimal128",
         "code": true
+       },
+       {
+        "text": " (since C23)"
        }
       ]
-     ]
+     ],
+     "indent": 2
     },
     {
-     "id": "c-language-type.Type_classification.20",
-     "type": "paragraph",
-     "segments": [
-      {
-       "text": "(since C99)"
-      }
-     ]
-    },
-    {
-     "id": "c-language-type.Type_classification.19",
+     "id": "c-language-type.Type_classification.14",
      "type": "list",
      "listItems": [
       [
@@ -10995,6 +11011,9 @@
        {
         "text": "long double _Complex",
         "code": true
+       },
+       {
+        "text": " (since C99)"
        }
       ],
       [
@@ -11018,12 +11037,16 @@
        {
         "text": "long double _Imaginary",
         "code": true
+       },
+       {
+        "text": " (since C99)"
        }
       ]
-     ]
+     ],
+     "indent": 2
     },
     {
-     "id": "c-language-type.Type_classification.21",
+     "id": "c-language-type.Type_classification.15",
      "type": "list",
      "listItems": [
       [
@@ -11038,7 +11061,7 @@
      ]
     },
     {
-     "id": "c-language-type.Type_classification.22",
+     "id": "c-language-type.Type_classification.16",
      "type": "list",
      "listItems": [
       [
@@ -11049,7 +11072,7 @@
      ]
     },
     {
-     "id": "c-language-type.Type_classification.23",
+     "id": "c-language-type.Type_classification.17",
      "type": "list",
      "listItems": [
       [
@@ -11097,19 +11120,11 @@
         }
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
-     "id": "c-language-type.Type_classification.25",
-     "type": "paragraph",
-     "segments": [
-      {
-       "text": "(since C11)"
-      }
-     ]
-    },
-    {
-     "id": "c-language-type.Type_classification.24",
+     "id": "c-language-type.Type_classification.18",
      "type": "list",
      "listItems": [
       [
@@ -11119,12 +11134,16 @@
          "workId": "linguagem-c-declaracoes",
          "sectionId": "c-language-atomic"
         }
+       },
+       {
+        "text": " (since C11)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
-     "id": "c-language-type.Type_classification.26",
+     "id": "c-language-type.Type_classification.19",
      "type": "paragraph",
      "segments": [
       {
@@ -11248,7 +11267,7 @@
         }
        },
        {
-        "text": "(since C23)"
+        "text": " (since C23)"
        }
       ],
       [
@@ -11289,7 +11308,7 @@
        }
       },
       {
-       "text": " operator), including forming such a VLA type at runtime,(since C99) is undefined behavior."
+       "text": " operator), including forming such a VLA type at runtime, (since C99) is undefined behavior."
       }
      ]
     },
@@ -11383,10 +11402,11 @@
       ],
       [
        {
-        "text": "if both have constant size, that size is the same. Note: arrays of unknown bound are compatible with any array of compatible element type. VLA is compatible with any array of compatible element type.(since C99)"
+        "text": "if both have constant size, that size is the same. Note: arrays of unknown bound are compatible with any array of compatible element type. VLA is compatible with any array of compatible element type. (since C99)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-type.Compatible_types.5",
@@ -11405,7 +11425,7 @@
      "listItems": [
       [
        {
-        "text": "(C99)if one is declared with a tag, the other must also be declared with the same tag."
+        "text": "(C99) if one is declared with a tag, the other must also be declared with the same tag."
        }
       ],
       [
@@ -11423,7 +11443,8 @@
         "text": "additionally, if they are structures or unions,"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-type.Compatible_types.7",
@@ -11449,7 +11470,8 @@
         "text": " must have the same widths."
        }
       ]
-     ]
+     ],
+     "indent": 2
     },
     {
      "id": "c-language-type.Compatible_types.8",
@@ -11481,16 +11503,8 @@
         "text": "they both use parameter lists, the number of parameters (including the use of the ellipsis) is the same, and the corresponding parameter, after applying array-to-pointer and function-to-pointer type adjustments and after stripping top-level qualifiers, have compatible types"
        }
       ]
-     ]
-    },
-    {
-     "id": "c-language-type.Compatible_types.11",
-     "type": "paragraph",
-     "segments": [
-      {
-       "text": "(until C23)"
-      }
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-type.Compatible_types.10",
@@ -11498,18 +11512,19 @@
      "listItems": [
       [
        {
-        "text": "one is an old-style (parameter-less) definition, the other has a parameter list, the parameter list does not use an ellipsis and each parameter is compatible (after function parameter type adjustment) with the corresponding old-style parameter after default argument promotions"
+        "text": "one is an old-style (parameter-less) definition, the other has a parameter list, the parameter list does not use an ellipsis and each parameter is compatible (after function parameter type adjustment) with the corresponding old-style parameter after default argument promotions (until C23)"
        }
       ],
       [
        {
-        "text": "one is an old-style (parameter-less) declaration, the other has a parameter list, the parameter list does not use an ellipsis, and all parameters (after function parameter type adjustment) are unaffected by default argument promotions"
+        "text": "one is an old-style (parameter-less) declaration, the other has a parameter list, the parameter list does not use an ellipsis, and all parameters (after function parameter type adjustment) are unaffected by default argument promotions (until C23)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
-     "id": "c-language-type.Compatible_types.12",
+     "id": "c-language-type.Compatible_types.11",
      "type": "paragraph",
      "segments": [
       {
@@ -11539,7 +11554,7 @@
      ]
     },
     {
-     "id": "c-language-type.Compatible_types.13",
+     "id": "c-language-type.Compatible_types.12",
      "type": "paragraph",
      "segments": [
       {
@@ -11548,20 +11563,19 @@
      ]
     },
     {
-     "id": "c-language-type.Compatible_types.14",
+     "id": "c-language-type.Compatible_types.13",
      "type": "code",
      "language": "c",
      "codeContent": "// Translation Unit 1\nstruct S { int a; };\nextern struct S *x; // compatible with TU2's x, but not with TU3's x\n\n// Translation Unit 2\nstruct S;\nextern struct S *x; // compatible with both x's\n\n// Translation Unit 3\nstruct S { float a; };\nextern struct S *x; // compatible with TU2's x, but not with TU1's x\n\n// the behavior is undefined"
     },
     {
-     "id": "c-language-type.Compatible_types.15",
+     "id": "c-language-type.Compatible_types.14",
      "type": "code",
      "language": "c",
-     "codeContent": "// Translation Unit 1\n#include <stdio.h>\n\nstruct s { int i; }; // compatible with TU3's s, but not TU2's\nextern struct s x = {0}; // compatible with TU3's x\nextern void f(void); // compatible with TU2's f\n\nint main()\n{\n    f();\n    return x.i;\n}\n\n// Translation Unit 2\nstruct s { float f; }; // compatible with TU4's s, but not TU1's s\nextern struct s y = {3.14}; // compatible with TU4's y\nvoid f() // compatible with TU1's f\n{\n    return;\n}\n\n// Translation Unit 3\nstruct s { int i; }; // compatible with TU1's s, but not TU2's s\nextern struct s x; // compatible with TU1's x\n\n// Translation Unit 4\nstruct s { float f; }; // compatible with TU2's s, but not TU1's s\nextern struct s y; // compatible with TU2's y\n\n// the behavior is well-defined: only multiple declarations\n// of objects and functions must have compatible types, not the types themselves",
-     "runnable": true
+     "codeContent": "// Translation Unit 1\n#include <stdio.h>\n\nstruct s { int i; }; // compatible with TU3's s, but not TU2's\nextern struct s x = {0}; // compatible with TU3's x\nextern void f(void); // compatible with TU2's f\n\nint main()\n{\n    f();\n    return x.i;\n}\n\n// Translation Unit 2\nstruct s { float f; }; // compatible with TU4's s, but not TU1's s\nextern struct s y = {3.14}; // compatible with TU4's y\nvoid f() // compatible with TU1's f\n{\n    return;\n}\n\n// Translation Unit 3\nstruct s { int i; }; // compatible with TU1's s, but not TU2's s\nextern struct s x; // compatible with TU1's x\n\n// Translation Unit 4\nstruct s { float f; }; // compatible with TU2's s, but not TU1's s\nextern struct s y; // compatible with TU2's y\n\n// the behavior is well-defined: only multiple declarations\n// of objects and functions must have compatible types, not the types themselves"
     },
     {
-     "id": "c-language-type.Compatible_types.16",
+     "id": "c-language-type.Compatible_types.15",
      "type": "paragraph",
      "segments": [
       {
@@ -11608,16 +11622,8 @@
         "text": "If one type is an array of known constant size, the composite type is an array of that size."
        }
       ]
-     ]
-    },
-    {
-     "id": "c-language-type.Composite_types.5",
-     "type": "paragraph",
-     "segments": [
-      {
-       "text": "(since C99)"
-      }
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-type.Composite_types.4",
@@ -11625,23 +11631,24 @@
      "listItems": [
       [
        {
-        "text": "Otherwise, if one type is a VLA whose size is specified by an expression that is not evaluated, a program necessitating the composite type of both types has undefined behavior."
+        "text": "Otherwise, if one type is a VLA whose size is specified by an expression that is not evaluated, a program necessitating the composite type of both types has undefined behavior. (since C99)"
        }
       ],
       [
        {
-        "text": "Otherwise, if one type is a VLA whose size is specified, the composite type is a VLA of that size."
+        "text": "Otherwise, if one type is a VLA whose size is specified, the composite type is a VLA of that size. (since C99)"
        }
       ],
       [
        {
-        "text": "Otherwise, if one type is a VLA of unspecified size, the composite type is a VLA of unspecified size."
+        "text": "Otherwise, if one type is a VLA of unspecified size, the composite type is a VLA of unspecified size. (since C99)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
-     "id": "c-language-type.Composite_types.6",
+     "id": "c-language-type.Composite_types.5",
      "type": "list",
      "listItems": [
       [
@@ -11649,39 +11656,32 @@
         "text": "Otherwise, both types are arrays of unknown size and the composite type is an array of unknown size."
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
-     "id": "c-language-type.Composite_types.7",
+     "id": "c-language-type.Composite_types.6",
      "type": "paragraph",
      "segments": [
       {
        "text": "The element type of the composite type is the composite type of the two element types."
       }
-     ]
+     ],
+     "indent": 2
     },
     {
-     "id": "c-language-type.Composite_types.9",
-     "type": "paragraph",
-     "segments": [
-      {
-       "text": "(until C23)"
-      }
-     ]
-    },
-    {
-     "id": "c-language-type.Composite_types.8",
+     "id": "c-language-type.Composite_types.7",
      "type": "list",
      "listItems": [
       [
        {
-        "text": "If only one type is a function type with a parameter type list (a function prototype), the composite type is a function prototype with the parameter type list."
+        "text": "If only one type is a function type with a parameter type list (a function prototype), the composite type is a function prototype with the parameter type list. (until C23)"
        }
       ]
      ]
     },
     {
-     "id": "c-language-type.Composite_types.10",
+     "id": "c-language-type.Composite_types.8",
      "type": "list",
      "listItems": [
       [
@@ -11692,7 +11692,7 @@
      ]
     },
     {
-     "id": "c-language-type.Composite_types.11",
+     "id": "c-language-type.Composite_types.9",
      "type": "paragraph",
      "segments": [
       {
@@ -11701,13 +11701,13 @@
      ]
     },
     {
-     "id": "c-language-type.Composite_types.12",
+     "id": "c-language-type.Composite_types.10",
      "type": "code",
      "language": "c",
      "codeContent": "// Given the following two file scope declarations:\nint f(int (*)(), double (*)[3]);\nint f(int (*)(char *), double (*)[]); // C23: Error: conflicting types for 'f'\n// The resulting composite type for the function is:\nint f(int (*)(char *), double (*)[3]);"
     },
     {
-     "id": "c-language-type.Composite_types.13",
+     "id": "c-language-type.Composite_types.11",
      "type": "paragraph",
      "segments": [
       {
@@ -11893,15 +11893,6 @@
      ]
     },
     {
-     "id": "c-language-type.Type_names.8",
-     "type": "paragraph",
-     "segments": [
-      {
-       "text": "(since C99)"
-      }
-     ]
-    },
-    {
      "id": "c-language-type.Type_names.7",
      "type": "list",
      "listItems": [
@@ -11912,21 +11903,15 @@
          "workId": "linguagem-c-expressoes",
          "sectionId": "c-language-compound_literal"
         }
+       },
+       {
+        "text": " (since C99)"
        }
       ]
      ]
     },
     {
-     "id": "c-language-type.Type_names.10",
-     "type": "paragraph",
-     "segments": [
-      {
-       "text": "(since C11)"
-      }
-     ]
-    },
-    {
-     "id": "c-language-type.Type_names.9",
+     "id": "c-language-type.Type_names.8",
      "type": "list",
      "listItems": [
       [
@@ -11936,6 +11921,9 @@
          "workId": "linguagem-c-expressoes",
          "sectionId": "c-language-generic"
         }
+       },
+       {
+        "text": " (since C11)"
        }
       ],
       [
@@ -11948,7 +11936,7 @@
         }
        },
        {
-        "text": "(until C23)"
+        "text": " (until C23) "
        },
        {
         "text": "alignof",
@@ -11959,7 +11947,7 @@
         }
        },
        {
-        "text": "(since C23)"
+        "text": " (since C23) (since C11)"
        }
       ],
       [
@@ -11972,7 +11960,7 @@
         }
        },
        {
-        "text": "(until C23)"
+        "text": " (until C23) "
        },
        {
         "text": "alignas",
@@ -11983,7 +11971,7 @@
         }
        },
        {
-        "text": "(since C23)"
+        "text": " (since C23) (since C11)"
        }
       ],
       [
@@ -11995,13 +11983,13 @@
         }
        },
        {
-        "text": " (when used as a type specifier)"
+        "text": " (when used as a type specifier) (since C11)"
        }
       ]
      ]
     },
     {
-     "id": "c-language-type.Type_names.11",
+     "id": "c-language-type.Type_names.9",
      "type": "paragraph",
      "segments": [
       {
@@ -12010,7 +11998,7 @@
      ]
     },
     {
-     "id": "c-language-type.Type_names.12",
+     "id": "c-language-type.Type_names.10",
      "type": "code",
      "language": "c",
      "codeContent": "void* p = (void*)(struct X { int i; } *)0;\n// type name \"struct X {int i;}*\" used in the cast expression\n// introduces the new type \"struct X\"\nstruct X x = {1}; // struct X is now in scope"
@@ -12046,7 +12034,8 @@
         "text": "6.2.5 Types (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-type.References.3",
@@ -12057,7 +12046,8 @@
         "text": "6.2.6 Representations of types (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-type.References.4",
@@ -12068,7 +12058,8 @@
         "text": "6.2.7 Compatible type and composite type (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-type.References.5",
@@ -12090,7 +12081,8 @@
         "text": "6.2.5 Types (p: 31-33)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-type.References.7",
@@ -12101,7 +12093,8 @@
         "text": "6.2.6 Representations of types (p: 31-35)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-type.References.8",
@@ -12112,7 +12105,8 @@
         "text": "6.2.7 Compatible type and composite type (p: 35-36)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-type.References.9",
@@ -12134,7 +12128,8 @@
         "text": "6.2.5 Types (p: 39-43)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-type.References.11",
@@ -12145,7 +12140,8 @@
         "text": "6.2.6 Representations of types (p: 44-46)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-type.References.12",
@@ -12156,7 +12152,8 @@
         "text": "6.2.7 Compatible type and composite type (p: 47-48)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-type.References.13",
@@ -12178,7 +12175,8 @@
         "text": "6.2.5 Types (p: 33-37)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-type.References.15",
@@ -12189,7 +12187,8 @@
         "text": "6.2.6 Representations of types (p: 37-40)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-type.References.16",
@@ -12200,7 +12199,8 @@
         "text": "6.2.7 Compatible type and composite type (p: 40-41)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-type.References.17",
@@ -12222,7 +12222,8 @@
         "text": "3.1.2.5 Types"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-type.References.19",
@@ -12233,7 +12234,8 @@
         "text": "3.1.2.6 Compatible type and composite type"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-type.See_also.0",
@@ -12269,7 +12271,7 @@
    "id": "c-language-arithmetic_types",
    "order": 14,
    "title": "Arithmetic types",
-   "estimatedMin": 13,
+   "estimatedMin": 14,
    "blocks": [
     {
      "id": "c-language-arithmetic_types.intro.0",
@@ -12338,14 +12340,14 @@
         }
        },
        {
-        "text": ")(until C23)"
+        "text": ") (until C23) "
        },
        {
         "text": "bool",
         "code": true
        },
        {
-        "text": "(since C23) — type, capable of holding one of the two values: "
+        "text": " (since C23) — type, capable of holding one of the two values: "
        },
        {
         "text": "1",
@@ -12379,7 +12381,7 @@
         }
        },
        {
-        "text": ")(until C23)"
+        "text": ") (until C23) "
        },
        {
         "text": "true",
@@ -12393,10 +12395,11 @@
         "code": true
        },
        {
-        "text": "(since C23)."
+        "text": " (since C23)."
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-arithmetic_types.Boolean_type.2",
@@ -12413,7 +12416,7 @@
        }
       },
       {
-       "text": " to _Bool(until C23)bool(since C23) does not work the same as conversion to other integer types: "
+       "text": " to _Bool (until C23) bool (since C23) does not work the same as conversion to other integer types: "
       },
       {
        "text": "(bool)0.5",
@@ -12531,7 +12534,8 @@
         "text": "."
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-arithmetic_types.Character_types.2",
@@ -12578,7 +12582,7 @@
        }
       },
       {
-       "text": "(since C11) to represent wide characters and "
+       "text": " (since C11) to represent wide characters and "
       },
       {
        "text": "char8_t",
@@ -12588,7 +12592,7 @@
        }
       },
       {
-       "text": " for UTF-8 characters(since C23)."
+       "text": " for UTF-8 characters (since C23)."
       }
      ]
     },
@@ -12661,7 +12665,8 @@
         "text": ")"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-arithmetic_types.Integer_types.2",
@@ -12670,7 +12675,8 @@
       {
        "text": "This is the most optimal integer type for the platform, and is guaranteed to be at least 16 bits. Most current systems use 32 bits (see Data models below)."
       }
-     ]
+     ],
+     "indent": 2
     },
     {
      "id": "c-language-arithmetic_types.Integer_types.3",
@@ -12731,16 +12737,8 @@
         "text": ")"
        }
       ]
-     ]
-    },
-    {
-     "id": "c-language-arithmetic_types.Integer_types.5",
-     "type": "paragraph",
-     "segments": [
-      {
-       "text": "(since C99)"
-      }
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-arithmetic_types.Integer_types.4",
@@ -12759,7 +12757,7 @@
         "code": true
        },
        {
-        "text": ")"
+        "text": ") (since C99)"
        }
       ],
       [
@@ -12775,22 +12773,14 @@
         "code": true
        },
        {
-        "text": ")"
+        "text": ") (since C99)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
-     "id": "c-language-arithmetic_types.Integer_types.7",
-     "type": "paragraph",
-     "segments": [
-      {
-       "text": "(since C23)"
-      }
-     ]
-    },
-    {
-     "id": "c-language-arithmetic_types.Integer_types.6",
+     "id": "c-language-arithmetic_types.Integer_types.5",
      "type": "list",
      "listItems": [
       [
@@ -12830,7 +12820,7 @@
         }
        },
        {
-        "text": ")"
+        "text": ") (since C23)"
        }
       ],
       [
@@ -12863,13 +12853,14 @@
         }
        },
        {
-        "text": ")"
+        "text": ") (since C23)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
-     "id": "c-language-arithmetic_types.Integer_types.8",
+     "id": "c-language-arithmetic_types.Integer_types.6",
      "type": "paragraph",
      "segments": [
       {
@@ -12892,7 +12883,7 @@
      ]
     },
     {
-     "id": "c-language-arithmetic_types.Integer_types.9",
+     "id": "c-language-arithmetic_types.Integer_types.7",
      "type": "paragraph",
      "segments": [
       {
@@ -12901,31 +12892,22 @@
      ]
     },
     {
-     "id": "c-language-arithmetic_types.Integer_types.10",
+     "id": "c-language-arithmetic_types.Integer_types.8",
      "type": "table",
      "tableHeaders": [
       "Type specifier",
       "Equivalent type",
-      "Width in bits by data model",
-      "",
-      "",
-      "",
-      ""
+      "Width in bits by data model · C standard",
+      "Width in bits by data model · LP32",
+      "Width in bits by data model · ILP32",
+      "Width in bits by data model · LLP64",
+      "Width in bits by data model · LP64"
      ],
      "tableRows": [
       [
-       "",
-       "",
-       "C standard",
-       "LP32",
-       "ILP32",
-       "LLP64",
-       "LP64"
-      ],
-      [
        "char",
        "char",
-       "at least 8",
+       "at least\n8",
        "8",
        "8",
        "8",
@@ -12934,25 +12916,25 @@
       [
        "signed char",
        "signed char",
-       "",
-       "",
-       "",
-       "",
-       ""
+       "at least\n8",
+       "8",
+       "8",
+       "8",
+       "8"
       ],
       [
        "unsigned char",
        "unsigned char",
-       "",
-       "",
-       "",
-       "",
-       ""
+       "at least\n8",
+       "8",
+       "8",
+       "8",
+       "8"
       ],
       [
        "short",
        "short int",
-       "at least 16",
+       "at least\n16",
        "16",
        "16",
        "16",
@@ -12960,53 +12942,53 @@
       ],
       [
        "short int",
-       "",
-       "",
-       "",
-       "",
-       "",
-       ""
+       "short int",
+       "at least\n16",
+       "16",
+       "16",
+       "16",
+       "16"
       ],
       [
        "signed short",
-       "",
-       "",
-       "",
-       "",
-       "",
-       ""
+       "short int",
+       "at least\n16",
+       "16",
+       "16",
+       "16",
+       "16"
       ],
       [
        "signed short int",
-       "",
-       "",
-       "",
-       "",
-       "",
-       ""
+       "short int",
+       "at least\n16",
+       "16",
+       "16",
+       "16",
+       "16"
       ],
       [
        "unsigned short",
        "unsigned short int",
-       "",
-       "",
-       "",
-       "",
-       ""
+       "at least\n16",
+       "16",
+       "16",
+       "16",
+       "16"
       ],
       [
        "unsigned short int",
-       "",
-       "",
-       "",
-       "",
-       "",
-       ""
+       "unsigned short int",
+       "at least\n16",
+       "16",
+       "16",
+       "16",
+       "16"
       ],
       [
        "int",
        "int",
-       "at least 16",
+       "at least\n16",
        "16",
        "32",
        "32",
@@ -13014,44 +12996,44 @@
       ],
       [
        "signed",
-       "",
-       "",
-       "",
-       "",
-       "",
-       ""
+       "int",
+       "at least\n16",
+       "16",
+       "32",
+       "32",
+       "32"
       ],
       [
        "signed int",
-       "",
-       "",
-       "",
-       "",
-       "",
-       ""
+       "int",
+       "at least\n16",
+       "16",
+       "32",
+       "32",
+       "32"
       ],
       [
        "unsigned",
        "unsigned int",
-       "",
-       "",
-       "",
-       "",
-       ""
+       "at least\n16",
+       "16",
+       "32",
+       "32",
+       "32"
       ],
       [
        "unsigned int",
-       "",
-       "",
-       "",
-       "",
-       "",
-       ""
+       "unsigned int",
+       "at least\n16",
+       "16",
+       "32",
+       "32",
+       "32"
       ],
       [
        "long",
        "long int",
-       "at least 32",
+       "at least\n32",
        "32",
        "32",
        "32",
@@ -13059,53 +13041,53 @@
       ],
       [
        "long int",
-       "",
-       "",
-       "",
-       "",
-       "",
-       ""
+       "long int",
+       "at least\n32",
+       "32",
+       "32",
+       "32",
+       "64"
       ],
       [
        "signed long",
-       "",
-       "",
-       "",
-       "",
-       "",
-       ""
+       "long int",
+       "at least\n32",
+       "32",
+       "32",
+       "32",
+       "64"
       ],
       [
        "signed long int",
-       "",
-       "",
-       "",
-       "",
-       "",
-       ""
+       "long int",
+       "at least\n32",
+       "32",
+       "32",
+       "32",
+       "64"
       ],
       [
        "unsigned long",
        "unsigned long int",
-       "",
-       "",
-       "",
-       "",
-       ""
+       "at least\n32",
+       "32",
+       "32",
+       "32",
+       "64"
       ],
       [
        "unsigned long int",
-       "",
-       "",
-       "",
-       "",
-       "",
-       ""
+       "unsigned long int",
+       "at least\n32",
+       "32",
+       "32",
+       "32",
+       "64"
       ],
       [
        "long long",
        "long long int (C99)",
-       "at least 64",
+       "at least\n64",
        "64",
        "64",
        "64",
@@ -13113,53 +13095,53 @@
       ],
       [
        "long long int",
-       "",
-       "",
-       "",
-       "",
-       "",
-       ""
+       "long long int (C99)",
+       "at least\n64",
+       "64",
+       "64",
+       "64",
+       "64"
       ],
       [
        "signed long long",
-       "",
-       "",
-       "",
-       "",
-       "",
-       ""
+       "long long int (C99)",
+       "at least\n64",
+       "64",
+       "64",
+       "64",
+       "64"
       ],
       [
        "signed long long int",
-       "",
-       "",
-       "",
-       "",
-       "",
-       ""
+       "long long int (C99)",
+       "at least\n64",
+       "64",
+       "64",
+       "64",
+       "64"
       ],
       [
        "unsigned long long",
        "unsigned long long int (C99)",
-       "",
-       "",
-       "",
-       "",
-       ""
+       "at least\n64",
+       "64",
+       "64",
+       "64",
+       "64"
       ],
       [
        "unsigned long long int",
-       "",
-       "",
-       "",
-       "",
-       "",
-       ""
+       "unsigned long long int (C99)",
+       "at least\n64",
+       "64",
+       "64",
+       "64",
+       "64"
       ]
      ]
     },
     {
-     "id": "c-language-arithmetic_types.Integer_types.11",
+     "id": "c-language-arithmetic_types.Integer_types.9",
      "type": "paragraph",
      "segments": [
       {
@@ -13168,7 +13150,7 @@
      ]
     },
     {
-     "id": "c-language-arithmetic_types.Integer_types.12",
+     "id": "c-language-arithmetic_types.Integer_types.10",
      "type": "paragraph",
      "segments": [
       {
@@ -13241,10 +13223,11 @@
       {
        "text": "."
       }
-     ]
+     ],
+     "indent": 1
     },
     {
-     "id": "c-language-arithmetic_types.Integer_types.13",
+     "id": "c-language-arithmetic_types.Integer_types.11",
      "type": "paragraph",
      "segments": [
       {
@@ -13283,7 +13266,7 @@
      ]
     },
     {
-     "id": "c-language-arithmetic_types.Integer_types.14",
+     "id": "c-language-arithmetic_types.Integer_types.12",
      "type": "paragraph",
      "segments": [
       {
@@ -13363,7 +13346,8 @@
         "text": " and pointer are 32-bit)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-arithmetic_types.Data_models.4",
@@ -13374,7 +13358,8 @@
         "text": "Win16 API"
        }
       ]
-     ]
+     ],
+     "indent": 2
     },
     {
      "id": "c-language-arithmetic_types.Data_models.5",
@@ -13399,7 +13384,8 @@
         "text": ", and pointer are 32-bit);"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-arithmetic_types.Data_models.6",
@@ -13415,7 +13401,8 @@
         "text": "Unix and Unix-like systems (Linux, Mac OS X)"
        }
       ]
-     ]
+     ],
+     "indent": 2
     },
     {
      "id": "c-language-arithmetic_types.Data_models.7",
@@ -13449,7 +13436,8 @@
         "text": " are 32-bit, pointer is 64-bit)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-arithmetic_types.Data_models.9",
@@ -13460,7 +13448,8 @@
         "text": "Win64 API"
        }
       ]
-     ]
+     ],
+     "indent": 2
     },
     {
      "id": "c-language-arithmetic_types.Data_models.10",
@@ -13485,7 +13474,8 @@
         "text": " and pointer are 64-bit)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-arithmetic_types.Data_models.11",
@@ -13496,7 +13486,8 @@
         "text": "Unix and Unix-like systems (Linux, Mac OS X)"
        }
       ]
-     ]
+     ],
+     "indent": 2
     },
     {
      "id": "c-language-arithmetic_types.Data_models.12",
@@ -13564,7 +13555,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "C has three or six(since C23) types for representing real floating-point values:"
+       "text": "C has three or six (since C23) types for representing real floating-point values:"
       }
      ]
     },
@@ -13755,7 +13746,8 @@
         "text": ")."
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-arithmetic_types.Real_floating_types.3",
@@ -13771,7 +13763,8 @@
       {
        "text": ", the following decimal floating-point types are also supported. (since C23)"
       }
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-arithmetic_types.Real_floating_types.4",
@@ -13831,7 +13824,8 @@
         "text": "."
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-arithmetic_types.Real_floating_types.5",
@@ -13840,7 +13834,8 @@
       {
        "text": "Otherwise, these decimal floating-point types are not supported."
       }
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-arithmetic_types.Real_floating_types.6",
@@ -14266,7 +14261,8 @@
         "text": " is included)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-arithmetic_types.Complex_floating_types.4",
@@ -14750,7 +14746,8 @@
         "text": " is included)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-arithmetic_types.Imaginary_floating_types.3",
@@ -14795,8 +14792,7 @@
      "id": "c-language-arithmetic_types.Imaginary_floating_types.4",
      "type": "code",
      "language": "c",
-     "codeContent": "#include <complex.h>\n#include <stdio.h>\n\nint main(void)\n{\n    double imaginary z = 3*I;\n    z = 1 / z;\n    printf(\"1/(3.0i) = %+.1fi\\n\", cimag(z));\n}",
-     "runnable": true
+     "codeContent": "#include <complex.h>\n#include <stdio.h>\n\nint main(void)\n{\n    double imaginary z = 3*I;\n    z = 1 / z;\n    printf(\"1/(3.0i) = %+.1fi\\n\", cimag(z));\n}"
     },
     {
      "id": "c-language-arithmetic_types.Imaginary_floating_types.5",
@@ -14851,14 +14847,14 @@
        "code": true
       },
       {
-       "text": "(until C23)"
+       "text": " (until C23) "
       },
       {
        "text": "__STDC_IEC_60559_COMPLEX__",
        "code": true
       },
       {
-       "text": "(since C23) is defined. (since C11)"
+       "text": " (since C23) is defined. (since C11)"
       }
      ]
     },
@@ -15412,7 +15408,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Prior to C23, the C Standard allowed any signed integer representation, and the minimum guaranteed range of N-bit signed integers was from \\(\\scriptsize -(2^{N-1}-1)\\)-(2N-1 -1) to \\(\\scriptsize +2^{N-1}-1\\)+2N-1 -1 (e.g. -127 to 127 for a signed 8-bit type), which corresponds to the limits of "
+       "text": "Prior to C23, the C Standard allowed any signed integer representation, and the minimum guaranteed range of N-bit signed integers was from -(2^(N-1)-1) to +2^(N-1)-1 (e.g. -127 to 127 for a signed 8-bit type), which corresponds to the limits of "
       },
       {
        "text": "one's complement",
@@ -15448,7 +15444,7 @@
        }
       },
       {
-       "text": " representation (the only known exceptions are some compilers for UNISYS), and as of C23, it is the only representation allowed by the standard, with the guaranteed range from \\(\\scriptsize -2^{N-1}\\)-2N-1 to \\(\\scriptsize +2^{N-1}-1\\)+2N-1 -1 (e.g. -128 to 127 for a signed 8-bit type)."
+       "text": " representation (the only known exceptions are some compilers for UNISYS), and as of C23, it is the only representation allowed by the standard, with the guaranteed range from -2^(N-1) to +2^(N-1)-1 (e.g. -128 to 127 for a signed 8-bit type)."
       }
      ]
     },
@@ -15459,17 +15455,10 @@
       "Type",
       "Size in bits",
       "Format",
-      "Value range",
-      ""
+      "Value range · Approximate",
+      "Value range · Exact"
      ],
      "tableRows": [
-      [
-       "",
-       "",
-       "",
-       "Approximate",
-       "Exact"
-      ],
       [
        "character",
        "8",
@@ -15478,21 +15467,21 @@
        "−128 to 127"
       ],
       [
-       "",
-       "",
+       "character",
+       "8",
        "unsigned",
        "",
        "0 to 255"
       ],
       [
-       "",
+       "character",
        "16",
        "UTF-16",
        "",
        "0 to 65535"
       ],
       [
-       "",
+       "character",
        "32",
        "UTF-32",
        "",
@@ -15502,92 +15491,92 @@
        "integer",
        "16",
        "signed",
-       "± 3.27 · 104",
+       "± 3.27 · 10⁴",
        "−32768 to 32767"
       ],
       [
-       "",
-       "",
+       "integer",
+       "16",
        "unsigned",
-       "0 to 6.55 · 104",
+       "0 to 6.55 · 10⁴",
        "0 to 65535"
       ],
       [
-       "",
+       "integer",
        "32",
        "signed",
-       "± 2.14 · 109",
+       "± 2.14 · 10⁹",
        "−2,147,483,648 to 2,147,483,647"
       ],
       [
-       "",
-       "",
+       "integer",
+       "32",
        "unsigned",
-       "0 to 4.29 · 109",
+       "0 to 4.29 · 10⁹",
        "0 to 4,294,967,295"
       ],
       [
-       "",
+       "integer",
        "64",
        "signed",
-       "± 9.22 · 1018",
+       "± 9.22 · 10¹⁸",
        "−9,223,372,036,854,775,808 to 9,223,372,036,854,775,807"
       ],
       [
-       "",
-       "",
+       "integer",
+       "64",
        "unsigned",
-       "0 to 1.84 · 1019",
+       "0 to 1.84 · 10¹⁹",
        "0 to 18,446,744,073,709,551,615"
       ],
       [
-       "binary floating- point",
+       "binary\nfloating-\npoint",
        "32",
        "IEEE-754",
-       "min subnormal: ± 1.401,298,4 · 10−45 min normal: ± 1.175,494,3 · 10−38 max: ± 3.402,823,4 · 1038",
-       "min subnormal: ±0x1p−149 min normal: ±0x1p−126 max: ±0x1.fffffep+127"
+       "min subnormal:\n± 1.401,298,4 · 10⁻⁴⁵\nmin normal:\n± 1.175,494,3 · 10⁻³⁸\nmax:\n± 3.402,823,4 · 10³⁸",
+       "min subnormal:\n±0x1p−149\nmin normal:\n±0x1p−126\nmax:\n±0x1.fffffep+127"
       ],
       [
-       "",
+       "binary\nfloating-\npoint",
        "64",
        "IEEE-754",
-       "min subnormal: ± 4.940,656,458,412 · 10−324 min normal: ± 2.225,073,858,507,201,4 · 10−308 max: ± 1.797,693,134,862,315,7 · 10308",
-       "min subnormal: ±0x1p−1074 min normal: ±0x1p−1022 max: ±0x1.fffffffffffffp+1023"
+       "min subnormal:\n± 4.940,656,458,412 · 10⁻³²⁴\nmin normal:\n± 2.225,073,858,507,201,4 · 10⁻³⁰⁸\nmax:\n± 1.797,693,134,862,315,7 · 10³⁰⁸",
+       "min subnormal:\n±0x1p−1074\nmin normal:\n±0x1p−1022\nmax:\n±0x1.fffffffffffffp+1023"
       ],
       [
-       "",
+       "binary\nfloating-\npoint",
        "80[note 1]",
        "x86",
-       "min subnormal: ± 3.645,199,531,882,474,602,528 · 10−4951 min normal: ± 3.362,103,143,112,093,506,263 · 10−4932 max: ± 1.189,731,495,357,231,765,021 · 104932",
-       "min subnormal: ±0x1p−16445 min normal: ±0x1p−16382 max: ±0x1.fffffffffffffffep+16383"
+       "min subnormal:\n± 3.645,199,531,882,474,602,528\n· 10⁻⁴⁹⁵¹\nmin normal:\n± 3.362,103,143,112,093,506,263\n· 10⁻⁴⁹³²\nmax:\n± 1.189,731,495,357,231,765,021\n· 10⁴⁹³²",
+       "min subnormal:\n±0x1p−16445\nmin normal:\n±0x1p−16382\nmax:\n±0x1.fffffffffffffffep+16383"
       ],
       [
-       "",
+       "binary\nfloating-\npoint",
        "128",
        "IEEE-754",
-       "min subnormal: ± 6.475,175,119,438,025,110,924, 438,958,227,646,552,5 · 10−4966 min normal: ± 3.362,103,143,112,093,506,262, 677,817,321,752,602,6 · 10−4932 max: ± 1.189,731,495,357,231,765,085, 759,326,628,007,016,2 · 104932",
-       "min subnormal: ±0x1p−16494 min normal: ±0x1p−16382 max: ±0x1.ffffffffffffffffffffffffffff p+16383"
+       "min subnormal:\n± 6.475,175,119,438,025,110,924,\n438,958,227,646,552,5 · 10⁻⁴⁹⁶⁶\nmin normal:\n± 3.362,103,143,112,093,506,262,\n677,817,321,752,602,6 · 10⁻⁴⁹³²\nmax:\n± 1.189,731,495,357,231,765,085,\n759,326,628,007,016,2 · 10⁴⁹³²",
+       "min subnormal:\n±0x1p−16494\nmin normal:\n±0x1p−16382\nmax:\n±0x1.ffffffffffffffffffffffffffff\np+16383"
       ],
       [
-       "decimal floating- point",
+       "decimal\nfloating-\npoint",
        "32",
        "IEEE-754",
        "",
-       "min subnormal: ± 1 · 10-101 min normal: ± 1 · 10-95 max: ± 9.999'999 · 1096"
+       "min subnormal:\n± 1 · 10⁻¹⁰¹\nmin normal:\n± 1 · 10⁻⁹⁵\nmax:\n± 9.999'999 · 10⁹⁶"
       ],
       [
-       "",
+       "decimal\nfloating-\npoint",
        "64",
        "IEEE-754",
        "",
-       "min subnormal: ± 1 · 10-398 min normal: ± 1 · 10-383 max: ± 9.999'999'999'999'999 · 10384"
+       "min subnormal:\n± 1 · 10⁻³⁹⁸\nmin normal:\n± 1 · 10⁻³⁸³\nmax:\n± 9.999'999'999'999'999 · 10³⁸⁴"
       ],
       [
-       "",
+       "decimal\nfloating-\npoint",
        "128",
        "IEEE-754",
        "",
-       "min subnormal: ± 1 · 10-6176 min normal: ± 1 · 10-6143 max: ± 9.999'999'999'999'999'999' 999'999'999'999'999 · 106144"
+       "min subnormal:\n± 1 · 10⁻⁶¹⁷⁶\nmin normal:\n± 1 · 10⁻⁶¹⁴³\nmax:\n± 9.999'999'999'999'999'999'\n999'999'999'999'999 · 10⁶¹⁴⁴"
       ]
      ]
     },
@@ -15748,7 +15737,7 @@
         }
        },
        {
-        "text": "(until C23)"
+        "text": " (until C23) "
        },
        {
         "text": "alignof",
@@ -15759,7 +15748,7 @@
         }
        },
        {
-        "text": "(since C23))(since C11)"
+        "text": " (since C23)) (since C11)"
        }
       ],
       [
@@ -16396,7 +16385,7 @@
        }
       },
       {
-       "text": "(until C23)"
+       "text": " (until C23) "
       },
       {
        "text": "alignof",
@@ -16407,7 +16396,7 @@
        }
       },
       {
-       "text": "(since C23). (since C11)"
+       "text": " (since C23). (since C11)"
       }
      ]
     },
@@ -16485,7 +16474,7 @@
        }
       },
       {
-       "text": "(since C11)."
+       "text": " (since C11)."
       }
      ]
     },
@@ -16524,7 +16513,7 @@
        }
       },
       {
-       "text": "(until C23)"
+       "text": " (until C23) "
       },
       {
        "text": "alignof",
@@ -16535,7 +16524,7 @@
        }
       },
       {
-       "text": "(since C23), it has extended alignment requirement. A struct or union type whose member has extended alignment is an over-aligned type. It is implementation-defined if over-aligned types are supported, and their support may be different in each kind of "
+       "text": " (since C23), it has extended alignment requirement. A struct or union type whose member has extended alignment is an over-aligned type. It is implementation-defined if over-aligned types are supported, and their support may be different in each kind of "
       },
       {
        "text": "storage duration",
@@ -16680,7 +16669,8 @@
         "text": "3.15 object (p: 5)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-object.References.3",
@@ -16691,7 +16681,8 @@
         "text": "6.2.6 Representations of types (p: 33-35)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-object.References.4",
@@ -16702,7 +16693,8 @@
         "text": "6.2.8 Alignment of objects (p: 36-37)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-object.References.5",
@@ -16713,7 +16705,8 @@
         "text": "6.5/6-7 Expressions (p: 55-56)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-object.References.6",
@@ -16735,7 +16728,8 @@
         "text": "3.15 object (p: 6)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-object.References.8",
@@ -16746,7 +16740,8 @@
         "text": "6.2.6 Representations of types (p: 44-46)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-object.References.9",
@@ -16757,7 +16752,8 @@
         "text": "6.2.8 Alignment of objects (p: 48-49)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-object.References.10",
@@ -16768,7 +16764,8 @@
         "text": "6.5/6-7 Expressions (p: 77)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-object.References.11",
@@ -16790,7 +16787,8 @@
         "text": "3.2 alignment (p: 3)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-object.References.13",
@@ -16801,7 +16799,8 @@
         "text": "3.14 object (p: 5)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-object.References.14",
@@ -16812,7 +16811,8 @@
         "text": "6.2.6 Representations of types (p: 37-39)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-object.References.15",
@@ -16823,7 +16823,8 @@
         "text": "6.5/6-7 Expressions (p: 67-68)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-object.References.16",
@@ -16845,7 +16846,8 @@
         "text": "1.6 Definitions of terms"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-object.See_also.0",
@@ -16903,8 +16905,7 @@
      "id": "c-language-main_function.intro.1",
      "type": "code",
      "language": "c",
-     "codeContent": "int main (void) { body }   (1)\nint main (int argc, char *argv[]) { body }   (2)\n/* another implementation-defined signature */ (since C99)   (3)",
-     "runnable": true
+     "codeContent": "int main (void) { body }   (1)\nint main (int argc, char *argv[]) { body }   (2)\n/* another implementation-defined signature */ (since C99)   (3)"
     },
     {
      "id": "c-language-main_function.Parameters.0",
@@ -17426,7 +17427,8 @@
         "text": "5.1.2.2.1 Program startup (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-main_function.References.3",
@@ -17448,7 +17450,8 @@
         "text": "5.1.2.2.1 Program startup (p: 10-11)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-main_function.References.5",
@@ -17470,7 +17473,8 @@
         "text": "5.1.2.2.1 Program startup (p: 13)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-main_function.References.7",
@@ -17492,7 +17496,8 @@
         "text": "5.1.2.2.1 Program startup (p: 12)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-main_function.References.9",
@@ -17514,7 +17519,8 @@
         "text": "5.1.2.2 Hosted environment"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-main_function.See_also.0",
@@ -17742,7 +17748,8 @@
         "text": ")."
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-as_if.Notes.0",
@@ -18225,7 +18232,28 @@
      "type": "code",
      "language": "c",
      "codeContent": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void)\n{\n    int *p = (int*)malloc(sizeof(int));\n    int *q = (int*)realloc(p, sizeof(int));\n    *p = 1; // UB access to a pointer that was passed to realloc\n    *q = 2;\n    if (p == q) // UB access to a pointer that was passed to realloc\n        printf(\"%d%d\\n\", *p, *q);\n}",
-     "runnable": true
+     "runnable": true,
+     "runWith": {
+      "compiler": "clang"
+     }
+    },
+    {
+     "id": "c-language-behavior.Access_to_pointer_passed_to_realloc.2.nota",
+     "type": "callout",
+     "calloutKind": "note",
+     "calloutTitle": "Lectiolume note",
+     "segments": [
+      {
+       "text": "The Run button compiles this example with Clang, as the text above suggests. GCC prints "
+      },
+      {
+       "text": "22",
+       "code": true
+      },
+      {
+       "text": ": with undefined behavior, each compiler does something different."
+      }
+     ]
     },
     {
      "id": "c-language-behavior.Access_to_pointer_passed_to_realloc.3",
@@ -18265,8 +18293,25 @@
      "id": "c-language-behavior.Infinite_loop_without_side-effects.2",
      "type": "code",
      "language": "c",
-     "codeContent": "#include <stdio.h>\n\nint fermat()\n{\n    const int MAX = 1000;\n    // Endless loop with no side effects is UB\n    for (int a = 1, b = 1, c = 1; 1;)\n    {\n        if (((a * a * a) == ((b * b * b) + (c * c * c))))\n            return 1;\n        ++a;\n        if (a > MAX)\n        {\n            a = 1;\n            ++b;\n        }\n        if (b > MAX)\n        {\n            b = 1;\n            ++c;\n        }\n        if (c > MAX)\n            c = 1;\n    }\n    return 0;\n}\n\nint main(void)\n{\n    if (fermat())\n        puts(\"Fermat's Last Theorem has been disproved.\");\n    else\n        puts(\"Fermat's Last Theorem has not been disproved.\");\n}",
-     "runnable": true
+     "codeContent": "#include <stdio.h>\n\nint fermat()\n{\n    const int MAX = 1000;\n    // Endless loop with no side effects is UB\n    for (int a = 1, b = 1, c = 1; 1;)\n    {\n        if (((a * a * a) == ((b * b * b) + (c * c * c))))\n            return 1;\n        ++a;\n        if (a > MAX)\n        {\n            a = 1;\n            ++b;\n        }\n        if (b > MAX)\n        {\n            b = 1;\n            ++c;\n        }\n        if (c > MAX)\n            c = 1;\n    }\n    return 0;\n}\n\nint main(void)\n{\n    if (fermat())\n        puts(\"Fermat's Last Theorem has been disproved.\");\n    else\n        puts(\"Fermat's Last Theorem has not been disproved.\");\n}"
+    },
+    {
+     "id": "c-language-behavior.Infinite_loop_without_side-effects.2.nota",
+     "type": "callout",
+     "calloutKind": "note",
+     "calloutTitle": "Lectiolume note",
+     "segments": [
+      {
+       "text": "The Run button is off for this example: with GCC 16 and Clang 23 the loop runs forever. Since C11, a loop whose condition is a constant expression, like the "
+      },
+      {
+       "text": "1",
+       "code": true
+      },
+      {
+       "text": " here, may not be assumed to terminate. The output above came from older versions of Clang."
+      }
+     ]
     },
     {
      "id": "c-language-behavior.Infinite_loop_without_side-effects.3",
@@ -18314,7 +18359,8 @@
         "text": "3.4 Behavior (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-behavior.References.3",
@@ -18325,7 +18371,8 @@
         "text": "4 Conformance (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-behavior.References.4",
@@ -18347,7 +18394,8 @@
         "text": "3.4 Behavior (p: 3-4)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-behavior.References.6",
@@ -18358,7 +18406,8 @@
         "text": "4 Conformance (p: 8)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-behavior.References.7",
@@ -18380,7 +18429,8 @@
         "text": "3.4 Behavior (p: 3-4)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-behavior.References.9",
@@ -18391,7 +18441,8 @@
         "text": "4/2 Undefined behavior (p: 8)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-behavior.References.10",
@@ -18413,7 +18464,8 @@
         "text": "3.4 Behavior (p: 3-4)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-behavior.References.12",
@@ -18424,7 +18476,8 @@
         "text": "4/2 Undefined behavior (p: 7)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-behavior.References.13",
@@ -18446,7 +18499,8 @@
         "text": "1.6 DEFINITIONS OF TERMS"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-behavior.See_also.0",
@@ -18931,7 +18985,8 @@
         "text": "3.6 byte (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-memory_model.References.3",
@@ -18942,7 +18997,8 @@
         "text": "3.14 memory location (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-memory_model.References.4",
@@ -18953,7 +19009,8 @@
         "text": "5.1.2.4 Multi-threaded executions and data races (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-memory_model.References.5",
@@ -18975,7 +19032,8 @@
         "text": "3.6 byte (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-memory_model.References.7",
@@ -18986,7 +19044,8 @@
         "text": "3.14 memory location (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-memory_model.References.8",
@@ -18997,7 +19056,8 @@
         "text": "5.1.2.4 Multi-threaded executions and data races (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-memory_model.References.9",
@@ -19019,7 +19079,8 @@
         "text": "3.6 byte (p: 4)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-memory_model.References.11",
@@ -19030,7 +19091,8 @@
         "text": "3.14 memory location (p: 5)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-memory_model.References.12",
@@ -19041,7 +19103,8 @@
         "text": "5.1.2.4 Multi-threaded executions and data races (p: 17-21)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-memory_model.References.13",
@@ -19063,7 +19126,8 @@
         "text": "3.6 byte (p: 4)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-memory_model.References.15",
@@ -19085,7 +19149,8 @@
         "text": "1.6 DEFINITIONS OF TERMS"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-memory_model.See_also.0",
@@ -19146,7 +19211,7 @@
        }
       },
       {
-       "text": "(since C23)"
+       "text": " (since C23)"
       }
      ]
     },
@@ -19653,7 +19718,7 @@
         }
        },
        {
-        "text": " (C11)(deprecated in C23)"
+        "text": " (C11) (deprecated in C23)"
        }
       ],
       [
@@ -19666,7 +19731,7 @@
         }
        },
        {
-        "text": " (C11)(deprecated in C23)"
+        "text": " (C11) (deprecated in C23)"
        }
       ],
       [
@@ -19701,7 +19766,7 @@
         }
        },
        {
-        "text": " (C99)(deprecated in C23)"
+        "text": " (C99) (deprecated in C23)"
        }
       ],
       [
@@ -19792,7 +19857,7 @@
         }
        },
        {
-        "text": " (C11)(deprecated in C23)"
+        "text": " (C11) (deprecated in C23)"
        }
       ],
       [
@@ -19805,7 +19870,7 @@
         }
        },
        {
-        "text": " (C11)(deprecated in C23)"
+        "text": " (C11) (deprecated in C23)"
        }
       ],
       [
@@ -19818,7 +19883,7 @@
         }
        },
        {
-        "text": " (C11)(deprecated in C23)"
+        "text": " (C11) (deprecated in C23)"
        }
       ]
      ]
@@ -19842,12 +19907,12 @@
        "defined in"
       ],
       [
-       "_Alignas (C11)(deprecated in C23)",
+       "_Alignas (C11) (deprecated in C23)",
        "alignas (removed in C23)",
        "stdalign.h"
       ],
       [
-       "_Alignof (C11)(deprecated in C23)",
+       "_Alignof (C11) (deprecated in C23)",
        "alignof (removed in C23)",
        "stdalign.h"
       ],
@@ -19862,7 +19927,7 @@
        ""
       ],
       [
-       "_Bool (C99)(deprecated in C23)",
+       "_Bool (C99) (deprecated in C23)",
        "bool (removed in C23)",
        "stdbool.h"
       ],
@@ -19897,17 +19962,17 @@
        "complex.h"
       ],
       [
-       "_Noreturn (C11)(deprecated in C23)",
+       "_Noreturn (C11) (deprecated in C23)",
        "noreturn",
        "stdnoreturn.h"
       ],
       [
-       "_Static_assert (C11)(deprecated in C23)",
+       "_Static_assert (C11) (deprecated in C23)",
        "static_assert (removed in C23)",
        "assert.h"
       ],
       [
-       "_Thread_local (C11)(deprecated in C23)",
+       "_Thread_local (C11) (deprecated in C23)",
        "thread_local (removed in C23)",
        "threads.h"
       ]
@@ -19932,23 +19997,23 @@
       ],
       [
        "alignas (C23)",
-       "_Alignas (C11)(deprecated in C23)"
+       "_Alignas (C11) (deprecated in C23)"
       ],
       [
        "alignof (C23)",
-       "_Alignof (C11)(deprecated in C23)"
+       "_Alignof (C11) (deprecated in C23)"
       ],
       [
        "bool (C23)",
-       "_Bool (C99)(deprecated in C23)"
+       "_Bool (C99) (deprecated in C23)"
       ],
       [
        "static_assert (C23)",
-       "_Static_assert (C11)(deprecated in C23)"
+       "_Static_assert (C11) (deprecated in C23)"
       ],
       [
        "thread_local (C23)",
-       "_Thread_local (C11)(deprecated in C23)"
+       "_Thread_local (C11) (deprecated in C23)"
       ]
      ]
     },
@@ -20401,7 +20466,8 @@
         "text": "6.4.1 Keywords (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-keyword.References.3",
@@ -20412,7 +20478,8 @@
         "text": "J.5.9 The fortran keyword (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-keyword.References.4",
@@ -20423,7 +20490,8 @@
         "text": "J.5.10 The asm keyword (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-keyword.References.5",
@@ -20445,7 +20513,8 @@
         "text": "6.4.1 Keywords (p: 42-43)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-keyword.References.7",
@@ -20456,7 +20525,8 @@
         "text": "J.5.9 The fortran keyword (p: 422)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-keyword.References.8",
@@ -20467,7 +20537,8 @@
         "text": "J.5.10 The asm keyword (p: 422)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-keyword.References.9",
@@ -20489,7 +20560,8 @@
         "text": "6.4.1 Keywords (p: 58-59)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-keyword.References.11",
@@ -20500,7 +20572,8 @@
         "text": "J.5.9 The fortran keyword (p: 580)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-keyword.References.12",
@@ -20511,7 +20584,8 @@
         "text": "J.5.10 The asm keyword (p: 580)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-keyword.References.13",
@@ -20533,7 +20607,8 @@
         "text": "6.4.1 Keywords (p: 50)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-keyword.References.15",
@@ -20544,7 +20619,8 @@
         "text": "J.5.9 The fortran keyword (p: 514)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-keyword.References.16",
@@ -20555,7 +20631,8 @@
         "text": "J.5.10 The asm keyword (p: 514)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-keyword.References.17",
@@ -20577,7 +20654,8 @@
         "text": "3.1.1 Keywords"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-keyword.References.19",
@@ -20588,7 +20666,8 @@
         "text": "G.5.9 The fortran keyword"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-keyword.References.20",
@@ -20599,7 +20678,8 @@
         "text": "G.5.10 The asm keyword"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-keyword.See_also.0",
@@ -20634,7 +20714,7 @@
   {
    "id": "exercicios-basicos",
    "order": 21,
-   "title": "Exercícios",
+   "title": "Exercises",
    "estimatedMin": 1,
    "blocks": [
     {
@@ -20642,7 +20722,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Escolha uma alternativa para ver a resposta e a explicação. Nada é guardado: dá para refazer quando quiser."
+       "text": "Pick an answer to see whether it is right and why. Nothing is saved: you can try again whenever you like."
       }
      ]
     },
@@ -20652,14 +20732,14 @@
      "quiz": {
       "prompt": [
        {
-        "text": "Qual destas formas de "
+        "text": "Which of these forms of "
        },
        {
         "text": "main",
         "code": true
        },
        {
-        "text": " todo compilador para ambiente hospedado é obrigado a aceitar?"
+        "text": " must every hosted compiler accept?"
        }
       ],
       "options": [
@@ -20691,32 +20771,32 @@
       "answer": 1,
       "explanation": [
        {
-        "text": "A norma garante "
+        "text": "The standard guarantees "
        },
        {
         "text": "int main(void)",
         "code": true
        },
        {
-        "text": " e "
+        "text": " and "
        },
        {
         "text": "int main(int argc, char *argv[])",
         "code": true
        },
        {
-        "text": " (ou formas equivalentes). "
+        "text": " (or equivalent forms). Some compilers accept "
        },
        {
         "text": "void main",
         "code": true
        },
        {
-        "text": " até compila em alguns compiladores, mas não é portável."
+        "text": ", but it is not portable."
        }
       ],
       "review": {
-       "label": "Rever o assunto",
+       "label": "Review the topic",
        "link": {
         "workId": "linguagem-c-basicos",
         "sectionId": "c-language-main_function"
@@ -20730,14 +20810,14 @@
      "quiz": {
       "prompt": [
        {
-        "text": "Qual valor "
+        "text": "What value does "
        },
        {
         "text": "main",
         "code": true
        },
        {
-        "text": " devolve?"
+        "text": " return?"
        }
       ],
       "options": [
@@ -20758,60 +20838,60 @@
        ],
        [
         {
-         "text": "Nenhum: o programa não compila, porque "
+         "text": "None: the program does not compile, because "
         },
         {
          "text": "x",
          "code": true
         },
         {
-         "text": " foi declarado três vezes"
+         "text": " is declared three times"
         }
        ]
       ],
       "answer": 1,
       "explanation": [
        {
-        "text": "Cada "
+        "text": "Each "
        },
        {
         "text": "x",
         "code": true
        },
        {
-        "text": " vale num escopo diferente: o do arquivo, o do corpo de "
+        "text": " lives in a different scope: file scope, the block scope of the body of "
        },
        {
         "text": "main",
         "code": true
        },
        {
-        "text": " e o do bloco interno. No "
+        "text": ", and the inner block. At the "
        },
        {
         "text": "return",
         "code": true
        },
        {
-        "text": ", o bloco interno já terminou, e o nome mais próximo é o "
+        "text": ", the inner block has ended, and the nearest name is the "
        },
        {
         "text": "x",
         "code": true
        },
        {
-        "text": " do corpo de "
+        "text": " of the body of "
        },
        {
         "text": "main",
         "code": true
        },
        {
-        "text": ", que vale 2."
+        "text": ", which is 2."
        }
       ],
       "review": {
-       "label": "Rever o assunto",
+       "label": "Review the topic",
        "link": {
         "workId": "linguagem-c-basicos",
         "sectionId": "c-language-scope"
@@ -20827,7 +20907,7 @@
      "quiz": {
       "prompt": [
        {
-        "text": "O que acontece quando quem chamou usa "
+        "text": "What happens when the caller uses "
        },
        {
         "text": "*f()",
@@ -20840,36 +20920,36 @@
       "options": [
        [
         {
-         "text": "Lê 42, porque o valor continua na memória"
+         "text": "It reads 42, because the value is still in memory"
         }
        ],
        [
         {
-         "text": "Comportamento indefinido: "
+         "text": "Undefined behavior: "
         },
         {
          "text": "n",
          "code": true
         },
         {
-         "text": " deixou de existir quando "
+         "text": " stopped existing when "
         },
         {
          "text": "f",
          "code": true
         },
         {
-         "text": " retornou"
+         "text": " returned"
         }
        ],
        [
         {
-         "text": "Erro de compilação, sempre"
+         "text": "A compile error, always"
         }
        ],
        [
         {
-         "text": "Lê 0, porque a memória é zerada na saída da função"
+         "text": "It reads 0, because the memory is cleared when the function returns"
         }
        ]
       ],
@@ -20880,11 +20960,11 @@
         "code": true
        },
        {
-        "text": " tem duração de armazenamento automática: o tempo de vida dele acaba quando a função retorna. O ponteiro devolvido fica pendurado, e usá-lo é comportamento indefinido, mesmo quando parece funcionar."
+        "text": " has automatic storage duration: its lifetime ends when the function returns. The returned pointer dangles, and using it is undefined behavior, even when it seems to work."
        }
       ],
       "review": {
-       "label": "Rever o assunto",
+       "label": "Review the topic",
        "link": {
         "workId": "linguagem-c-basicos",
         "sectionId": "c-language-lifetime"
@@ -20900,21 +20980,21 @@
      "quiz": {
       "prompt": [
        {
-        "text": "Por que o compilador pode apagar um teste como "
+        "text": "Why may the compiler delete a test like "
        },
        {
         "text": "if (x + 1 < x)",
         "code": true
        },
        {
-        "text": ", quando "
+        "text": " when "
        },
        {
         "text": "x",
         "code": true
        },
        {
-        "text": " é um "
+        "text": " is an "
        },
        {
         "text": "int",
@@ -20927,19 +21007,19 @@
       "options": [
        [
         {
-         "text": "Porque estouro de inteiro com sinal é comportamento indefinido, e o compilador pode supor que ele não acontece"
+         "text": "Because signed integer overflow is undefined behavior, and the compiler may assume it does not happen"
         }
        ],
        [
         {
-         "text": "Porque a norma define que "
+         "text": "Because the standard defines "
         },
         {
          "text": "x + 1",
          "code": true
         },
         {
-         "text": " é sempre maior que "
+         "text": " as always greater than "
         },
         {
          "text": "x",
@@ -20948,44 +21028,44 @@
        ],
        [
         {
-         "text": "Porque comparações entre "
+         "text": "Because comparisons between "
         },
         {
          "text": "int",
          "code": true
         },
         {
-         "text": " são resolvidas pelo pré-processador"
+         "text": " values are resolved by the preprocessor"
         }
        ],
        [
         {
-         "text": "Ele não pode: apagar o teste seria um defeito do compilador"
+         "text": "It may not: deleting the test would be a compiler bug"
         }
        ]
       ],
       "answer": 0,
       "explanation": [
        {
-        "text": "Estouro de inteiro com sinal é comportamento indefinido. O otimizador pode assumir que ele nunca ocorre; então "
+        "text": "Signed integer overflow is undefined behavior. The optimizer may assume it never happens, so "
        },
        {
         "text": "x + 1 < x",
         "code": true
        },
        {
-        "text": " é sempre falso e o teste some. Com "
+        "text": " is always false and the test disappears. With "
        },
        {
         "text": "unsigned",
         "code": true
        },
        {
-        "text": ", a conta dá a volta e o teste continuaria valendo."
+        "text": ", the arithmetic wraps around and the test would still mean something."
        }
       ],
       "review": {
-       "label": "Rever o assunto",
+       "label": "Review the topic",
        "link": {
         "workId": "linguagem-c-basicos",
         "sectionId": "c-language-behavior",
@@ -21000,7 +21080,7 @@
      "quiz": {
       "prompt": [
        {
-        "text": "Como o compilador lê "
+        "text": "How does the compiler read "
        },
        {
         "text": "/* a /* b */ c */",
@@ -21013,14 +21093,14 @@
       "options": [
        [
         {
-         "text": "Como um comentário só, do primeiro "
+         "text": "As a single comment, from the first "
         },
         {
          "text": "/*",
          "code": true
         },
         {
-         "text": " ao último "
+         "text": " to the last "
         },
         {
          "text": "*/",
@@ -21029,63 +21109,60 @@
        ],
        [
         {
-         "text": "O comentário acaba no primeiro "
+         "text": "The comment ends at the first "
         },
         {
          "text": "*/",
          "code": true
         },
         {
-         "text": "; o resto, "
+         "text": "; the rest, "
         },
         {
          "text": "c */",
          "code": true
         },
         {
-         "text": ", é lido como código"
+         "text": ", is read as code"
         }
        ],
        [
         {
-         "text": "O pré-processador apaga tudo, sem erro"
+         "text": "The preprocessor removes all of it, without error"
         }
        ],
        [
         {
-         "text": "Como um comentário de linha"
+         "text": "As a line comment"
         }
        ]
       ],
       "answer": 1,
       "explanation": [
        {
-        "text": "Comentários "
-       },
-       {
         "text": "/* */",
         "code": true
        },
        {
-        "text": " não se aninham: o primeiro "
+        "text": " comments do not nest: the first "
        },
        {
         "text": "*/",
         "code": true
        },
        {
-        "text": " fecha o comentário. O que vem depois, "
+        "text": " closes the comment. What comes after it, "
        },
        {
         "text": "c */",
         "code": true
        },
        {
-        "text": ", volta a ser código, e aqui vira um erro de sintaxe."
+        "text": ", is code again, and here it is a syntax error."
        }
       ],
       "review": {
-       "label": "Rever o assunto",
+       "label": "Review the topic",
        "link": {
         "workId": "linguagem-c-basicos",
         "sectionId": "c-comment"
@@ -21093,8 +21170,19 @@
       }
      }
     }
-   ],
-   "language": "pt-BR"
+   ]
+  }
+ ],
+ "editions": [
+  {
+   "language": "pt-BR",
+   "kind": "translation",
+   "file": "cppreference-c/basicos.pt-BR.json"
+  },
+  {
+   "language": "en",
+   "kind": "original",
+   "file": "cppreference-c/basicos.en.json"
   }
  ]
 }

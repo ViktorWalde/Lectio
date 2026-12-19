@@ -1,0 +1,34 @@
+[title] 0fb45a3e2c
+Loop do-while
+
+[c-language-do.intro.0] 0da6c32773
+Executa um `statement` repetidas vezes até o valor da condição `expression` ficar falso. O teste acontece depois de cada iteração.
+
+[c-language-do.Syntax.2] 079e8faee0
+- `expression` – qualquer [expressão](1) de [tipo escalar](2). Essa expressão é avaliada depois de cada iteração e, se for igual a zero, a execução sai do loop.
+- `statement` – qualquer [statement](3), em geral um compound statement, que é o corpo do loop
+- `attr-spec-seq` – (C23) lista opcional de [attributes](4), aplicados ao loop
+
+[c-language-do.Explanation.1] 070dc40d44
+Um statement `do-while` faz o `statement` (também chamado de corpo do loop) ser executado repetidas vezes até a `expression` (também chamada de expressão de controle) ficar igual a 0. A repetição acontece quer o corpo do loop tenha sido iniciado normalmente, quer por um [goto](1) para o meio de `statement`.
+
+[c-language-do.Explanation.2] 00cf44e7ca
+A avaliação de `expression` acontece depois de cada execução de `statement` (quer se tenha entrado normalmente, quer por um goto). Se a expressão de controle precisa ser avaliada antes do corpo do loop, pode-se usar o [loop while](1) ou o [loop for](2).
+
+[c-language-do.Explanation.3] 185b493c7e
+Se a execução do loop precisa terminar em algum ponto, o [statement break](1) pode ser usado para encerrá-lo.
+
+[c-language-do.Explanation.4] 04e9a53117
+Se a execução do loop precisa seguir direto para o fim do corpo do loop, o [statement continue](1) pode ser usado como atalho.
+
+[c-language-do.Explanation.5] 1a1e85b515
+Um programa com um loop infinito tem undefined behavior se o loop não tem observable behavior (E/S, acessos volatile, operação atômica ou de sincronização) em nenhuma parte do `statement` ou da `expression`. Isso permite que os compiladores eliminem todos os loops sem efeito observável sem precisar provar que eles terminam. As únicas exceções são os loops em que `expression` é uma constant expression; `do {...} while(true);` é sempre um loop infinito.
+
+[c-language-do.Explanation.6] 10d0e07df9
+Como todos os outros selection statements e iteration statements, o statement do-while estabelece um [block scope](1): qualquer identificador introduzido em `expression` sai de scope depois do statement. (desde C99)
+
+[c-language-do.Notes.1] 10c33cea86
+Expressões booleanas e de ponteiro costumam ser usadas como expressões de controle de loops. O valor booleano `false` e o valor de null pointer de qualquer tipo de ponteiro são iguais a zero na comparação.
+
+[c-language-do.See_also.1] 15a425b83a
+- [Documentação de C++](1) sobre o loop `do`-`while`

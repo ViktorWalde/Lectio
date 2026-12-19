@@ -1,0 +1,7932 @@
+{
+ "id": "linguagem-c-preprocessador",
+ "slug": "linguagem-c-preprocessador",
+ "title": "O pré-processador de C",
+ "subtitle": "Linguagem C · volume 7 de 8",
+ "author": "Colaboradores do cppreference.com",
+ "format": "documentation",
+ "versionLabel": "cppreference, arquivo de 2025-02-09",
+ "language": "pt-BR",
+ "spineColor": "#34495E",
+ "spineAccent": "#A9C3D6",
+ "topics": [
+  "C",
+  "Linguagem"
+ ],
+ "summary": "#include, #define, function-like macros, compilação condicional, #pragma, #error e #embed. Em português, com o original em inglês a um toque.",
+ "licenseCode": "CC-BY-SA-3.0",
+ "sourceUrl": "https://en.cppreference.com/w/c/language",
+ "attribution": "\"C language\", do cppreference.com, pelos colaboradores do site, sob a licença CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Original: https://en.cppreference.com/w/c/language, arquivo offline de 2025-02-09. Adaptado para o Lectiolume: o texto foi traduzido para o português por tradução automática, ainda sem revisão humana, mantendo os termos técnicos em inglês; foi dividido em volumes por assunto e convertido para os blocos do leitor; a navegação do site e os avisos editoriais foram retirados; os links levam à página no Lectiolume ou no site; o botão de execução dos exemplos abre o Compiler Explorer. A apresentação, os exercícios e as notas do Lectiolume foram escritos para o Lectiolume e seguem a mesma licença.",
+ "series": {
+  "id": "linguagem-c",
+  "title": "Linguagem C",
+  "volume": 7,
+  "volumes": 8
+ },
+ "sections": [
+  {
+   "id": "apresentacao-preprocessador",
+   "order": 1,
+   "title": "Apresentação",
+   "estimatedMin": 2,
+   "blocks": [
+    {
+     "id": "apresentacao-preprocessador.intro.0",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Antes da compilação propriamente dita, o "
+      },
+      {
+       "text": "pré-processador",
+       "link": {
+        "workId": "linguagem-c-preprocessador",
+        "sectionId": "c-preprocessor"
+       }
+      },
+      {
+       "text": " trabalha só com o texto: inclui arquivos, troca macros e escolhe que trechos entram. Ele roda na fase 4 das "
+      },
+      {
+       "text": "translation phases",
+       "link": {
+        "workId": "linguagem-c-basicos",
+        "sectionId": "c-language-translation_phases"
+       }
+      },
+      {
+       "text": ", e o compilador recebe o resultado como um arquivo único, a translation unit."
+      }
+     ]
+    },
+    {
+     "id": "apresentacao-preprocessador.intro.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "As páginas mais usadas são "
+      },
+      {
+       "text": "#include",
+       "code": true,
+       "link": {
+        "workId": "linguagem-c-preprocessador",
+        "sectionId": "c-preprocessor-include"
+       }
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "#define",
+       "code": true,
+       "link": {
+        "workId": "linguagem-c-preprocessador",
+        "sectionId": "c-preprocessor-replace"
+       }
+      },
+      {
+       "text": " e a "
+      },
+      {
+       "text": "compilação condicional",
+       "link": {
+        "workId": "linguagem-c-preprocessador",
+        "sectionId": "c-preprocessor-conditional"
+       }
+      },
+      {
+       "text": ", com "
+      },
+      {
+       "text": "#if",
+       "code": true
+      },
+      {
+       "text": " e "
+      },
+      {
+       "text": "#ifdef",
+       "code": true
+      },
+      {
+       "text": ". Nas function-like macros, lembre que a troca é de texto: parênteses em volta de cada parâmetro e do corpo inteiro evitam surpresas de precedência."
+      }
+     ]
+    },
+    {
+     "id": "apresentacao-preprocessador.intro.2",
+     "type": "callout",
+     "calloutKind": "tip",
+     "calloutTitle": "Como ler",
+     "segments": [
+      {
+       "text": "Os cartões levam a cada página, na ordem sugerida. As páginas são a tradução automática da referência do cppreference.com, ainda sem revisão, e o original em inglês fica a um toque, no ícone de idioma; esta apresentação, a linha de cada cartão e os exercícios foram escritos para o Lectiolume. Os subtítulos abrem e fecham com um toque, e as partes de consulta (referências à norma, defect reports) já começam fechadas. Exemplos completos têm o botão Executar, que abre o código no Compiler Explorer."
+      }
+     ]
+    },
+    {
+     "id": "apresentacao-preprocessador.paginas.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Páginas"
+      }
+     ]
+    },
+    {
+     "id": "apresentacao-preprocessador.paginas.1",
+     "type": "cards",
+     "cards": [
+      {
+       "title": "Pré-processador",
+       "text": [
+        {
+         "text": "As diretivas, e o que o pré-processador faz antes do compilador."
+        }
+       ],
+       "link": {
+        "workId": "linguagem-c-preprocessador",
+        "sectionId": "c-preprocessor"
+       }
+      },
+      {
+       "title": "Inclusão condicional",
+       "text": [
+        {
+         "text": "#if",
+         "code": true
+        },
+        {
+         "text": ", "
+        },
+        {
+         "text": "#ifdef",
+         "code": true
+        },
+        {
+         "text": ", "
+        },
+        {
+         "text": "#ifndef",
+         "code": true
+        },
+        {
+         "text": ", "
+        },
+        {
+         "text": "#elif",
+         "code": true
+        },
+        {
+         "text": ", "
+        },
+        {
+         "text": "#else",
+         "code": true
+        },
+        {
+         "text": " e "
+        },
+        {
+         "text": "#endif",
+         "code": true
+        },
+        {
+         "text": ": incluir ou não um trecho conforme uma condição."
+        }
+       ],
+       "link": {
+        "workId": "linguagem-c-preprocessador",
+        "sectionId": "c-preprocessor-conditional"
+       }
+      },
+      {
+       "title": "Substituição de macros de texto",
+       "text": [
+        {
+         "text": "#define",
+         "code": true
+        },
+        {
+         "text": " e "
+        },
+        {
+         "text": "#undef",
+         "code": true
+        },
+        {
+         "text": ", function-like macros, os operadores "
+        },
+        {
+         "text": "#",
+         "code": true
+        },
+        {
+         "text": " e "
+        },
+        {
+         "text": "##",
+         "code": true
+        },
+        {
+         "text": " e as macros predefinidas, como "
+        },
+        {
+         "text": "__FILE__",
+         "code": true
+        },
+        {
+         "text": " e "
+        },
+        {
+         "text": "__LINE__",
+         "code": true
+        },
+        {
+         "text": "."
+        }
+       ],
+       "link": {
+        "workId": "linguagem-c-preprocessador",
+        "sectionId": "c-preprocessor-replace"
+       }
+      },
+      {
+       "title": "Inclusão de arquivo-fonte",
+       "text": [
+        {
+         "text": "#include <...>",
+         "code": true
+        },
+        {
+         "text": " e "
+        },
+        {
+         "text": "#include \"...\"",
+         "code": true
+        },
+        {
+         "text": ", e onde cada forma procura o header."
+        }
+       ],
+       "link": {
+        "workId": "linguagem-c-preprocessador",
+        "sectionId": "c-preprocessor-include"
+       }
+      },
+      {
+       "title": "Controle do implementation-defined behavior",
+       "text": [
+        {
+         "text": "#pragma",
+         "code": true
+        },
+        {
+         "text": " e os pragmas da norma, como "
+        },
+        {
+         "text": "STDC FP_CONTRACT",
+         "code": true
+        },
+        {
+         "text": "."
+        }
+       ],
+       "link": {
+        "workId": "linguagem-c-preprocessador",
+        "sectionId": "c-preprocessor-impl"
+       }
+      },
+      {
+       "title": "Nome de arquivo e informação de linha",
+       "text": [
+        {
+         "text": "#line",
+         "code": true
+        },
+        {
+         "text": ": trocar o número de linha e o nome de arquivo que aparecem nas mensagens."
+        }
+       ],
+       "link": {
+        "workId": "linguagem-c-preprocessador",
+        "sectionId": "c-preprocessor-line"
+       }
+      },
+      {
+       "title": "Diretivas de diagnóstico",
+       "text": [
+        {
+         "text": "#error",
+         "code": true
+        },
+        {
+         "text": " e, no C23, "
+        },
+        {
+         "text": "#warning",
+         "code": true
+        },
+        {
+         "text": ": parar a compilação ou só avisar, com uma mensagem."
+        }
+       ],
+       "link": {
+        "workId": "linguagem-c-preprocessador",
+        "sectionId": "c-preprocessor-error"
+       }
+      },
+      {
+       "title": "Inclusão de recursos binários (desde C23)",
+       "text": [
+        {
+         "text": "#embed",
+         "code": true
+        },
+        {
+         "text": ", do C23: incluir o conteúdo de um arquivo binário como uma lista de bytes."
+        }
+       ],
+       "link": {
+        "workId": "linguagem-c-preprocessador",
+        "sectionId": "c-preprocessor-embed"
+       }
+      }
+     ]
+    },
+    {
+     "id": "apresentacao-preprocessador.depois.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Depois"
+      }
+     ]
+    },
+    {
+     "id": "apresentacao-preprocessador.depois.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "No fim do volume, os "
+      },
+      {
+       "text": "exercícios",
+       "link": {
+        "workId": "linguagem-c-preprocessador",
+        "sectionId": "exercicios-preprocessador"
+       }
+      },
+      {
+       "text": " conferem o que ficou."
+      },
+      {
+       "text": " Em seguida: "
+      },
+      {
+       "text": "Tópicos diversos de C",
+       "link": {
+        "workId": "linguagem-c-diversos",
+        "sectionId": "apresentacao-diversos"
+       }
+      },
+      {
+       "text": "."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c-preprocessor",
+   "order": 2,
+   "title": "Pré-processador",
+   "estimatedMin": 2,
+   "blocks": [
+    {
+     "id": "c-preprocessor.intro.0",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "O pré-processador é executado na "
+      },
+      {
+       "text": "translation phase 4",
+       "link": {
+        "workId": "linguagem-c-basicos",
+        "sectionId": "c-language-translation_phases",
+        "blockId": "c-language-translation_phases.Phase_4.0"
+       }
+      },
+      {
+       "text": ", antes da compilação. O resultado do pré-processamento é um único arquivo, que depois é passado ao compilador propriamente dito."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor.Directives.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Diretivas"
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor.Directives.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "As diretivas de pré-processamento controlam o comportamento do pré-processador. Cada diretiva ocupa uma linha e tem o seguinte formato:"
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor.Directives.2",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "o caractere "
+       },
+       {
+        "text": "#",
+        "code": true
+       }
+      ],
+      [
+       {
+        "text": "a instrução de pré-processamento (uma entre "
+       },
+       {
+        "text": "define",
+        "code": true
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "undef",
+        "code": true
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "include",
+        "code": true
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "if",
+        "code": true
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "ifdef",
+        "code": true
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "ifndef",
+        "code": true
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "else",
+        "code": true
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "elif",
+        "code": true
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "elifdef",
+        "code": true
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "elifndef",
+        "code": true
+       },
+       {
+        "text": " (desde C23), "
+       },
+       {
+        "text": "endif",
+        "code": true
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "line",
+        "code": true
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "embed",
+        "code": true
+       },
+       {
+        "text": " (desde C23), "
+       },
+       {
+        "text": "error",
+        "code": true
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "warning",
+        "code": true
+       },
+       {
+        "text": " (desde C23), "
+       },
+       {
+        "text": "pragma",
+        "code": true
+       },
+       {
+        "text": ") [[1]](1)"
+       }
+      ],
+      [
+       {
+        "text": "os argumentos (dependem da instrução)"
+       }
+      ],
+      [
+       {
+        "text": "a quebra de linha."
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-preprocessor.Directives.3",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "A diretiva nula ("
+      },
+      {
+       "text": "#",
+       "code": true
+      },
+      {
+       "text": " seguido de uma quebra de linha) é permitida e não tem efeito."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor.Capabilities.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "O que ele faz"
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor.Capabilities.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "O pré-processador tem estas capacidades de tradução do arquivo-fonte:"
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor.Capabilities.2",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "compilar "
+       },
+       {
+        "text": "condicionalmente",
+        "link": {
+         "workId": "linguagem-c-preprocessador",
+         "sectionId": "c-preprocessor-conditional"
+        }
+       },
+       {
+        "text": " partes do arquivo-fonte (controlado pelas diretivas "
+       },
+       {
+        "text": "#if",
+        "code": true
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "#ifdef",
+        "code": true
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "#ifndef",
+        "code": true
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "#else",
+        "code": true
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "#elif",
+        "code": true
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "#elifdef",
+        "code": true
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "#elifndef",
+        "code": true
+       },
+       {
+        "text": " (desde C23) e "
+       },
+       {
+        "text": "#endif",
+        "code": true
+       },
+       {
+        "text": ")."
+       }
+      ],
+      [
+       {
+        "text": "substituir",
+        "link": {
+         "workId": "linguagem-c-preprocessador",
+         "sectionId": "c-preprocessor-replace"
+        }
+       },
+       {
+        "text": " macros de texto, podendo concatenar identificadores ou pô-los entre aspas (controlado pelas diretivas "
+       },
+       {
+        "text": "#define",
+        "code": true
+       },
+       {
+        "text": " e "
+       },
+       {
+        "text": "#undef",
+        "code": true
+       },
+       {
+        "text": " e pelos operadores "
+       },
+       {
+        "text": "#",
+        "code": true
+       },
+       {
+        "text": " e "
+       },
+       {
+        "text": "##",
+        "code": true
+       },
+       {
+        "text": ")"
+       }
+      ],
+      [
+       {
+        "text": "incluir",
+        "link": {
+         "workId": "linguagem-c-preprocessador",
+         "sectionId": "c-preprocessor-include"
+        }
+       },
+       {
+        "text": " outros arquivos (controlado pela diretiva "
+       },
+       {
+        "text": "#include",
+        "code": true
+       },
+       {
+        "text": " e verificado com "
+       },
+       {
+        "text": "__has_include",
+        "code": true
+       },
+       {
+        "text": " (desde C23))"
+       }
+      ],
+      [
+       {
+        "text": "provocar um "
+       },
+       {
+        "text": "erro",
+        "link": {
+         "workId": "linguagem-c-preprocessador",
+         "sectionId": "c-preprocessor-error"
+        }
+       },
+       {
+        "text": " ou um "
+       },
+       {
+        "text": "aviso",
+        "link": {
+         "workId": "linguagem-c-preprocessador",
+         "sectionId": "c-preprocessor-error"
+        }
+       },
+       {
+        "text": " (desde C23) (controlado pela diretiva "
+       },
+       {
+        "text": "#error",
+        "code": true
+       },
+       {
+        "text": " ou "
+       },
+       {
+        "text": "#warning",
+        "code": true
+       },
+       {
+        "text": ", respectivamente (desde C23))"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-preprocessor.Capabilities.3",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Os seguintes aspectos do pré-processador podem ser controlados:"
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor.Capabilities.4",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "comportamento "
+       },
+       {
+        "text": "implementation-defined",
+        "link": {
+         "workId": "linguagem-c-preprocessador",
+         "sectionId": "c-preprocessor-impl"
+        }
+       },
+       {
+        "text": " (controlado pela diretiva "
+       },
+       {
+        "text": "#pragma",
+        "code": true
+       },
+       {
+        "text": " e pelo operador "
+       },
+       {
+        "text": "_Pragma",
+        "code": true
+       },
+       {
+        "text": " (desde C99))"
+       }
+      ],
+      [
+       {
+        "text": "nome de arquivo e informação de linha",
+        "link": {
+         "workId": "linguagem-c-preprocessador",
+         "sectionId": "c-preprocessor-line"
+        }
+       },
+       {
+        "text": " disponíveis para o pré-processador (controlados pelas diretivas "
+       },
+       {
+        "text": "#line",
+        "code": true
+       },
+       {
+        "text": ")"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-preprocessor.Footnotes.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Notas de rodapé"
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor.Footnotes.1",
+     "type": "list",
+     "listOrdered": true,
+     "listItems": [
+      [
+       {
+        "text": "Estas são as diretivas definidas pela norma. A norma não define o comportamento de outras diretivas: elas podem ser ignoradas, ter algum significado útil ou tornar o programa ill-formed. Mesmo quando ignoradas, elas são removidas do código-fonte quando o pré-processador termina. Uma extensão não padronizada comum é a diretiva "
+       },
+       {
+        "text": "#warning",
+        "link": {
+         "workId": "linguagem-c-preprocessador",
+         "sectionId": "c-preprocessor-error"
+        }
+       },
+       {
+        "text": ", que emite uma mensagem definida pelo usuário durante a compilação. (até C23)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-preprocessor.Example.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Exemplo"
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor.References.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Referências"
+      }
+     ],
+     "collapsed": true
+    },
+    {
+     "id": "c-preprocessor.References.1",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Norma C23 (ISO/IEC 9899:2024):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-preprocessor.References.2",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.10 Preprocessing directives (p: TBD)"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-preprocessor.References.3",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Norma C17 (ISO/IEC 9899:2018):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-preprocessor.References.4",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.10 Preprocessing directives (p: 117-129)"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-preprocessor.References.5",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Norma C11 (ISO/IEC 9899:2011):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-preprocessor.References.6",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.10 Preprocessing directives (p: 160-178)"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-preprocessor.References.7",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Norma C99 (ISO/IEC 9899:1999):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-preprocessor.References.8",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.10 Preprocessing directives (p: 145-162)"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-preprocessor.References.9",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Norma C89/C90 (ISO/IEC 9899:1990):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-preprocessor.References.10",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "3.8 Preprocessing directives"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-preprocessor.See_also.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Veja também"
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor.See_also.1",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Documentação de C",
+        "link": {
+         "workId": "linguagem-c-preprocessador",
+         "sectionId": "c-preprocessor-replace",
+         "blockId": "c-preprocessor-replace.Predefined_macros.0"
+        }
+       },
+       {
+        "text": " sobre os símbolos de macro predefinidos"
+       }
+      ],
+      [
+       {
+        "text": "Documentação de C",
+        "link": {
+         "url": "https://en.cppreference.com/w/c/symbol_index/macro"
+        }
+       },
+       {
+        "text": " sobre o índice de símbolos de macro"
+       }
+      ],
+      [
+       {
+        "text": "Documentação de C++",
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/preprocessor"
+        }
+       },
+       {
+        "text": " sobre o pré-processador"
+       }
+      ]
+     ]
+    }
+   ],
+   "sourceUrl": "https://en.cppreference.com/w/c/preprocessor"
+  },
+  {
+   "id": "c-preprocessor-conditional",
+   "order": 3,
+   "title": "Inclusão condicional",
+   "estimatedMin": 4,
+   "blocks": [
+    {
+     "id": "c-preprocessor-conditional.intro.0",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "O pré-processador permite a compilação condicional de partes do arquivo-fonte. Esse comportamento é controlado pelas diretivas "
+      },
+      {
+       "text": "#if",
+       "code": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "#else",
+       "code": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "#elif",
+       "code": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "#ifdef",
+       "code": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "#ifndef",
+       "code": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "#elifdef",
+       "code": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "#elifndef",
+       "code": true
+      },
+      {
+       "text": " (desde C23) e "
+      },
+      {
+       "text": "#endif",
+       "code": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-conditional.Syntax.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Sintaxe"
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-conditional.Syntax.1",
+     "type": "code",
+     "language": "c",
+     "codeContent": "#if expression\n#ifdef identifier\n#ifndef identifier\n#elif expression\n#elifdef identifier   (since C23)\n#elifndef identifier   (since C23)\n#else\n#endif"
+    },
+    {
+     "id": "c-preprocessor-conditional.Explanation.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Explicação"
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-conditional.Explanation.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "O bloco de pré-processamento condicional começa com uma diretiva "
+      },
+      {
+       "text": "#if",
+       "code": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "#ifdef",
+       "code": true
+      },
+      {
+       "text": " ou "
+      },
+      {
+       "text": "#ifndef",
+       "code": true
+      },
+      {
+       "text": ", depois tem, opcionalmente, qualquer número de diretivas "
+      },
+      {
+       "text": "#elif",
+       "code": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "#elifdef",
+       "code": true
+      },
+      {
+       "text": " ou "
+      },
+      {
+       "text": "#elifndef",
+       "code": true
+      },
+      {
+       "text": " (desde C23), depois, opcionalmente, no máximo uma diretiva "
+      },
+      {
+       "text": "#else",
+       "code": true
+      },
+      {
+       "text": ", e termina com a diretiva "
+      },
+      {
+       "text": "#endif",
+       "code": true
+      },
+      {
+       "text": ". Os blocos de pré-processamento condicional internos são processados separadamente."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-conditional.Explanation.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Cada uma das diretivas "
+      },
+      {
+       "text": "#if",
+       "code": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "#ifdef",
+       "code": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "#ifndef",
+       "code": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "#elif",
+       "code": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "#elifdef",
+       "code": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "#elifndef",
+       "code": true
+      },
+      {
+       "text": " (desde C23) e "
+      },
+      {
+       "text": "#else",
+       "code": true
+      },
+      {
+       "text": " controla o bloco de código até a primeira diretiva "
+      },
+      {
+       "text": "#elif",
+       "code": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "#elifdef",
+       "code": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "#elifndef",
+       "code": true
+      },
+      {
+       "text": " (desde C23), "
+      },
+      {
+       "text": "#else",
+       "code": true
+      },
+      {
+       "text": " ou "
+      },
+      {
+       "text": "#endif",
+       "code": true
+      },
+      {
+       "text": " que não pertença a nenhum bloco de pré-processamento condicional interno."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-conditional.Explanation.3",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "As diretivas "
+      },
+      {
+       "text": "#if",
+       "code": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "#ifdef",
+       "code": true
+      },
+      {
+       "text": " e "
+      },
+      {
+       "text": "#ifndef",
+       "code": true
+      },
+      {
+       "text": " testam a condição indicada (veja abaixo) e, se ela for verdadeira, compilam o bloco de código controlado. Nesse caso, as diretivas "
+      },
+      {
+       "text": "#else",
+       "code": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "#elifdef",
+       "code": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "#elifndef",
+       "code": true
+      },
+      {
+       "text": ", (desde C23) e "
+      },
+      {
+       "text": "#elif",
+       "code": true
+      },
+      {
+       "text": " seguintes são ignoradas. Caso contrário, se a condição indicada for falsa, o bloco de código controlado é pulado, e a diretiva "
+      },
+      {
+       "text": "#else",
+       "code": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "#elifdef",
+       "code": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "#elifndef",
+       "code": true
+      },
+      {
+       "text": ", (desde C23) ou "
+      },
+      {
+       "text": "#elif",
+       "code": true
+      },
+      {
+       "text": " seguinte (se houver) é processada. Se a diretiva seguinte é "
+      },
+      {
+       "text": "#else",
+       "code": true
+      },
+      {
+       "text": ", o bloco de código controlado pela diretiva "
+      },
+      {
+       "text": "#else",
+       "code": true
+      },
+      {
+       "text": " é compilado incondicionalmente. Senão, a diretiva "
+      },
+      {
+       "text": "#elif",
+       "code": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "#elifdef",
+       "code": true
+      },
+      {
+       "text": " ou "
+      },
+      {
+       "text": "#elifndef",
+       "code": true
+      },
+      {
+       "text": " (desde C23) funciona como se fosse uma diretiva "
+      },
+      {
+       "text": "#if",
+       "code": true
+      },
+      {
+       "text": ": testa a condição, compila ou pula o bloco de código controlado conforme o resultado e, no segundo caso, processa as diretivas "
+      },
+      {
+       "text": "#elif",
+       "code": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "#elifdef",
+       "code": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "#elifndef",
+       "code": true
+      },
+      {
+       "text": ", (desde C23) e "
+      },
+      {
+       "text": "#else",
+       "code": true
+      },
+      {
+       "text": " seguintes. O bloco de pré-processamento condicional termina com a diretiva "
+      },
+      {
+       "text": "#endif",
+       "code": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-conditional.Conditional_evaluation.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Avaliação da condição"
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-conditional..23if.2C_.23elif.0",
+     "type": "heading",
+     "headingLevel": 4,
+     "segments": [
+      {
+       "text": "#if, #elif",
+       "code": true
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-conditional..23if.2C_.23elif.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "A "
+      },
+      {
+       "text": "expression",
+       "code": true
+      },
+      {
+       "text": " é uma constant expression que usa só "
+      },
+      {
+       "text": "constantes",
+       "link": {
+        "workId": "linguagem-c-expressoes",
+        "sectionId": "c-language-expressions",
+        "blockId": "c-language-expressions.Constants_and_literals.0"
+       }
+      },
+      {
+       "text": " e identificadores definidos com a diretiva "
+      },
+      {
+       "text": "#define",
+       "code": true,
+       "link": {
+        "workId": "linguagem-c-preprocessador",
+        "sectionId": "c-preprocessor-replace"
+       }
+      },
+      {
+       "text": ". Qualquer identificador que não seja literal nem tenha sido definido com a diretiva "
+      },
+      {
+       "text": "#define",
+       "code": true,
+       "link": {
+        "workId": "linguagem-c-preprocessador",
+        "sectionId": "c-preprocessor-replace"
+       }
+      },
+      {
+       "text": " vale "
+      },
+      {
+       "text": "0",
+       "code": true
+      },
+      {
+       "text": ", exceto "
+      },
+      {
+       "text": "true",
+       "code": true
+      },
+      {
+       "text": ", que vale "
+      },
+      {
+       "text": "1",
+       "code": true
+      },
+      {
+       "text": " (desde C23)."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-conditional..23if.2C_.23elif.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "A expressão pode conter operadores unários da forma "
+      },
+      {
+       "text": "defined",
+       "code": true
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": "identifier",
+       "code": true
+      },
+      {
+       "text": " ou "
+      },
+      {
+       "text": "defined (identifier)",
+       "code": true
+      },
+      {
+       "text": ", que devolvem "
+      },
+      {
+       "text": "1",
+       "code": true
+      },
+      {
+       "text": " se o "
+      },
+      {
+       "text": "identifier",
+       "code": true
+      },
+      {
+       "text": " foi definido com a diretiva "
+      },
+      {
+       "text": "#define",
+       "code": true,
+       "link": {
+        "workId": "linguagem-c-preprocessador",
+        "sectionId": "c-preprocessor-replace"
+       }
+      },
+      {
+       "text": ", e "
+      },
+      {
+       "text": "0",
+       "code": true
+      },
+      {
+       "text": " caso contrário. Nesse contexto, "
+      },
+      {
+       "text": "__has_include",
+       "code": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "__has_embed",
+       "code": true
+      },
+      {
+       "text": " e "
+      },
+      {
+       "text": "__has_c_attribute",
+       "code": true
+      },
+      {
+       "text": " são tratados como se fossem nomes de macros definidas. (desde C23) Se a "
+      },
+      {
+       "text": "expression",
+       "code": true
+      },
+      {
+       "text": " resulta num valor diferente de zero, o bloco de código controlado é incluído; senão, é pulado. Se algum identificador usado não é uma constante, ele é substituído por "
+      },
+      {
+       "text": "0",
+       "code": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-conditional..23if.2C_.23elif.3",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "No contexto de uma diretiva do pré-processador, uma expressão "
+      },
+      {
+       "text": "__has_c_attribute",
+       "code": true
+      },
+      {
+       "text": " detecta se um attribute token é suportado e qual a versão suportada. Veja "
+      },
+      {
+       "text": "Teste de attributes",
+       "link": {
+        "workId": "linguagem-c-declaracoes",
+        "sectionId": "c-language-attributes",
+        "blockId": "c-language-attributes.Attribute_testing.0"
+       }
+      },
+      {
+       "text": ". (desde C23)"
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-conditional..23if.2C_.23elif.4",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Observação: até o "
+      },
+      {
+       "text": "DR 412",
+       "link": {
+        "url": "https://open-std.org/JTC1/SC22/WG14/www/docs/dr_412.htm"
+       }
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "#if cond1",
+       "code": true
+      },
+      {
+       "text": " ... "
+      },
+      {
+       "text": "#elif cond2",
+       "code": true
+      },
+      {
+       "text": " era diferente de "
+      },
+      {
+       "text": "#if cond1",
+       "code": true
+      },
+      {
+       "text": " ... "
+      },
+      {
+       "text": "#else",
+       "code": true
+      },
+      {
+       "text": " seguido de "
+      },
+      {
+       "text": "#if cond3",
+       "code": true
+      },
+      {
+       "text": ", porque, se "
+      },
+      {
+       "text": "cond1",
+       "code": true
+      },
+      {
+       "text": " é verdadeira, o segundo "
+      },
+      {
+       "text": "#if",
+       "code": true
+      },
+      {
+       "text": " é pulado e "
+      },
+      {
+       "text": "cond3",
+       "code": true
+      },
+      {
+       "text": " não precisa ser bem formada, enquanto a "
+      },
+      {
+       "text": "cond2",
+       "code": true
+      },
+      {
+       "text": " do "
+      },
+      {
+       "text": "#elif",
+       "code": true
+      },
+      {
+       "text": " precisa ser uma expressão válida. A partir do "
+      },
+      {
+       "text": "DR 412",
+       "link": {
+        "url": "https://open-std.org/JTC1/SC22/WG14/www/docs/dr_412.htm"
+       }
+      },
+      {
+       "text": ", o "
+      },
+      {
+       "text": "#elif",
+       "code": true
+      },
+      {
+       "text": " que inicia o bloco de código pulado também é pulado."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-conditional.Combined_directives.0",
+     "type": "heading",
+     "headingLevel": 4,
+     "segments": [
+      {
+       "text": "Diretivas combinadas"
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-conditional.Combined_directives.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Testam se o identificador foi "
+      },
+      {
+       "text": "definido como nome de macro",
+       "link": {
+        "workId": "linguagem-c-preprocessador",
+        "sectionId": "c-preprocessor-replace"
+       }
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-conditional.Combined_directives.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "#ifdef",
+       "code": true
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": "identifier",
+       "code": true
+      },
+      {
+       "text": " equivale, na prática, a "
+      },
+      {
+       "text": "#if defined",
+       "code": true
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": "identifier",
+       "code": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-conditional.Combined_directives.3",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "#ifndef",
+       "code": true
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": "identifier",
+       "code": true
+      },
+      {
+       "text": " equivale, na prática, a "
+      },
+      {
+       "text": "#if !defined",
+       "code": true
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": "identifier",
+       "code": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-conditional.Combined_directives.4",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "#elifdef",
+       "code": true
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": "identifier",
+       "code": true
+      },
+      {
+       "text": " equivale, na prática, a "
+      },
+      {
+       "text": "#elif defined",
+       "code": true
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": "identifier",
+       "code": true
+      },
+      {
+       "text": ". (desde C23)"
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-conditional.Combined_directives.5",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "#elifndef",
+       "code": true
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": "identifier",
+       "code": true
+      },
+      {
+       "text": " equivale, na prática, a "
+      },
+      {
+       "text": "#elif !defined",
+       "code": true
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": "identifier",
+       "code": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-conditional.Notes.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Notas"
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-conditional.Notes.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Embora as diretivas "
+      },
+      {
+       "text": "#elifdef",
+       "code": true
+      },
+      {
+       "text": " e "
+      },
+      {
+       "text": "#elifndef",
+       "code": true
+      },
+      {
+       "text": " sejam do C23, as implementações podem levá-las aos modos de linguagem mais antigos como extensões conformes."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-conditional.Example.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Exemplo"
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-conditional.Example.1",
+     "type": "code",
+     "language": "c",
+     "codeContent": "#define ABCD 2\n#include <stdio.h>\n\nint main(void)\n{\n\n#ifdef ABCD\n    printf(\"1: yes\\n\");\n#else\n    printf(\"1: no\\n\");\n#endif\n\n#ifndef ABCD\n    printf(\"2: no1\\n\");\n#elif ABCD == 2\n    printf(\"2: yes\\n\");\n#else\n    printf(\"2: no2\\n\");\n#endif\n\n#if !defined(DCBA) && (ABCD < 2 * 4 - 3)\n    printf(\"3: yes\\n\");\n#endif\n\n// C23 directives #elifdef/#elifndef\n#ifdef CPU\n    printf(\"4: no1\\n\");\n#elifdef GPU\n    printf(\"4: no2\\n\");\n#elifndef RAM\n    printf(\"4: yes\\n\"); // selected in C23 mode, may be selected in pre-C23 mode\n#else\n    printf(\"4: no3\\n\"); // may be selected in pre-C23 mode\n#endif\n}",
+     "runnable": true
+    },
+    {
+     "id": "c-preprocessor-conditional.Example.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Saída possível:"
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-conditional.Example.3",
+     "type": "code",
+     "language": "text",
+     "codeContent": "1: yes\n2: yes\n3: yes\n4: yes"
+    },
+    {
+     "id": "c-preprocessor-conditional.Defect_reports.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Defect reports"
+      }
+     ],
+     "collapsed": true
+    },
+    {
+     "id": "c-preprocessor-conditional.Defect_reports.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Os defect reports a seguir, que mudam o comportamento, foram aplicados retroativamente a normas de C já publicadas."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-conditional.Defect_reports.2",
+     "type": "table",
+     "tableHeaders": [
+      "DR",
+      "Aplicado a",
+      "Comportamento publicado",
+      "Comportamento correto"
+     ],
+     "tableRows": [
+      [
+       "DR 412",
+       "C89",
+       "a expressão de um #elif que falhou precisava ser válida",
+       "o #elif que falhou é pulado"
+      ]
+     ]
+    },
+    {
+     "id": "c-preprocessor-conditional.References.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Referências"
+      }
+     ],
+     "collapsed": true
+    },
+    {
+     "id": "c-preprocessor-conditional.References.1",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Norma C23 (ISO/IEC 9899:2024):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-preprocessor-conditional.References.2",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.10.1 Conditional inclusion (p: TBD)"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-preprocessor-conditional.References.3",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Norma C17 (ISO/IEC 9899:2018):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-preprocessor-conditional.References.4",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.10.1 Conditional inclusion (p: 118-119)"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-preprocessor-conditional.References.5",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Norma C11 (ISO/IEC 9899:2011):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-preprocessor-conditional.References.6",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.10.1 Conditional inclusion (p: 162-164)"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-preprocessor-conditional.References.7",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Norma C99 (ISO/IEC 9899:1999):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-preprocessor-conditional.References.8",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.10.1 Conditional inclusion (p: 147-149)"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-preprocessor-conditional.References.9",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Norma C89/C90 (ISO/IEC 9899:1990):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-preprocessor-conditional.References.10",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "3.8.1 Conditional inclusion"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-preprocessor-conditional.See_also.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Veja também"
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-conditional.See_also.1",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Documentação de C++",
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/preprocessor/conditional"
+        }
+       },
+       {
+        "text": " sobre inclusão condicional"
+       }
+      ]
+     ]
+    }
+   ],
+   "sourceUrl": "https://en.cppreference.com/w/c/preprocessor/conditional"
+  },
+  {
+   "id": "c-preprocessor-replace",
+   "order": 4,
+   "title": "Substituição de macros de texto",
+   "estimatedMin": 8,
+   "blocks": [
+    {
+     "id": "c-preprocessor-replace.intro.0",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "O pré-processador permite a substituição de macros de texto e de function-like macros de texto."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-replace.Syntax.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Sintaxe"
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-replace.Syntax.1",
+     "type": "code",
+     "language": "c",
+     "codeContent": "#define identifier replacement-list (optional)   (1)\n#define identifier ( parameters ) replacement-list   (2)\n#define identifier ( parameters, ... ) replacement-list   (3) (since C99)\n#define identifier ( ... ) replacement-list   (4) (since C99)\n#undef identifier   (5)"
+    },
+    {
+     "id": "c-preprocessor-replace.Explanation.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Explicação"
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-replace..23define_directives.0",
+     "type": "heading",
+     "headingLevel": 4,
+     "segments": [
+      {
+       "text": "Diretivas "
+      },
+      {
+       "text": "#define",
+       "code": true
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-replace..23define_directives.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "As diretivas "
+      },
+      {
+       "text": "#define",
+       "code": true
+      },
+      {
+       "text": " definem o "
+      },
+      {
+       "text": "identifier",
+       "code": true
+      },
+      {
+       "text": " como macro, isto é, instruem o compilador a trocar todas as ocorrências seguintes de "
+      },
+      {
+       "text": "identifier",
+       "code": true
+      },
+      {
+       "text": " por "
+      },
+      {
+       "text": "replacement-list",
+       "code": true
+      },
+      {
+       "text": ", que pode, opcionalmente, passar por processamento adicional. Se o identificador já está definido como qualquer tipo de macro, o programa é ill-formed, a não ser que as definições sejam idênticas."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-replace.Object-like_macros.0",
+     "type": "heading",
+     "headingLevel": 4,
+     "segments": [
+      {
+       "text": "Object-like macros"
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-replace.Object-like_macros.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Object-like macros trocam cada ocorrência de um "
+      },
+      {
+       "text": "identifier",
+       "code": true
+      },
+      {
+       "text": " definido por "
+      },
+      {
+       "text": "replacement-list",
+       "code": true
+      },
+      {
+       "text": ". A versão (1) da diretiva "
+      },
+      {
+       "text": "#define",
+       "code": true
+      },
+      {
+       "text": " funciona exatamente assim."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-replace.Function-like_macros.0",
+     "type": "heading",
+     "headingLevel": 4,
+     "segments": [
+      {
+       "text": "Function-like macros"
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-replace.Function-like_macros.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Function-like macros trocam cada ocorrência de um "
+      },
+      {
+       "text": "identifier",
+       "code": true
+      },
+      {
+       "text": " definido por "
+      },
+      {
+       "text": "replacement-list",
+       "code": true
+      },
+      {
+       "text": " e, além disso, recebem alguns argumentos, que então substituem as ocorrências correspondentes de qualquer um dos "
+      },
+      {
+       "text": "parameters",
+       "code": true
+      },
+      {
+       "text": " na "
+      },
+      {
+       "text": "replacement-list",
+       "code": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-replace.Function-like_macros.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "A sintaxe de uso de uma function-like macro é parecida com a de uma chamada de função: cada ocorrência do nome da macro seguida de um ( como próximo preprocessing token introduz a sequência de tokens que é trocada pela replacement-list. A sequência termina no token ) correspondente, pulando os pares de parênteses de abertura e fechamento intermediários."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-replace.Function-like_macros.3",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "O número de argumentos deve ser igual ao número de argumentos da definição da macro ("
+      },
+      {
+       "text": "parameters",
+       "code": true
+      },
+      {
+       "text": "); senão, o programa é ill-formed. Se o identificador não está em notação de função, isto é, não tem parênteses depois dele, ele não é trocado."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-replace.Function-like_macros.4",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "A versão (2) da diretiva "
+      },
+      {
+       "text": "#define",
+       "code": true
+      },
+      {
+       "text": " define uma function-like macro simples."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-replace.Function-like_macros.5",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "A versão (3) da diretiva "
+      },
+      {
+       "text": "#define",
+       "code": true
+      },
+      {
+       "text": " define uma function-like macro com número variável de argumentos. Os argumentos adicionais podem ser acessados pelo identificador "
+      },
+      {
+       "text": "__VA_ARGS__",
+       "code": true
+      },
+      {
+       "text": ", que é então trocado pelos argumentos passados com o identificador a substituir."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-replace.Function-like_macros.6",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "A versão (4) da diretiva "
+      },
+      {
+       "text": "#define",
+       "code": true
+      },
+      {
+       "text": " define uma function-like macro com número variável de argumentos, mas sem argumentos comuns. Os argumentos só podem ser acessados pelo identificador "
+      },
+      {
+       "text": "__VA_ARGS__",
+       "code": true
+      },
+      {
+       "text": ", que é então trocado pelos argumentos passados com o identificador a substituir."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-replace.Function-like_macros.7",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Nas versões (3,4), "
+      },
+      {
+       "text": "replacement-list",
+       "code": true
+      },
+      {
+       "text": " pode conter a sequência de tokens "
+      },
+      {
+       "text": "__VA_OPT__ (",
+       "code": true
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": "content",
+       "code": true
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": ")",
+       "code": true
+      },
+      {
+       "text": ", que é trocada por "
+      },
+      {
+       "text": "content",
+       "code": true
+      },
+      {
+       "text": " se "
+      },
+      {
+       "text": "__VA_ARGS__",
+       "code": true
+      },
+      {
+       "text": " não for vazio, e não se expande em nada caso contrário. (desde C23)"
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-replace.Function-like_macros.8",
+     "type": "code",
+     "language": "c",
+     "codeContent": "#define F(...) f(0 __VA_OPT__(,) __VA_ARGS__)\nF(a, b, c) // replaced by f(0, a, b, c)\nF()        // replaced by f(0)\n\n#define G(X, ...) f(0, X __VA_OPT__(,) __VA_ARGS__)\nG(a, b, c) // replaced by f(0, a, b, c)\nG(a, )     // replaced by f(0, a)\nG(a)       // replaced by f(0, a)\n\n#define SDEF(sname, ...) S sname __VA_OPT__(= { __VA_ARGS__ })\nSDEF(foo);       // replaced by S foo;\nSDEF(bar, 1, 2); // replaced by S bar = { 1, 2 };"
+    },
+    {
+     "id": "c-preprocessor-replace.Function-like_macros.9",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Observação: se um argumento de uma function-like macro tem vírgulas que não estão protegidas por pares de parênteses (como "
+      },
+      {
+       "text": "macro(array[x = y, x + 1])",
+       "code": true
+      },
+      {
+       "text": " ou "
+      },
+      {
+       "text": "atomic_store (p, (struct S){ a, b });",
+       "code": true,
+       "link": {
+        "url": "https://en.cppreference.com/w/c/atomic/atomic_store"
+       }
+      },
+      {
+       "text": "), a vírgula é interpretada como separador de argumentos da macro, e a compilação falha porque o número de argumentos não confere."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-replace..23_and_.23.23_operators.0",
+     "type": "heading",
+     "headingLevel": 4,
+     "segments": [
+      {
+       "text": "Operadores "
+      },
+      {
+       "text": "#",
+       "code": true
+      },
+      {
+       "text": " e "
+      },
+      {
+       "text": "##",
+       "code": true
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-replace..23_and_.23.23_operators.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Nas function-like macros, um operador "
+      },
+      {
+       "text": "#",
+       "code": true
+      },
+      {
+       "text": " antes de um identificador na "
+      },
+      {
+       "text": "replacement-list",
+       "code": true
+      },
+      {
+       "text": " passa o identificador pela substituição de parâmetros e põe o resultado entre aspas, criando na prática uma string literal. Além disso, o pré-processador acrescenta barras invertidas para escapar as aspas em volta das string literals internas, se houver, e duplica as barras invertidas dentro da string quando necessário. Todos os espaços do começo e do fim são removidos, e qualquer sequência de espaços no meio do texto (mas não dentro das string literals internas) vira um único espaço. Essa operação se chama \"stringification\". Se o resultado da stringification não é uma string literal válida, o comportamento é indefinido."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-replace..23_and_.23.23_operators.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Quando "
+      },
+      {
+       "text": "#",
+       "code": true
+      },
+      {
+       "text": " aparece antes de "
+      },
+      {
+       "text": "__VA_ARGS__",
+       "code": true
+      },
+      {
+       "text": ", todo o "
+      },
+      {
+       "text": "__VA_ARGS__",
+       "code": true
+      },
+      {
+       "text": " expandido fica entre aspas: (desde C99)"
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-replace..23_and_.23.23_operators.3",
+     "type": "code",
+     "language": "c",
+     "codeContent": "#define showlist(...) puts(#__VA_ARGS__)\nshowlist();            // expands to puts(\"\")\nshowlist(1, \"x\", int); // expands to puts(\"1, \\\"x\\\", int\")"
+    },
+    {
+     "id": "c-preprocessor-replace..23_and_.23.23_operators.4",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Um operador "
+      },
+      {
+       "text": "##",
+       "code": true
+      },
+      {
+       "text": " entre dois identificadores seguidos na "
+      },
+      {
+       "text": "replacement-list",
+       "code": true
+      },
+      {
+       "text": " faz a substituição de parâmetros nos dois identificadores e depois concatena o resultado. Essa operação se chama \"concatenação\" ou \"token pasting\". Só podem ser colados tokens que juntos formam um token válido: identificadores que formam um identificador maior, dígitos que formam um número ou os operadores "
+      },
+      {
+       "text": "+",
+       "code": true
+      },
+      {
+       "text": " e "
+      },
+      {
+       "text": "=",
+       "code": true
+      },
+      {
+       "text": ", que formam um "
+      },
+      {
+       "text": "+=",
+       "code": true
+      },
+      {
+       "text": ". Não dá para criar um comentário colando "
+      },
+      {
+       "text": "/",
+       "code": true
+      },
+      {
+       "text": " e "
+      },
+      {
+       "text": "*",
+       "code": true
+      },
+      {
+       "text": ", porque os comentários são removidos do texto antes de se considerar a substituição de macros. Se o resultado da concatenação não é um token válido, o comportamento é indefinido."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-replace..23_and_.23.23_operators.5",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Observação: alguns compiladores oferecem uma extensão que permite "
+      },
+      {
+       "text": "##",
+       "code": true
+      },
+      {
+       "text": " depois de uma vírgula e antes de "
+      },
+      {
+       "text": "__VA_ARGS__",
+       "code": true
+      },
+      {
+       "text": "; nesse caso, o "
+      },
+      {
+       "text": "##",
+       "code": true
+      },
+      {
+       "text": " não faz nada quando "
+      },
+      {
+       "text": "__VA_ARGS__",
+       "code": true
+      },
+      {
+       "text": " não é vazio, mas remove a vírgula quando "
+      },
+      {
+       "text": "__VA_ARGS__",
+       "code": true
+      },
+      {
+       "text": " é vazio. Isso permite definir macros como "
+      },
+      {
+       "text": "fprintf (stderr, format, ##__VA_ARGS__)",
+       "code": true,
+       "link": {
+        "url": "https://en.cppreference.com/w/c/io/fprintf"
+       }
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-replace..23_and_.23.23_operators.6",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "A ordem de avaliação dos operadores "
+      },
+      {
+       "text": "#",
+       "code": true
+      },
+      {
+       "text": " e "
+      },
+      {
+       "text": "##",
+       "code": true
+      },
+      {
+       "text": " não é especificada."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-replace..23undef_directive.0",
+     "type": "heading",
+     "headingLevel": 4,
+     "segments": [
+      {
+       "text": "Diretiva "
+      },
+      {
+       "text": "#undef",
+       "code": true
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-replace..23undef_directive.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "A diretiva "
+      },
+      {
+       "text": "#undef",
+       "code": true
+      },
+      {
+       "text": " desfaz a definição do "
+      },
+      {
+       "text": "identifier",
+       "code": true
+      },
+      {
+       "text": ", isto é, cancela a definição anterior do "
+      },
+      {
+       "text": "identifier",
+       "code": true
+      },
+      {
+       "text": " pela diretiva "
+      },
+      {
+       "text": "#define",
+       "code": true
+      },
+      {
+       "text": ". Se o identificador não tem macro associada, a diretiva é ignorada."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-replace.Predefined_macros.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Macros predefinidas"
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-replace.Predefined_macros.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Os seguintes nomes de macro são predefinidos em qualquer translation unit:"
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-replace.Predefined_macros.2",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "__STDC__",
+        "code": true
+       },
+       {
+        "text": " – expande para a integer constant "
+       },
+       {
+        "text": "1",
+        "code": true
+       },
+       {
+        "text": ". Essa macro serve para indicar uma implementação conforme (macro constante)"
+       }
+      ],
+      [
+       {
+        "text": "__STDC_VERSION__",
+        "code": true
+       },
+       {
+        "text": " (C95) – expande para uma integer constant de tipo "
+       },
+       {
+        "text": "long",
+        "code": true
+       },
+       {
+        "text": " cujo valor aumenta a cada versão da norma de C: "
+       },
+       {
+        "text": "199409L",
+        "code": true
+       },
+       {
+        "text": " (C95) "
+       },
+       {
+        "text": "199901L",
+        "code": true
+       },
+       {
+        "text": " (C99) "
+       },
+       {
+        "text": "201112L",
+        "code": true
+       },
+       {
+        "text": " (C11) "
+       },
+       {
+        "text": "201710L",
+        "code": true
+       },
+       {
+        "text": " (C17) "
+       },
+       {
+        "text": "202311L",
+        "code": true
+       },
+       {
+        "text": " (C23) (macro constante)"
+       }
+      ],
+      [
+       {
+        "text": "__STDC_HOSTED__",
+        "code": true
+       },
+       {
+        "text": " (C99) – expande para a integer constant "
+       },
+       {
+        "text": "1",
+        "code": true
+       },
+       {
+        "text": " se a implementação é hospedada (roda sob um sistema operacional), e "
+       },
+       {
+        "text": "0",
+        "code": true
+       },
+       {
+        "text": " se é independente (roda sem sistema operacional) (macro constante)"
+       }
+      ],
+      [
+       {
+        "text": "__FILE__",
+        "code": true
+       },
+       {
+        "text": " – expande para o nome do arquivo atual, como uma string literal de caracteres; pode ser mudada pela diretiva "
+       },
+       {
+        "text": "#line",
+        "link": {
+         "workId": "linguagem-c-preprocessador",
+         "sectionId": "c-preprocessor-line"
+        }
+       },
+       {
+        "text": " (macro constante)"
+       }
+      ],
+      [
+       {
+        "text": "__LINE__",
+        "code": true
+       },
+       {
+        "text": " – expande para o número da linha no arquivo-fonte, uma integer constant; pode ser mudada pela diretiva "
+       },
+       {
+        "text": "#line",
+        "link": {
+         "workId": "linguagem-c-preprocessador",
+         "sectionId": "c-preprocessor-line"
+        }
+       },
+       {
+        "text": " (macro constante)"
+       }
+      ],
+      [
+       {
+        "text": "__DATE__",
+        "code": true
+       },
+       {
+        "text": " – expande para a data da tradução, uma string literal de caracteres da forma \"Mmm dd yyyy\". O nome do mês é como se gerado por "
+       },
+       {
+        "text": "asctime",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/c/chrono/asctime"
+        }
+       },
+       {
+        "text": ", e o primeiro caractere de \"dd\" é um espaço se o dia do mês é menor que 10 (macro constante)"
+       }
+      ],
+      [
+       {
+        "text": "__TIME__",
+        "code": true
+       },
+       {
+        "text": " – expande para a hora da tradução, uma string literal de caracteres da forma \"hh:mm:ss\", como na hora gerada por "
+       },
+       {
+        "text": "asctime()",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/c/chrono/asctime"
+        }
+       },
+       {
+        "text": " (macro constante)"
+       }
+      ],
+      [
+       {
+        "text": "__STDC_UTF_16__",
+        "code": true
+       },
+       {
+        "text": " (C23) – expande para "
+       },
+       {
+        "text": "1",
+        "code": true
+       },
+       {
+        "text": ", para indicar que "
+       },
+       {
+        "text": "char16_t",
+        "code": true
+       },
+       {
+        "text": " usa a codificação UTF-16 (macro constante)"
+       }
+      ],
+      [
+       {
+        "text": "__STDC_UTF_32__",
+        "code": true
+       },
+       {
+        "text": " (C23) – expande para "
+       },
+       {
+        "text": "1",
+        "code": true
+       },
+       {
+        "text": ", para indicar que "
+       },
+       {
+        "text": "char32_t",
+        "code": true
+       },
+       {
+        "text": " usa a codificação UTF-32 (macro constante)"
+       }
+      ],
+      [
+       {
+        "text": "__STDC_EMBED_NOT_FOUND____STDC_EMBED_FOUND____STDC_EMBED_EMPTY__",
+        "code": true
+       },
+       {
+        "text": " (C23) – expandem para "
+       },
+       {
+        "text": "0",
+        "code": true
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "1",
+        "code": true
+       },
+       {
+        "text": " e "
+       },
+       {
+        "text": "2",
+        "code": true
+       },
+       {
+        "text": ", respectivamente (macro constante)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-preprocessor-replace.Predefined_macros.3",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Os seguintes nomes de macro adicionais podem ser predefinidos por uma implementação:"
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-replace.Predefined_macros.4",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "__STDC_ISO_10646__",
+        "code": true
+       },
+       {
+        "text": " (C99) – expande para uma integer constant da forma "
+       },
+       {
+        "text": "yyyymmL",
+        "code": true
+       },
+       {
+        "text": ", se "
+       },
+       {
+        "text": "wchar_t",
+        "code": true
+       },
+       {
+        "text": " usa Unicode; a data indica a revisão mais recente do Unicode suportada (macro constante)"
+       }
+      ],
+      [
+       {
+        "text": "__STDC_IEC_559__",
+        "code": true
+       },
+       {
+        "text": " (C99) – expande para "
+       },
+       {
+        "text": "1",
+        "code": true
+       },
+       {
+        "text": " se a IEC 60559 é suportada (obsoleto) (desde C23) (macro constante)"
+       }
+      ],
+      [
+       {
+        "text": "__STDC_IEC_559_COMPLEX__",
+        "code": true
+       },
+       {
+        "text": " (C99) – expande para "
+       },
+       {
+        "text": "1",
+        "code": true
+       },
+       {
+        "text": " se a aritmética complexa da IEC 60559 é suportada (obsoleto) (desde C23) (macro constante)"
+       }
+      ],
+      [
+       {
+        "text": "__STDC_UTF_16__",
+        "code": true
+       },
+       {
+        "text": " (C11) – expande para "
+       },
+       {
+        "text": "1",
+        "code": true
+       },
+       {
+        "text": " se "
+       },
+       {
+        "text": "char16_t",
+        "code": true
+       },
+       {
+        "text": " usa a codificação UTF-16 (macro constante)"
+       }
+      ],
+      [
+       {
+        "text": "__STDC_UTF_32__",
+        "code": true
+       },
+       {
+        "text": " (C11) – expande para "
+       },
+       {
+        "text": "1",
+        "code": true
+       },
+       {
+        "text": " se "
+       },
+       {
+        "text": "char32_t",
+        "code": true
+       },
+       {
+        "text": " usa a codificação UTF-32 (macro constante)"
+       }
+      ],
+      [
+       {
+        "text": "__STDC_MB_MIGHT_NEQ_WC__",
+        "code": true
+       },
+       {
+        "text": " (C99) – expande para "
+       },
+       {
+        "text": "1",
+        "code": true
+       },
+       {
+        "text": " se "
+       },
+       {
+        "text": "'x' == L'x'",
+        "code": true
+       },
+       {
+        "text": " pode ser falso para algum membro do basic character set, como em sistemas baseados em EBCDIC que usam Unicode para "
+       },
+       {
+        "text": "wchar_t",
+        "code": true
+       },
+       {
+        "text": " (macro constante)"
+       }
+      ],
+      [
+       {
+        "text": "__STDC_ANALYZABLE__",
+        "code": true
+       },
+       {
+        "text": " (C11) – expande para "
+       },
+       {
+        "text": "1",
+        "code": true
+       },
+       {
+        "text": " se a "
+       },
+       {
+        "text": "analisabilidade",
+        "link": {
+         "workId": "linguagem-c-diversos",
+         "sectionId": "c-language-analyzability"
+        }
+       },
+       {
+        "text": " é suportada (macro constante)"
+       }
+      ],
+      [
+       {
+        "text": "__STDC_LIB_EXT1__",
+        "code": true
+       },
+       {
+        "text": " (C11) – expande para a integer constant "
+       },
+       {
+        "text": "201112L",
+        "code": true
+       },
+       {
+        "text": " se as "
+       },
+       {
+        "text": "bounds-checking interfaces",
+        "link": {
+         "url": "https://en.cppreference.com/w/c/error"
+        }
+       },
+       {
+        "text": " são suportadas (macro constante)"
+       }
+      ],
+      [
+       {
+        "text": "__STDC_NO_ATOMICS__",
+        "code": true
+       },
+       {
+        "text": " (C11) – expande para "
+       },
+       {
+        "text": "1",
+        "code": true
+       },
+       {
+        "text": " se os tipos "
+       },
+       {
+        "text": "atômicos",
+        "link": {
+         "workId": "linguagem-c-declaracoes",
+         "sectionId": "c-language-atomic"
+        }
+       },
+       {
+        "text": " e a "
+       },
+       {
+        "text": "biblioteca de operações atômicas",
+        "link": {
+         "url": "https://en.cppreference.com/w/c/thread#Atomic_operations"
+        }
+       },
+       {
+        "text": " não são suportados (macro constante)"
+       }
+      ],
+      [
+       {
+        "text": "__STDC_NO_COMPLEX__",
+        "code": true
+       },
+       {
+        "text": " (C11) – expande para "
+       },
+       {
+        "text": "1",
+        "code": true
+       },
+       {
+        "text": " se os "
+       },
+       {
+        "text": "tipos complexos",
+        "link": {
+         "workId": "linguagem-c-basicos",
+         "sectionId": "c-language-arithmetic_types",
+         "blockId": "c-language-arithmetic_types.Complex_floating_types.0"
+        }
+       },
+       {
+        "text": " e a "
+       },
+       {
+        "text": "biblioteca matemática complexa",
+        "link": {
+         "url": "https://en.cppreference.com/w/c/numeric/complex"
+        }
+       },
+       {
+        "text": " não são suportados (macro constante)"
+       }
+      ],
+      [
+       {
+        "text": "__STDC_NO_THREADS__",
+        "code": true
+       },
+       {
+        "text": " (C11) – expande para "
+       },
+       {
+        "text": "1",
+        "code": true
+       },
+       {
+        "text": " se "
+       },
+       {
+        "text": "multithreading",
+        "link": {
+         "url": "https://en.cppreference.com/w/c/thread"
+        }
+       },
+       {
+        "text": " não é suportado (macro constante)"
+       }
+      ],
+      [
+       {
+        "text": "__STDC_NO_VLA__",
+        "code": true
+       },
+       {
+        "text": " (C11) – expande para "
+       },
+       {
+        "text": "1",
+        "code": true
+       },
+       {
+        "text": " se os "
+       },
+       {
+        "text": "variable-length arrays",
+        "link": {
+         "workId": "linguagem-c-declaracoes",
+         "sectionId": "c-language-array",
+         "blockId": "c-language-array.Variable-length_arrays.0"
+        }
+       },
+       {
+        "text": " e os variably-modified types (até C23) de automatic storage duration (desde C23) não são suportados (macro constante)"
+       }
+      ],
+      [
+       {
+        "text": "__STDC_IEC_60559_BFP__",
+        "code": true
+       },
+       {
+        "text": " (C23) – expande para "
+       },
+       {
+        "text": "202311L",
+        "code": true
+       },
+       {
+        "text": " se a aritmética binária de ponto flutuante da IEC 60559 é suportada (macro constante)"
+       }
+      ],
+      [
+       {
+        "text": "__STDC_IEC_60559_DFP__",
+        "code": true
+       },
+       {
+        "text": " (C23) – expande para "
+       },
+       {
+        "text": "202311L",
+        "code": true
+       },
+       {
+        "text": " se a aritmética decimal de ponto flutuante da IEC 60559 é suportada (macro constante)"
+       }
+      ],
+      [
+       {
+        "text": "__STDC_IEC_60559_COMPLEX__",
+        "code": true
+       },
+       {
+        "text": " (C23) – expande para "
+       },
+       {
+        "text": "202311L",
+        "code": true
+       },
+       {
+        "text": " se a aritmética complexa da IEC 60559 é suportada (macro constante)"
+       }
+      ],
+      [
+       {
+        "text": "__STDC_IEC_60559_TYPES__",
+        "code": true
+       },
+       {
+        "text": " (C23) – expande para "
+       },
+       {
+        "text": "202311L",
+        "code": true
+       },
+       {
+        "text": " se os tipos de intercâmbio e estendidos da IEC 60559 são suportados (macro constante)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-preprocessor-replace.Predefined_macros.5",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Os valores dessas macros (exceto "
+      },
+      {
+       "text": "__FILE__",
+       "code": true
+      },
+      {
+       "text": " e "
+      },
+      {
+       "text": "__LINE__",
+       "code": true
+      },
+      {
+       "text": ") permanecem constantes em toda a translation unit. Tentar redefinir essas macros ou desfazer a definição delas resulta em undefined behavior."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-replace.Predefined_macros.6",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "A variável predefinida "
+      },
+      {
+       "text": "__func__",
+       "code": true
+      },
+      {
+       "text": " (veja "
+      },
+      {
+       "text": "definição de função",
+       "link": {
+        "workId": "linguagem-c-funcoes",
+        "sectionId": "c-language-function_definition",
+        "blockId": "c-language-function_definition.func.0"
+       }
+      },
+      {
+       "text": " para os detalhes) não é uma macro do pré-processador, embora às vezes seja usada junto com "
+      },
+      {
+       "text": "__FILE__",
+       "code": true
+      },
+      {
+       "text": " e "
+      },
+      {
+       "text": "__LINE__",
+       "code": true
+      },
+      {
+       "text": ", por exemplo, por "
+      },
+      {
+       "text": "assert",
+       "code": true,
+       "link": {
+        "url": "https://en.cppreference.com/w/c/error/assert"
+       }
+      },
+      {
+       "text": ". (desde C99)"
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-replace.Example.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Exemplo"
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-replace.Example.1",
+     "type": "code",
+     "language": "c",
+     "codeContent": "#include <stdio.h>\n\n// make function factory and use it\n#define FUNCTION(name, a) int fun_##name(int x) { return (a) * x; }\n\nFUNCTION(quadruple, 4)\nFUNCTION(double, 2)\n\n#undef FUNCTION\n#define FUNCTION 34\n#define OUTPUT(a) puts( #a )\n\nint main(void)\n{\n    printf(\"quadruple(13): %d\\n\", fun_quadruple(13) );\n    printf(\"double(21): %d\\n\", fun_double(21) );\n    printf(\"%d\\n\", FUNCTION);\n    OUTPUT(billion);               // note the lack of quotes\n}",
+     "runnable": true
+    },
+    {
+     "id": "c-preprocessor-replace.Example.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Saída:"
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-replace.Example.3",
+     "type": "code",
+     "language": "text",
+     "codeContent": "quadruple(13): 52\ndouble(21): 42\n34\nbillion"
+    },
+    {
+     "id": "c-preprocessor-replace.Defect_reports.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Defect reports"
+      }
+     ],
+     "collapsed": true
+    },
+    {
+     "id": "c-preprocessor-replace.Defect_reports.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Os defect reports a seguir, que mudam o comportamento, foram aplicados retroativamente a normas de C já publicadas."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-replace.Defect_reports.2",
+     "type": "table",
+     "tableHeaders": [
+      "DR",
+      "Aplicado a",
+      "Comportamento publicado",
+      "Comportamento correto"
+     ],
+     "tableRows": [
+      [
+       "DR 321",
+       "C99",
+       "não estava claro se L'x' == 'x' vale sempre\nentre os caracteres do basic character set",
+       "__STDC_MB_MIGHT_NEQ_WC__ acrescentada para isso"
+      ]
+     ]
+    },
+    {
+     "id": "c-preprocessor-replace.References.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Referências"
+      }
+     ],
+     "collapsed": true
+    },
+    {
+     "id": "c-preprocessor-replace.References.1",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Norma C23 (ISO/IEC 9899:2024):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-preprocessor-replace.References.2",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.10.4 Macro replacement (p: 187-184)"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-preprocessor-replace.References.3",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.10.9 Predefined macro names (p: 186-188)"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-preprocessor-replace.References.4",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Norma C17 (ISO/IEC 9899:2018):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-preprocessor-replace.References.5",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.10.3 Macro replacement (p: 121-126)"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-preprocessor-replace.References.6",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.10.8 Predefined macro names (p: 127-129)"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-preprocessor-replace.References.7",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Norma C11 (ISO/IEC 9899:2011):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-preprocessor-replace.References.8",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.10.3 Macro replacement (p: 166-173)"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-preprocessor-replace.References.9",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.10.8 Predefined macro names (p: 175-176)"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-preprocessor-replace.References.10",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Norma C99 (ISO/IEC 9899:1999):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-preprocessor-replace.References.11",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.10.3 Macro replacement (p: 151-158)"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-preprocessor-replace.References.12",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.10.8 Predefined macro names (p: 160-161)"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-preprocessor-replace.References.13",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Norma C89/C90 (ISO/IEC 9899:1990):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-preprocessor-replace.References.14",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "3.8.3 Macro replacement"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-preprocessor-replace.References.15",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "3.8.8 Predefined macro names"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-preprocessor-replace.See_also.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Veja também"
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-replace.See_also.1",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Documentação de C++",
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/preprocessor/replace"
+        }
+       },
+       {
+        "text": " sobre a substituição de macros de texto"
+       }
+      ]
+     ]
+    }
+   ],
+   "sourceUrl": "https://en.cppreference.com/w/c/preprocessor/replace"
+  },
+  {
+   "id": "c-preprocessor-include",
+   "order": 5,
+   "title": "Inclusão de arquivo-fonte",
+   "estimatedMin": 5,
+   "blocks": [
+    {
+     "id": "c-preprocessor-include.intro.0",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Inclui outro arquivo-fonte no arquivo-fonte atual, na linha logo depois da diretiva."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-include.Syntax.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Sintaxe"
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-include.Syntax.1",
+     "type": "code",
+     "language": "c",
+     "codeContent": "#include < h-char-sequence > new-line   (1)\n#include \" q-char-sequence \" new-line   (2)\n#include pp-tokens new-line   (3)\n__has_include ( \" q-char-sequence \" ) __has_include ( < h-char-sequence > )   (4) (since C23)\n__has_include ( string-literal ) __has_include ( < h-pp-tokens > )   (5) (since C23)"
+    },
+    {
+     "id": "c-preprocessor-include.Syntax.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "1) Procura um header identificado de forma única por "
+      },
+      {
+       "text": "h-char-sequence",
+       "code": true
+      },
+      {
+       "text": " e troca a diretiva por todo o conteúdo do header."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-include.Syntax.3",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "2) Procura um arquivo-fonte identificado por "
+      },
+      {
+       "text": "q-char-sequence",
+       "code": true
+      },
+      {
+       "text": " e troca a diretiva por todo o conteúdo do arquivo-fonte. Se não achar, pode recorrer a "
+      },
+      {
+       "text": "(1)",
+       "code": true
+      },
+      {
+       "text": " e tratar "
+      },
+      {
+       "text": "q-char-sequence",
+       "code": true
+      },
+      {
+       "text": " como identificador de header."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-include.Syntax.4",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "3) Se nem "
+      },
+      {
+       "text": "(1)",
+       "code": true
+      },
+      {
+       "text": " nem "
+      },
+      {
+       "text": "(2)",
+       "code": true
+      },
+      {
+       "text": " corresponderem, "
+      },
+      {
+       "text": "pp-tokens",
+       "code": true
+      },
+      {
+       "text": " passa pela substituição de macros. Tenta-se de novo fazer a diretiva, depois da substituição, corresponder a "
+      },
+      {
+       "text": "(1)",
+       "code": true
+      },
+      {
+       "text": " ou "
+      },
+      {
+       "text": "(2)",
+       "code": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-include.Syntax.5",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "4) Verifica se um header ou arquivo-fonte está disponível para inclusão."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-include.Syntax.6",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "5) Se "
+      },
+      {
+       "text": "(4)",
+       "code": true
+      },
+      {
+       "text": " não corresponder, "
+      },
+      {
+       "text": "h-pp-tokens",
+       "code": true
+      },
+      {
+       "text": " passa pela substituição de macros. Tenta-se de novo fazer a diretiva, depois da substituição, corresponder a "
+      },
+      {
+       "text": "(4)",
+       "code": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-include.Syntax.7",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "new-line",
+        "code": true
+       },
+       {
+        "text": " – O caractere de nova linha"
+       }
+      ],
+      [
+       {
+        "text": "h-char-sequence",
+        "code": true
+       },
+       {
+        "text": " – Uma sequência de um ou mais "
+       },
+       {
+        "text": "h-char",
+        "code": true
+       },
+       {
+        "text": "s, em que o aparecimento de qualquer um destes causa undefined behavior: o caractere "
+       },
+       {
+        "text": "'",
+        "code": true
+       },
+       {
+        "text": " o caractere "
+       },
+       {
+        "text": "\"",
+        "code": true
+       },
+       {
+        "text": " o caractere "
+       },
+       {
+        "text": "\\",
+        "code": true
+       },
+       {
+        "text": " a sequência de caracteres "
+       },
+       {
+        "text": "//",
+        "code": true
+       },
+       {
+        "text": " a sequência de caracteres "
+       },
+       {
+        "text": "/*",
+        "code": true
+       }
+      ],
+      [
+       {
+        "text": "h-char",
+        "code": true
+       },
+       {
+        "text": " – Qualquer membro do "
+       },
+       {
+        "text": "source character set",
+        "link": {
+         "workId": "linguagem-c-basicos",
+         "sectionId": "c-language-translation_phases",
+         "blockId": "c-language-translation_phases.Phase_5.0"
+        }
+       },
+       {
+        "text": ", exceto a nova linha e "
+       },
+       {
+        "text": ">",
+        "code": true
+       }
+      ],
+      [
+       {
+        "text": "q-char-sequence",
+        "code": true
+       },
+       {
+        "text": " – Uma sequência de um ou mais "
+       },
+       {
+        "text": "q-char",
+        "code": true
+       },
+       {
+        "text": "s, em que o aparecimento de qualquer um destes causa undefined behavior: o caractere "
+       },
+       {
+        "text": "'",
+        "code": true
+       },
+       {
+        "text": " o caractere "
+       },
+       {
+        "text": "\\",
+        "code": true
+       },
+       {
+        "text": " a sequência de caracteres "
+       },
+       {
+        "text": "//",
+        "code": true
+       },
+       {
+        "text": " a sequência de caracteres "
+       },
+       {
+        "text": "/*",
+        "code": true
+       }
+      ],
+      [
+       {
+        "text": "q-char",
+        "code": true
+       },
+       {
+        "text": " – Qualquer membro do "
+       },
+       {
+        "text": "source character set",
+        "link": {
+         "workId": "linguagem-c-basicos",
+         "sectionId": "c-language-translation_phases",
+         "blockId": "c-language-translation_phases.Phase_5.0"
+        }
+       },
+       {
+        "text": ", exceto a nova linha e "
+       },
+       {
+        "text": "\"",
+        "code": true
+       }
+      ],
+      [
+       {
+        "text": "pp-tokens",
+        "code": true
+       },
+       {
+        "text": " – Uma sequência de um ou mais "
+       },
+       {
+        "text": "preprocessing tokens",
+        "link": {
+         "workId": "linguagem-c-basicos",
+         "sectionId": "c-language-translation_phases",
+         "blockId": "c-language-translation_phases.Phase_3.0"
+        }
+       }
+      ],
+      [
+       {
+        "text": "string-literal",
+        "code": true
+       },
+       {
+        "text": " – Uma "
+       },
+       {
+        "text": "string literal",
+        "link": {
+         "workId": "linguagem-c-expressoes",
+         "sectionId": "c-language-string_literal"
+        }
+       }
+      ],
+      [
+       {
+        "text": "h-pp-tokens",
+        "code": true
+       },
+       {
+        "text": " – Uma sequência de um ou mais "
+       },
+       {
+        "text": "preprocessing tokens",
+        "link": {
+         "workId": "linguagem-c-basicos",
+         "sectionId": "c-language-translation_phases",
+         "blockId": "c-language-translation_phases.Phase_3.0"
+        }
+       },
+       {
+        "text": ", exceto "
+       },
+       {
+        "text": ">",
+        "code": true
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-preprocessor-include.Explanation.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Explicação"
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-include.Explanation.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "1) Procura o arquivo identificado por "
+      },
+      {
+       "text": "h-char-sequence",
+       "code": true
+      },
+      {
+       "text": " de um modo implementation-defined. A intenção dessa sintaxe é procurar os arquivos sob controle da implementação. As implementações típicas procuram só nos diretórios de include padrão. A biblioteca padrão de C está implicitamente incluída nesses diretórios de include padrão. Em geral, quem usa pode controlar os diretórios de include padrão por opções do compilador."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-include.Explanation.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "2) Procura o arquivo identificado por "
+      },
+      {
+       "text": "q-char-sequence",
+       "code": true
+      },
+      {
+       "text": " de um modo implementation-defined. A intenção dessa sintaxe é procurar os arquivos que não estão sob controle da implementação. As implementações típicas procuram primeiro no diretório em que está o arquivo atual e, só se não acharem o arquivo, procuram nos diretórios de include padrão, como em "
+      },
+      {
+       "text": "(1)",
+       "code": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-include.Explanation.3",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "3) Os preprocessing tokens depois de "
+      },
+      {
+       "text": "include",
+       "code": true
+      },
+      {
+       "text": " na diretiva são processados como no texto comum (isto é, cada identificador definido no momento como nome de macro é trocado pela lista de substituição de preprocessing tokens dele). A diretiva que resulta depois de todas as substituições deve corresponder a uma das duas formas anteriores. O modo como uma sequência de preprocessing tokens entre o par de preprocessing tokens "
+      },
+      {
+       "text": "<",
+       "code": true
+      },
+      {
+       "text": " e "
+      },
+      {
+       "text": ">",
+       "code": true
+      },
+      {
+       "text": ", ou entre um par de caracteres "
+      },
+      {
+       "text": "\"",
+       "code": true
+      },
+      {
+       "text": ", é combinada num único preprocessing token de nome de header é implementation-defined."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-include.Explanation.4",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "4) O header ou arquivo-fonte identificado por "
+      },
+      {
+       "text": "h-char-sequence",
+       "code": true
+      },
+      {
+       "text": " ou "
+      },
+      {
+       "text": "q-char-sequence",
+       "code": true
+      },
+      {
+       "text": " é procurado como se essa sequência de preprocessing tokens fosse o "
+      },
+      {
+       "text": "pp-tokens",
+       "code": true
+      },
+      {
+       "text": " da sintaxe "
+      },
+      {
+       "text": "(3)",
+       "code": true
+      },
+      {
+       "text": ", exceto que não há nenhuma expansão de macro adicional. Se uma diretiva assim não satisfizer as exigências sintáticas de uma diretiva "
+      },
+      {
+       "text": "#include",
+       "code": true
+      },
+      {
+       "text": ", o programa é ill-formed. A expressão "
+      },
+      {
+       "text": "__has_include",
+       "code": true
+      },
+      {
+       "text": " vale "
+      },
+      {
+       "text": "1",
+       "code": true
+      },
+      {
+       "text": " se a busca pelo arquivo-fonte der certo, e "
+      },
+      {
+       "text": "0",
+       "code": true
+      },
+      {
+       "text": " se a busca falhar."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-include.Explanation.5",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "5) Essa forma só é considerada se a sintaxe "
+      },
+      {
+       "text": "(4)",
+       "code": true
+      },
+      {
+       "text": " não corresponder; nesse caso, os preprocessing tokens são processados como no texto comum."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-include.Explanation.6",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Se o arquivo não for encontrado, o programa é ill-formed."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-include.Explanation.7",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "__has_include",
+       "code": true
+      },
+      {
+       "text": " pode ser expandido na expressão de "
+      },
+      {
+       "text": "#if",
+       "code": true,
+       "link": {
+        "workId": "linguagem-c-preprocessador",
+        "sectionId": "c-preprocessor-conditional"
+       }
+      },
+      {
+       "text": " e "
+      },
+      {
+       "text": "#elif",
+       "code": true,
+       "link": {
+        "workId": "linguagem-c-preprocessador",
+        "sectionId": "c-preprocessor-conditional"
+       }
+      },
+      {
+       "text": ". Ele é tratado como macro definida por "
+      },
+      {
+       "text": "#ifdef",
+       "code": true,
+       "link": {
+        "workId": "linguagem-c-preprocessador",
+        "sectionId": "c-preprocessor-conditional"
+       }
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "#ifndef",
+       "code": true,
+       "link": {
+        "workId": "linguagem-c-preprocessador",
+        "sectionId": "c-preprocessor-conditional"
+       }
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "#elifdef",
+       "code": true,
+       "link": {
+        "workId": "linguagem-c-preprocessador",
+        "sectionId": "c-preprocessor-conditional"
+       }
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "#elifndef",
+       "code": true,
+       "link": {
+        "workId": "linguagem-c-preprocessador",
+        "sectionId": "c-preprocessor-conditional"
+       }
+      },
+      {
+       "text": " e "
+      },
+      {
+       "text": "defined",
+       "code": true,
+       "link": {
+        "workId": "linguagem-c-preprocessador",
+        "sectionId": "c-preprocessor-conditional"
+       }
+      },
+      {
+       "text": ", mas não pode ser usado em nenhum outro lugar. (desde C23)"
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-include.Notes.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Notas"
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-include.Notes.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "As implementações típicas procuram só nos diretórios de include padrão na sintaxe (1). A biblioteca padrão de C está implicitamente incluída nesses diretórios de include padrão. Em geral, quem usa pode controlar os diretórios de include padrão por opções do compilador."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-include.Notes.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "A intenção da sintaxe "
+      },
+      {
+       "text": "(2)",
+       "code": true
+      },
+      {
+       "text": " é procurar os arquivos que não estão sob controle da implementação. As implementações típicas procuram primeiro no diretório em que está o arquivo atual e depois recorrem a "
+      },
+      {
+       "text": "(1)",
+       "code": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-include.Notes.3",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Quando um arquivo é incluído, ele é processado pelas "
+      },
+      {
+       "text": "translation phases",
+       "link": {
+        "workId": "linguagem-c-basicos",
+        "sectionId": "c-language-translation_phases"
+       }
+      },
+      {
+       "text": " 1 a 4, o que pode incluir, recursivamente, a expansão das diretivas "
+      },
+      {
+       "text": "#include",
+       "code": true
+      },
+      {
+       "text": " aninhadas, até um limite de aninhamento implementation-defined. Para evitar a inclusão repetida do mesmo arquivo e a recursão infinita quando um arquivo inclui a si mesmo, talvez de forma transitiva, costumam-se usar header guards: o header inteiro fica dentro de"
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-include.Notes.4",
+     "type": "code",
+     "language": "c",
+     "codeContent": "#ifndef FOO_H_INCLUDED /* any name uniquely mapped to file name */\n#define FOO_H_INCLUDED\n// contents of the file are here\n#endif"
+    },
+    {
+     "id": "c-preprocessor-include.Notes.5",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Muitos compiladores também implementam o "
+      },
+      {
+       "text": "pragma",
+       "code": true,
+       "link": {
+        "workId": "linguagem-c-preprocessador",
+        "sectionId": "c-preprocessor-impl"
+       }
+      },
+      {
+       "text": " fora da norma "
+      },
+      {
+       "text": "#pragma once",
+       "code": true
+      },
+      {
+       "text": ", com efeito parecido: ele desliga o processamento de um arquivo se o mesmo arquivo (com a identidade determinada de um modo específico do sistema operacional) já foi incluído."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-include.Notes.6",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Um resultado "
+      },
+      {
+       "text": "1",
+       "code": true
+      },
+      {
+       "text": " de "
+      },
+      {
+       "text": "__has_include",
+       "code": true
+      },
+      {
+       "text": " só quer dizer que existe um header ou arquivo-fonte com o nome indicado. Não quer dizer que o header ou arquivo-fonte, ao ser incluído, não causaria um erro nem que teria algo útil."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-include.Example.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Exemplo"
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-include.References.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Referências"
+      }
+     ],
+     "collapsed": true
+    },
+    {
+     "id": "c-preprocessor-include.References.1",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Norma C23 (ISO/IEC 9899:2024):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-preprocessor-include.References.2",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.4.7 Header names (p: 69)"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-preprocessor-include.References.3",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.10.1 Conditional inclusion (p: 165-169)"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-preprocessor-include.References.4",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.10.2 Source file inclusion (p: 169-170)"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-preprocessor-include.References.5",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Norma C17 (ISO/IEC 9899:2018):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-preprocessor-include.References.6",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.10.2 Source file inclusion (p: 119-120)"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-preprocessor-include.References.7",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Norma C11 (ISO/IEC 9899:2011):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-preprocessor-include.References.8",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.10.2 Source file inclusion (p: 164-166)"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-preprocessor-include.References.9",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Norma C99 (ISO/IEC 9899:1999):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-preprocessor-include.References.10",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.10.2 Source file inclusion (p: 149-151)"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-preprocessor-include.References.11",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Norma C89/C90 (ISO/IEC 9899:1990):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-preprocessor-include.References.12",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "3.8.2 Source file inclusion"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-preprocessor-include.See_also.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Veja também"
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-include.See_also.1",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Lista dos headers da biblioteca padrão de C",
+        "link": {
+         "url": "https://en.cppreference.com/w/c/header"
+        }
+       }
+      ],
+      [
+       {
+        "text": "Documentação de C++",
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/preprocessor/include"
+        }
+       },
+       {
+        "text": " sobre inclusão de arquivo-fonte"
+       }
+      ]
+     ]
+    }
+   ],
+   "sourceUrl": "https://en.cppreference.com/w/c/preprocessor/include"
+  },
+  {
+   "id": "c-preprocessor-impl",
+   "order": 6,
+   "title": "Controle do implementation-defined behavior",
+   "estimatedMin": 4,
+   "blocks": [
+    {
+     "id": "c-preprocessor-impl.intro.0",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "O implementation-defined behavior é controlado pela diretiva "
+      },
+      {
+       "text": "#pragma",
+       "code": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-impl.Syntax.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Sintaxe"
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-impl.Syntax.1",
+     "type": "code",
+     "language": "c",
+     "codeContent": "#pragma pragma_params   (1)\n_Pragma ( string-literal )   (2) (since C99)"
+    },
+    {
+     "id": "c-preprocessor-impl.Syntax.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "1) Funciona de um modo implementation-defined (a não ser que "
+      },
+      {
+       "text": "pragma_params",
+       "code": true
+      },
+      {
+       "text": " seja um dos pragmas padrão mostrados abaixo)."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-impl.Syntax.3",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "2) Remove de "
+      },
+      {
+       "text": "string-literal",
+       "code": true
+      },
+      {
+       "text": " o prefixo de codificação (se houver), as aspas externas e os espaços do começo e do fim, troca cada "
+      },
+      {
+       "text": "\\\"",
+       "code": true
+      },
+      {
+       "text": " por "
+      },
+      {
+       "text": "\"",
+       "code": true
+      },
+      {
+       "text": " e cada "
+      },
+      {
+       "text": "\\\\",
+       "code": true
+      },
+      {
+       "text": " por "
+      },
+      {
+       "text": "\\",
+       "code": true
+      },
+      {
+       "text": ", depois divide o resultado em tokens (como na "
+      },
+      {
+       "text": "translation stage 3",
+       "link": {
+        "workId": "linguagem-c-basicos",
+        "sectionId": "c-language-translation_phases"
+       }
+      },
+      {
+       "text": ") e usa o resultado como se fosse a entrada de "
+      },
+      {
+       "text": "#pragma",
+       "code": true
+      },
+      {
+       "text": " em "
+      },
+      {
+       "text": "(1)",
+       "code": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-impl.Explanation.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Explicação"
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-impl.Explanation.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "A diretiva pragma controla comportamentos específicos da implementação do compilador, como desligar avisos do compilador ou mudar exigências de alignment. Qualquer pragma não reconhecido é ignorado."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-impl.Standard_pragmas.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Pragmas padrão"
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-impl.Standard_pragmas.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Os três pragmas a seguir são definidos pela norma da linguagem:"
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-impl.Standard_pragmas.2",
+     "type": "code",
+     "language": "c",
+     "codeContent": "#pragma STDC FENV_ACCESS arg   (1) (since C99)\n#pragma STDC FP_CONTRACT arg   (2) (since C99)\n#pragma STDC CX_LIMITED_RANGE arg   (3) (since C99)"
+    },
+    {
+     "id": "c-preprocessor-impl.Standard_pragmas.3",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "onde "
+      },
+      {
+       "text": "arg",
+       "code": true
+      },
+      {
+       "text": " é "
+      },
+      {
+       "text": "ON",
+       "code": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "OFF",
+       "code": true
+      },
+      {
+       "text": " ou "
+      },
+      {
+       "text": "DEFAULT",
+       "code": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-impl.Standard_pragmas.4",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "1) Se for "
+      },
+      {
+       "text": "ON",
+       "code": true
+      },
+      {
+       "text": ", informa ao compilador que o programa vai acessar ou modificar o "
+      },
+      {
+       "text": "ambiente de ponto flutuante",
+       "link": {
+        "url": "https://en.cppreference.com/w/c/numeric/fenv"
+       }
+      },
+      {
+       "text": ", o que proíbe as otimizações que poderiam atrapalhar os testes de flags e as mudanças de modo (por exemplo, eliminação global de subexpressões comuns, movimentação de código e constant folding). O valor padrão é implementation-defined, em geral "
+      },
+      {
+       "text": "OFF",
+       "code": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-impl.Standard_pragmas.5",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "2) Permite a contração de expressões de ponto flutuante, isto é, otimizações que omitem erros de arredondamento e exceções de ponto flutuante que seriam observados se a expressão fosse avaliada exatamente como escrita. Por exemplo, permite implementar "
+      },
+      {
+       "text": "(x * y) + z",
+       "code": true
+      },
+      {
+       "text": " com uma única instrução de CPU fused multiply-add. O valor padrão é implementation-defined, em geral "
+      },
+      {
+       "text": "ON",
+       "code": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-impl.Standard_pragmas.6",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "3) Informa ao compilador que a multiplicação, a divisão e o valor absoluto de números complexos podem usar as fórmulas matemáticas simplificadas (x+iy)×(u+iv) = (xu-yv)+i(yu+xv), (x+iy)/(u+iv) = [(xu+yv)+i(yu-xv)]/(u²+v²) e |x+iy| = √x²+y², apesar da possibilidade de overflow intermediário. Em outras palavras, quem programa garante que a faixa dos valores passados a essas funções é limitada. O valor padrão é "
+      },
+      {
+       "text": "OFF",
+       "code": true
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-impl.Standard_pragmas.7",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Observação: compiladores que não têm esses pragmas podem oferecer opções de compilação equivalentes, como "
+      },
+      {
+       "text": "-fcx-limited-range",
+       "code": true
+      },
+      {
+       "text": " e "
+      },
+      {
+       "text": "-ffp-contract",
+       "code": true
+      },
+      {
+       "text": " do gcc."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-impl.Non-standard_pragmas.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Pragmas fora da norma"
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-impl..23pragma_once.0",
+     "type": "heading",
+     "headingLevel": 4,
+     "segments": [
+      {
+       "text": "#pragma once",
+       "code": true
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-impl..23pragma_once.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "#pragma once",
+       "code": true
+      },
+      {
+       "text": " é um pragma fora da norma aceito pela "
+      },
+      {
+       "text": "grande maioria dos compiladores modernos",
+       "link": {
+        "url": "https://en.wikipedia.org/wiki/Pragma_once#Portability"
+       }
+      },
+      {
+       "text": ". Se ele aparece num header, indica que o header deve ser analisado uma única vez, mesmo que seja incluído (direta ou indiretamente) várias vezes no mesmo arquivo-fonte."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-impl..23pragma_once.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "O jeito padrão de evitar a inclusão repetida do mesmo header é usar "
+      },
+      {
+       "text": "include guards",
+       "link": {
+        "url": "https://en.wikipedia.org/wiki/Include_guard"
+       }
+      },
+      {
+       "text": ":"
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-impl..23pragma_once.3",
+     "type": "code",
+     "language": "c",
+     "codeContent": "#ifndef LIBRARY_FILENAME_H\n#define LIBRARY_FILENAME_H\n// contents of the header\n#endif /* LIBRARY_FILENAME_H */"
+    },
+    {
+     "id": "c-preprocessor-impl..23pragma_once.4",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Assim, todas as inclusões do header numa translation unit, exceto a primeira, ficam fora da compilação. Todos os compiladores modernos registram que um header usa um include guard e não analisam o arquivo de novo se o encontram outra vez, desde que o guard continue definido (veja, por exemplo, o "
+      },
+      {
+       "text": "gcc",
+       "link": {
+        "url": "https://gcc.gnu.org/onlinedocs/cpp/Once-Only-Headers.html"
+       }
+      },
+      {
+       "text": ")."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-impl..23pragma_once.5",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Com "
+      },
+      {
+       "text": "#pragma once",
+       "code": true
+      },
+      {
+       "text": ", o mesmo header fica assim"
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-impl..23pragma_once.6",
+     "type": "code",
+     "language": "c",
+     "codeContent": "#pragma once\n// contents of the header"
+    },
+    {
+     "id": "c-preprocessor-impl..23pragma_once.7",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Ao contrário dos header guards, esse pragma torna impossível usar por engano o mesmo nome de macro em mais de um arquivo. Por outro lado, como com "
+      },
+      {
+       "text": "#pragma once",
+       "code": true
+      },
+      {
+       "text": " os arquivos são excluídos pela identidade deles no sistema de arquivos, ele não protege contra incluir um header duas vezes se ele existir em mais de um lugar no projeto."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-impl..23pragma_pack.0",
+     "type": "heading",
+     "headingLevel": 4,
+     "segments": [
+      {
+       "text": "#pragma pack",
+       "code": true
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-impl..23pragma_pack.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Essa família de pragmas controla o alignment máximo dos membros de structs e unions definidas a seguir."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-impl..23pragma_pack.2",
+     "type": "code",
+     "language": "c",
+     "codeContent": "#pragma pack(arg)   (1)\n#pragma pack()   (2)\n#pragma pack(push)   (3)\n#pragma pack(push, arg)   (4)\n#pragma pack(pop)   (5)"
+    },
+    {
+     "id": "c-preprocessor-impl..23pragma_pack.3",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "onde "
+      },
+      {
+       "text": "arg",
+       "code": true
+      },
+      {
+       "text": " é uma pequena potência de dois e especifica o novo alignment em bytes."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-impl..23pragma_pack.4",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "1) Define o alignment atual como o valor "
+      },
+      {
+       "text": "arg",
+       "code": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-impl..23pragma_pack.5",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "2) Define o alignment atual como o valor padrão (especificado por uma opção de linha de comando)."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-impl..23pragma_pack.6",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "3) Empilha o valor do alignment atual numa pilha interna."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-impl..23pragma_pack.7",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "4) Empilha o valor do alignment atual na pilha interna e depois define o alignment atual como o valor "
+      },
+      {
+       "text": "arg",
+       "code": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-impl..23pragma_pack.8",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "5) Tira o elemento do topo da pilha interna e define (restaura) o alignment atual com esse valor."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-impl..23pragma_pack.9",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "#pragma pack",
+       "code": true
+      },
+      {
+       "text": " pode diminuir o alignment de uma struct, mas não pode torná-la sobrealinhada."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-impl..23pragma_pack.10",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Veja também os detalhes específicos do "
+      },
+      {
+       "text": "GCC",
+       "link": {
+        "url": "https://gcc.gnu.org/onlinedocs/gcc/Structure-Layout-Pragmas.html"
+       }
+      },
+      {
+       "text": " e do "
+      },
+      {
+       "text": "MSVC",
+       "link": {
+        "url": "https://docs.microsoft.com/en-us/cpp/preprocessor/pack"
+       }
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-impl.References.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Referências"
+      }
+     ],
+     "collapsed": true
+    },
+    {
+     "id": "c-preprocessor-impl.References.1",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Norma C17 (ISO/IEC 9899:2018):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-preprocessor-impl.References.2",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.10.6 Pragma directive (p: 127)"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-preprocessor-impl.References.3",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.10.9 Pragma operator (p: 129)"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-preprocessor-impl.References.4",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Norma C11 (ISO/IEC 9899:2011):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-preprocessor-impl.References.5",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.10.6 Pragma directive (p: 174)"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-preprocessor-impl.References.6",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.10.9 Pragma operator (p: 178)"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-preprocessor-impl.References.7",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Norma C99 (ISO/IEC 9899:1999):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-preprocessor-impl.References.8",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.10.6 Pragma directive (p: 159)"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-preprocessor-impl.References.9",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.10.9 Pragma operator (p: 161-162)"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-preprocessor-impl.References.10",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Norma C89/C90 (ISO/IEC 9899:1990):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-preprocessor-impl.References.11",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "3.8.6 Pragma directive"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-preprocessor-impl.See_also.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Veja também"
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-impl.See_also.1",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Documentação de C++",
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/preprocessor/impl"
+        }
+       },
+       {
+        "text": " sobre o controle do implementation-defined behavior"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-preprocessor-impl.External_links.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Links externos"
+      }
+     ],
+     "collapsed": true
+    },
+    {
+     "id": "c-preprocessor-impl.External_links.1",
+     "type": "table",
+     "tableRows": [
+      [
+       "1.",
+       "Pragmas de C++ no Visual Studio 2019"
+      ],
+      [
+       "2.",
+       "Pragmas aceitos pelo GCC"
+      ],
+      [
+       "3.",
+       "Descrição de cada pragma e pragmas padrão no IBM AIX XL C 16.1"
+      ],
+      [
+       "4.",
+       "Appendix B. Pragmas, no Sun Studio 11 C++ User's Guide"
+      ],
+      [
+       "5.",
+       "Pragmas do compilador Intel C++"
+      ],
+      [
+       "6.",
+       "Pragmas do compilador HP aCC"
+      ]
+     ]
+    }
+   ],
+   "sourceUrl": "https://en.cppreference.com/w/c/preprocessor/impl"
+  },
+  {
+   "id": "c-preprocessor-line",
+   "order": 7,
+   "title": "Nome de arquivo e informação de linha",
+   "estimatedMin": 2,
+   "blocks": [
+    {
+     "id": "c-preprocessor-line.intro.0",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Muda o número de linha e o nome de arquivo atuais no pré-processador."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-line.Syntax.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Sintaxe"
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-line.Syntax.1",
+     "type": "code",
+     "language": "c",
+     "codeContent": "#line lineno   (1)\n#line lineno \"filename\"   (2)"
+    },
+    {
+     "id": "c-preprocessor-line.Explanation.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Explicação"
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-line.Explanation.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "1) Muda o número de linha atual do pré-processador para "
+      },
+      {
+       "text": "lineno",
+       "code": true
+      },
+      {
+       "text": ". A partir desse ponto, as ocorrências da macro "
+      },
+      {
+       "text": "__LINE__",
+       "code": true
+      },
+      {
+       "text": " se expandem para "
+      },
+      {
+       "text": "lineno",
+       "code": true
+      },
+      {
+       "text": " mais o número de linhas de código-fonte encontradas desde então."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-line.Explanation.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "2) Também muda o nome de arquivo atual do pré-processador para "
+      },
+      {
+       "text": "filename",
+       "code": true
+      },
+      {
+       "text": ". A partir desse ponto, as ocorrências da macro "
+      },
+      {
+       "text": "__FILE__",
+       "code": true
+      },
+      {
+       "text": " produzem "
+      },
+      {
+       "text": "filename",
+       "code": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-line.Explanation.3",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Quaisquer preprocessing tokens (macros constantes ou expressões) são permitidos como argumentos de "
+      },
+      {
+       "text": "#line",
+       "code": true
+      },
+      {
+       "text": ", desde que se expandam para um inteiro decimal válido, opcionalmente seguido de uma string de caracteres válida."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-line.Explanation.4",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "lineno",
+       "code": true
+      },
+      {
+       "text": " deve ser uma sequência de pelo menos um dígito decimal (senão o programa é ill-formed) e é sempre interpretado como decimal (mesmo se começar com "
+      },
+      {
+       "text": "0",
+       "code": true
+      },
+      {
+       "text": ")."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-line.Explanation.5",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Se "
+      },
+      {
+       "text": "lineno",
+       "code": true
+      },
+      {
+       "text": " é "
+      },
+      {
+       "text": "0",
+       "code": true
+      },
+      {
+       "text": " ou maior que "
+      },
+      {
+       "text": "32767",
+       "code": true
+      },
+      {
+       "text": " (até C99) "
+      },
+      {
+       "text": "2147483647",
+       "code": true
+      },
+      {
+       "text": " (desde C99), o comportamento é indefinido."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-line.Notes.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Notas"
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-line.Notes.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Essa diretiva é usada por algumas ferramentas de geração automática de código, que produzem arquivos-fonte em C a partir de um arquivo escrito em outra linguagem. Nesse caso, diretivas "
+      },
+      {
+       "text": "#line",
+       "code": true
+      },
+      {
+       "text": " podem ser inseridas no arquivo C gerado, com os números de linha e o nome do arquivo-fonte original (editável por pessoas)."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-line.Notes.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "O número de linha que segue a diretiva "
+      },
+      {
+       "text": "#line __LINE__",
+       "code": true
+      },
+      {
+       "text": " não é especificado (há dois valores possíveis para a expansão de "
+      },
+      {
+       "text": "__LINE__",
+       "code": true
+      },
+      {
+       "text": " nesse caso: o número de fins de linha vistos até ali, ou esse número mais o fim de linha que encerra a diretiva "
+      },
+      {
+       "text": "#line",
+       "code": true
+      },
+      {
+       "text": "). Isso resulta do "
+      },
+      {
+       "text": "DR 464",
+       "link": {
+        "url": "https://www.open-std.org/jtc1/sc22/wg14/www/docs/n2257.htm#dr_464"
+       }
+      },
+      {
+       "text": ", que se aplica retroativamente."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-line.Example.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Exemplo"
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-line.Example.1",
+     "type": "code",
+     "language": "c",
+     "codeContent": "#include <assert.h>\n#define FNAME \"test.c\"\nint main(void)\n{\n#line 777 FNAME\n        assert(2+2 == 5);\n}",
+     "runnable": true
+    },
+    {
+     "id": "c-preprocessor-line.Example.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Saída possível:"
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-line.Example.3",
+     "type": "code",
+     "language": "text",
+     "codeContent": "test: test.c:777: int main(): Assertion `2+2 == 5' failed."
+    },
+    {
+     "id": "c-preprocessor-line.References.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Referências"
+      }
+     ],
+     "collapsed": true
+    },
+    {
+     "id": "c-preprocessor-line.References.1",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Norma C17 (ISO/IEC 9899:2018):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-preprocessor-line.References.2",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.10.4 Line control (p: 126)"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-preprocessor-line.References.3",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "J.1 Unspecified behavior"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-preprocessor-line.References.4",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Norma C11 (ISO/IEC 9899:2011):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-preprocessor-line.References.5",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.10.4 Line control (p: 173)"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-preprocessor-line.References.6",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Norma C99 (ISO/IEC 9899:1999):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-preprocessor-line.References.7",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.10.4 Line control (p: 158)"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-preprocessor-line.References.8",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Norma C89/C90 (ISO/IEC 9899:1990):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-preprocessor-line.References.9",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "3.8.4 Line control"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-preprocessor-line.See_also.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Veja também"
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-line.See_also.1",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Documentação de C++",
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/preprocessor/line"
+        }
+       },
+       {
+        "text": " sobre nome de arquivo e informação de linha"
+       }
+      ]
+     ]
+    }
+   ],
+   "sourceUrl": "https://en.cppreference.com/w/c/preprocessor/line"
+  },
+  {
+   "id": "c-preprocessor-error",
+   "order": 8,
+   "title": "Diretivas de diagnóstico",
+   "estimatedMin": 1,
+   "blocks": [
+    {
+     "id": "c-preprocessor-error.intro.0",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Mostra a mensagem de erro dada e torna o programa ill-formed, ou mostra a mensagem de aviso dada sem afetar a validade do programa (desde C23)."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-error.Syntax.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Sintaxe"
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-error.Syntax.1",
+     "type": "code",
+     "language": "c",
+     "codeContent": "#error diagnostic-message   (1)\n#warning diagnostic-message   (2) (since C23)"
+    },
+    {
+     "id": "c-preprocessor-error.Explanation.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Explicação"
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-error.Explanation.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "1) Ao encontrar a diretiva "
+      },
+      {
+       "text": "#error",
+       "code": true
+      },
+      {
+       "text": ", a implementação mostra a mensagem "
+      },
+      {
+       "text": "diagnostic-message",
+       "code": true
+      },
+      {
+       "text": " e torna o programa ill-formed (a compilação para)."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-error.Explanation.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "2) Igual a "
+      },
+      {
+       "text": "(1)",
+       "code": true
+      },
+      {
+       "text": ", exceto que a validade do programa não é afetada e a compilação continua."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-error.Explanation.3",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "diagnostic-message",
+       "code": true
+      },
+      {
+       "text": " pode ter várias palavras, não necessariamente entre aspas."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-error.Notes.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Notas"
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-error.Notes.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Antes da padronização no C23, "
+      },
+      {
+       "text": "#warning",
+       "code": true
+      },
+      {
+       "text": " já era oferecida por muitos compiladores, em todos os modos, como extensão conforme."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-error.Example.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Exemplo"
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-error.Example.1",
+     "type": "code",
+     "language": "c",
+     "codeContent": "#if __STDC__ != 1\n#  error \"Not a standard compliant compiler\"\n#endif\n\n#if __STDC_VERSION__ >= 202311L\n#  warning \"Using #warning as a standard feature\"\n#endif\n\n#include <stdio.h>\n\nint main (void)\n{\n    printf(\"The compiler used conforms to the ISO C Standard !!\");\n}",
+     "runnable": true
+    },
+    {
+     "id": "c-preprocessor-error.Example.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Saída possível:"
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-error.Example.3",
+     "type": "code",
+     "language": "text",
+     "codeContent": "The compiler used conforms to the ISO C Standard !!"
+    },
+    {
+     "id": "c-preprocessor-error.References.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Referências"
+      }
+     ],
+     "collapsed": true
+    },
+    {
+     "id": "c-preprocessor-error.References.1",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Norma C23 (ISO/IEC 9899:2024):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-preprocessor-error.References.2",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.10.5 Error directive (p: TBD)"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-preprocessor-error.References.3",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Norma C17 (ISO/IEC 9899:2018):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-preprocessor-error.References.4",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.10.5 Error directive (p: 126-127)"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-preprocessor-error.References.5",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Norma C11 (ISO/IEC 9899:2011):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-preprocessor-error.References.6",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.10.5 Error directive (p: 174)"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-preprocessor-error.References.7",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Norma C99 (ISO/IEC 9899:1999):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-preprocessor-error.References.8",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.10.5 Error directive (p: 159)"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-preprocessor-error.References.9",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Norma C89/C90 (ISO/IEC 9899:1990):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-preprocessor-error.References.10",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "3.8.5 Error directive"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-preprocessor-error.See_also.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Veja também"
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-error.See_also.1",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Documentação de C++",
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/preprocessor/error"
+        }
+       },
+       {
+        "text": " sobre as diretivas de diagnóstico"
+       }
+      ]
+     ]
+    }
+   ],
+   "sourceUrl": "https://en.cppreference.com/w/c/preprocessor/error"
+  },
+  {
+   "id": "c-preprocessor-embed",
+   "order": 9,
+   "title": "Inclusão de recursos binários (desde C23)",
+   "estimatedMin": 8,
+   "blocks": [
+    {
+     "id": "c-preprocessor-embed.intro.0",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "#embed",
+       "code": true
+      },
+      {
+       "text": " é uma diretiva do pré-processador que inclui recursos (binários) na compilação, onde um recurso é uma fonte de dados acessível a partir do ambiente de tradução."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-embed.Syntax.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Sintaxe"
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-embed.Syntax.1",
+     "type": "code",
+     "language": "c",
+     "codeContent": "#embed < h-char-sequence > embed-parameter-sequence (optional) new-line   (1)\n#embed \" q-char-sequence \" embed-parameter-sequence (optional) new-line   (2)\n#embed pp-tokens new-line   (3)\n__has_embed ( \" q-char-sequence \" embed-parameter-sequence (optional) ) __has_embed ( < h-char-sequence > embed-parameter-sequence (optional) )   (4)\n__has_embed ( string-literal pp-balanced-token-sequence (optional) ) __has_embed ( < h-pp-tokens > pp-balanced-token-sequence (optional) )   (5)"
+    },
+    {
+     "id": "c-preprocessor-embed.Syntax.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "1) Procura um recurso identificado de forma única por "
+      },
+      {
+       "text": "h-char-sequence",
+       "code": true
+      },
+      {
+       "text": " e troca a diretiva por uma lista de inteiros separados por vírgula, correspondentes aos dados do recurso."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-embed.Syntax.3",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "2) Procura um recurso identificado por "
+      },
+      {
+       "text": "q-char-sequence",
+       "code": true
+      },
+      {
+       "text": " e troca a diretiva por uma lista de inteiros correspondentes aos dados do recurso. Se não achar, pode recorrer a "
+      },
+      {
+       "text": "(1)",
+       "code": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-embed.Syntax.4",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "3) Se nem "
+      },
+      {
+       "text": "(1)",
+       "code": true
+      },
+      {
+       "text": " nem "
+      },
+      {
+       "text": "(2)",
+       "code": true
+      },
+      {
+       "text": " corresponderem, "
+      },
+      {
+       "text": "pp-tokens",
+       "code": true
+      },
+      {
+       "text": " passa pela substituição de macros. Tenta-se de novo fazer a diretiva, depois da substituição, corresponder a "
+      },
+      {
+       "text": "(1)",
+       "code": true
+      },
+      {
+       "text": " ou "
+      },
+      {
+       "text": "(2)",
+       "code": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-embed.Syntax.5",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "4) Verifica se um recurso está disponível para ser embutido, se ele está vazio ou não e se os parâmetros passados são aceitos pela implementação."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-embed.Syntax.6",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "5) Se "
+      },
+      {
+       "text": "(4)",
+       "code": true
+      },
+      {
+       "text": " não corresponder, "
+      },
+      {
+       "text": "h-pp-tokens",
+       "code": true
+      },
+      {
+       "text": " e "
+      },
+      {
+       "text": "pp-balanced-token-sequence",
+       "code": true
+      },
+      {
+       "text": " passam pela substituição de macros. Tenta-se de novo fazer a diretiva, depois da substituição, corresponder a "
+      },
+      {
+       "text": "(4)",
+       "code": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-embed.Syntax.7",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "new-line",
+        "code": true
+       },
+       {
+        "text": " – O caractere de nova linha"
+       }
+      ],
+      [
+       {
+        "text": "h-char-sequence",
+        "code": true
+       },
+       {
+        "text": " – Uma sequência de um ou mais "
+       },
+       {
+        "text": "h-char",
+        "code": true
+       },
+       {
+        "text": "s, em que o aparecimento de qualquer um destes causa undefined behavior: o caractere "
+       },
+       {
+        "text": "'",
+        "code": true
+       },
+       {
+        "text": " o caractere "
+       },
+       {
+        "text": "\"",
+        "code": true
+       },
+       {
+        "text": " o caractere "
+       },
+       {
+        "text": "\\",
+        "code": true
+       },
+       {
+        "text": " a sequência de caracteres "
+       },
+       {
+        "text": "//",
+        "code": true
+       },
+       {
+        "text": " a sequência de caracteres "
+       },
+       {
+        "text": "/*",
+        "code": true
+       }
+      ],
+      [
+       {
+        "text": "h-char",
+        "code": true
+       },
+       {
+        "text": " – Qualquer membro do "
+       },
+       {
+        "text": "source character set",
+        "link": {
+         "workId": "linguagem-c-basicos",
+         "sectionId": "c-language-translation_phases",
+         "blockId": "c-language-translation_phases.Phase_5.0"
+        }
+       },
+       {
+        "text": ", exceto a nova linha e "
+       },
+       {
+        "text": ">",
+        "code": true
+       }
+      ],
+      [
+       {
+        "text": "q-char-sequence",
+        "code": true
+       },
+       {
+        "text": " – Uma sequência de um ou mais "
+       },
+       {
+        "text": "q-char",
+        "code": true
+       },
+       {
+        "text": "s, em que o aparecimento de qualquer um destes causa undefined behavior: o caractere "
+       },
+       {
+        "text": "'",
+        "code": true
+       },
+       {
+        "text": " o caractere "
+       },
+       {
+        "text": "\\",
+        "code": true
+       },
+       {
+        "text": " a sequência de caracteres "
+       },
+       {
+        "text": "//",
+        "code": true
+       },
+       {
+        "text": " a sequência de caracteres "
+       },
+       {
+        "text": "/*",
+        "code": true
+       }
+      ],
+      [
+       {
+        "text": "q-char",
+        "code": true
+       },
+       {
+        "text": " – Qualquer membro do "
+       },
+       {
+        "text": "source character set",
+        "link": {
+         "workId": "linguagem-c-basicos",
+         "sectionId": "c-language-translation_phases",
+         "blockId": "c-language-translation_phases.Phase_5.0"
+        }
+       },
+       {
+        "text": ", exceto a nova linha e "
+       },
+       {
+        "text": "\"",
+        "code": true
+       }
+      ],
+      [
+       {
+        "text": "pp-tokens",
+        "code": true
+       },
+       {
+        "text": " – Uma sequência de um ou mais "
+       },
+       {
+        "text": "preprocessing tokens",
+        "link": {
+         "workId": "linguagem-c-basicos",
+         "sectionId": "c-language-translation_phases",
+         "blockId": "c-language-translation_phases.Phase_3.0"
+        }
+       }
+      ],
+      [
+       {
+        "text": "string-literal",
+        "code": true
+       },
+       {
+        "text": " – Uma "
+       },
+       {
+        "text": "string literal",
+        "link": {
+         "workId": "linguagem-c-expressoes",
+         "sectionId": "c-language-string_literal"
+        }
+       }
+      ],
+      [
+       {
+        "text": "h-pp-tokens",
+        "code": true
+       },
+       {
+        "text": " – Uma sequência de um ou mais "
+       },
+       {
+        "text": "preprocessing tokens",
+        "link": {
+         "workId": "linguagem-c-basicos",
+         "sectionId": "c-language-translation_phases",
+         "blockId": "c-language-translation_phases.Phase_3.0"
+        }
+       },
+       {
+        "text": ", exceto "
+       },
+       {
+        "text": ">",
+        "code": true
+       }
+      ],
+      [
+       {
+        "text": "embed-parameter-sequence",
+        "code": true
+       },
+       {
+        "text": " – Uma sequência de um ou mais "
+       },
+       {
+        "text": "pp-parameter",
+        "code": true
+       },
+       {
+        "text": " s. Note que, ao contrário de uma "
+       },
+       {
+        "text": "attribute-list",
+        "code": true
+       },
+       {
+        "text": ", essa sequência não é separada por vírgulas."
+       }
+      ],
+      [
+       {
+        "text": "pp-parameter",
+        "code": true
+       },
+       {
+        "text": " – Um "
+       },
+       {
+        "text": "attribute-token",
+        "code": true
+       },
+       {
+        "text": " (veja "
+       },
+       {
+        "text": "attributes",
+        "link": {
+         "workId": "linguagem-c-declaracoes",
+         "sectionId": "c-language-attributes"
+        }
+       },
+       {
+        "text": "), mas formado por preprocessing tokens em vez de tokens."
+       }
+      ],
+      [
+       {
+        "text": "pp-balanced-token-sequence",
+        "code": true
+       },
+       {
+        "text": " – Uma "
+       },
+       {
+        "text": "balanced-token-sequence",
+        "code": true
+       },
+       {
+        "text": " (veja "
+       },
+       {
+        "text": "attributes",
+        "link": {
+         "workId": "linguagem-c-declaracoes",
+         "sectionId": "c-language-attributes"
+        }
+       },
+       {
+        "text": "), mas formada por preprocessing tokens em vez de tokens"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-preprocessor-embed.Explanation.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Explicação"
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-embed.Explanation.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "1) Procura o recurso identificado por "
+      },
+      {
+       "text": "h-char-sequence",
+       "code": true
+      },
+      {
+       "text": " de um modo implementation-defined."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-embed.Explanation.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "2) Procura o recurso identificado por "
+      },
+      {
+       "text": "q-char-sequence",
+       "code": true
+      },
+      {
+       "text": " de um modo implementation-defined. Em "
+      },
+      {
+       "text": "(1,2)",
+       "code": true
+      },
+      {
+       "text": ", as implementações costumam usar um mecanismo parecido com os caminhos de busca implementation-defined usados na "
+      },
+      {
+       "text": "inclusão de arquivo-fonte",
+       "link": {
+        "workId": "linguagem-c-preprocessador",
+        "sectionId": "c-preprocessor-include"
+       }
+      },
+      {
+       "text": ", mas distinto deles. A construção "
+      },
+      {
+       "text": "__has_embed(__FILE__ ...",
+       "code": true
+      },
+      {
+       "text": " aparece num dos exemplos da norma, o que sugere, pelo menos no caso "
+      },
+      {
+       "text": "(2)",
+       "code": true
+      },
+      {
+       "text": ", que se espera a busca no diretório em que está o arquivo atual."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-embed.Explanation.3",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "3) Os preprocessing tokens depois de "
+      },
+      {
+       "text": "embed",
+       "code": true
+      },
+      {
+       "text": " na diretiva são processados como no texto comum (isto é, cada identificador definido no momento como nome de macro é trocado pela lista de substituição de preprocessing tokens dele). A diretiva que resulta depois de todas as substituições deve corresponder a uma das duas formas anteriores. O modo como uma sequência de preprocessing tokens entre o par de preprocessing tokens "
+      },
+      {
+       "text": "<",
+       "code": true
+      },
+      {
+       "text": " e "
+      },
+      {
+       "text": ">",
+       "code": true
+      },
+      {
+       "text": ", ou entre um par de caracteres "
+      },
+      {
+       "text": "\"",
+       "code": true
+      },
+      {
+       "text": ", é combinada num único preprocessing token de nome de header é implementation-defined."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-embed.Explanation.4",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "4) O recurso identificado por "
+      },
+      {
+       "text": "h-char-sequence",
+       "code": true
+      },
+      {
+       "text": " ou "
+      },
+      {
+       "text": "q-char-sequence",
+       "code": true
+      },
+      {
+       "text": " é procurado como se essa sequência de preprocessing tokens fosse o "
+      },
+      {
+       "text": "pp-tokens",
+       "code": true
+      },
+      {
+       "text": " da sintaxe "
+      },
+      {
+       "text": "(3)",
+       "code": true
+      },
+      {
+       "text": ", exceto que não há nenhuma expansão de macro adicional. Se uma diretiva assim não satisfizer as exigências sintáticas de uma diretiva "
+      },
+      {
+       "text": "#embed",
+       "code": true
+      },
+      {
+       "text": ", o programa é ill-formed. A expressão "
+      },
+      {
+       "text": "__has__embed",
+       "code": true
+      },
+      {
+       "text": " vale "
+      },
+      {
+       "text": "__STDC_EMBED_FOUND__",
+       "code": true
+      },
+      {
+       "text": " se a busca pelo recurso der certo, o recurso não estiver vazio e todos os parâmetros forem aceitos; "
+      },
+      {
+       "text": "__STDC_EMBED_EMPTY__",
+       "code": true
+      },
+      {
+       "text": " se o recurso estiver vazio e todos os parâmetros forem aceitos; e "
+      },
+      {
+       "text": "__STDC_EMBED_NOT_FOUND__",
+       "code": true
+      },
+      {
+       "text": " se a busca falhar ou se algum dos parâmetros passados não for aceito pela implementação."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-embed.Explanation.5",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "5) Essa forma só é considerada se a sintaxe "
+      },
+      {
+       "text": "(4)",
+       "code": true
+      },
+      {
+       "text": " não corresponder; nesse caso, os preprocessing tokens são processados como no texto comum."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-embed.Explanation.6",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Se o recurso não for encontrado ou se algum dos parâmetros não for aceito pela implementação, o programa é ill-formed."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-embed.Explanation.7",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "__has_embed",
+       "code": true
+      },
+      {
+       "text": " pode ser expandido na expressão de "
+      },
+      {
+       "text": "#if",
+       "code": true,
+       "link": {
+        "workId": "linguagem-c-preprocessador",
+        "sectionId": "c-preprocessor-conditional"
+       }
+      },
+      {
+       "text": " e "
+      },
+      {
+       "text": "#elif",
+       "code": true,
+       "link": {
+        "workId": "linguagem-c-preprocessador",
+        "sectionId": "c-preprocessor-conditional"
+       }
+      },
+      {
+       "text": ". Ele é tratado como macro definida por "
+      },
+      {
+       "text": "#ifdef",
+       "code": true,
+       "link": {
+        "workId": "linguagem-c-preprocessador",
+        "sectionId": "c-preprocessor-conditional"
+       }
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "#ifndef",
+       "code": true,
+       "link": {
+        "workId": "linguagem-c-preprocessador",
+        "sectionId": "c-preprocessor-conditional"
+       }
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "#elifdef",
+       "code": true,
+       "link": {
+        "workId": "linguagem-c-preprocessador",
+        "sectionId": "c-preprocessor-conditional"
+       }
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "#elifndef",
+       "code": true,
+       "link": {
+        "workId": "linguagem-c-preprocessador",
+        "sectionId": "c-preprocessor-conditional"
+       }
+      },
+      {
+       "text": " e "
+      },
+      {
+       "text": "defined",
+       "code": true,
+       "link": {
+        "workId": "linguagem-c-preprocessador",
+        "sectionId": "c-preprocessor-conditional"
+       }
+      },
+      {
+       "text": ", mas não pode ser usado em nenhum outro lugar."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-embed.Explanation.8",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Um recurso tem uma implementation resource width, que é o tamanho em bits, implementation-defined, do recurso encontrado. A resource width dele é a implementation resource width, a não ser que um parâmetro "
+      },
+      {
+       "text": "limit",
+       "code": true
+      },
+      {
+       "text": " a modifique. Se a resource width é 0, o recurso é considerado vazio. A embed element width é igual a "
+      },
+      {
+       "text": "CHAR_BIT",
+       "code": true,
+       "link": {
+        "url": "https://en.cppreference.com/w/c/types/limits"
+       }
+      },
+      {
+       "text": ", a não ser que um parâmetro implementation-defined a modifique. A resource width deve ser divisível pela embed element width."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-embed.Explanation.9",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "A expansão de uma diretiva #embed é uma sequência de tokens formada a partir da lista de "
+      },
+      {
+       "text": "constant expressions",
+       "link": {
+        "workId": "linguagem-c-expressoes",
+        "sectionId": "c-language-constant_expression"
+       }
+      },
+      {
+       "text": " inteiras descrita abaixo. Na sequência de tokens, o grupo de tokens de cada constant expression inteira da lista é separado do grupo de tokens da constant expression inteira anterior por uma vírgula. A sequência não começa nem termina com vírgula. Se a lista de constant expressions inteiras é vazia, a sequência de tokens é vazia. A diretiva é trocada pela expansão dela e, na presença de certos parâmetros de embed, por sequências de tokens adicionais ou substitutas."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-embed.Explanation.10",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Os valores das constant expressions inteiras na sequência expandida são determinados por um mapeamento, implementation-defined, dos dados do recurso. O valor de cada constant expression inteira está no intervalo "
+      },
+      {
+       "text": "[",
+       "code": true
+      },
+      {
+       "text": "0"
+      },
+      {
+       "text": ",",
+       "code": true
+      },
+      {
+       "text": "2^(embed element width)"
+      },
+      {
+       "text": ")",
+       "code": true
+      },
+      {
+       "text": ". Se:"
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-embed.Explanation.11",
+     "type": "list",
+     "listOrdered": true,
+     "listItems": [
+      [
+       {
+        "text": "a lista de constant expressions inteiras é usada para inicializar um array de um tipo compatível com "
+       },
+       {
+        "text": "unsigned char",
+        "code": true
+       },
+       {
+        "text": ", ou compatível com "
+       },
+       {
+        "text": "char",
+        "code": true
+       },
+       {
+        "text": " se "
+       },
+       {
+        "text": "char",
+        "code": true
+       },
+       {
+        "text": " não pode guardar valores negativos, e"
+       }
+      ],
+      [
+       {
+        "text": "a embed element width é igual a "
+       },
+       {
+        "text": "CHAR_BIT",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/c/types/limits"
+        }
+       },
+       {
+        "text": ","
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-preprocessor-embed.Explanation.12",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "então o conteúdo dos elementos inicializados do array é como se os dados binários do recurso fossem lidos por "
+      },
+      {
+       "text": "fread",
+       "code": true,
+       "link": {
+        "url": "https://en.cppreference.com/w/c/io/fread"
+       }
+      },
+      {
+       "text": " para o array no momento da tradução."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-embed.Explanation.13",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Recomenda-se que as implementações levem em conta a ordem de bits e de bytes do momento da tradução e a do momento da execução, para representar de forma mais adequada os dados binários do recurso a partir da diretiva. Isso aumenta a chance de que, se o recurso referenciado na tradução pela diretiva "
+      },
+      {
+       "text": "#embed",
+       "code": true
+      },
+      {
+       "text": " for o mesmo acessado na execução, os dados lidos, por exemplo, por "
+      },
+      {
+       "text": "fread",
+       "code": true,
+       "link": {
+        "url": "https://en.cppreference.com/w/c/io/fread"
+       }
+      },
+      {
+       "text": " ou algo parecido para uma área contígua de armazenamento sejam iguais, bit a bit, a um array de tipo caractere inicializado com o conteúdo expandido de uma diretiva "
+      },
+      {
+       "text": "#embed",
+       "code": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-embed.Parameters.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Parâmetros"
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-embed.Parameters.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "A norma define os parâmetros "
+      },
+      {
+       "text": "limit",
+       "code": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "prefix",
+       "code": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "suffix",
+       "code": true
+      },
+      {
+       "text": " e "
+      },
+      {
+       "text": "if_empty",
+       "code": true
+      },
+      {
+       "text": ". Qualquer outro parâmetro que apareça na diretiva deve ser implementation-defined; senão, o programa é ill-formed. Parâmetros de embed implementation-defined podem mudar a semântica da diretiva."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-embed.limit.0",
+     "type": "heading",
+     "headingLevel": 4,
+     "segments": [
+      {
+       "text": "limit"
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-embed.limit.1",
+     "type": "code",
+     "language": "c",
+     "codeContent": "limit( constant-expression )   (1)\n__limit__( constant-expression )   (2)"
+    },
+    {
+     "id": "c-preprocessor-embed.limit.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "O parâmetro de embed "
+      },
+      {
+       "text": "limit",
+       "code": true
+      },
+      {
+       "text": " pode aparecer no máximo uma vez na sequência de parâmetros de embed. Ele deve ter um argumento, que deve ser uma "
+      },
+      {
+       "text": "constant expression",
+       "link": {
+        "workId": "linguagem-c-expressoes",
+        "sectionId": "c-language-constant_expression"
+       }
+      },
+      {
+       "text": " inteira (do pré-processador) que resulte num número não negativo e não contenha o token "
+      },
+      {
+       "text": "defined",
+       "code": true
+      },
+      {
+       "text": ". A resource width passa a ser o menor valor entre a constant expression inteira multiplicada pela embed element width e a implementation resource width."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-embed.suffix.0",
+     "type": "heading",
+     "headingLevel": 4,
+     "segments": [
+      {
+       "text": "suffix"
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-embed.suffix.1",
+     "type": "code",
+     "language": "c",
+     "codeContent": "suffix( pp-balanced-token-sequence (optional) )   (1)\n__suffix__( pp-balanced-token-sequence (optional) )   (2)"
+    },
+    {
+     "id": "c-preprocessor-embed.suffix.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "O parâmetro de embed "
+      },
+      {
+       "text": "suffix",
+       "code": true
+      },
+      {
+       "text": " pode aparecer no máximo uma vez na sequência de parâmetros de embed. Ele deve ter uma cláusula de argumento do pré-processador (possivelmente vazia). Se o recurso não está vazio, o conteúdo da cláusula do parâmetro é posto logo depois da expansão da diretiva. Caso contrário, ele não tem efeito."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-embed.prefix.0",
+     "type": "heading",
+     "headingLevel": 4,
+     "segments": [
+      {
+       "text": "prefix"
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-embed.prefix.1",
+     "type": "code",
+     "language": "c",
+     "codeContent": "prefix( pp-balanced-token-sequence (optional) )   (1)\n__prefix__( pp-balanced-token-sequence (optional) )   (2)"
+    },
+    {
+     "id": "c-preprocessor-embed.prefix.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "O parâmetro de embed "
+      },
+      {
+       "text": "prefix",
+       "code": true
+      },
+      {
+       "text": " pode aparecer no máximo uma vez na sequência de parâmetros de embed. Ele deve ter uma cláusula de argumento do pré-processador (possivelmente vazia). Se o recurso não está vazio, o conteúdo da cláusula do parâmetro é posto logo antes da expansão da diretiva. Caso contrário, ele não tem efeito."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-embed.if_empty.0",
+     "type": "heading",
+     "headingLevel": 4,
+     "segments": [
+      {
+       "text": "if_empty"
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-embed.if_empty.1",
+     "type": "code",
+     "language": "c",
+     "codeContent": "if_empty( pp-balanced-token-sequence (optional) )   (1)\n__if_empty__( pp-balanced-token-sequence (optional) )   (2)"
+    },
+    {
+     "id": "c-preprocessor-embed.if_empty.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "O parâmetro de embed "
+      },
+      {
+       "text": "if_empty",
+       "code": true
+      },
+      {
+       "text": " pode aparecer no máximo uma vez na sequência de parâmetros de embed. Ele deve ter uma cláusula de argumento do pré-processador (possivelmente vazia). Se o recurso está vazio, o conteúdo da cláusula do parâmetro substitui a diretiva. Caso contrário, ele não tem efeito."
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-embed.Example.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Exemplo"
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-embed.Example.1",
+     "type": "code",
+     "language": "c",
+     "codeContent": "#include <stdint.h>\n#include <stdio.h>\n\nconst uint8_t image_data[] = {\n#embed \"image.png\"\n};\n\nconst char message[] = {\n#embed \"message.txt\" if_empty('M', 'i', 's', 's', 'i', 'n', 'g', '\\n')\n,'\\0' // null terminator\n};\n\nvoid dump(const uint8_t arr[], size_t size)\n{\n    for (size_t i = 0; i != size; ++i)\n        printf(\"%02X%c\", arr[i], (i + 1) % 16 ? ' ' : '\\n');\n    puts(\"\");\n}\n\nint main()\n{\n    puts(\"image_data[]:\");\n    dump(image_data, sizeof image_data);\n    puts(\"message[]:\");\n    dump((const uint8_t*)message, sizeof message);\n}"
+    },
+    {
+     "id": "c-preprocessor-embed.Example.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Saída possível:"
+      }
+     ]
+    },
+    {
+     "id": "c-preprocessor-embed.Example.3",
+     "type": "code",
+     "language": "text",
+     "codeContent": "image_data[]:\n89 50 4E 47 0D 0A 1A 0A 00 00 00 0D 49 48 44 52\n00 00 00 01 00 00 00 01 01 03 00 00 00 25 DB 56\n...\nmessage[]:\n4D 69 73 73 69 6E 67 0A 00"
+    },
+    {
+     "id": "c-preprocessor-embed.References.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Referências"
+      }
+     ],
+     "collapsed": true
+    },
+    {
+     "id": "c-preprocessor-embed.References.1",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Norma C23 (ISO/IEC 9899:2024):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-preprocessor-embed.References.2",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.4.7 Header names (p: 69)"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-preprocessor-embed.References.3",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.10.1 Conditional inclusion (p: 165-169)"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-preprocessor-embed.References.4",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.10.2 Binary resource inclusion (p: 170-177)"
+       }
+      ]
+     ],
+     "indent": 1
+    }
+   ],
+   "sourceUrl": "https://en.cppreference.com/w/c/preprocessor/embed"
+  },
+  {
+   "id": "exercicios-preprocessador",
+   "order": 10,
+   "title": "Exercícios",
+   "estimatedMin": 1,
+   "blocks": [
+    {
+     "id": "exercicios-preprocessador.intro.0",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Escolha uma alternativa para ver a resposta e a explicação. Nada é guardado: dá para refazer quando quiser."
+      }
+     ]
+    },
+    {
+     "id": "exercicios-preprocessador.perguntas.0",
+     "type": "quiz",
+     "quiz": {
+      "prompt": [
+       {
+        "text": "Quanto vale "
+       },
+       {
+        "text": "r",
+        "code": true
+       },
+       {
+        "text": "?"
+       }
+      ],
+      "options": [
+       [
+        {
+         "text": "6"
+        }
+       ],
+       [
+        {
+         "text": "5"
+        }
+       ],
+       [
+        {
+         "text": "3"
+        }
+       ],
+       [
+        {
+         "text": "Nenhum: é erro de compilação"
+        }
+       ]
+      ],
+      "answer": 1,
+      "explanation": [
+       {
+        "text": "A macro troca texto: "
+       },
+       {
+        "text": "DOBRO(1 + 2)",
+        "code": true
+       },
+       {
+        "text": " vira "
+       },
+       {
+        "text": "1 + 2 * 2",
+        "code": true
+       },
+       {
+        "text": ", que vale 5. Com "
+       },
+       {
+        "text": "#define DOBRO(x) ((x) * 2)",
+        "code": true
+       },
+       {
+        "text": ", o resultado seria 6."
+       }
+      ],
+      "review": {
+       "label": "Rever o assunto",
+       "link": {
+        "workId": "linguagem-c-preprocessador",
+        "sectionId": "c-preprocessor-replace"
+       }
+      },
+      "code": "#define DOBRO(x) x * 2\nint r = DOBRO(1 + 2);",
+      "codeLanguage": "c"
+     }
+    },
+    {
+     "id": "exercicios-preprocessador.perguntas.1",
+     "type": "quiz",
+     "quiz": {
+      "prompt": [
+       {
+        "text": "Num header, para que serve o par "
+       },
+       {
+        "text": "#ifndef ARQUIVO_H",
+        "code": true
+       },
+       {
+        "text": " / "
+       },
+       {
+        "text": "#define ARQUIVO_H",
+        "code": true
+       },
+       {
+        "text": ", fechado por "
+       },
+       {
+        "text": "#endif",
+        "code": true
+       },
+       {
+        "text": " no fim?"
+       }
+      ],
+      "options": [
+       [
+        {
+         "text": "Acelerar a compilação com um cache"
+        }
+       ],
+       [
+        {
+         "text": "Evitar que o conteúdo do header entre duas vezes na mesma translation unit"
+        }
+       ],
+       [
+        {
+         "text": "Marcar o header como privado"
+        }
+       ],
+       [
+        {
+         "text": "Dar erro se o arquivo não existir"
+        }
+       ]
+      ],
+      "answer": 1,
+      "explanation": [
+       {
+        "text": "Na primeira inclusão, "
+       },
+       {
+        "text": "ARQUIVO_H",
+        "code": true
+       },
+       {
+        "text": " ainda não existe: o conteúdo entra e define a macro. Nas seguintes, o "
+       },
+       {
+        "text": "#ifndef",
+        "code": true
+       },
+       {
+        "text": " é falso e o conteúdo é pulado."
+       }
+      ],
+      "review": {
+       "label": "Rever o assunto",
+       "link": {
+        "workId": "linguagem-c-preprocessador",
+        "sectionId": "c-preprocessor-conditional"
+       }
+      }
+     }
+    },
+    {
+     "id": "exercicios-preprocessador.perguntas.2",
+     "type": "quiz",
+     "quiz": {
+      "prompt": [
+       {
+        "text": "O que é impresso?"
+       }
+      ],
+      "options": [
+       [
+        {
+         "text": "ola",
+         "code": true
+        }
+       ],
+       [
+        {
+         "text": "TEXTO(ola)",
+         "code": true
+        }
+       ],
+       [
+        {
+         "text": "Nada: "
+        },
+        {
+         "text": "ola",
+         "code": true
+        },
+        {
+         "text": " não foi declarado"
+        }
+       ],
+       [
+        {
+         "text": "x",
+         "code": true
+        }
+       ]
+      ],
+      "answer": 0,
+      "explanation": [
+       {
+        "text": "O operador "
+       },
+       {
+        "text": "#",
+        "code": true
+       },
+       {
+        "text": " transforma o argumento da macro numa string literal: "
+       },
+       {
+        "text": "TEXTO(ola)",
+        "code": true
+       },
+       {
+        "text": " vira "
+       },
+       {
+        "text": "\"ola\"",
+        "code": true
+       },
+       {
+        "text": "."
+       }
+      ],
+      "review": {
+       "label": "Rever o assunto",
+       "link": {
+        "workId": "linguagem-c-preprocessador",
+        "sectionId": "c-preprocessor-replace"
+       }
+      },
+      "code": "#define TEXTO(x) #x\nputs(TEXTO(ola));",
+      "codeLanguage": "c"
+     }
+    },
+    {
+     "id": "exercicios-preprocessador.perguntas.3",
+     "type": "quiz",
+     "quiz": {
+      "prompt": [
+       {
+        "text": "Qual a diferença entre "
+       },
+       {
+        "text": "#include <stdio.h>",
+        "code": true
+       },
+       {
+        "text": " e "
+       },
+       {
+        "text": "#include \"meu.h\"",
+        "code": true
+       },
+       {
+        "text": "?"
+       }
+      ],
+      "options": [
+       [
+        {
+         "text": "Nenhuma"
+        }
+       ],
+       [
+        {
+         "text": "A forma com aspas faz primeiro uma busca própria (em geral, na pasta do arquivo atual) e, se não achar, procura como a forma com "
+        },
+        {
+         "text": "< >",
+         "code": true
+        }
+       ],
+       [
+        {
+         "text": "A forma com "
+        },
+        {
+         "text": "< >",
+         "code": true
+        },
+        {
+         "text": " só aceita arquivos "
+        },
+        {
+         "text": ".h",
+         "code": true
+        }
+       ],
+       [
+        {
+         "text": "A forma com aspas só existe em C++"
+        }
+       ]
+      ],
+      "answer": 1,
+      "explanation": [
+       {
+        "text": "Os dois lugares de busca são definidos pelo compilador. A forma com aspas costuma começar pela pasta do arquivo que inclui e, se falhar, repete a busca como se fosse "
+       },
+       {
+        "text": "< >",
+        "code": true
+       },
+       {
+        "text": "."
+       }
+      ],
+      "review": {
+       "label": "Rever o assunto",
+       "link": {
+        "workId": "linguagem-c-preprocessador",
+        "sectionId": "c-preprocessor-include"
+       }
+      }
+     }
+    },
+    {
+     "id": "exercicios-preprocessador.perguntas.4",
+     "type": "quiz",
+     "quiz": {
+      "prompt": [
+       {
+        "text": "Em que momento as macros são expandidas?"
+       }
+      ],
+      "options": [
+       [
+        {
+         "text": "Na ligação, depois da compilação"
+        }
+       ],
+       [
+        {
+         "text": "Na translation phase 4, antes de o programa ser analisado"
+        }
+       ],
+       [
+        {
+         "text": "Durante a execução do programa"
+        }
+       ],
+       [
+        {
+         "text": "Na translation phase 1, junto com a leitura dos caracteres"
+        }
+       ]
+      ],
+      "answer": 1,
+      "explanation": [
+       {
+        "text": "As diretivas são executadas e as macros expandidas na fase 4. Antes disso, as linhas terminadas em "
+       },
+       {
+        "text": "\\",
+        "code": true
+       },
+       {
+        "text": " já foram emendadas (fase 2) e os comentários viraram espaço (fase 3)."
+       }
+      ],
+      "review": {
+       "label": "Rever o assunto",
+       "link": {
+        "workId": "linguagem-c-basicos",
+        "sectionId": "c-language-translation_phases"
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "editions": [
+  {
+   "language": "pt-BR",
+   "kind": "translation",
+   "file": "cppreference-c/preprocessador.pt-BR.json"
+  },
+  {
+   "language": "en",
+   "kind": "original",
+   "file": "cppreference-c/preprocessador.en.json"
+  }
+ ]
+}

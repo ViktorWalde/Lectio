@@ -1,0 +1,125 @@
+[title] 18cdbdb276
+Identificador
+
+[c-language-identifier.intro.0] 07ef5756df
+Um identificador é uma sequência de comprimento arbitrário de dígitos, sublinhados, letras latinas minúsculas e maiúsculas e caracteres Unicode especificados com a notação de [escape](1) `\u` e `\U` (desde C99), da classe [XID_Continue](2) (desde C23). Um identificador válido deve começar com um caractere que não seja dígito (letra latina, sublinhado ou caractere Unicode que não seja dígito (desde C99) (até C23), ou caractere Unicode da classe [XID_Start](2)) (desde C23)). Os identificadores diferenciam maiúsculas de minúsculas (letras minúsculas e maiúsculas são distintas). Todo identificador deve estar na [Normalization Form C](3). (desde C23)
+
+[c-language-identifier.intro.1] 067b89ffa2
+É implementation-defined se caracteres Unicode crus (sem escape) são permitidos em identificadores: (desde C99) (até C23)
+
+[c-language-identifier.intro.3] 1485700c02
+Caracteres implementation-defined cujos code points correspondentes na [ISO/IEC 10646](1) (Unicode) têm a propriedade XID_Start ou XID_Continue podem aparecer, respectivamente, no começo ou depois do primeiro caractere de um identificador. (desde C23)
+
+[c-language-identifier.intro.4] 1473b93c52
+Identificadores podem denotar os seguintes tipos de entidades:
+
+[c-language-identifier.intro.5] 11699347ea
+- [objetos](1)
+- [funções](2)
+- tags ([struct](3), [union](4) ou [enumerations](5))
+- membros de struct ou union
+- enumeration constants
+- nomes de [typedef](6)
+- nomes de [label](7)
+- nomes de [macro](8)
+- nomes de [parâmetro de macro](8)
+
+[c-language-identifier.intro.6] 1acd754ff5
+Todo identificador que não seja nome de macro ou de parâmetro de macro tem [scope](1), pertence a um [name space](2) e pode ter [linkage](3). O mesmo identificador pode denotar entidades diferentes em pontos diferentes do programa, ou denotar entidades diferentes no mesmo ponto, se as entidades estão em name spaces diferentes.
+
+[c-language-identifier.Reserved_identifiers.0] 1f8e33eea3
+Identificadores reservados
+
+[c-language-identifier.Reserved_identifiers.1] 0dcc44f380
+Os seguintes identificadores são reservados e não podem ser declarados num programa (fazer isso causa undefined behavior):
+
+[c-language-identifier.Reserved_identifiers.2] 0bcc7b3f28
+- Os identificadores que são [palavras-chave](1) não podem ser usados para outros fins. Em particular, não é permitido fazer #define ou #undef de um identificador idêntico a uma palavra-chave.
+- Todos os identificadores externos que começam com sublinhado.
+- Todos os identificadores que começam com sublinhado seguido de letra maiúscula ou de outro sublinhado (esses identificadores reservados permitem que a biblioteca use várias macros e funções não externas por trás dos panos).
+- Todos os identificadores externos definidos pela biblioteca padrão (em ambiente hospedado). Isso quer dizer que nenhum nome externo fornecido pelo usuário pode coincidir com nomes da biblioteca, nem mesmo ao declarar uma função idêntica a uma função da biblioteca.
+- Identificadores declarados como reservados para a implementação ou para uso futuro pela biblioteca padrão (veja abaixo).
+- Identificadores declarados como potencialmente reservados e fornecidos pela implementação (veja abaixo). (desde C23)
+
+[c-language-identifier.Reserved_identifiers.3] 0591807211
+Todos os outros identificadores estão disponíveis. Identificadores que não são reservados nem potencialmente reservados (desde C23) podem ser usados sem medo de colisões inesperadas ao levar programas de um compilador e de uma biblioteca para outros.
+
+[c-language-identifier.Reserved_identifiers.4] 0ce3077e04
+Observação: em C++, identificadores com dois sublinhados em qualquer posição são reservados em todo lugar; em C, só os que começam com dois sublinhados são reservados.
+
+[c-language-identifier.Reserved_and_potentially_reserved_identifiers_in_the_library.0] 1616444414
+Identificadores reservados e potencialmente reservados na biblioteca
+
+[c-language-identifier.Reserved_and_potentially_reserved_identifiers_in_the_library.1] 050af60595
+A biblioteca padrão reserva todo identificador que fornece. Identificadores reservados que têm [external linkage](1) (por exemplo, o nome de toda função padrão) são reservados seja qual for o header incluído. Os outros identificadores reservados ficam reservados quando algum dos headers associados a eles é incluído.
+
+[c-language-identifier.Reserved_and_potentially_reserved_identifiers_in_the_library.2] 0ac59edfb7
+Identificadores potencialmente reservados se destinam ao uso pela implementação e por futuras revisões da norma. Se um identificador potencialmente reservado é fornecido pela implementação, ele passa a ser reservado. (desde C23)
+
+[c-language-identifier.Reserved_and_potentially_reserved_identifiers_in_the_library.3] 00379e9129
+As implementações só podem fornecer [definições externas](1) de identificadores potencialmente reservados que são reservados como nomes de função.
+
+[c-language-identifier.Reserved_and_potentially_reserved_identifiers_in_the_library.4] 1db03a18f1
+Identificadores potencialmente reservados que não são fornecidos pela implementação não são reservados. Podem ser declarados ou definidos pelo usuário sem undefined behavior. Mas esse uso não é portável.
+
+[c-language-identifier.Reserved_and_potentially_reserved_identifiers_in_the_library.5] 1790756f34
+Os seguintes identificadores são reservados ou potencialmente reservados (desde C23) para a implementação ou para uso futuro pela biblioteca padrão.
+
+[c-language-identifier.Reserved_and_potentially_reserved_identifiers_in_the_library.6] 191370d78f
+- nomes de função, todos potencialmente reservados (desde C23)
+- – `cerf`, `cerfc`, `cexp2`, `cexpm1`, `clog10`, `clog1p`, `clog2`, `clgamma`, `ctgamma`, `csinpi`, `ccospi`, `ctanpi`, `casinpi`, `cacospi`, `catanpi`, `ccompoundn`, `cpown`, `cpowr`, `crootn`, `crsqrt`, `cexp10m1`, `cexp10`, `cexp2m1`, `clog10p1`, `clog2p1`, `clogp1` (desde C23) e as variantes com sufixo -f e -l, em [`<complex.h>`](1) (desde C99)
+- – começando com `is` ou `to` seguido de letra minúscula, em [`<ctype.h>`](2) e [`<wctype.h>`](3) (desde C95)
+- – começando com `str` ou `wcs` (desde C23) seguido de letra minúscula, em [`<stdlib.h>`](2) e [`<inttypes.h>`](4) (desde C23)
+- – começando com `cr_`, em [`<math.h>`](5) (desde C23)
+- – começando com `wcs` seguido de letra minúscula, em [`<wchar.h>`](3) (desde C95)
+- – começando com `atomic_` seguido de letra minúscula, em [`<stdatomic.h>`](6) (desde C11)
+- – começando com `cnd_`, `mtx_`, `thrd_` ou `tss_` seguido de letra minúscula, em [`<threads.h>`](6) (desde C11)
+- nomes de typedef, todos potencialmente reservados (desde C23)
+- – começando com `int` ou `uint` e terminando com `_t`, em [`<stdint.h>`](4) (desde C99)
+- – começando com `atomic_` ou `memory_` seguido de letra minúscula, em [`<stdatomic.h>`](6) (desde C11)
+- – começando com `cnd_`, `mtx_`, `thrd_` ou `tss_` seguido de letra minúscula, em [`<threads.h>`](6) (desde C11)
+- nomes de macro
+- – começando com `E` seguido de dígito ou letra maiúscula, em [`<errno.h>`](7)
+- – começando com `FE_` seguido de letra maiúscula, em [`<fenv.h>`](8) (desde C99)
+- – começando com `DBL_`, `DEC32_`, `DEC64_`, `DEC128_`, `DEC_`, `FLT_` ou `LDBL_` seguido de letra maiúscula, em [`<float.h>`](9); esses identificadores são potencialmente reservados (desde C23)
+- – começando com `INT` ou `UINT` e terminando com `_MAX`, `_MIN`, `_WIDTH` (desde C23) ou `_C`, em [`<stdint.h>`](4); esses identificadores são potencialmente reservados (desde C23) (desde C99)
+- – começando com `PRI` ou `SCN` seguido de letra minúscula ou da letra `X`, em [`<inttypes.h>`](4); esses identificadores são potencialmente reservados (desde C23) (desde C99)
+- – começando com `LC_` seguido de letra maiúscula, em [`<locale.h>`](10)
+- – começando com `FP_` seguido de letra maiúscula, em [`<math.h>`](5) (desde C23)
+- – começando com `MATH_` seguido de letra maiúscula, em [`<math.h>`](5); esses identificadores são potencialmente reservados (desde C23)
+- – começando com `SIG` ou `SIG_` seguido de letra maiúscula, em [`<signal.h>`](11)
+- – começando com `TIME_` seguido de letra maiúscula, em [`<time.h>`](12) (desde C11)
+- – começando com `ATOMIC_` seguido de letra maiúscula, em [`<stdatomic.h>`](6); esses identificadores são potencialmente reservados (desde C23) (desde C11)
+- enumeration constants, todas potencialmente reservadas (desde C23)
+- – começando com `memory_order_` seguido de letra minúscula, em [`<stdatomic.h>`](6) (desde C11)
+- – começando com `cnd_`, `mtx_`, `thrd_` ou `tss_` seguido de letra minúscula, em [`<threads.h>`](6) (desde C11)
+
+[c-language-identifier.Reserved_and_potentially_reserved_identifiers_in_the_library.7] 1c219cc5d9
+Recomenda-se que as implementações avisem na declaração ou na definição de identificadores potencialmente reservados, exceto quando (desde C23)
+
+[c-language-identifier.Reserved_and_potentially_reserved_identifiers_in_the_library.8] 07cab69542
+- a declaração não é uma definição e é de um identificador com external linkage fornecido pela implementação, e
+- o tipo usado na declaração é [compatível](1) com o usado na definição.
+
+[c-language-identifier.Translation_limits.0] 06b7b53bd5
+Limites de tradução
+
+[c-language-identifier.Translation_limits.1] 0476c263e3
+Embora não haja um limite específico para o comprimento dos identificadores, os primeiros compiladores tinham limites para o número de caracteres iniciais significativos dos identificadores, e os linkers impunham limites mais estritos aos nomes com [external linkage](1). C exige que pelo menos os seguintes limites sejam suportados por qualquer implementação conforme à norma:
+
+[c-language-identifier.Translation_limits.2] 12c4dae39d
+- 31 caracteres iniciais significativos num identificador interno ou nome de macro (até C99)
+- 6 caracteres iniciais significativos num identificador externo (até C99)
+- 511 identificadores externos numa translation unit (até C99)
+- 127 identificadores com block scope declarados num bloco (até C99)
+- 1024 identificadores de macro definidos ao mesmo tempo numa translation unit de pré-processamento (até C99)
+
+[c-language-identifier.Translation_limits.3] 0f805102e0
+- 63 caracteres iniciais significativos num identificador interno ou nome de macro (desde C99)
+- 31 caracteres iniciais significativos num identificador externo (desde C99)
+- 4095 identificadores externos numa translation unit (desde C99)
+- 511 identificadores com block scope declarados num bloco (desde C99)
+- 4095 identificadores de macro definidos ao mesmo tempo numa translation unit de pré-processamento (desde C99)
+
+[c-language-identifier.See_also.1] 1e1fd64187
+- [Documentação de C++](1) sobre identificadores

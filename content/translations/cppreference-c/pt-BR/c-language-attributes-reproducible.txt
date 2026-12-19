@@ -1,0 +1,50 @@
+[title] 0dc112c11d
+Attribute de C: unsequenced, reproducible (desde C23)
+
+[c-language-attributes-reproducible.intro.0] 009bb4c964
+Dá ao compilador informações sobre o acesso a objetos feito por uma função, de modo que certas propriedades das chamadas da função possam ser deduzidas.
+
+[c-language-attributes-reproducible.Syntax.2] 030c1c4224
+1) Indica que uma função é [effectless](1), [idempotent](2), [stateless](3) e [independent](4).
+
+[c-language-attributes-reproducible.Syntax.3] 1d1f266c46
+2) Indica que uma função é effectless e idempotent.
+
+[c-language-attributes-reproducible.Explanation.1] 06e040d3ee
+Esses attributes se aplicam a um declarator de função ou a um type specifier que tem tipo função. O attribute correspondente é uma propriedade do tipo função.
+
+[c-language-attributes-reproducible.Effectless.0] 0d384857d6
+Effectless
+
+[c-language-attributes-reproducible.Effectless.1] 043fdd1830
+A avaliação de uma chamada de função é effectless se toda operação de escrita sequenciada durante a chamada é a modificação de um objeto que se sincroniza com a chamada; se, além disso, a operação é observável, todo acesso ao objeto deve se basear num único parâmetro ponteiro da função.
+
+[c-language-attributes-reproducible.Idempotent.0] 028809d73d
+Idempotent
+
+[c-language-attributes-reproducible.Idempotent.1] 0e82fc0015
+Uma avaliação `E` é idempotent se uma segunda avaliação de `E` pode ser sequenciada logo depois da original sem mudar o valor resultante, se houver, nem o estado observável da execução.
+
+[c-language-attributes-reproducible.Stateless.0] 13ab4f6e82
+Stateless
+
+[c-language-attributes-reproducible.Stateless.1] 1a45449b66
+Uma função `F` é stateless se toda definição de um objeto com [storage duration](1) static ou thread em `F`, ou numa função chamada por `F`, é qualificada com `const`, mas não com `volatile`.
+
+[c-language-attributes-reproducible.Independent.0] 09f439f7e4
+Independent
+
+[c-language-attributes-reproducible.Independent.1] 03fb0bcc89
+Uma função `F` é independent se, para todo objeto `X` observado por uma chamada de `F` por meio de um lvalue que não se baseia num parâmetro da chamada, todos os acessos a `X` em todas as chamadas de `F` durante a mesma execução do programa observam o mesmo valor; caso contrário, se o acesso se baseia num parâmetro ponteiro, deve haver um único parâmetro ponteiro `P` desse tipo, de modo que todo acesso a `X` seja a um lvalue baseado em `P`.
+
+[c-language-attributes-reproducible.Independent.2] 1492cc929d
+Um objeto `X` é observado por uma chamada de função se os dois se sincronizam, se `X` não é local à chamada, se o lifetime de `X` começa antes da chamada e se um acesso a `X` é sequenciado durante a chamada; o último valor de `X`, se houver, guardado antes da chamada é chamado de valor de `X` observado pela chamada.
+
+[c-language-attributes-reproducible.Notes.1] 146d982e7a
+Esses attributes existem para a otimização feita pelo compilador.
+
+[c-language-attributes-reproducible.Notes.2] 0dcd0c8f34
+Se uma função é reproducible, várias chamadas seguidas podem ser tratadas como uma única chamada.
+
+[c-language-attributes-reproducible.Notes.3] 0e0a7d7232
+Se uma função é unsequenced, várias chamadas seguidas podem ser tratadas como uma única chamada, e as chamadas podem ser paralelizadas e reordenadas à vontade.

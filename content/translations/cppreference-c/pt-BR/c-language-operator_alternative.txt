@@ -1,0 +1,61 @@
+[title] 0eaf5daa62
+Operadores e tokens alternativos
+
+[c-language-operator_alternative.intro.0] 1a5789311b
+O código-fonte C pode ser escrito em qualquer character set de 8 bits que inclua o invariant character set da [ISO 646:1983](1), mesmo os que não são ASCII. No entanto, vários operadores e sinais de pontuação de C exigem caracteres que estão fora do conjunto ISO 646: `{, }, [, ], #, \, ^, |, ~`. Para poder usar codificações de caracteres em que alguns ou todos esses símbolos não existem (como a alemã [DIN 66003](2)), há duas possibilidades: grafias alternativas dos operadores que usam esses caracteres, ou combinações especiais de dois ou três caracteres compatíveis com a ISO 646 que são interpretadas como se fossem um único caractere fora da ISO 646.
+
+[c-language-operator_alternative.Operator_macros_.28C95.29.0] 06c9a29493
+Macros de operador (C95)
+
+[c-language-operator_alternative.Operator_macros_.28C95.29.1] 068df02388
+Há grafias alternativas para os operadores que usam caracteres fora da ISO 646, definidas em `<iso646.h>` como macros:
+
+[c-language-operator_alternative.Operator_macros_.28C95.29.2] 127f7bc9eb
+- Definido no header `<iso646.h>`
+- Primário – Alternativo
+- `&&` – `and` (macro de operador)
+- `&=` – `and_eq` (macro de operador)
+- `&` – `bitand` (macro de operador)
+- `|` – `bitor` (macro de operador)
+- `~` – `compl` (macro de operador)
+- `!` – `not` (macro de operador)
+- `!=` – `not_eq` (macro de operador)
+- `||` – `or` (macro de operador)
+- `|=` – `or_eq` (macro de operador)
+- `^` – `xor` (macro de operador)
+- `^=` – `xor_eq` (macro de operador)
+
+[c-language-operator_alternative.Operator_macros_.28C95.29.3] 090df24b65
+Os caracteres `&` e `!` são invariantes na ISO 646, mas, mesmo assim, há alternativas para os operadores que usam esses caracteres, para atender a character sets históricos ainda mais restritos.
+
+[c-language-operator_alternative.Operator_macros_.28C95.29.4] 081b16f01b
+Não há grafia alternativa (como `eq`) para o operador de igualdade `==`, porque o caractere `=` existia em todos os character sets suportados.
+
+[c-language-operator_alternative.Alternative_tokens_.28C95.29.0] 18ab4319bb
+Tokens alternativos (C95)
+
+[c-language-operator_alternative.Alternative_tokens_.28C95.29.1] 104c51800e
+Os seguintes tokens alternativos fazem parte do núcleo da linguagem e, em todos os aspectos da linguagem, cada token alternativo se comporta exatamente como o token primário correspondente, exceto pela grafia (o [operador de stringification](1) pode tornar a grafia visível). Os tokens alternativos de duas letras às vezes são chamados de "digraphs" (embora tenha quatro letras, `%:%:` também é considerado um digraph).
+
+[c-language-operator_alternative.Alternative_tokens_.28C95.29.2] 119ab4d2f5
+Primary => Primário
+Alternative => Alternativo
+
+[c-language-operator_alternative.Trigraphs_.28removed_in_C23.29.0] 0dc3c9d41c
+Trigraphs (removido no C23)
+
+[c-language-operator_alternative.Trigraphs_.28removed_in_C23.29.1] 1024699510
+Os seguintes grupos de três caracteres (trigraphs) são [analisados antes de os comentários e as string literals serem reconhecidos](1), e cada ocorrência de um trigraph é trocada pelo caractere primário correspondente:
+
+[c-language-operator_alternative.Trigraphs_.28removed_in_C23.29.2] 1136180b50
+Primary => Primário
+Trigraph => Trigraph
+
+[c-language-operator_alternative.Trigraphs_.28removed_in_C23.29.3] 0cdcf9f3e2
+Como os trigraphs são processados cedo, um comentário como `// Will the next line be executed?????/` na prática transforma a linha seguinte em comentário, e uma string literal como `"What's going on??!"` é analisada como `"What's going on|"`.
+
+[c-language-operator_alternative.Example.1] 04202eea51
+Mostra as grafias alternativas de operadores de `<iso646.h>` e o uso de digraphs e trigraphs. Se os argumentos de linha de comando têm espaços, eles devem ficar entre aspas, por exemplo, `"Third World!"`.
+
+[c-language-operator_alternative.See_also.1] 16c74780fe
+- [Documentação de C++](1) sobre as representações alternativas de operadores

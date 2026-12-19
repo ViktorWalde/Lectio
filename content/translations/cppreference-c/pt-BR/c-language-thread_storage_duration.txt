@@ -1,0 +1,5 @@
+[title] 098e5348de
+Thread storage duration
+
+[c-language-thread_storage_duration.intro.0] 1999b9f787
+Um objeto cujo identificador é declarado com o storage-class specifier `_Thread_local` (desde C11) tem thread storage duration. O lifetime dele é toda a execução da thread para a qual ele é criado, e o valor guardado nele é inicializado quando a thread começa. Há um objeto distinto por thread, e o uso do nome declarado numa expressão se refere ao objeto associado à thread que avalia a expressão. O resultado de tentar acessar indiretamente um objeto com thread storage duration a partir de uma thread diferente daquela à qual o objeto está associado é implementation-defined.

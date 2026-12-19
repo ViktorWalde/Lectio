@@ -1,0 +1,57 @@
+[title] 1722bbd62c
+Função main
+
+[c-language-main_function.intro.0] 027f5ea03c
+Todo programa C feito para rodar num ambiente de execução hospedado contém a definição (não o prototype) de uma função chamada `main`, que é o início designado do programa.
+
+[c-language-main_function.Parameters.1] 1784216591
+- argc – Valor não negativo que representa o número de argumentos passados ao programa pelo ambiente em que o programa é executado.
+- argv – Ponteiro para o primeiro elemento de um array de `argc + 1` ponteiros, dos quais o último é nulo e os anteriores, se houver, apontam para strings que representam os argumentos passados ao programa pelo ambiente hospedeiro. Se `argv[0]` não é um null pointer (ou, o que dá no mesmo, se `argc` > 0), ele aponta para uma string que representa o nome do programa, que fica vazia se o nome do programa não está disponível no ambiente hospedeiro.
+
+[c-language-main_function.Parameters.2] 0d055f49b1
+Os nomes `argc` e `argv` vêm de "argument count" (contagem de argumentos) e "argument vector" (vetor de argumentos) e são os usados por tradição, mas podem ser escolhidos outros nomes para os parâmetros, assim como declarações diferentes, mas equivalentes, do tipo deles: `int main(int ac, char** av)` é igualmente válido.
+
+[c-language-main_function.Parameters.3] 1bc9f0738d
+Uma forma comum de main, implementation-defined, é `int main(int argc, char *argv[], char *envp[])`, que acrescenta um terceiro argumento, de tipo `char**`, que aponta para [um array de ponteiros para as](1) [variáveis do ambiente de execução](1).
+
+[c-language-main_function.Return_value.0] 1136dd8312
+Valor de retorno
+
+[c-language-main_function.Return_value.1] 007ce2b253
+Se o return statement é usado, o valor de retorno é usado como argumento da chamada implícita de [`exit()`](1) (veja os detalhes abaixo). Os valores zero e [`EXIT_SUCCESS`](2) indicam término bem-sucedido, e o valor [`EXIT_FAILURE`](2) indica término malsucedido.
+
+[c-language-main_function.Explanation.1] 048b528d7a
+A função `main` é chamada no início do programa, depois que todos os objetos com static storage duration são inicializados. Ela é o ponto de entrada designado de um programa executado num ambiente hospedado (isto é, com sistema operacional). O nome e o tipo do ponto de entrada de qualquer programa independente (boot loaders, kernels de sistema operacional etc.) são implementation-defined.
+
+[c-language-main_function.Explanation.2] 0f56f2c484
+Os parâmetros da forma de dois parâmetros da função main permitem passar strings arbitrárias de caracteres multibyte a partir do ambiente de execução (em geral chamadas de argumentos de linha de comando). Os ponteiros `argv[1] .. argv[argc-1]` apontam para o primeiro caractere de cada uma dessas strings. `argv[0]` (se não for nulo) é o ponteiro para o caractere inicial de uma string multibyte terminada em nulo que representa o nome usado para chamar o próprio programa (ou, se o ambiente hospedeiro não suporta isso, `argv[0][0]` com certeza é zero).
+
+[c-language-main_function.Explanation.3] 030c23d98d
+Se o ambiente hospedeiro não consegue fornecer letras minúsculas e maiúsculas, os argumentos de linha de comando são convertidos para minúsculas.
+
+[c-language-main_function.Explanation.4] 18dce107c8
+As strings podem ser modificadas, e as modificações feitas persistem até o término do programa, embora não se propaguem de volta para o ambiente hospedeiro: elas podem ser usadas, por exemplo, com [`strtok`](1).
+
+[c-language-main_function.Explanation.5] 001aa353aa
+O tamanho do array apontado por `argv` é pelo menos `argc+1`, e o último elemento, `argv[argc]`, com certeza é um null pointer.
+
+[c-language-main_function.Explanation.6] 1ce11ff720
+A função `main` tem várias propriedades especiais:
+
+[c-language-main_function.Explanation.7] 002de81d9e
+1) O programa não pode fornecer um prototype para essa função.
+
+[c-language-main_function.Explanation.8] 1bd259f409
+2) Se o tipo de retorno da função main é [compatível](1) com `int`, o retorno da chamada inicial de main (mas não o de qualquer chamada recursiva seguinte) equivale a executar a função [`exit`](2) com o valor que a função main está devolvendo passado como argumento (que então chama as funções registradas com [`atexit`](3), descarrega e fecha todos os streams, apaga os arquivos criados com [`tmpfile`](4) e devolve o controle ao ambiente de execução).
+
+[c-language-main_function.Explanation.9] 10bc8a1b24
+3) Se a função main executa um `return` que não especifica valor ou, o que dá no mesmo, chega ao `}` final sem executar um `return`, o status de término devolvido ao ambiente hospedeiro é indefinido. (até C99)
+
+[c-language-main_function.Explanation.10] 02e36312e2
+Se o tipo de retorno da função main não é [compatível](1) com `int` (por exemplo, `void main(void)`), o valor devolvido ao ambiente hospedeiro não é especificado. Se o tipo de retorno é compatível com `int` e o controle chega ao `}` final, o valor devolvido ao ambiente é o mesmo que ao executar `return 0;`. (desde C99)
+
+[c-language-main_function.Example.1] 0947d2bbb8
+Mostra como informar a um programa onde encontrar a entrada e onde escrever os resultados. Chamada: ./a.out indatafile outdatafile
+
+[c-language-main_function.See_also.1] 098c7590a2
+- [Documentação de C++](1) sobre a função `main`

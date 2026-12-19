@@ -1,0 +1,41 @@
+[title] 15e4b6c770
+Statement switch
+
+[c-language-switch.intro.0] 18faf49f19
+Executa código conforme o valor de um argumento inteiro.
+
+[c-language-switch.intro.1] 0bf5527380
+Usado quando um ou vários entre muitos ramos de código precisam ser executados conforme um valor inteiro.
+
+[c-language-switch.Syntax.2] 0a53a1c144
+- `attr-spec-seq` – (C23) lista opcional de [attributes](1), aplicados ao statement `switch`
+- `expression` – qualquer [expressão](2) de [tipo inteiro](3) (char, inteiro com ou sem sinal, ou enumeration)
+- `statement` – qualquer [statement](4) (em geral, um compound statement). Labels `case:` e `default:` são permitidos em `statement`, e o statement `break;` tem um significado especial.
+
+[c-language-switch.Syntax.4] 0738e89b05
+- `constant-expression` – qualquer [constant expression](1) inteira
+- `attr-spec-seq` – (C23) lista opcional de [attributes](2), aplicados ao label
+
+[c-language-switch.Explanation.1] 0f8f6f8350
+O corpo de um statement switch pode ter qualquer número de labels `case:`, desde que os valores de todas as `constant-expressions` sejam distintos (depois da [conversão](1) para o [tipo promovido](2) de `expression`). Pode haver no máximo um label `default:` (embora statements switch aninhados possam usar os próprios labels `default:` ou ter labels `case:` com constantes iguais às do switch que os contém).
+
+[c-language-switch.Explanation.2] 0c5d6f6ffc
+Se `expression` resulta num valor igual ao de uma das `constant-expression`s, depois da conversão para o tipo promovido de `expression`, o controle passa para o statement marcado com essa `constant-expression`.
+
+[c-language-switch.Explanation.3] 05b57f3c35
+Se `expression` resulta num valor que não corresponde a nenhum dos labels `case:` e há um label `default:`, o controle passa para o statement marcado com o label `default:`.
+
+[c-language-switch.Explanation.4] 16b1640822
+Se `expression` resulta num valor que não corresponde a nenhum dos labels `case:` e não há label `default:`, nenhuma parte do corpo do switch é executada.
+
+[c-language-switch.Explanation.5] 1aaff76ad5
+O statement [break](1), quando encontrado em qualquer ponto de `statement`, sai do statement switch:
+
+[c-language-switch.Explanation.8] 0d4c325b58
+Como todos os outros selection statements e iteration statements, o statement switch estabelece um [block scope](1): qualquer identificador introduzido em `expression` sai de scope depois de `statement`. (desde C99)
+
+[c-language-switch.Explanation.9] 0ec367b3e1
+Se um VLA ou outro identificador de variably-modified type tem um label `case:` ou `default:` dentro do seu scope, o statement switch inteiro precisa estar no scope dele (em outras palavras, um VLA precisa ser declarado antes do switch inteiro ou depois do último label):
+
+[c-language-switch.See_also.1] 126bbf4473
+- [Documentação de C++](1) sobre o statement `switch`

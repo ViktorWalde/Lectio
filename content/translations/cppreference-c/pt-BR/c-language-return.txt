@@ -1,0 +1,30 @@
+[title] 1349caa95d
+Statement return
+
+[c-language-return.intro.0] 06ed427710
+Encerra a função atual e devolve o valor indicado à função que a chamou.
+
+[c-language-return.Syntax.2] 1ee49f1cd8
+- `expression` – expressão usada para inicializar o valor de retorno da função
+- `attr-spec-seq` – (C23) lista opcional de [attributes](1), aplicados ao statement `return`
+
+[c-language-return.Explanation.1] 0e6e11fb21
+1) Avalia a `expression`, encerra a função atual e devolve o resultado da `expression` a quem chamou (o valor devolvido passa a ser o valor da expressão de chamada de função). Só é válido se o tipo de retorno da função não é `void`.
+
+[c-language-return.Explanation.2] 049bed4295
+2) Encerra a função atual. Só é válido se o tipo de retorno da função é `void`.
+
+[c-language-return.Explanation.3] 1d6091ee8a
+Se o tipo da `expression` é diferente do tipo de retorno da função, o valor dela é [convertido](1) como se por atribuição a um objeto cujo tipo é o tipo de retorno da função, exceto que a sobreposição entre object representations é permitida:
+
+[c-language-return.Explanation.5] 10ceea77f3
+Se o tipo de retorno é um tipo de ponto flutuante real, o resultado pode ser representado com [faixa e precisão maiores](1) do que as do novo tipo.
+
+[c-language-return.Explanation.6] 04b9ea2ef3
+Chegar ao fim de uma função que devolve `void` equivale a `return;`. Chegar ao fim de qualquer outra função que devolve valor é undefined behavior se o resultado da função for usado numa expressão (descartar esse valor de retorno é permitido). Para `main`, veja a [`main`](1) [função](1).
+
+[c-language-return.Explanation.7] 1f5cd6d7b9
+Executar o statement `return` numa [função no-return](1) é undefined behavior. (desde C11)
+
+[c-language-return.See_also.1] 168b78e2fb
+- [Documentação de C++](1) sobre o statement `return`

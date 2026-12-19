@@ -1,0 +1,117 @@
+[title] 05107e72ce
+Objetos e alignment
+
+[c-language-object.intro.0] 10c6e2c844
+Programas C criam, destroem, acessam e manipulam objetos.
+
+[c-language-object.intro.1] 010a55353b
+Um objeto em C é uma região de [armazenamento de dados](1) no ambiente de execução, cujo conteúdo pode representar valores (um valor é o significado do conteúdo de um objeto, quando interpretado como tendo um [tipo](2) específico).
+
+[c-language-object.intro.2] 0628dd7971
+Todo objeto tem
+
+[c-language-object.intro.3] 17565c6e38
+- tamanho (pode ser determinado com [`sizeof`](1))
+- alignment requirement (pode ser determinado por [`_Alignof`](2) (até C23) [`alignof`](2) (desde C23)) (desde C11)
+- [storage duration](3) (automatic, static, allocated, thread-local)
+- [lifetime](4) (igual à storage duration ou temporary)
+- effective type (veja abaixo)
+- valor (que pode ser indeterminado)
+- opcionalmente, um [identificador](5) que denota esse objeto.
+
+[c-language-object.intro.4] 05560e14f4
+Os objetos são criados por [declarações](1), [funções de alocação](2), [string literals](3), [compound literals](4) e por expressões que não são lvalue e que devolvem [structs ou unions com membros array](5).
+
+[c-language-object.Object_representation.0] 1ffcaf4a9d
+Object representation
+
+[c-language-object.Object_representation.1] 0dac1b21a5
+Exceto os [bit-fields](1), os objetos são formados por sequências contíguas de um ou mais bytes, cada um com [`CHAR_BIT`](2) bits, e podem ser copiados com [`memcpy`](3) para um objeto de tipo `unsigned char[n]`, em que `n` é o tamanho do objeto. O conteúdo do array resultante se chama object representation.
+
+[c-language-object.Object_representation.2] 0695799501
+Se dois objetos têm a mesma object representation, eles são iguais na comparação (exceto se forem NaNs de ponto flutuante). O contrário não vale: dois objetos iguais na comparação podem ter object representations diferentes, porque nem todo bit da object representation precisa participar do valor. Esses bits podem ser usados como padding para satisfazer o alignment requirement, para verificação de paridade, para indicar trap representations etc.
+
+[c-language-object.Object_representation.3] 0df2e4b79c
+Se uma object representation não representa nenhum valor do tipo do objeto, ela se chama trap representation. Acessar uma trap representation de qualquer forma que não seja lendo-a por meio de uma expressão lvalue de tipo caractere é undefined behavior. O valor de uma struct ou union nunca é uma trap representation, mesmo que algum membro seja.
+
+[c-language-object.Object_representation.4] 1d58f2352a
+Nos objetos de tipo `char`, `signed char` e `unsigned char`, todo bit da object representation precisa participar da value representation, e cada padrão de bits possível representa um valor distinto (não são permitidos padding, trap bits nem representações múltiplas).
+
+[c-language-object.Object_representation.5] 06086c5007
+Quando objetos de [tipos inteiros](1) (`short`, `int`, `long`, `long long`) ocupam vários bytes, o uso desses bytes é implementation-defined, mas as duas implementações dominantes são big-endian (POWER, Sparc, Itanium) e little-endian (x86, x86_64): uma plataforma big-endian guarda o byte mais significativo no endereço mais baixo da região de armazenamento ocupada pelo inteiro, e uma plataforma little-endian guarda ali o byte menos significativo. Veja [Endianness](2) para os detalhes. Veja também o exemplo abaixo.
+
+[c-language-object.Object_representation.6] 1654bec62c
+Embora a maioria das implementações não permita trap representations, padding bits ou representações múltiplas nos tipos inteiros, há exceções; por exemplo, um valor de tipo inteiro no Itanium [pode ser uma trap representation](1).
+
+[c-language-object.Effective_type.0] 10cabe24a9
+Effective type
+
+[c-language-object.Effective_type.1] 023774e3c0
+Todo objeto tem um effective type, que determina quais acessos por [lvalue](1) são válidos e quais violam as regras de strict aliasing.
+
+[c-language-object.Effective_type.2] 0f50daf4f8
+Se o objeto foi criado por uma [declaração](1), o tipo declarado desse objeto é o effective type dele.
+
+[c-language-object.Effective_type.3] 104194fbe4
+Se o objeto foi criado por uma [função de alocação](1) (inclusive [`realloc`](2)), ele não tem tipo declarado. Esse objeto adquire um effective type da seguinte forma:
+
+[c-language-object.Effective_type.4] 0b7a94df02
+- Na primeira escrita nesse objeto por meio de um lvalue de tipo que não seja caractere: nesse momento, o tipo desse lvalue vira o effective type do objeto para essa escrita e para todas as leituras seguintes.
+- Quando [`memcpy`](1) ou [`memmove`](2) copiam outro objeto para esse objeto, ou quando outro objeto é copiado para esse objeto como array de tipo caractere: nesse momento, o effective type do objeto de origem (se ele tiver um) vira o effective type desse objeto para essa escrita e para todas as leituras seguintes.
+- Em qualquer outro acesso ao objeto sem tipo declarado, o effective type é o tipo do lvalue usado no acesso.
+
+[c-language-object.Strict_aliasing.0] 00dd0753a7
+Strict aliasing
+
+[c-language-object.Strict_aliasing.1] 076cc01c9f
+Dado um objeto com effective type T1, usar uma expressão lvalue (em geral, desreferenciar um ponteiro) de outro tipo T2 é undefined behavior, a não ser que:
+
+[c-language-object.Strict_aliasing.2] 1324e422aa
+- T2 e T1 sejam [compatible types](1).
+- T2 seja uma versão cvr-qualified de um tipo [compatível](1) com T1.
+- T2 seja uma versão com ou sem sinal de um tipo [compatível](1) com T1.
+- T2 seja um tipo agregado ou union que inclua um dos tipos acima entre os membros (incluindo, recursivamente, um membro de um subagregado ou de uma union contida).
+- T2 seja um tipo caractere (`char`, `signed char` ou `unsigned char`).
+
+[c-language-object.Strict_aliasing.4] 015991aec0
+Essas regras controlam se, ao compilar uma função que recebe dois ponteiros, o compilador deve gerar código que lê de novo um deles depois de escrever por meio do outro:
+
+[c-language-object.Strict_aliasing.7] 041ba7dc39
+Note que o [qualifier restrict](1) pode ser usado para indicar que dois ponteiros não têm alias, mesmo que as regras acima permitam.
+
+[c-language-object.Strict_aliasing.8] 0288e022dd
+Note que o type punning também pode ser feito por meio do membro inativo de uma [union](1).
+
+[c-language-object.Alignment.0] 14f9ad7802
+Alignment
+
+[c-language-object.Alignment.1] 09c076b4ec
+Todo [tipo de objeto](1) completo tem uma propriedade chamada alignment requirement, que é um valor inteiro de tipo [`size_t`](2) que representa o número de bytes entre endereços sucessivos em que objetos desse tipo podem ser alocados. Os valores de alignment válidos são potências inteiras não negativas de dois.
+
+[c-language-object.Alignment.2] 12ab1a404d
+O alignment requirement de um tipo pode ser consultado com [`_Alignof`](1) (até C23) [`alignof`](1) (desde C23). (desde C11)
+
+[c-language-object.Alignment.3] 13d5fb7556
+Para satisfazer o alignment requirement de todos os membros de uma struct, pode ser inserido padding depois de alguns dos membros.
+
+[c-language-object.Alignment.7] 129566866c
+Cada tipo de objeto impõe seu alignment requirement a todo objeto desse tipo. O alignment mais fraco (menor) é o dos tipos `char`, `signed char` e `unsigned char`, e vale `1`. O alignment fundamental mais estrito (maior) de qualquer tipo é implementation-defined e igual ao alignment de [`max_align_t`](1) (desde C11).
+
+[c-language-object.Alignment.8] 03d68246fa
+Os alignments fundamentais são suportados para objetos de todos os tipos de storage duration.
+
+[c-language-object.Alignment.9] 0560922208
+Se o alignment de um objeto fica mais estrito (maior) que o de [`max_align_t`](1) com [`_Alignof`](2) (até C23) [`alignof`](2) (desde C23), ele tem extended alignment requirement. Um tipo struct ou union com um membro de extended alignment é um over-aligned type. É implementation-defined se os over-aligned types são suportados, e o suporte pode ser diferente em cada tipo de [storage duration](3). (desde C11)
+
+[c-language-object.Alignment.10] 055bd70118
+Se um tipo struct ou union `S` não tem nenhum membro de over-aligned type nem declarado com um alignment specifier que especifique extended alignment, `S` tem alignment fundamental.
+
+[c-language-object.Alignment.11] 04d28c3ee5
+A versão [atômica](1) de todo tipo [aritmético](2) ou [ponteiro](3) tem alignment fundamental.
+
+[c-language-object.Defect_reports.2] 00d709e2cd
+a type might have extended alignment without _Alignas involved => um tipo podia ter extended alignment sem envolver _Alignas
+it must have fundamental alignment => ele deve ter alignment fundamental
+
+[c-language-object.See_also.1] 0447e45faa
+- [Documentação de C++](1) sobre objetos

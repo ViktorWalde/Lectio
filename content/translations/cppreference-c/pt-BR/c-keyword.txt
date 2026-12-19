@@ -1,0 +1,50 @@
+[title] 005dc506a4
+Palavras-chave de C
+
+[c-keyword.intro.0] 0670e92224
+Esta é a lista das palavras-chave reservadas de C. Como são usadas pela linguagem, essas palavras-chave não podem ser redefinidas. Como exceção, elas não são consideradas reservadas em [`attribute-token`s](1) (desde C23)
+
+[c-keyword.intro.2] 06b94e833e
+As palavras-chave mais comuns que começam com sublinhado costumam ser usadas por meio das macros de conveniência:
+
+[c-keyword.intro.3] 1d2c32186c
+used as => usada como
+defined in => definida em
+stdalign.h => stdalign.h
+stdatomic.h => stdatomic.h
+(no macro) => (sem macro)
+stdbool.h => stdbool.h
+complex => complex
+complex.h => complex.h
+imaginary => imaginary
+noreturn => noreturn
+stdnoreturn.h => stdnoreturn.h
+assert.h => assert.h
+threads.h => threads.h
+
+[c-keyword.intro.4] 0eeb28526e
+Algumas palavras-chave estão obsoletas e são mantidas como grafias alternativas, por compatibilidade. Elas podem ser usadas em qualquer lugar onde a palavra-chave pode.
+
+[c-keyword.intro.5] 10ac99d7c8
+alternative spelling => grafia alternativa
+
+[c-keyword.intro.6] 1095a0fe40
+Não é especificado se alguma das grafias dessas palavras-chave, as formas alternativas delas ou `true` e `false` são implementadas como macros predefinidas.
+
+[c-keyword.intro.7] 1a0521278a
+Todo nome que começa com dois sublinhados `__`, ou com um sublinhado `_` seguido de letra maiúscula, é reservado: veja [identificador](1) para os detalhes.
+
+[c-keyword.intro.8] 1311ce41ef
+Note que os digraphs `<%`, `%>`, `<:`, `:>`, `%:` e `%:%:` oferecem um [jeito alternativo de representar tokens padrão](1).
+
+[c-keyword.intro.9] 18c85b6a6a
+Os seguintes tokens são reconhecidos pelo [pré-processador](1) quando usados no contexto de uma diretiva do pré-processador:
+
+[c-keyword.intro.11] 091d0d7e74
+Os seguintes tokens são reconhecidos pelo pré-processador quando usados fora do contexto de uma diretiva do pré-processador:
+
+[c-keyword.intro.13] 03a4d72c26
+As seguintes palavras-chave adicionais são classificadas como extensões e têm suporte condicional:
+
+[c-keyword.See_also.1] 1460572979
+- [Documentação de C++](1) sobre as palavras-chave de C++

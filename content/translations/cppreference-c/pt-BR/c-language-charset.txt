@@ -1,0 +1,104 @@
+[title] 0ddc02cd41
+Character sets e codificações
+
+[c-language-charset.Basic_character_set.0] 1f3df4cb7b
+Basic character set
+
+[c-language-charset.Basic_character_set.1] 0705341d41
+O basic character set é formado pelos seguintes 95 caracteres:
+
+[c-language-charset.Basic_character_set.2] 126233484f
+Character tabulation => Tabulação de caractere
+Line tabulation => Tabulação de linha
+Form feed (FF) => Avanço de formulário (FF)
+Space => Espaço
+Exclamation mark => Ponto de exclamação
+Quotation mark => Aspas
+Number sign => Cerquilha
+Percent sign => Sinal de porcentagem
+Ampersand => E comercial
+Apostrophe => Apóstrofo
+Left parenthesis => Parêntese esquerdo
+Right parenthesis => Parêntese direito
+Asterisk => Asterisco
+Plus sign => Sinal de mais
+Comma => Vírgula
+Hyphen-minus => Hífen-menos
+Full stop => Ponto final
+Solidus => Barra
+Digit zero .. nine => Dígitos de zero a nove
+Colon => Dois-pontos
+Semicolon => Ponto e vírgula
+Less-than sign => Sinal de menor
+Equals sign => Sinal de igual
+Greater-than sign => Sinal de maior
+Question mark => Ponto de interrogação
+Latin capital letter A .. Z => Letras latinas maiúsculas de A a Z
+Left square bracket => Colchete esquerdo
+Reverse solidus => Barra invertida
+Right square bracket => Colchete direito
+Circumflex accent => Acento circunflexo
+Low line => Sublinhado
+Latin small letter a .. z => Letras latinas minúsculas de a a z
+Left curly bracket => Chave esquerda
+Vertical line => Barra vertical
+Right curly bracket => Chave direita
+Tilde => Til
+
+[c-language-charset.Basic_character_set.3] 0aaabac10b
+Ao contrário do C++, o caractere U+000A LINE FEED (LF) não faz parte do basic character set. Em vez disso, deve haver algum jeito de indicar o fim de cada linha de texto no arquivo-fonte, e o documento trata esse indicador de fim de linha como se fosse um único caractere de nova linha.
+
+[c-language-charset.Basic_character_set.4] 18370a53ca
+O basic character set também é chamado de basic source character set.
+
+[c-language-charset.Basic_execution_character_set.0] 0c8b355e44
+Basic execution character set
+
+[c-language-charset.Basic_execution_character_set.1] 0c36414fd6
+O basic execution character set contém todos os membros do basic character set, mais os seguintes caracteres:
+
+[c-language-charset.Basic_execution_character_set.2] 063c91f487
+Null => Nulo
+Bell => Campainha
+Backspace => Retrocesso
+Line feed (LF) => Avanço de linha (LF)
+Carriage return (CR) => Retorno de carro (CR)
+
+[c-language-charset.Basic_execution_character_set.3] 0fe65a1106
+Em cada basic execution character set, os valores dos membros devem ser não negativos e distintos entre si. Tanto no basic character set de origem quanto no de execução, o valor de cada caractere depois do 0 na lista de dígitos decimais acima deve ser uma unidade maior que o valor do anterior. O caractere U+0000 NULL tem o valor 0.
+
+[c-language-charset.Basic_execution_character_set.4] 00c12a5c87
+A representação de cada membro dos basic execution character sets cabe num byte.
+
+[c-language-charset.Basic_execution_character_set.5] 11733f51a0
+Em C++, o basic execution character set também é chamado de basic literal character set e de basic execution wide-character set.
+
+[c-language-charset.Literal_encodings.0] 1fc6c5fe38
+Codificações de literais
+
+[c-language-charset.Literal_encodings.1] 1959b0c126
+A codificação de literais é um mapeamento, implementation-defined, dos caracteres do execution character set para os valores de uma [character constant](1) ou [string literal](2) sem prefixo de codificação. Ela mapeia todos os valores do basic execution character set na codificação implementation-defined. Pode conter sequências de caracteres multibyte.
+
+[c-language-charset.Literal_encodings.2] 0c51463e82
+Os seguintes caracteres não estão no basic execution character set, mas devem ser codificados como um único byte numa character constant ou string literal comum. (desde C23)
+
+[c-language-charset.Literal_encodings.3] 0392af9d3e
+Dollar Sign => Cifrão
+Commercial At => Arroba
+Grave Accent => Acento grave
+
+[c-language-charset.Literal_encodings.4] 0b1c35942d
+A codificação de literais largos é um mapeamento, implementation-defined, dos caracteres do execution character set para os valores de uma character constant ou string literal com prefixo `L`. Ela mapeia todos os valores do basic execution character set na codificação implementation-defined. Se uma implementação não define `__STDC_MB_MIGHT_NEQ_WC__`, o mapeamento produz valores idênticos aos da codificação de literais para todos os valores do basic execution character set. Um ou mais valores podem ser mapeados para um ou mais valores do extended execution character set.
+
+[c-language-charset.Literal_encodings.5] 0975223caf
+A codificação UTF-8 é usada para mapear os caracteres do execution character set numa character constant ou (desde C23) string literal com prefixo `u8`. (desde C11)
+
+[c-language-charset.Literal_encodings.6] 0e877c1eea
+Uma codificação implementation-defined (até C23) A codificação UTF-16 (desde C23) é usada para mapear os caracteres do execution character set numa character constant ou string literal com prefixo `u`.
+
+[c-language-charset.Literal_encodings.7] 04aefadb5a
+Uma codificação implementation-defined (até C23) A codificação UTF-32 (desde C23) é usada para mapear os caracteres do execution character set numa character constant ou string literal com prefixo `U`.
+
+[c-language-charset.See_also.1] 1ace6e4e41
+- [Tabela ASCII](1)
+- [Documentação de C++](2) sobre character sets e codificações

@@ -1,0 +1,71 @@
+[title] 12ed07ade7
+String literals
+
+[c-language-string_literal.intro.0] 16b517abb3
+Constrói ali mesmo um objeto sem nome do tipo array de caracteres especificado, usado quando uma string de caracteres precisa ser embutida no código-fonte.
+
+[c-language-string_literal.Syntax.3] 19604b9194
+- `s-char-sequence` – zero ou mais caracteres, cada um deles um caractere multibyte do source character set (excluindo (`"`), `\` e a nova linha), ou um escape de caractere, escape hexadecimal, escape octal ou universal character name (desde C99), como definido em [escape sequences](1).
+
+[c-language-string_literal.Syntax.4] 009bc182d7
+1) string literal de caracteres: o tipo do literal é `char[N]`, em que `N` é o tamanho da string em code units da codificação estreita de execução, incluindo o terminador nulo. Cada elemento `char` do array é inicializado com o próximo caractere de `s-char-sequence`, usando o execution character set.
+
+[c-language-string_literal.Syntax.5] 1a8ece3328
+2) string literal UTF-8: o tipo do literal é `char[N]` (até C23) `char8_t[N]` (desde C23), em que `N` é o tamanho da string em code units UTF-8, incluindo o terminador nulo. Cada elemento `char` (até C23) `char8_t` (desde C23) do array é inicializado com o próximo caractere multibyte de `s-char-sequence`, usando a codificação UTF-8.
+
+[c-language-string_literal.Syntax.6] 09c874ae76
+3) string literal larga de 16 bits: o tipo do literal é `char16_t[N]`, em que `N` é o tamanho da string em code units de uma codificação de 16 bits implementation-defined (em geral UTF-16), incluindo o terminador nulo. Cada elemento `char16_t` do array é inicializado como se pela execução de [`mbrtoc16`](1) num locale implementation-defined. (até C23)
+
+[c-language-string_literal.Syntax.7] 0fc3bef823
+4) string literal larga de 32 bits: o tipo do literal é `char32_t[N]`, em que `N` é o tamanho da string em code units de uma codificação de 32 bits implementation-defined (em geral UTF-32), incluindo o terminador nulo. Cada elemento `char32_t` do array é inicializado como se pela execução de [`mbrtoc32`](1) num locale implementation-defined.
+
+[c-language-string_literal.Syntax.8] 18fa4f135e
+3) string literal UTF-16: o tipo do literal é `char16_t[N]`, em que `N` é o tamanho da string em code units UTF-16, incluindo o terminador nulo. Cada elemento `char16_t` do array é inicializado com o próximo caractere multibyte de `s-char-sequence`, usando a codificação UTF-16. (desde C23)
+
+[c-language-string_literal.Syntax.9] 0531ac5b04
+4) string literal UTF-32: o tipo do literal é `char32_t[N]`, em que `N` é o tamanho da string em code units UTF-32, incluindo o terminador nulo. Cada elemento `char32_t` do array é inicializado com o próximo caractere multibyte de `s-char-sequence`, usando a codificação UTF-32.
+
+[c-language-string_literal.Syntax.10] 0180b9aaf9
+5) string literal larga: o tipo do literal é `wchar_t[N]`, em que `N` é o tamanho da string em code units da codificação larga de execução, incluindo o terminador nulo. Cada elemento `wchar_t` do array é inicializado como se pela execução de [`mbstowcs`](1) num locale implementation-defined.
+
+[c-language-string_literal.Explanation.1] 13d61fed36
+Primeiro, na [translation phase 6](1) (depois da expansão de macros), as string literals adjacentes (isto é, separadas só por espaço em branco) são concatenadas.
+
+[c-language-string_literal.Explanation.2] 0fe7e62d2e
+Só podem ser concatenadas duas string literals estreitas ou duas largas. (até C99)
+
+[c-language-string_literal.Explanation.3] 03001f0706
+Se um dos literais não tem prefixo, a string literal resultante tem a largura/codificação especificada pelo literal com prefixo. (desde C99)
+
+[c-language-string_literal.Explanation.5] 18d5ea27d2
+Se as duas string literals têm prefixos de codificação diferentes, a concatenação é implementation-defined, exceto que uma string literal UTF-8 e uma string literal larga não podem ser concatenadas. (desde C11) (até C23)
+
+[c-language-string_literal.Explanation.6] 044423d41b
+Se as duas string literals têm prefixos de codificação diferentes, a concatenação é ill-formed. (desde C23)
+
+[c-language-string_literal.Explanation.7] 10ca9709c9
+Depois, na [translation phase 7](1), um caractere nulo terminador é acrescentado a cada string literal, e então cada literal inicializa um array sem nome com static [storage duration](2) e comprimento suficiente para conter o conteúdo da string literal mais um, para o terminador nulo.
+
+[c-language-string_literal.Explanation.9] 06e9efa626
+As string literals não podem ser modificadas (e, na verdade, podem ficar em memória somente leitura, como `.rodata`). Se um programa tenta modificar o array estático formado por uma string literal, o comportamento é indefinido.
+
+[c-language-string_literal.Explanation.11] 0c2e54847d
+Não é obrigatório nem proibido que string literals idênticas se refiram à mesma posição de memória. Além disso, string literals sobrepostas ou que são substrings de outras string literals podem ser combinadas.
+
+[c-language-string_literal.Notes.1] 04fd909fd5
+Uma string literal não é necessariamente uma string; se uma string literal tem caracteres nulos no meio, ela representa um array que contém mais de uma string:
+
+[c-language-string_literal.Notes.3] 1944894c2d
+Se um dígito hexadecimal válido vem depois de um escape hexadecimal numa string literal, a compilação falharia por escape sequence inválida, mas a concatenação de strings pode ser usada como contorno:
+
+[c-language-string_literal.Notes.5] 16cdf4d2f6
+As string literals podem ser usadas para [inicializar arrays](1) e, se o tamanho do array é uma unidade menor que o tamanho da string literal, o terminador nulo é ignorado:
+
+[c-language-string_literal.Notes.7] 1d2d8a546c
+A codificação das string literals de caracteres `(1)` e das string literals largas `(5)` é implementation-defined. Por exemplo, o gcc as escolhe com as [opções de linha de comando](1) `-fexec-charset` e `-fwide-exec-charset`.
+
+[c-language-string_literal.Notes.8] 198ee30e9d
+Embora o C11 permita concatenar string literals largas de tipos diferentes, quase todos os compiladores rejeitam essa concatenação (a única exceção conhecida é o [SDCC](1)), e não se conhece experiência de uso. Por isso, a permissão de concatenar string literals largas de tipos diferentes foi removida no C23.
+
+[c-language-string_literal.See_also.1] 1b69851c0b
+- [Documentação de C++](1) sobre string literals

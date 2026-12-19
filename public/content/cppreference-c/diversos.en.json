@@ -1,25 +1,25 @@
 {
  "id": "linguagem-c-diversos",
  "slug": "linguagem-c-diversos",
- "title": "Tópicos diversos de C",
- "subtitle": "Linguagem C · volume 8 de 8",
- "author": "Colaboradores do cppreference.com",
+ "title": "C miscellaneous topics",
+ "subtitle": "C language · volume 8 of 8",
+ "author": "cppreference.com contributors",
  "format": "documentation",
- "versionLabel": "cppreference, arquivo de 2025-02-09",
+ "versionLabel": "cppreference, archive of 2025-02-09",
  "language": "en",
  "spineColor": "#34495E",
  "spineAccent": "#A9C3D6",
  "topics": [
   "C",
-  "Linguagem"
+  "Language"
  ],
- "summary": "A história das versões de C, do K&R ao C23, conformidade com a norma, assembly embutido e analisabilidade. Referência em inglês, com apresentação e exercícios em português.",
+ "summary": "The history of C versions, from K&R to C23, conformance with the standard, inline assembly and analyzability.",
  "licenseCode": "CC-BY-SA-3.0",
  "sourceUrl": "https://en.cppreference.com/w/c/language",
- "attribution": "\"C language\", do cppreference.com, pelos colaboradores do site, sob a licença CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Original: https://en.cppreference.com/w/c/language, arquivo offline de 2025-02-09. Adaptado para o Lectiolume: o texto foi dividido em volumes por assunto e convertido para os blocos do leitor; a navegação do site e os avisos editoriais foram retirados; os links levam à página no Lectiolume ou no site; o botão de execução dos exemplos abre o Compiler Explorer. A apresentação e os exercícios de cada volume foram escritos para o Lectiolume e seguem a mesma licença.",
+ "attribution": "\"C language\", from cppreference.com, by the site's contributors, under the CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/) license. Original: https://en.cppreference.com/w/c/language, offline archive of 2025-02-09. Adapted for Lectiolume: the text was split into volumes by topic and converted to the reader's blocks; the site navigation and editorial notices were removed; links lead to the page in Lectiolume or on the site; the Run button opens the examples in Compiler Explorer. The overview, the exercises and the Lectiolume notes were written for Lectiolume and are under the same license.",
  "series": {
   "id": "linguagem-c",
-  "title": "Linguagem C",
+  "title": "C language",
   "volume": 8,
   "volumes": 8
  },
@@ -27,7 +27,7 @@
   {
    "id": "apresentacao-diversos",
    "order": 1,
-   "title": "Apresentação",
+   "title": "Overview",
    "estimatedMin": 1,
    "blocks": [
     {
@@ -35,17 +35,17 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "O último volume junta o que não cabe nos outros. A "
+       "text": "The last volume gathers what does not fit in the others. The "
       },
       {
-       "text": "história de C",
+       "text": "history of C",
        "link": {
         "workId": "linguagem-c-diversos",
         "sectionId": "c-language-history"
        }
       },
       {
-       "text": " lista o que cada versão trouxe, do C de Kernighan e Ritchie ao C23: vale consultar quando uma página marca algo como “(since C11)”."
+       "text": " lists what each version brought, from Kernighan and Ritchie’s C to C23: look it up when a page marks something as “(since C11)”."
       }
      ]
     },
@@ -54,41 +54,41 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Conformidade",
+       "text": "Conformance",
        "link": {
         "workId": "linguagem-c-diversos",
         "sectionId": "c-language-conformance"
        }
       },
       {
-       "text": " explica o que a norma exige de um compilador e de um programa, "
+       "text": " explains what the standard requires of a compiler and of a program, "
       },
       {
-       "text": "assembly embutido",
+       "text": "inline assembly",
        "link": {
         "workId": "linguagem-c-diversos",
         "sectionId": "c-language-asm"
        }
       },
       {
-       "text": " mostra a extensão "
+       "text": " shows the "
       },
       {
        "text": "asm",
        "code": true
       },
       {
-       "text": ", e "
+       "text": " extension, and "
       },
       {
-       "text": "analisabilidade",
+       "text": "analyzability",
        "link": {
         "workId": "linguagem-c-diversos",
         "sectionId": "c-language-analyzability"
        }
       },
       {
-       "text": " trata do anexo opcional que limita os efeitos do comportamento indefinido."
+       "text": " covers the optional annex that limits the effects of undefined behavior."
       }
      ]
     },
@@ -96,10 +96,10 @@
      "id": "apresentacao-diversos.intro.2",
      "type": "callout",
      "calloutKind": "tip",
-     "calloutTitle": "Como ler",
+     "calloutTitle": "How to read",
      "segments": [
       {
-       "text": "Os cartões levam a cada página, na ordem sugerida. O texto das páginas é o da referência do cppreference.com, em inglês; esta apresentação, a linha de cada cartão e os exercícios foram escritos para o Lectiolume. Os subtítulos abrem e fecham com um toque, e as partes de consulta (referências à norma, relatórios de defeito) já começam fechadas. Exemplos completos têm o botão Executar, que abre o código no Compiler Explorer."
+       "text": "The cards lead to each page, in the suggested order. The pages are the cppreference.com reference; this overview, the line on each card and the exercises were written for Lectiolume. Headings open and close with a tap, and the reference parts (citations of the standard, defect reports) start closed. Complete examples have the Run button, which opens the code in Compiler Explorer."
       }
      ]
     },
@@ -109,7 +109,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Páginas"
+       "text": "Pages"
       }
      ]
     },
@@ -121,7 +121,7 @@
        "title": "History of C",
        "text": [
         {
-         "text": "O que mudou em cada versão: C89, C95, C99, C11, C17 e C23."
+         "text": "What changed in each version: C89, C95, C99, C11, C17 and C23."
         }
        ],
        "link": {
@@ -133,7 +133,7 @@
        "title": "Conformance",
        "text": [
         {
-         "text": "Programas e implementações conformes, e os ambientes hospedado e independente (freestanding)."
+         "text": "Conforming programs and implementations, and the hosted and freestanding environments."
         }
        ],
        "link": {
@@ -145,14 +145,14 @@
        "title": "Inline assembly",
        "text": [
         {
-         "text": "A declaração "
+         "text": "The "
         },
         {
          "text": "asm",
          "code": true
         },
         {
-         "text": ", que embute instruções de máquina no código, e como ela muda entre compiladores."
+         "text": " declaration, which embeds machine instructions in the code, and how it differs between compilers."
         }
        ],
        "link": {
@@ -164,7 +164,7 @@
        "title": "Analyzability",
        "text": [
         {
-         "text": "O anexo L, opcional, que separa o comportamento indefinido limitado do crítico."
+         "text": "Annex L, optional, which separates bounded undefined behavior from critical undefined behavior."
         }
        ],
        "link": {
@@ -180,7 +180,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Depois"
+       "text": "Next"
       }
      ]
     },
@@ -189,22 +189,21 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "No fim do volume, os "
+       "text": "At the end of the volume, the "
       },
       {
-       "text": "exercícios",
+       "text": "exercises",
        "link": {
         "workId": "linguagem-c-diversos",
         "sectionId": "exercicios-diversos"
        }
       },
       {
-       "text": " conferem o que ficou."
+       "text": " check what stuck."
       }
      ]
     }
-   ],
-   "language": "pt-BR"
+   ]
   },
   {
    "id": "c-language-history",
@@ -256,7 +255,8 @@
         "text": ", compound assignment, remained a typeless language like BCPL"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-history.Early_C.3",
@@ -292,7 +292,8 @@
         "text": ", arrays and pointers), array-to-pointer conversion, compilation to machine code"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-history.Early_C.5",
@@ -332,7 +333,8 @@
         "text": ", preprocessor, portable I/O"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-history.Early_C.7",
@@ -372,7 +374,8 @@
         "text": ", enumerations, increased type safety"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-history.Early_C.9",
@@ -501,7 +504,8 @@
         }
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-history.Standard_C.5",
@@ -594,7 +598,8 @@
         }
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-history.Standard_C.9",
@@ -853,7 +858,8 @@
         }
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-history.Standard_C.13",
@@ -919,7 +925,8 @@
         }
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-history.Standard_C.15",
@@ -1219,7 +1226,8 @@
         }
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-history.Standard_C.19",
@@ -1488,7 +1496,8 @@
         "url": "https://en.cppreference.com/w/c/17"
        }
       }
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-history.Standard_C.31",
@@ -1498,7 +1507,7 @@
      ],
      "tableRows": [
       [
-       "DR 400 DR 401 DR 402 DR 403 DR 404 DR 405 DR 406 DR 407 DR 410 DR 412 DR 414 DR 415 DR 416 DR 417 DR 419 DR 423 DR 426 DR 428 DR 429 DR 430 DR 431 DR 433 DR 434 DR 436 DR 437 DR 438 DR 439 DR 441 DR 444 DR 445 DR 447 DR 448 DR 450 DR 452 DR 453 DR 457 DR 458 DR 459 DR 460 DR 462 DR 464 DR 465 DR 468 DR 470 DR 471 DR 472 DR 473 DR 475 DR 477 DR 480 DR 481 DR 485 DR 487 DR 491"
+       "DR 400\nDR 401\nDR 402\nDR 403\nDR 404\nDR 405\nDR 406\nDR 407\nDR 410\nDR 412\nDR 414\nDR 415\nDR 416\nDR 417\nDR 419\nDR 423\nDR 426\nDR 428\nDR 429\nDR 430\nDR 431\nDR 433\nDR 434\nDR 436\nDR 437\nDR 438\nDR 439\nDR 441\nDR 444\nDR 445\nDR 447\nDR 448\nDR 450\nDR 452\nDR 453\nDR 457\nDR 458\nDR 459\nDR 460\nDR 462\nDR 464\nDR 465\nDR 468\nDR 470\nDR 471\nDR 472\nDR 473\nDR 475\nDR 477\nDR 480\nDR 481\nDR 485\nDR 487\nDR 491"
       ]
      ]
     },
@@ -1523,7 +1532,8 @@
         "url": "https://en.cppreference.com/w/c/23"
        }
       }
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-history.Standard_C.34",
@@ -1533,7 +1543,7 @@
      ],
      "tableRows": [
       [
-       "DR 440 DR 432 DR 467 DR 476 DR 482 DR 488 DR 489 DR 494 DR 496 DR 497 DR 499 DR 500 DR 501"
+       "DR 440\nDR 432\nDR 467\nDR 476\nDR 482\nDR 488\nDR 489\nDR 494\nDR 496\nDR 497\nDR 499\nDR 500\nDR 501"
       ]
      ]
     },
@@ -1623,7 +1633,8 @@
       {
        "text": "Main Article: C29 ?"
       }
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-history.Future_development.4",
@@ -1632,7 +1643,8 @@
       {
        "text": "Next major C language standard revision"
       }
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-history.See_also.0",
@@ -2394,7 +2406,8 @@
         "text": "4 Conformance (p: 9-10)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-conformance.References.3",
@@ -2416,7 +2429,8 @@
         "text": "4 Conformance (p: 4)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-conformance.References.5",
@@ -2438,7 +2452,8 @@
         "text": "4 Conformance (p: 8-9)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-conformance.References.7",
@@ -2460,7 +2475,8 @@
         "text": "4 Conformance (p: 7-8)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-conformance.References.9",
@@ -2482,7 +2498,8 @@
         "text": "1.7 Compliance"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-conformance.See_also.0",
@@ -2724,7 +2741,8 @@
         "text": "J.5.10 The asm keyword (p: TBD)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-asm.References.3",
@@ -2746,7 +2764,8 @@
         "text": "J.5.10 The asm keyword (p: 422)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-asm.References.5",
@@ -2768,7 +2787,8 @@
         "text": "J.5.10 The asm keyword (p: 580)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-asm.References.7",
@@ -2790,7 +2810,8 @@
         "text": "J.5.10 The asm keyword (p: 512)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-asm.References.9",
@@ -2812,7 +2833,8 @@
         "text": "G.5.10 The asm keyword"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-asm.See_also.0",
@@ -2920,7 +2942,7 @@
        "code": true
       },
       {
-       "text": "(C11) is defined by the compiler."
+       "text": " (C11) is defined by the compiler."
       }
      ]
     },
@@ -3341,7 +3363,8 @@
         "text": "etc.. ALL undefined behavior that's not in the critical list."
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-analyzability.Notes.0",
@@ -3421,7 +3444,8 @@
         "text": "6.10.8.3/1 Conditional feature macros (p: 177)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     },
     {
      "id": "c-language-analyzability.References.3",
@@ -3432,7 +3456,8 @@
         "text": "Annex L Analyzability (p: 652-653)"
        }
       ]
-     ]
+     ],
+     "indent": 1
     }
    ],
    "sourceUrl": "https://en.cppreference.com/w/c/language/analyzability"
@@ -3440,7 +3465,7 @@
   {
    "id": "exercicios-diversos",
    "order": 6,
-   "title": "Exercícios",
+   "title": "Exercises",
    "estimatedMin": 1,
    "blocks": [
     {
@@ -3448,7 +3473,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Escolha uma alternativa para ver a resposta e a explicação. Nada é guardado: dá para refazer quando quiser."
+       "text": "Pick an answer to see whether it is right and why. Nothing is saved: you can try again whenever you like."
       }
      ]
     },
@@ -3458,21 +3483,21 @@
      "quiz": {
       "prompt": [
        {
-        "text": "Qual versão de C trouxe os comentários "
+        "text": "Which version of C brought "
        },
        {
         "text": "//",
         "code": true
        },
        {
-        "text": ", o tipo "
+        "text": " comments, the "
        },
        {
         "text": "long long",
         "code": true
        },
        {
-        "text": " e os arrays de tamanho variável?"
+        "text": " type and VLAs?"
        }
       ],
       "options": [
@@ -3500,7 +3525,7 @@
       "answer": 1,
       "explanation": [
        {
-        "text": "Os três chegaram no C99, junto com "
+        "text": "All three arrived in C99, along with "
        },
        {
         "text": "_Bool",
@@ -3514,11 +3539,11 @@
         "code": true
        },
        {
-        "text": " e os inicializadores designados."
+        "text": " and designated initializers."
        }
       ],
       "review": {
-       "label": "Rever o assunto",
+       "label": "Review the topic",
        "link": {
         "workId": "linguagem-c-diversos",
         "sectionId": "c-language-history"
@@ -3532,18 +3557,18 @@
      "quiz": {
       "prompt": [
        {
-        "text": "O que é um ambiente independente (freestanding)?"
+        "text": "What is a freestanding environment?"
        }
       ],
       "options": [
        [
         {
-         "text": "Um compilador sem otimizações"
+         "text": "A compiler without optimizations"
         }
        ],
        [
         {
-         "text": "Um ambiente sem sistema operacional, em que só parte da biblioteca padrão é exigida e o início do programa pode não ser "
+         "text": "An environment without an operating system, where only part of the standard library is required and the program may not start at "
         },
         {
          "text": "main",
@@ -3552,37 +3577,37 @@
        ],
        [
         {
-         "text": "Um programa que não usa ponteiros"
+         "text": "A program that does not use pointers"
         }
        ],
        [
         {
-         "text": "Um ambiente que só aceita C89"
+         "text": "An environment that only accepts C89"
         }
        ]
       ],
       "answer": 1,
       "explanation": [
        {
-        "text": "Em sistemas embarcados e em núcleos de sistema operacional, a norma exige só alguns cabeçalhos (como "
+        "text": "In embedded systems and operating system kernels, the standard requires only a few headers (such as "
        },
        {
         "text": "<stddef.h>",
         "code": true
        },
        {
-        "text": " e "
+        "text": " and "
        },
        {
         "text": "<stdint.h>",
         "code": true
        },
        {
-        "text": "), e o ponto de entrada do programa é definido pela implementação."
+        "text": "), and the program entry point is implementation-defined."
        }
       ],
       "review": {
-       "label": "Rever o assunto",
+       "label": "Review the topic",
        "link": {
         "workId": "linguagem-c-diversos",
         "sectionId": "c-language-conformance"
@@ -3596,7 +3621,7 @@
      "quiz": {
       "prompt": [
        {
-        "text": "Qual versão tornou "
+        "text": "Which version made "
        },
        {
         "text": "bool",
@@ -3610,14 +3635,14 @@
         "code": true
        },
        {
-        "text": " e "
+        "text": " and "
        },
        {
         "text": "false",
         "code": true
        },
        {
-        "text": " palavras-chave, sem precisar de "
+        "text": " keywords, with no need for "
        },
        {
         "text": "<stdbool.h>",
@@ -3652,14 +3677,14 @@
       "answer": 3,
       "explanation": [
        {
-        "text": "No C99 o tipo se chamava "
+        "text": "In C99 the type was called "
        },
        {
         "text": "_Bool",
         "code": true
        },
        {
-        "text": ", e "
+        "text": ", and "
        },
        {
         "text": "bool",
@@ -3673,25 +3698,25 @@
         "code": true
        },
        {
-        "text": " e "
+        "text": " and "
        },
        {
         "text": "false",
         "code": true
        },
        {
-        "text": " eram macros de "
+        "text": " were macros from "
        },
        {
         "text": "<stdbool.h>",
         "code": true
        },
        {
-        "text": ". O C23 os tornou palavras-chave."
+        "text": ". C23 made them keywords."
        }
       ],
       "review": {
-       "label": "Rever o assunto",
+       "label": "Review the topic",
        "link": {
         "workId": "linguagem-c-expressoes",
         "sectionId": "c-language-bool_constant"
@@ -3705,60 +3730,60 @@
      "quiz": {
       "prompt": [
        {
-        "text": "O assembly embutido ("
+        "text": "Is inline assembly ("
        },
        {
         "text": "asm",
         "code": true
        },
        {
-        "text": ") faz parte do C padrão?"
+        "text": ") part of standard C?"
        }
       ],
       "options": [
        [
         {
-         "text": "Sim, com a mesma sintaxe em todos os compiladores"
+         "text": "Yes, with the same syntax in every compiler"
         }
        ],
        [
         {
-         "text": "Não: em C ele é uma extensão, e a forma e o significado dependem do compilador"
+         "text": "No: in C it is an extension, and its form and meaning depend on the compiler"
         }
        ],
        [
         {
-         "text": "Não existe em nenhum compilador de C"
+         "text": "It does not exist in any C compiler"
         }
        ],
        [
         {
-         "text": "Sim, a partir do C23"
+         "text": "Yes, since C23"
         }
        ]
       ],
       "answer": 1,
       "explanation": [
        {
-        "text": "A norma só cita "
+        "text": "The standard only lists "
        },
        {
         "text": "asm",
         "code": true
        },
        {
-        "text": " entre as extensões comuns. Cada compilador define a própria sintaxe: GCC e Clang usam "
+        "text": " among the common extensions. Each compiler defines its own syntax: GCC and Clang use "
        },
        {
-        "text": "asm(\"...\" : saídas : entradas)",
+        "text": "asm(\"...\" : outputs : inputs)",
         "code": true
        },
        {
-        "text": ", por exemplo."
+        "text": ", for example."
        }
       ],
       "review": {
-       "label": "Rever o assunto",
+       "label": "Review the topic",
        "link": {
         "workId": "linguagem-c-diversos",
         "sectionId": "c-language-asm"
@@ -3766,8 +3791,19 @@
       }
      }
     }
-   ],
-   "language": "pt-BR"
+   ]
+  }
+ ],
+ "editions": [
+  {
+   "language": "pt-BR",
+   "kind": "translation",
+   "file": "cppreference-c/diversos.pt-BR.json"
+  },
+  {
+   "language": "en",
+   "kind": "original",
+   "file": "cppreference-c/diversos.en.json"
   }
  ]
 }

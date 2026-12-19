@@ -1,4 +1,4 @@
-import { flatText, tagOf } from './dom';
+import { cellText, tagOf } from './dom';
 
 export interface GridCell {
   readonly text: string;
@@ -9,8 +9,11 @@ const span = (cell: Element, attr: 'rowspan' | 'colspan'): number =>
   Math.max(1, Number(cell.getAttribute(attr) ?? 1) || 1);
 
 /**
- * As células da tabela numa grade retangular. Uma célula mesclada (rowspan/colspan) fica na
- * primeira posição que cobre, e as outras ficam vazias: as colunas não se deslocam.
+ * As células da tabela numa grade retangular, cada uma com as quebras de linha do HTML. Uma
+ * célula que ocupa várias linhas (rowspan) repete o texto em cada linha: a linha lida sozinha
+ * continua completa ("Left-to-right" em cada operador do mesmo nível). Uma que ocupa várias
+ * colunas (colspan) fica na primeira, e as outras ficam vazias, menos no cabeçalho, onde o
+ * título vale para cada coluna de baixo. As colunas não se deslocam.
  */
 export function tableGrid(rows: readonly (readonly Element[])[]): GridCell[][] {
   const grid: (GridCell | undefined)[][] = rows.map(() => []);
@@ -32,9 +35,31 @@ function place(grid: (GridCell | undefined)[][], cell: Element, row: number, col
   const header = tagOf(cell) === 'th';
   const rows = Math.min(span(cell, 'rowspan'), grid.length - row);
   const cols = span(cell, 'colspan');
+  const text = cellText(cell);
   for (let r = 0; r < rows; r++) {
     for (let c = 0; c < cols; c++) {
-      grid[row + r][col + c] = { text: r === 0 && c === 0 ? flatText(cell) : '', header };
+      grid[row + r][col + c] = { text: c === 0 || header ? text : '', header };
     }
   }
 }
+
+/**
+ * As linhas de cabeçalho do topo (só `<th>`, tirando as células vazias) numa linha só: em cada
+ * coluna, os títulos de cima para baixo, sem repetir ("Value range · Exact").
+ */
+export function mergeHeaderRows(rows: readonly GridCell[][]): {
+  headers: string[] | null;
+  body: GridCell[][];
+} {
+  let count = 0;
+  while (count < rows.length && isHeaderRow(rows[count])) count++;
+  if (count === 0 || count === rows.length) return { headers: null, body: [...rows] };
+  const headers = rows[0].map((_, c) => {
+    const titles = rows.slice(0, count).map((row) => row[c].text);
+    return [...new Set(titles.filter(Boolean))].join(' · ');
+  });
+  return { headers, body: rows.slice(count) };
+}
+
+const isHeaderRow = (row: readonly GridCell[]): boolean =>
+  row.some((cell) => cell.header) && row.every((cell) => cell.header || !cell.text);

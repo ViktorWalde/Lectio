@@ -1,0 +1,38 @@
+[title] 03f2a887c7
+Declaração de union
+
+[c-language-union.intro.0] 006e2c8f3f
+Uma union é um tipo formado por uma sequência de membros cujo armazenamento se sobrepõe (ao contrário da struct, que é um tipo formado por uma sequência de membros cujo armazenamento é alocado numa sequência ordenada). Uma union pode guardar o valor de no máximo um dos membros de cada vez.
+
+[c-language-union.intro.1] 168326cafb
+O [type specifier](1) de uma union é idêntico ao type specifier [`struct`](2), exceto pela palavra-chave usada:
+
+[c-language-union.Syntax.2] 00f099a92d
+- `name` – o nome da union que está sendo definida
+- `struct-declaration-list` – qualquer número de declarações de variáveis, de [bit-fields](1) e de static assert. Membros de incomplete type e membros de tipo função não são permitidos.
+- `attr-spec-seq` – (C23) lista opcional de [attributes](2), aplicados ao tipo union; não é permitida na forma `(2)` se essa forma não é seguida de `;` (isto é, se não é uma declaração antecipada).
+
+[c-language-union.Explanation.1] 1528201739
+A union só é tão grande quanto necessário para guardar o maior membro dela (também pode ser acrescentado padding sem nome no fim). Os outros membros são alocados nos mesmos bytes, como parte desse maior membro.
+
+[c-language-union.Explanation.2] 0f168472ba
+Um ponteiro para uma union pode passar por um cast para ponteiro para cada um dos membros dela (se a union tem membros bit-field, o ponteiro para a union pode passar por um cast para ponteiro para o underlying type do bit-field). Do mesmo modo, um ponteiro para qualquer membro de uma union pode passar por um cast para ponteiro para a union que o contém.
+
+[c-language-union.Explanation.3] 1c1606c406
+Se o membro usado para acessar o conteúdo de uma union não é o mesmo membro usado por último para guardar um valor, a object representation do valor guardado é reinterpretada como object representation do novo tipo (isso se chama type punning). Se o tamanho do novo tipo é maior que o tamanho do último tipo escrito, o conteúdo dos bytes a mais não é especificado (e pode ser uma trap representation). Antes do C99 TC3 (DR 283), esse comportamento era indefinido, mas costumava ser implementado assim. (desde C99)
+
+[c-language-union.Explanation.4] 04b82bb189
+Como na struct, um membro sem nome de uma union cujo tipo é uma union sem `name` é chamado de anonymous union. Cada membro de uma anonymous union é considerado membro da struct ou union que a contém, mantendo o layout de union. Isso vale recursivamente se a struct ou union que a contém também é anônima. (desde C11)
+
+[c-language-union.Explanation.6] 0f5febc97a
+Como na struct, o comportamento do programa é indefinido se a union é definida sem nenhum membro com nome (incluindo os obtidos por structs ou unions anônimas aninhadas).
+
+[c-language-union.Notes.1] 161ec6e704
+Veja [inicialização de structs](1) para as regras sobre a inicialização de structs e unions.
+
+[c-language-union.Defect_reports.2] 080130a044
+members of anonymous structs/unions were considered members of the enclosing struct/union => os membros de structs/unions anônimas eram considerados membros da struct/union que as contém
+they retain their memory layout => eles mantêm o layout de memória
+
+[c-language-union.See_also.1] 139d75146b
+- [Documentação de C++](1) sobre a declaração de unions

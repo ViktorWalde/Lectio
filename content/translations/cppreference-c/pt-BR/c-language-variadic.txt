@@ -1,0 +1,28 @@
+[title] 002a415e75
+Argumentos variadic
+
+[c-language-variadic.intro.0] 095de74405
+Funções variadic são funções que podem ser chamadas com números diferentes de argumentos.
+
+[c-language-variadic.intro.1] 02caa72dc7
+Só [declarações de função](1) com prototype podem ser variadic. Isso é indicado pelo parâmetro da forma `...`, que deve aparecer por último na lista de parâmetros e deve vir depois de pelo menos um parâmetro com nome (até C23). O parâmetro de reticências e o parâmetro anterior devem ser separados por `,`.
+
+[c-language-variadic.intro.3] 03c7e44a7e
+Na [chamada de função](1), cada argumento que faz parte da lista variável de argumentos passa por conversões implícitas especiais, chamadas [default argument promotions](2).
+
+[c-language-variadic.intro.4] 15a667fe54
+Dentro do corpo de uma função que usa argumentos variadic, os valores desses argumentos podem ser acessados com os [recursos da biblioteca](1) [`<stdarg.h>`](1):
+
+[c-language-variadic.intro.5] 080c83637e
+- Definidos no header [`<stdarg.h>`](1)
+- [`va_start`](2) – dá acesso aos argumentos variadic da função (macro de função)
+- [`va_arg`](3) – acessa o próximo argumento variadic da função (macro de função)
+- [`va_copy`](4) (C99) – faz uma cópia dos argumentos variadic da função (macro de função)
+- [`va_end`](5) – encerra o percurso pelos argumentos variadic da função (macro de função)
+- [`va_list`](6) – guarda as informações de que `va_start`, `va_arg`, `va_end` e `va_copy` precisam (typedef)
+
+[c-language-variadic.Notes.1] 1b62e19fb2
+Embora as [declarações de função](1) no estilo antigo (sem prototype) permitam que as chamadas seguintes usem qualquer número de argumentos, elas não podem ser variadic (desde o C89). A definição de uma função assim deve especificar um número fixo de parâmetros e não pode usar as macros de `stdarg.h`.
+
+[c-language-variadic.See_also.1] 164ffd7314
+- [Documentação de C++](1) sobre argumentos variadic

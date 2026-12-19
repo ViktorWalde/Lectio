@@ -1,0 +1,3800 @@
+{
+ "id": "linguagem-c-diversos",
+ "slug": "linguagem-c-diversos",
+ "title": "Tópicos diversos de C",
+ "subtitle": "Linguagem C · volume 8 de 8",
+ "author": "Colaboradores do cppreference.com",
+ "format": "documentation",
+ "versionLabel": "cppreference, arquivo de 2025-02-09",
+ "language": "pt-BR",
+ "spineColor": "#34495E",
+ "spineAccent": "#A9C3D6",
+ "topics": [
+  "C",
+  "Linguagem"
+ ],
+ "summary": "A história das versões de C, do K&R ao C23, conformidade com a norma, assembly embutido e analisabilidade. Em português, com o original em inglês a um toque.",
+ "licenseCode": "CC-BY-SA-3.0",
+ "sourceUrl": "https://en.cppreference.com/w/c/language",
+ "attribution": "\"C language\", do cppreference.com, pelos colaboradores do site, sob a licença CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Original: https://en.cppreference.com/w/c/language, arquivo offline de 2025-02-09. Adaptado para o Lectiolume: o texto foi traduzido para o português por tradução automática, ainda sem revisão humana, mantendo os termos técnicos em inglês; foi dividido em volumes por assunto e convertido para os blocos do leitor; a navegação do site e os avisos editoriais foram retirados; os links levam à página no Lectiolume ou no site; o botão de execução dos exemplos abre o Compiler Explorer. A apresentação, os exercícios e as notas do Lectiolume foram escritos para o Lectiolume e seguem a mesma licença.",
+ "series": {
+  "id": "linguagem-c",
+  "title": "Linguagem C",
+  "volume": 8,
+  "volumes": 8
+ },
+ "sections": [
+  {
+   "id": "apresentacao-diversos",
+   "order": 1,
+   "title": "Apresentação",
+   "estimatedMin": 1,
+   "blocks": [
+    {
+     "id": "apresentacao-diversos.intro.0",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "O último volume junta o que não cabe nos outros. A "
+      },
+      {
+       "text": "história de C",
+       "link": {
+        "workId": "linguagem-c-diversos",
+        "sectionId": "c-language-history"
+       }
+      },
+      {
+       "text": " lista o que cada versão trouxe, do C de Kernighan e Ritchie ao C23: vale consultar quando uma página marca algo como “(desde C11)”."
+      }
+     ]
+    },
+    {
+     "id": "apresentacao-diversos.intro.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Conformidade",
+       "link": {
+        "workId": "linguagem-c-diversos",
+        "sectionId": "c-language-conformance"
+       }
+      },
+      {
+       "text": " explica o que a norma exige de um compilador e de um programa, "
+      },
+      {
+       "text": "assembly embutido",
+       "link": {
+        "workId": "linguagem-c-diversos",
+        "sectionId": "c-language-asm"
+       }
+      },
+      {
+       "text": " mostra a extensão "
+      },
+      {
+       "text": "asm",
+       "code": true
+      },
+      {
+       "text": ", e "
+      },
+      {
+       "text": "analisabilidade",
+       "link": {
+        "workId": "linguagem-c-diversos",
+        "sectionId": "c-language-analyzability"
+       }
+      },
+      {
+       "text": " trata do anexo opcional que limita os efeitos do undefined behavior."
+      }
+     ]
+    },
+    {
+     "id": "apresentacao-diversos.intro.2",
+     "type": "callout",
+     "calloutKind": "tip",
+     "calloutTitle": "Como ler",
+     "segments": [
+      {
+       "text": "Os cartões levam a cada página, na ordem sugerida. As páginas são a tradução automática da referência do cppreference.com, ainda sem revisão, e o original em inglês fica a um toque, no ícone de idioma; esta apresentação, a linha de cada cartão e os exercícios foram escritos para o Lectiolume. Os subtítulos abrem e fecham com um toque, e as partes de consulta (referências à norma, defect reports) já começam fechadas. Exemplos completos têm o botão Executar, que abre o código no Compiler Explorer."
+      }
+     ]
+    },
+    {
+     "id": "apresentacao-diversos.paginas.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Páginas"
+      }
+     ]
+    },
+    {
+     "id": "apresentacao-diversos.paginas.1",
+     "type": "cards",
+     "cards": [
+      {
+       "title": "História de C",
+       "text": [
+        {
+         "text": "O que mudou em cada versão: C89, C95, C99, C11, C17 e C23."
+        }
+       ],
+       "link": {
+        "workId": "linguagem-c-diversos",
+        "sectionId": "c-language-history"
+       }
+      },
+      {
+       "title": "Conformidade",
+       "text": [
+        {
+         "text": "Programas e implementações conformes, e os ambientes hospedado (hosted) e independente (freestanding)."
+        }
+       ],
+       "link": {
+        "workId": "linguagem-c-diversos",
+        "sectionId": "c-language-conformance"
+       }
+      },
+      {
+       "title": "Assembly embutido",
+       "text": [
+        {
+         "text": "A declaração "
+        },
+        {
+         "text": "asm",
+         "code": true
+        },
+        {
+         "text": ", que embute instruções de máquina no código, e como ela muda entre compiladores."
+        }
+       ],
+       "link": {
+        "workId": "linguagem-c-diversos",
+        "sectionId": "c-language-asm"
+       }
+      },
+      {
+       "title": "Analisabilidade",
+       "text": [
+        {
+         "text": "O anexo L, opcional, que separa o undefined behavior limitado (bounded) do crítico (critical)."
+        }
+       ],
+       "link": {
+        "workId": "linguagem-c-diversos",
+        "sectionId": "c-language-analyzability"
+       }
+      }
+     ]
+    },
+    {
+     "id": "apresentacao-diversos.depois.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Depois"
+      }
+     ]
+    },
+    {
+     "id": "apresentacao-diversos.depois.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "No fim do volume, os "
+      },
+      {
+       "text": "exercícios",
+       "link": {
+        "workId": "linguagem-c-diversos",
+        "sectionId": "exercicios-diversos"
+       }
+      },
+      {
+       "text": " conferem o que ficou."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c-language-history",
+   "order": 2,
+   "title": "História de C",
+   "estimatedMin": 4,
+   "blocks": [
+    {
+     "id": "c-language-history.Early_C.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "O C dos primeiros anos"
+      }
+     ]
+    },
+    {
+     "id": "c-language-history.Early_C.1",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "1969: criação do B, baseado no BCPL, para substituir o assembler do PDP-7 como linguagem de programação de sistema do Unix"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-history.Early_C.2",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "acrescentou os operadores "
+       },
+       {
+        "text": "++",
+        "code": true
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "--",
+        "code": true
+       },
+       {
+        "text": " e a atribuição composta; continuou uma linguagem sem tipos, como o BCPL"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-language-history.Early_C.3",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "1971: criação do NB (\"new B\") ao portar o B para o PDP-11"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-history.Early_C.4",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "tipos ("
+       },
+       {
+        "text": "int",
+        "code": true
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "char",
+        "code": true
+       },
+       {
+        "text": ", arrays e ponteiros), conversão de array para ponteiro, compilação para código de máquina"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-language-history.Early_C.5",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "1972: a linguagem passa a se chamar C"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-history.Early_C.6",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "struct",
+        "code": true
+       },
+       {
+        "text": ", operadores "
+       },
+       {
+        "text": "&&",
+        "code": true
+       },
+       {
+        "text": " e "
+       },
+       {
+        "text": "||",
+        "code": true
+       },
+       {
+        "text": ", pré-processador, E/S portável"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-language-history.Early_C.7",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "1973: o Unix é reescrito em C"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-history.Early_C.8",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "unsigned",
+        "code": true
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "long",
+        "code": true
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "union",
+        "code": true
+       },
+       {
+        "text": ", enumerations, mais segurança de tipos"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-language-history.Early_C.9",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "1978: The C Programming Language, 1ª edição"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-history.Standard_C.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "O C padronizado"
+      }
+     ]
+    },
+    {
+     "id": "c-language-history.Standard_C.1",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "1983: a ANSI cria o comitê X3J11"
+       }
+      ],
+      [
+       {
+        "text": "1988: The C Programming Language, 2ª edição"
+       }
+      ],
+      [
+       {
+        "text": "1989: publicação do C89, a norma ANSI C"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-history.Standard_C.2",
+     "type": "list",
+     "listOrdered": true,
+     "listItems": [
+      [
+       {
+        "text": "codificou as práticas existentes"
+       }
+      ],
+      [
+       {
+        "text": "novos recursos: "
+       },
+       {
+        "text": "volatile",
+        "code": true
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "enum",
+        "code": true
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "signed",
+        "code": true
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "void",
+        "code": true
+       },
+       {
+        "text": ", locales"
+       }
+      ],
+      [
+       {
+        "text": "do C++: "
+       },
+       {
+        "text": "const",
+        "code": true
+       },
+       {
+        "text": ", prototypes de função"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-history.Standard_C.3",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "1990: C90, a norma ANSI C aceita como ISO/IEC 9899:1990"
+       }
+      ],
+      [
+       {
+        "text": "1994: Technical corrigendum 1 (ISO/IEC 9899:1990/Cor.1:1994)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-history.Standard_C.4",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "44 pequenas mudanças",
+        "link": {
+         "url": "https://open-std.org/JTC1/SC22/WG14/www/docs/tc1.htm"
+        }
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-language-history.Standard_C.5",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "1995: C95 (ISO/IEC 9899:1990/Amd.1:1995) ("
+       },
+       {
+        "text": "loja online",
+        "link": {
+         "url": "https://infostore.saiglobal.com/store/Details.aspx?DocN=isoc000767513"
+        }
+       },
+       {
+        "text": ")"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-history.Standard_C.6",
+     "type": "list",
+     "listOrdered": true,
+     "listItems": [
+      [
+       {
+        "text": "suporte muito ampliado a caracteres largos e multibyte ("
+       },
+       {
+        "text": "<wctype.h>",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/c/string/wide"
+        }
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "<wchar.h>",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/c/string/wide"
+        }
+       },
+       {
+        "text": ", acréscimos e mudanças na E/S por streams etc.)"
+       }
+      ],
+      [
+       {
+        "text": "digraphs, "
+       },
+       {
+        "text": "<iso646.h>",
+        "code": true,
+        "link": {
+         "workId": "linguagem-c-basicos",
+         "sectionId": "c-language-operator_alternative"
+        }
+       },
+       {
+        "text": ","
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-history.Standard_C.7",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "1996: Technical corrigendum 2 (ISO/IEC 9899:1990/Cor.2:1996)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-history.Standard_C.8",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "24 pequenas mudanças",
+        "link": {
+         "url": "https://open-std.org/JTC1/SC22/WG14/www/docs/tc2.htm"
+        }
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-language-history.Standard_C.9",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "1999: C99 (ISO/IEC 9899:1999)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-history.Standard_C.10",
+     "type": "list",
+     "listOrdered": true,
+     "listItems": [
+      [
+       {
+        "text": "novos recursos: "
+       },
+       {
+        "text": "bool",
+        "code": true
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "long long",
+        "code": true
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "<stdint.h>",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/c/types/integer"
+        }
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "<inttypes.h>",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/c/types/integer"
+        }
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "restrict",
+        "code": true
+       },
+       {
+        "text": ", compound literals, variable length arrays, flexible array members, designated initializers, "
+       },
+       {
+        "text": "<fenv.h>",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/c/numeric/fenv"
+        }
+       },
+       {
+        "text": ", macros variadic, números complexos, "
+       },
+       {
+        "text": "__func__",
+        "code": true
+       },
+       {
+        "text": ", formato hexadecimal de ponto flutuante ("
+       },
+       {
+        "text": "%a",
+        "code": true
+       },
+       {
+        "text": "), formatação monetária em "
+       },
+       {
+        "text": "lconv",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/c/locale/lconv"
+        }
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "isblank",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/c/string/byte/isblank"
+        }
+       },
+       {
+        "text": ", concatenação de string literals estreitas e largas, vírgula no fim de enumerations, argumentos vazios em function-like macros, pragmas "
+       },
+       {
+        "text": "STDC_*",
+        "code": true
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "va_copy",
+        "code": true
+       },
+       {
+        "text": ", retorno nulo de "
+       },
+       {
+        "text": "tmpnam",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/c/io/tmpnam"
+        }
+       },
+       {
+        "text": ", null pointer em "
+       },
+       {
+        "text": "setvbuf",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/c/io/setvbuf"
+        }
+       },
+       {
+        "text": ", modificadores de tamanho "
+       },
+       {
+        "text": "hh",
+        "code": true
+       },
+       {
+        "text": " e "
+       },
+       {
+        "text": "ll",
+        "code": true
+       },
+       {
+        "text": " em "
+       },
+       {
+        "text": "printf",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/c/io/fprintf"
+        }
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "snprintf",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/c/io/fprintf"
+        }
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "_Exit",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/c/program/_Exit"
+        }
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "<tgmath.h>",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/c/numeric/tgmath"
+        }
+       },
+       {
+        "text": ", specifiers de "
+       },
+       {
+        "text": "strftime",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/c/chrono/strftime"
+        }
+       },
+       {
+        "text": " como os do POSIX"
+       }
+      ],
+      [
+       {
+        "text": "do C++: "
+       },
+       {
+        "text": "inline",
+        "code": true
+       },
+       {
+        "text": ", declarações misturadas com código, declarações na init-clause do loop for, comentários "
+       },
+       {
+        "text": "//",
+        "code": true
+       },
+       {
+        "text": ", universal character names no código-fonte"
+       }
+      ],
+      [
+       {
+        "text": "removidos as funções implícitas e o "
+       },
+       {
+        "text": "int",
+        "code": true
+       },
+       {
+        "text": " implícito"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-history.Standard_C.11",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "2001: Technical corrigendum 1 (ISO/IEC 9899:1999/Cor.1:2001)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-history.Standard_C.12",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "11 defeitos corrigidos",
+        "link": {
+         "url": "https://open-std.org/JTC1/SC22/WG14/www/docs/9899tc1/."
+        }
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-language-history.Standard_C.13",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "2004: Technical corrigendum 2 (ISO/IEC 9899:1999/Cor.2:2004)"
+       }
+      ],
+      [
+       {
+        "text": "2004: Unicode TR (ISO/IEC TR 19769:2004) ("
+       },
+       {
+        "text": "loja da ISO",
+        "link": {
+         "url": "https://www.iso.org/iso/iso_catalogue/catalogue_tc/catalogue_detail.htm?csnumber=33907"
+        }
+       },
+       {
+        "text": ") ("
+       },
+       {
+        "text": "N1040",
+        "link": {
+         "url": "https://open-std.org/JTC1/SC22/WG14/www/docs/n1040.pdf"
+        }
+       },
+       {
+        "text": ", rascunho de 7 de novembro de 2003)"
+       }
+      ],
+      [
+       {
+        "text": "2007: Technical corrigendum 3 (ISO/IEC 9899:1999/Cor.3:2007) ("
+       },
+       {
+        "text": "N1256",
+        "link": {
+         "url": "https://open-std.org/JTC1/SC22/WG14/www/docs/n1256.pdf"
+        }
+       },
+       {
+        "text": ", rascunho de 7 de setembro de 2007)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-history.Standard_C.14",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "gets",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/c/io/gets"
+        }
+       },
+       {
+        "text": " declarada obsoleta"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-language-history.Standard_C.15",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "2007: Bounds-checking interfaces TR (ISO/IEC TR 24731-1:2007) ("
+       },
+       {
+        "text": "loja da ISO",
+        "link": {
+         "url": "https://www.iso.org/iso/catalogue_detail.htm?csnumber=38841"
+        }
+       },
+       {
+        "text": ") ("
+       },
+       {
+        "text": "N1225",
+        "link": {
+         "url": "https://open-std.org/JTC1/SC22/WG14/www/docs/n1225.pdf"
+        }
+       },
+       {
+        "text": ", rascunho de 28 de março de 2007)"
+       }
+      ],
+      [
+       {
+        "text": "2008: Embedded TR (ISO/IEC TR 18037:2008) ("
+       },
+       {
+        "text": "loja da ISO",
+        "link": {
+         "url": "https://www.iso.org/iso/catalogue_detail.htm?csnumber=51126"
+        }
+       },
+       {
+        "text": ") ("
+       },
+       {
+        "text": "N1021",
+        "link": {
+         "url": "https://open-std.org/JTC1/SC22/WG14/www/docs/n1021.pdf"
+        }
+       },
+       {
+        "text": ", rascunho de 24 de setembro de 2003)"
+       }
+      ],
+      [
+       {
+        "text": "2009: Decimal floating-point TR (ISO/IEC TR 24732:2009) ("
+       },
+       {
+        "text": "loja da ISO",
+        "link": {
+         "url": "https://www.iso.org/iso/catalogue_detail.htm?csnumber=38842"
+        }
+       },
+       {
+        "text": ") ("
+       },
+       {
+        "text": "N1241",
+        "link": {
+         "url": "https://open-std.org/JTC1/SC22/WG14/www/docs/n1241.pdf"
+        }
+       },
+       {
+        "text": ", rascunho de 5 de julho de 2007)"
+       }
+      ],
+      [
+       {
+        "text": "2009: Mathematical special functions TR (ISO/IEC TR 24747:2009) ("
+       },
+       {
+        "text": "loja da ISO",
+        "link": {
+         "url": "https://www.iso.org/iso/catalogue_detail.htm?csnumber=38857"
+        }
+       },
+       {
+        "text": ") ("
+       },
+       {
+        "text": "N1182",
+        "link": {
+         "url": "https://open-std.org/JTC1/SC22/WG14/www/docs/n1182.pdf"
+        }
+       },
+       {
+        "text": ", rascunho de 2 de agosto de 2006)"
+       }
+      ],
+      [
+       {
+        "text": "2010: Dynamic allocations functions TR (ISO/IEC TR 24731-2:2010) ("
+       },
+       {
+        "text": "loja da ISO",
+        "link": {
+         "url": "https://www.iso.org/iso/catalogue_detail.htm?csnumber=51678"
+        }
+       },
+       {
+        "text": ") ("
+       },
+       {
+        "text": "N1388",
+        "link": {
+         "url": "https://open-std.org/JTC1/SC22/WG14/www/docs/n1388.pdf"
+        }
+       },
+       {
+        "text": ", rascunho de 1º de junho de 2009)"
+       }
+      ],
+      [
+       {
+        "text": "2011: C11 (ISO/IEC 9899:2011) ("
+       },
+       {
+        "text": "loja da ISO",
+        "link": {
+         "url": "https://www.iso.org/iso/home/store/catalogue_tc/catalogue_detail.htm?csnumber=57853"
+        }
+       },
+       {
+        "text": ") ("
+       },
+       {
+        "text": "loja da ANSI",
+        "link": {
+         "url": "https://webstore.ansi.org/RecordDetail.aspx?sku=INCITS%2fISO%2fIEC+9899-2012#.UGCvLIHyaHM"
+        }
+       },
+       {
+        "text": ") ("
+       },
+       {
+        "text": "N1570",
+        "link": {
+         "url": "https://open-std.org/JTC1/SC22/WG14/www/docs/n1570.pdf"
+        }
+       },
+       {
+        "text": ", rascunho de 12 de abril de 2011)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-history.Standard_C.16",
+     "type": "list",
+     "listOrdered": true,
+     "listItems": [
+      [
+       {
+        "text": "memory model ciente de threads, "
+       },
+       {
+        "text": "<stdatomic.h>",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/c/thread#Atomic_operations"
+        }
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "<threads.h>",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/c/thread"
+        }
+       },
+       {
+        "text": ", funções type-generic, "
+       },
+       {
+        "text": "alignas",
+        "code": true
+       },
+       {
+        "text": "/"
+       },
+       {
+        "text": "alignof",
+        "code": true
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "noreturn",
+        "code": true
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "static_assert",
+        "code": true
+       },
+       {
+        "text": ", extensões de analisabilidade, extensões dos tipos complexos e imaginários, structs e unions anônimas, modo exclusivo de abertura de arquivo, "
+       },
+       {
+        "text": "quick_exit",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/c/program/quick_exit"
+        }
+       }
+      ],
+      [
+       {
+        "text": "removida "
+       },
+       {
+        "text": "gets",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/c/io/gets"
+        }
+       }
+      ],
+      [
+       {
+        "text": "do Bounds-checking interfaces TR: as bounds-checking interfaces,"
+       }
+      ],
+      [
+       {
+        "text": "do Unicode TR: "
+       },
+       {
+        "text": "char16_t",
+        "code": true
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "char32_t",
+        "code": true
+       },
+       {
+        "text": " e "
+       },
+       {
+        "text": "<uchar.h>",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/c/string/multibyte"
+        }
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-history.Standard_C.17",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "2012: Technical corrigendum 1 (ISO/IEC 9899:2011/Cor 1:2012) ("
+       },
+       {
+        "text": "loja da ISO",
+        "link": {
+         "url": "https://www.iso.org/iso/home/store/catalogue_tc/catalogue_detail.htm?csnumber=61717"
+        }
+       },
+       {
+        "text": ")"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-history.Standard_C.18",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Corrige o "
+       },
+       {
+        "text": "DR 411",
+        "link": {
+         "url": "https://open-std.org/JTC1/SC22/WG14/www/docs/n2244.htm#dr_411"
+        }
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-language-history.Standard_C.19",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "2013: Secure Coding Rules TS (ISO/IEC TS 17961:2013) ("
+       },
+       {
+        "text": "loja da ISO",
+        "link": {
+         "url": "https://www.iso.org/iso/catalogue_detail.htm?csnumber=61134"
+        }
+       },
+       {
+        "text": ") ("
+       },
+       {
+        "text": "N1718",
+        "link": {
+         "url": "https://open-std.org/JTC1/SC22/WG14/www/docs/n1718.pdf"
+        }
+       },
+       {
+        "text": ", 30 de maio de 2013)"
+       }
+      ],
+      [
+       {
+        "text": "2014: FP TS parte 1: Binary floating-point arithmetic (ISO/IEC TS 18661-1:2014) ("
+       },
+       {
+        "text": "loja da ISO",
+        "link": {
+         "url": "https://www.iso.org/iso/catalogue_detail.htm?csnumber=63146"
+        }
+       },
+       {
+        "text": ") ("
+       },
+       {
+        "text": "N1778",
+        "link": {
+         "url": "https://open-std.org/JTC1/SC22/WG14/www/docs/n1778.pdf"
+        }
+       },
+       {
+        "text": ", rascunho de 2013)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-history.Standard_C.20",
+     "type": "list",
+     "listOrdered": true,
+     "listItems": [
+      [
+       {
+        "text": "traz mudanças ao C11 (a maioria no Annex F) que cobrem todos os requisitos básicos e algumas recomendações da IEC 60559:2011 (o C11 se baseava na IEC 60559:1989)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-history.Standard_C.21",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "2015: FP TS parte 2: Decimal floating-point arithmetic (ISO/IEC TS 18661-2:2015) ("
+       },
+       {
+        "text": "loja da ISO",
+        "link": {
+         "url": "https://www.iso.org/iso/home/store/catalogue_ics/catalogue_detail_ics.htm?csnumber=68882"
+        }
+       },
+       {
+        "text": ") ("
+       },
+       {
+        "text": "N1912",
+        "link": {
+         "url": "https://open-std.org/JTC1/SC22/WG14/www/docs/n1912.pdf"
+        }
+       },
+       {
+        "text": ", rascunho de 2015)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-history.Standard_C.22",
+     "type": "list",
+     "listOrdered": true,
+     "listItems": [
+      [
+       {
+        "text": "traz mudanças ao C11 para atender a todos os requisitos, e a algumas recomendações básicas, da IEC 60559:2011 para aritmética decimal de ponto flutuante. Substitui a ISO/IEC TR 24732:2009."
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-history.Standard_C.23",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "2015: FP TS parte 3: Interchange and extended types (ISO/IEC TS 18661-3:2015) ("
+       },
+       {
+        "text": "loja da ISO",
+        "link": {
+         "url": "https://www.iso.org/iso/home/store/catalogue_tc/catalogue_detail.htm?csnumber=65615"
+        }
+       },
+       {
+        "text": ") ("
+       },
+       {
+        "text": "N1945",
+        "link": {
+         "url": "https://open-std.org/JTC1/SC22/WG14/www/docs/n1945.pdf"
+        }
+       },
+       {
+        "text": ", rascunho de 2015)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-history.Standard_C.24",
+     "type": "list",
+     "listOrdered": true,
+     "listItems": [
+      [
+       {
+        "text": "traz mudanças ao C11 para atender às recomendações da IEC 60559:2011 para os formatos estendidos de ponto flutuante e os formatos de intercâmbio, tanto aritméticos quanto não aritméticos."
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-history.Standard_C.25",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "2015: FP TS parte 4: Supplementary functions (ISO/IEC TS 18661-4:2015) ("
+       },
+       {
+        "text": "loja da ISO",
+        "link": {
+         "url": "https://www.iso.org/iso/home/store/catalogue_tc/catalogue_detail.htm?csnumber=65616"
+        }
+       },
+       {
+        "text": ") ("
+       },
+       {
+        "text": "N1950",
+        "link": {
+         "url": "https://open-std.org/JTC1/SC22/WG14/www/docs/n1950.pdf"
+        }
+       },
+       {
+        "text": ", rascunho de 2015)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-history.Standard_C.26",
+     "type": "list",
+     "listOrdered": true,
+     "listItems": [
+      [
+       {
+        "text": "traz mudanças ao C11 para atender a todas as operações matemáticas recomendadas pela IEC 60559:2011, incluindo trigonometria em unidades de π, raiz quadrada inversa, juros compostos etc."
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-history.Standard_C.27",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "2016: FP TS parte 5: Supplementary attributes (ISO/IEC TS 18661-5:2016) ("
+       },
+       {
+        "text": "loja da ISO",
+        "link": {
+         "url": "https://www.iso.org/iso/home/store/catalogue_tc/catalogue_detail.htm?csnumber=65617"
+        }
+       },
+       {
+        "text": ") ("
+       },
+       {
+        "text": "N2004",
+        "link": {
+         "url": "https://open-std.org/JTC1/SC22/WG14/www/docs/n2004.pdf"
+        }
+       },
+       {
+        "text": ", rascunho de 2016)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-history.Standard_C.28",
+     "type": "list",
+     "listOrdered": true,
+     "listItems": [
+      [
+       {
+        "text": "traz mudanças ao C11 para atender a todos os attributes suplementares (modelo de avaliação, tratamento de exceções, reprodutibilidade etc.) recomendados pela IEC 60559:2011"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-history.Standard_C.29",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "2018: C17 (ISO/IEC 9899:2018) ("
+       },
+       {
+        "text": "loja da ISO",
+        "link": {
+         "url": "https://www.iso.org/standard/74528.html"
+        }
+       },
+       {
+        "text": ") ("
+       },
+       {
+        "text": "rascunho final",
+        "link": {
+         "url": "https://files.lhmouse.com/standards/ISO%20C%20N2176.pdf"
+        }
+       },
+       {
+        "text": ")"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-history.Standard_C.30",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Artigo principal: C17",
+       "link": {
+        "url": "https://en.cppreference.com/w/c/17"
+       }
+      }
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-language-history.Standard_C.31",
+     "type": "table",
+     "tableHeaders": [
+      "Defect reports corrigidos no C17 (54 defeitos)"
+     ],
+     "tableRows": [
+      [
+       "DR 400\nDR 401\nDR 402\nDR 403\nDR 404\nDR 405\nDR 406\nDR 407\nDR 410\nDR 412\nDR 414\nDR 415\nDR 416\nDR 417\nDR 419\nDR 423\nDR 426\nDR 428\nDR 429\nDR 430\nDR 431\nDR 433\nDR 434\nDR 436\nDR 437\nDR 438\nDR 439\nDR 441\nDR 444\nDR 445\nDR 447\nDR 448\nDR 450\nDR 452\nDR 453\nDR 457\nDR 458\nDR 459\nDR 460\nDR 462\nDR 464\nDR 465\nDR 468\nDR 470\nDR 471\nDR 472\nDR 473\nDR 475\nDR 477\nDR 480\nDR 481\nDR 485\nDR 487\nDR 491"
+      ]
+     ]
+    },
+    {
+     "id": "c-language-history.Standard_C.32",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "2023: C23 (ISO/IEC 9899:2024). O C23 é a revisão atual da norma de C."
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-history.Standard_C.33",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Artigo principal: C23",
+       "link": {
+        "url": "https://en.cppreference.com/w/c/23"
+       }
+      }
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-language-history.Standard_C.34",
+     "type": "table",
+     "tableHeaders": [
+      "Defect reports corrigidos no C23 (? defeitos)"
+     ],
+     "tableRows": [
+      [
+       "DR 440\nDR 432\nDR 467\nDR 476\nDR 482\nDR 488\nDR 489\nDR 494\nDR 496\nDR 497\nDR 499\nDR 500\nDR 501"
+      ]
+     ]
+    },
+    {
+     "id": "c-language-history.Future_development.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "O que vem pela frente"
+      }
+     ]
+    },
+    {
+     "id": "c-language-history.Future_development.1",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Parallelism TS (rascunho "
+       },
+       {
+        "text": "N2017",
+        "link": {
+         "url": "https://open-std.org/JTC1/SC22/WG14/www/docs/n2017.pdf"
+        }
+       },
+       {
+        "text": ", 2016-03-10)"
+       }
+      ],
+      [
+       {
+        "text": "Transactional Memory TS (rascunho "
+       },
+       {
+        "text": "N1961",
+        "link": {
+         "url": "https://open-std.org/JTC1/SC22/WG14/www/docs/n1961.pdf"
+        }
+       },
+       {
+        "text": ", 2015-09-23)"
+       }
+      ],
+      [
+       {
+        "text": "C (último rascunho, "
+       },
+       {
+        "text": "n3435",
+        "link": {
+         "url": "https://open-std.org/JTC1/SC22/WG14/www/docs/n3435.pdf"
+        }
+       },
+       {
+        "text": ", 2025-01-03)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-history.Future_development.2",
+     "type": "list",
+     "listOrdered": true,
+     "listItems": [
+      [
+       {
+        "text": "Lista das questões que não receberam o status de DR: ("
+       },
+       {
+        "text": "N2556",
+        "link": {
+         "url": "https://open-std.org/JTC1/SC22/WG14/www/docs/n2556.pdf"
+        }
+       },
+       {
+        "text": ", 2020-08-02)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-history.Future_development.3",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Artigo principal: C29 ?"
+      }
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-language-history.Future_development.4",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Próxima grande revisão da norma da linguagem C"
+      }
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-language-history.See_also.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Veja também"
+      }
+     ]
+    },
+    {
+     "id": "c-language-history.See_also.1",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Documentação de C++",
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/language/history"
+        }
+       },
+       {
+        "text": " sobre a história do C++"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-history.External_links.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Links externos"
+      }
+     ],
+     "collapsed": true
+    },
+    {
+     "id": "c-language-history.External_links.1",
+     "type": "table",
+     "tableRows": [
+      [
+       "1.",
+       "The Development of the C Language, de Dennis M. Ritchie"
+      ],
+      [
+       "2.",
+       "Rationale da norma C99"
+      ]
+     ]
+    }
+   ],
+   "sourceUrl": "https://en.cppreference.com/w/c/language/history"
+  },
+  {
+   "id": "c-language-conformance",
+   "order": 3,
+   "title": "Conformidade",
+   "estimatedMin": 3,
+   "blocks": [
+    {
+     "id": "c-language-conformance.intro.0",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "A conformidade tem uma definição em três partes:"
+      }
+     ]
+    },
+    {
+     "id": "c-language-conformance.intro.1",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "strictly conforming program (programa estritamente conforme) - usa só construções da linguagem bem definidas, isto é, construções com um único comportamento. Exclui unspecified, undefined e implementation-defined behavior, e não ultrapassa nenhum limite mínimo de implementação."
+       }
+      ],
+      [
+       {
+        "text": "conforming program (programa conforme) - aceito por uma implementação conforme."
+       }
+      ],
+      [
+       {
+        "text": "conforming implementation (implementação conforme) -"
+       }
+      ],
+      [
+       {
+        "text": "– Uma implementação hospedada (hosted) conforme deve aceitar qualquer strictly conforming program."
+       }
+      ],
+      [
+       {
+        "text": "– Uma implementação independente (freestanding) conforme deve aceitar qualquer strictly conforming program em que o uso dos recursos especificados na cláusula da biblioteca (cláusula 7) se limite ao conteúdo dos headers freestanding da biblioteca padrão (veja abaixo)."
+       }
+      ],
+      [
+       {
+        "text": "– Uma implementação conforme pode ter extensões (incluindo funções de biblioteca adicionais), desde que elas não alterem o comportamento de nenhum strictly conforming program."
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-conformance.Explanation.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Explicação"
+      }
+     ]
+    },
+    {
+     "id": "c-language-conformance.Explanation.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "A norma não define nenhum limite mínimo de implementação para translation units. Um ambiente hospedado (hosted) tem sistema operacional; um ambiente independente (freestanding), não. Um programa que roda num ambiente hospedado pode usar todos os recursos descritos na cláusula da biblioteca (cláusula 7); um programa que roda num ambiente independente pode usar um subconjunto dos recursos da biblioteca, exigido pela cláusula 4."
+      }
+     ]
+    },
+    {
+     "id": "c-language-conformance.Freestanding_standard_library_headers.0",
+     "type": "heading",
+     "headingLevel": 4,
+     "segments": [
+      {
+       "text": "Headers freestanding da biblioteca padrão"
+      }
+     ]
+    },
+    {
+     "id": "c-language-conformance.Freestanding_standard_library_headers.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Uma implementação freestanding deve fornecer todos os recursos da biblioteca padrão de todos os headers totalmente freestanding."
+      }
+     ]
+    },
+    {
+     "id": "c-language-conformance.Freestanding_standard_library_headers.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Alguns headers da biblioteca padrão são freestanding sob condição. (desde C23)"
+      }
+     ]
+    },
+    {
+     "id": "c-language-conformance.Freestanding_standard_library_headers.3",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Se a implementação predefine a macro "
+       },
+       {
+        "text": "__STDC_IEC_60559_BFP__",
+        "code": true
+       },
+       {
+        "text": " ou "
+       },
+       {
+        "text": "__STDC_IEC_60559_DFP__",
+        "code": true
+       },
+       {
+        "text": ", então "
+       },
+       {
+        "text": "<math.h>",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/c/numeric/math"
+        }
+       },
+       {
+        "text": " e "
+       },
+       {
+        "text": "<fenv.h>",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/c/numeric/fenv"
+        }
+       },
+       {
+        "text": " são headers totalmente freestanding. No entanto, o comportamento das funções desses headers só precisa ser bem definido num ambiente freestanding se o programa não põe o estado do pragma "
+       },
+       {
+        "text": "FENV_ACCESS",
+        "code": true,
+        "link": {
+         "workId": "linguagem-c-preprocessador",
+         "sectionId": "c-preprocessor-impl",
+         "blockId": "c-preprocessor-impl.Standard_pragmas.0"
+        }
+       },
+       {
+        "text": " em "
+       },
+       {
+        "text": "ON",
+        "code": true
+       },
+       {
+        "text": "."
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-conformance.Freestanding_standard_library_headers.4",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Alguns headers da biblioteca padrão são parcialmente freestanding."
+      }
+     ]
+    },
+    {
+     "id": "c-language-conformance.Freestanding_standard_library_headers.5",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Em "
+       },
+       {
+        "text": "<stdlib.h>",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/c/program"
+        }
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "memalignment",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/c/program/memalignment"
+        }
+       },
+       {
+        "text": " é freestanding. Além disso, quando "
+       },
+       {
+        "text": "__STDC_IEC_60559_BFP__",
+        "code": true
+       },
+       {
+        "text": " ou "
+       },
+       {
+        "text": "__STDC_IEC_60559_DFP__",
+        "code": true
+       },
+       {
+        "text": " estão predefinidas, as funções de conversão numérica ("
+       },
+       {
+        "text": "atoX",
+        "code": true
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "strtoX",
+        "code": true
+       },
+       {
+        "text": " e "
+       },
+       {
+        "text": "strfromX",
+        "code": true
+       },
+       {
+        "text": ") também são freestanding, e o comportamento delas só precisa ser bem definido num ambiente freestanding se o programa não põe o estado do pragma "
+       },
+       {
+        "text": "FENV_ACCESS",
+        "code": true,
+        "link": {
+         "workId": "linguagem-c-preprocessador",
+         "sectionId": "c-preprocessor-impl",
+         "blockId": "c-preprocessor-impl.Standard_pragmas.0"
+        }
+       },
+       {
+        "text": " em "
+       },
+       {
+        "text": "ON",
+        "code": true
+       },
+       {
+        "text": ". Nenhum outro componente de "
+       },
+       {
+        "text": "<stdlib.h>",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/c/program"
+        }
+       },
+       {
+        "text": " precisa ser fornecido por uma implementação freestanding."
+       }
+      ],
+      [
+       {
+        "text": "Em "
+       },
+       {
+        "text": "<string.h>",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/c/string/byte"
+        }
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "strdup",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/c/string/byte/strdup"
+        }
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "strndup",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/c/string/byte/strndup"
+        }
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "strcoll",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/c/string/byte/strcoll"
+        }
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "strxfrm",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/c/string/byte/strxfrm"
+        }
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "strtok",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/c/string/byte/strtok"
+        }
+       },
+       {
+        "text": " e "
+       },
+       {
+        "text": "strerror",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/c/string/byte/strerror"
+        }
+       },
+       {
+        "text": " não precisam ser fornecidas por uma implementação freestanding."
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-conformance.Freestanding_standard_library_headers.6",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Headers da biblioteca padrão totalmente freestanding"
+       }
+      ],
+      [
+       {
+        "text": "<float.h>",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/c/types/limits#Limits_of_floating-point_types"
+        }
+       },
+       {
+        "text": " – "
+       },
+       {
+        "text": "Limites dos tipos de ponto flutuante",
+        "link": {
+         "url": "https://en.cppreference.com/w/c/types/limits#Limits_of_floating-point_types"
+        }
+       }
+      ],
+      [
+       {
+        "text": "<iso646.h>",
+        "code": true,
+        "link": {
+         "workId": "linguagem-c-basicos",
+         "sectionId": "c-language-operator_alternative"
+        }
+       },
+       {
+        "text": " (desde C95) – "
+       },
+       {
+        "text": "Grafias alternativas dos operadores",
+        "link": {
+         "workId": "linguagem-c-basicos",
+         "sectionId": "c-language-operator_alternative"
+        }
+       }
+      ],
+      [
+       {
+        "text": "<limits.h>",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/c/types/limits"
+        }
+       },
+       {
+        "text": " – "
+       },
+       {
+        "text": "Faixas dos tipos inteiros",
+        "link": {
+         "url": "https://en.cppreference.com/w/c/types/limits"
+        }
+       }
+      ],
+      [
+       {
+        "text": "<stdalign.h>",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/c/types"
+        }
+       },
+       {
+        "text": " (desde C11) – macros de conveniência "
+       },
+       {
+        "text": "alignas",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/c/types"
+        }
+       },
+       {
+        "text": " "
+       },
+       {
+        "text": "e",
+        "link": {
+         "url": "https://en.cppreference.com/w/c/types"
+        }
+       },
+       {
+        "text": " "
+       },
+       {
+        "text": "alignof",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/c/types"
+        }
+       }
+      ],
+      [
+       {
+        "text": "<stdarg.h>",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/c/variadic"
+        }
+       },
+       {
+        "text": " – "
+       },
+       {
+        "text": "Argumentos variáveis",
+        "link": {
+         "url": "https://en.cppreference.com/w/c/variadic"
+        }
+       }
+      ],
+      [
+       {
+        "text": "<stdbool.h>",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/c/types"
+        }
+       },
+       {
+        "text": " (desde C99) – "
+       },
+       {
+        "text": "Macros do tipo booleano",
+        "link": {
+         "url": "https://en.cppreference.com/w/c/types"
+        }
+       }
+      ],
+      [
+       {
+        "text": "<stddef.h>",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/c/types"
+        }
+       },
+       {
+        "text": " – "
+       },
+       {
+        "text": "Definições de macros comuns",
+        "link": {
+         "url": "https://en.cppreference.com/w/c/types"
+        }
+       }
+      ],
+      [
+       {
+        "text": "<stdint.h>",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/c/types/integer"
+        }
+       },
+       {
+        "text": " (desde C99) – "
+       },
+       {
+        "text": "Tipos inteiros de largura fixa",
+        "link": {
+         "url": "https://en.cppreference.com/w/c/types/integer"
+        }
+       }
+      ],
+      [
+       {
+        "text": "<stdnoreturn.h>",
+        "code": true,
+        "link": {
+         "workId": "linguagem-c-funcoes",
+         "sectionId": "c-language-_Noreturn"
+        }
+       },
+       {
+        "text": " (desde C11) – macro de conveniência "
+       },
+       {
+        "text": "noreturn",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/c/types"
+        }
+       }
+      ],
+      [
+       {
+        "text": "<stdbit.h>",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/c/numeric#Bit_manipulation"
+        }
+       },
+       {
+        "text": " (desde C23) – Macros para trabalhar com a representação em bytes e bits dos tipos"
+       }
+      ],
+      [
+       {
+        "text": "Headers da biblioteca padrão totalmente freestanding sob condição"
+       }
+      ],
+      [
+       {
+        "text": "<fenv.h>",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/c/numeric/fenv"
+        }
+       },
+       {
+        "text": " (desde C23) – "
+       },
+       {
+        "text": "Ambiente de ponto flutuante",
+        "link": {
+         "url": "https://en.cppreference.com/w/c/numeric/fenv"
+        }
+       }
+      ],
+      [
+       {
+        "text": "<math.h>",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/c/numeric/math"
+        }
+       },
+       {
+        "text": " (desde C23) – "
+       },
+       {
+        "text": "Funções matemáticas comuns",
+        "link": {
+         "url": "https://en.cppreference.com/w/c/numeric/math"
+        }
+       }
+      ],
+      [
+       {
+        "text": "Headers da biblioteca padrão parcialmente freestanding"
+       }
+      ],
+      [
+       {
+        "text": "<stdlib.h>",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/c/program"
+        }
+       },
+       {
+        "text": " (desde C23) – Utilitários gerais: "
+       },
+       {
+        "text": "gerenciamento de memória",
+        "link": {
+         "url": "https://en.cppreference.com/w/c/memory"
+        }
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "utilitários de programa",
+        "link": {
+         "url": "https://en.cppreference.com/w/c/program"
+        }
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "conversões de strings",
+        "link": {
+         "url": "https://en.cppreference.com/w/c/string"
+        }
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "números aleatórios",
+        "link": {
+         "url": "https://en.cppreference.com/w/c/numeric/random"
+        }
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "algoritmos",
+        "link": {
+         "url": "https://en.cppreference.com/w/c/algorithm"
+        }
+       }
+      ],
+      [
+       {
+        "text": "<string.h>",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/c/string/byte"
+        }
+       },
+       {
+        "text": " (desde C23) – "
+       },
+       {
+        "text": "Tratamento de strings",
+        "link": {
+         "url": "https://en.cppreference.com/w/c/string/byte"
+        }
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-conformance.References.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Referências"
+      }
+     ],
+     "collapsed": true
+    },
+    {
+     "id": "c-language-conformance.References.1",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Norma C23 (ISO/IEC 9899:2024):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-conformance.References.2",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "4 Conformance (p: 9-10)"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-language-conformance.References.3",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Norma C17 (ISO/IEC 9899:2018):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-conformance.References.4",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "4 Conformance (p: 4)"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-language-conformance.References.5",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Norma C11 (ISO/IEC 9899:2011):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-conformance.References.6",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "4 Conformance (p: 8-9)"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-language-conformance.References.7",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Norma C99 (ISO/IEC 9899:1999):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-conformance.References.8",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "4 Conformance (p: 7-8)"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-language-conformance.References.9",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Norma C89/C90 (ISO/IEC 9899:1990):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-conformance.References.10",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "1.7 Compliance"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-language-conformance.See_also.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Veja também"
+      }
+     ]
+    },
+    {
+     "id": "c-language-conformance.See_also.1",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Documentação de C++",
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/freestanding"
+        }
+       },
+       {
+        "text": " sobre implementações freestanding e hosted"
+       }
+      ]
+     ]
+    }
+   ],
+   "sourceUrl": "https://en.cppreference.com/w/c/language/conformance"
+  },
+  {
+   "id": "c-language-asm",
+   "order": 4,
+   "title": "Assembly embutido",
+   "estimatedMin": 2,
+   "blocks": [
+    {
+     "id": "c-language-asm.intro.0",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "O assembly embutido (em geral introduzido pela palavra-chave "
+      },
+      {
+       "text": "asm",
+       "code": true
+      },
+      {
+       "text": ") permite embutir código-fonte em linguagem assembly dentro de um programa em C."
+      }
+     ]
+    },
+    {
+     "id": "c-language-asm.intro.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Ao contrário do C++, em C o assembly embutido é tratado como extensão. Ele tem suporte condicional e é implementation-defined: pode não existir e, mesmo quando a implementação o oferece, não tem um significado fixo."
+      }
+     ]
+    },
+    {
+     "id": "c-language-asm.Syntax.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Sintaxe"
+      }
+     ]
+    },
+    {
+     "id": "c-language-asm.Syntax.1",
+     "type": "code",
+     "language": "c",
+     "codeContent": "asm ( string_literal ) ;"
+    },
+    {
+     "id": "c-language-asm.Explanation.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Explicação"
+      }
+     ]
+    },
+    {
+     "id": "c-language-asm.Explanation.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Esse tipo de sintaxe de assembly embutido é aceito pela norma do C++ e, em C++, se chama asm-declaration. A "
+      },
+      {
+       "text": "string_literal",
+       "code": true
+      },
+      {
+       "text": " costuma ser um programa curto escrito em linguagem assembly, executado sempre que essa declaração é executada. Compiladores de C diferentes têm regras muito diferentes para asm-declarations, e convenções diferentes para a interação com o código C em volta."
+      }
+     ]
+    },
+    {
+     "id": "c-language-asm.Explanation.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "A asm-declaration pode aparecer dentro de um bloco (o corpo de uma função ou outro compound statement) e, como todas as outras declarações, também pode aparecer fora de um bloco."
+      }
+     ]
+    },
+    {
+     "id": "c-language-asm.Notes.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Notas"
+      }
+     ]
+    },
+    {
+     "id": "c-language-asm.Notes.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "O MSVC não aceita assembly embutido nos processadores ARM e x64, e nos processadores x86 só aceita a forma introduzida por "
+      },
+      {
+       "text": "__asm",
+       "code": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "id": "c-language-asm.Notes.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Ao compilar no modo ISO C com o GCC ou o Clang (por exemplo, com a opção "
+      },
+      {
+       "text": "-std=c11",
+       "code": true
+      },
+      {
+       "text": "), deve-se usar "
+      },
+      {
+       "text": "__asm__",
+       "code": true
+      },
+      {
+       "text": " no lugar de "
+      },
+      {
+       "text": "asm",
+       "code": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "id": "c-language-asm.Examples.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Exemplos"
+      }
+     ]
+    },
+    {
+     "id": "c-language-asm.Examples.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Mostra dois tipos de sintaxe de assembly embutido oferecidos pelo compilador GCC. Este programa só funciona corretamente na plataforma x86-64 com Linux. Note que o \"assembly embutido padrão\" também é tratado como extensão na norma de C."
+      }
+     ]
+    },
+    {
+     "id": "c-language-asm.Examples.2",
+     "type": "code",
+     "language": "c",
+     "codeContent": "#include <stdio.h>\n\nextern int func(void);\n// the definition of func is written in assembly language\n__asm__(\".globl func\\n\\t\"\n        \".type func, @function\\n\\t\"\n        \"func:\\n\\t\"\n        \".cfi_startproc\\n\\t\"\n        \"movl $7, %eax\\n\\t\"\n        \"ret\\n\\t\"\n        \".cfi_endproc\");\n\nint main(void)\n{\n    int n = func();\n    // gcc's extended inline assembly\n    __asm__ (\"leal (%0,%0,4),%0\"\n           : \"=r\" (n)\n           : \"0\" (n));\n    printf(\"7*5 = %d\\n\", n);\n    fflush(stdout); // flush is intentional\n\n    // standard inline assembly in C++\n    __asm__ (\"movq $60, %rax\\n\\t\" // the exit syscall number on Linux\n             \"movq $2,  %rdi\\n\\t\" // this program returns 2\n             \"syscall\");\n}",
+     "runnable": true
+    },
+    {
+     "id": "c-language-asm.Examples.3",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Saída:"
+      }
+     ]
+    },
+    {
+     "id": "c-language-asm.Examples.4",
+     "type": "code",
+     "language": "text",
+     "codeContent": "7*5 = 35"
+    },
+    {
+     "id": "c-language-asm.References.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Referências"
+      }
+     ],
+     "collapsed": true
+    },
+    {
+     "id": "c-language-asm.References.1",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Norma C23 (ISO/IEC 9899:2024):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-asm.References.2",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "J.5.10 The asm keyword (p: TBD)"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-language-asm.References.3",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Norma C17 (ISO/IEC 9899:2018):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-asm.References.4",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "J.5.10 The asm keyword (p: 422)"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-language-asm.References.5",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Norma C11 (ISO/IEC 9899:2011):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-asm.References.6",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "J.5.10 The asm keyword (p: 580)"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-language-asm.References.7",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Norma C99 (ISO/IEC 9899:1999):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-asm.References.8",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "J.5.10 The asm keyword (p: 512)"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-language-asm.References.9",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Norma C89/C90 (ISO/IEC 9899:1990):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-asm.References.10",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "G.5.10 The asm keyword"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-language-asm.See_also.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Veja também"
+      }
+     ]
+    },
+    {
+     "id": "c-language-asm.See_also.1",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Documentação de C++",
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/language/asm"
+        }
+       },
+       {
+        "text": " sobre a declaração "
+       },
+       {
+        "text": "asm",
+        "code": true
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-asm.External_links.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Links externos"
+      }
+     ],
+     "collapsed": true
+    },
+    {
+     "id": "c-language-asm.External_links.1",
+     "type": "table",
+     "tableRows": [
+      [
+       "1.",
+       "GCC Inline Assembly HOWTO"
+      ],
+      [
+       "2.",
+       "IBM XL C/C++ Inline Assembly"
+      ],
+      [
+       "3.",
+       "Intel C++ Inline Assembly"
+      ],
+      [
+       "4.",
+       "Visual Studio Inline Assembler"
+      ],
+      [
+       "5.",
+       "Sun Studio 12 Asm Statements"
+      ],
+      [
+       "6.",
+       "Inline assembly for Itanium-based HP-UX"
+      ]
+     ]
+    }
+   ],
+   "sourceUrl": "https://en.cppreference.com/w/c/language/asm"
+  },
+  {
+   "id": "c-language-analyzability",
+   "order": 5,
+   "title": "Analisabilidade",
+   "estimatedMin": 2,
+   "blocks": [
+    {
+     "id": "c-language-analyzability.intro.0",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Esta extensão opcional da linguagem C limita os resultados possíveis da execução de algumas formas de undefined behavior, o que torna mais eficaz a análise estática desses programas. A analisabilidade só está garantidamente ativa se o compilador define a "
+      },
+      {
+       "text": "macro constante predefinida",
+       "link": {
+        "workId": "linguagem-c-preprocessador",
+        "sectionId": "c-preprocessor-replace"
+       }
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": "__STDC_ANALYZABLE__",
+       "code": true
+      },
+      {
+       "text": " (C11)."
+      }
+     ]
+    },
+    {
+     "id": "c-language-analyzability.intro.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Se o compilador tem analisabilidade, toda construção da linguagem ou da biblioteca cujo comportamento é indefinido é classificada ainda entre critical e bounded undefined behavior, e o comportamento de todos os casos de bounded UB fica limitado como especificado abaixo."
+      }
+     ]
+    },
+    {
+     "id": "c-language-analyzability.Critical_undefined_behavior.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Critical undefined behavior"
+      }
+     ]
+    },
+    {
+     "id": "c-language-analyzability.Critical_undefined_behavior.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Critical UB é o undefined behavior que pode fazer uma escrita na memória, ou uma leitura volatile da memória, fora dos limites de qualquer objeto. Um programa com critical undefined behavior pode ser vulnerável a explorações de segurança."
+      }
+     ]
+    },
+    {
+     "id": "c-language-analyzability.Critical_undefined_behavior.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Só estes undefined behaviors são critical:"
+      }
+     ]
+    },
+    {
+     "id": "c-language-analyzability.Critical_undefined_behavior.3",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "acesso a um objeto fora do "
+       },
+       {
+        "text": "lifetime",
+        "link": {
+         "workId": "linguagem-c-basicos",
+         "sectionId": "c-language-lifetime"
+        }
+       },
+       {
+        "text": " dele (por exemplo, por um dangling pointer)"
+       }
+      ],
+      [
+       {
+        "text": "escrita num objeto cujas declarações não são "
+       },
+       {
+        "text": "compatíveis",
+        "link": {
+         "workId": "linguagem-c-basicos",
+         "sectionId": "c-language-type",
+         "blockId": "c-language-type.Compatible_types.0"
+        }
+       }
+      ],
+      [
+       {
+        "text": "chamada de função por um ponteiro para função cujo tipo não é "
+       },
+       {
+        "text": "compatível",
+        "link": {
+         "workId": "linguagem-c-basicos",
+         "sectionId": "c-language-type",
+         "blockId": "c-language-type.Compatible_types.0"
+        }
+       },
+       {
+        "text": " com o tipo da função apontada"
+       }
+      ],
+      [
+       {
+        "text": "uma "
+       },
+       {
+        "text": "expressão lvalue",
+        "link": {
+         "workId": "linguagem-c-expressoes",
+         "sectionId": "c-language-value_category"
+        }
+       },
+       {
+        "text": " é avaliada, mas não designa um objeto"
+       }
+      ],
+      [
+       {
+        "text": "tentativa de modificar uma "
+       },
+       {
+        "text": "string literal",
+        "link": {
+         "workId": "linguagem-c-expressoes",
+         "sectionId": "c-language-string_literal"
+        }
+       }
+      ],
+      [
+       {
+        "text": "desreferenciar",
+        "link": {
+         "workId": "linguagem-c-expressoes",
+         "sectionId": "c-language-operator_member_access"
+        }
+       },
+       {
+        "text": " um ponteiro inválido (nulo, indeterminado etc.) ou "
+       },
+       {
+        "text": "past-the-end",
+        "link": {
+         "workId": "linguagem-c-expressoes",
+         "sectionId": "c-language-operator_arithmetic"
+        }
+       }
+      ],
+      [
+       {
+        "text": "modificação de um "
+       },
+       {
+        "text": "objeto const",
+        "link": {
+         "workId": "linguagem-c-declaracoes",
+         "sectionId": "c-language-const"
+        }
+       },
+       {
+        "text": " por um ponteiro não const"
+       }
+      ],
+      [
+       {
+        "text": "chamada de uma função ou macro da biblioteca padrão com um argumento inválido"
+       }
+      ],
+      [
+       {
+        "text": "chamada de uma função variadic da biblioteca padrão com um argumento de tipo inesperado (por exemplo, chamar "
+       },
+       {
+        "text": "printf",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/c/io/fprintf"
+        }
+       },
+       {
+        "text": " com um argumento cujo tipo não corresponde ao conversion specifier)"
+       }
+      ],
+      [
+       {
+        "text": "longjmp",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/c/program/longjmp"
+        }
+       },
+       {
+        "text": " sem um "
+       },
+       {
+        "text": "setjmp",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/c/program/setjmp"
+        }
+       },
+       {
+        "text": " acima no scope de chamada, entre threads ou de dentro do scope de um tipo VM."
+       }
+      ],
+      [
+       {
+        "text": "qualquer uso do ponteiro que foi desalocado por "
+       },
+       {
+        "text": "free",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/c/memory/free"
+        }
+       },
+       {
+        "text": " ou "
+       },
+       {
+        "text": "realloc",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/c/memory/realloc"
+        }
+       }
+      ],
+      [
+       {
+        "text": "qualquer função de biblioteca de "
+       },
+       {
+        "text": "string",
+        "link": {
+         "url": "https://en.cppreference.com/w/c/string/byte"
+        }
+       },
+       {
+        "text": " ou de "
+       },
+       {
+        "text": "wide string",
+        "link": {
+         "url": "https://en.cppreference.com/w/c/string/wide"
+        }
+       },
+       {
+        "text": " que acessa um array fora dos limites"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-analyzability.Bounded_undefined_behavior.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Bounded undefined behavior"
+      }
+     ]
+    },
+    {
+     "id": "c-language-analyzability.Bounded_undefined_behavior.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Bounded UB é o undefined behavior que não pode fazer uma escrita ilegal na memória, embora possa provocar um trap e produzir ou guardar valores indeterminados."
+      }
+     ]
+    },
+    {
+     "id": "c-language-analyzability.Bounded_undefined_behavior.2",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Todo undefined behavior que não está na lista dos critical é bounded, incluindo"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-analyzability.Bounded_undefined_behavior.3",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "data races entre threads"
+       }
+      ],
+      [
+       {
+        "text": "uso de "
+       },
+       {
+        "text": "valores indeterminados",
+        "link": {
+         "workId": "linguagem-c-inicializacao",
+         "sectionId": "c-language-initialization"
+        }
+       },
+       {
+        "text": " com automatic storage duration"
+       }
+      ],
+      [
+       {
+        "text": "violações de "
+       },
+       {
+        "text": "strict aliasing",
+        "link": {
+         "workId": "linguagem-c-basicos",
+         "sectionId": "c-language-object",
+         "blockId": "c-language-object.Strict_aliasing.0"
+        }
+       }
+      ],
+      [
+       {
+        "text": "acesso a objeto "
+       },
+       {
+        "text": "desalinhado",
+        "link": {
+         "workId": "linguagem-c-basicos",
+         "sectionId": "c-language-object"
+        }
+       }
+      ],
+      [
+       {
+        "text": "overflow de inteiro com sinal"
+       }
+      ],
+      [
+       {
+        "text": "side effects unsequenced",
+        "link": {
+         "workId": "linguagem-c-expressoes",
+         "sectionId": "c-language-eval_order"
+        }
+       },
+       {
+        "text": " que modificam o mesmo escalar, ou que modificam e leem o mesmo escalar"
+       }
+      ],
+      [
+       {
+        "text": "overflow na "
+       },
+       {
+        "text": "conversão",
+        "link": {
+         "workId": "linguagem-c-expressoes",
+         "sectionId": "c-language-conversion"
+        }
+       },
+       {
+        "text": " de ponto flutuante para inteiro ou de ponteiro para inteiro"
+       }
+      ],
+      [
+       {
+        "text": "deslocamento de bits",
+        "link": {
+         "workId": "linguagem-c-expressoes",
+         "sectionId": "c-language-operator_arithmetic"
+        }
+       },
+       {
+        "text": " por uma quantidade negativa ou grande demais"
+       }
+      ],
+      [
+       {
+        "text": "divisão inteira",
+        "link": {
+         "workId": "linguagem-c-expressoes",
+         "sectionId": "c-language-operator_arithmetic"
+        }
+       },
+       {
+        "text": " por zero"
+       }
+      ],
+      [
+       {
+        "text": "uso de uma expressão void"
+       }
+      ],
+      [
+       {
+        "text": "atribuição",
+        "link": {
+         "workId": "linguagem-c-expressoes",
+         "sectionId": "c-language-operator_assignment"
+        }
+       },
+       {
+        "text": " direta ou "
+       },
+       {
+        "text": "memcpy",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/c/string/byte/memcpy"
+        }
+       },
+       {
+        "text": " de objetos com sobreposição inexata"
+       }
+      ],
+      [
+       {
+        "text": "violações de "
+       },
+       {
+        "text": "restrict",
+        "link": {
+         "workId": "linguagem-c-declaracoes",
+         "sectionId": "c-language-restrict"
+        }
+       }
+      ],
+      [
+       {
+        "text": "etc.: TODO undefined behavior que não está na lista dos critical."
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-language-analyzability.Notes.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Notas"
+      }
+     ]
+    },
+    {
+     "id": "c-language-analyzability.Notes.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "O bounded undefined behavior desativa certas otimizações: compilar com a analisabilidade ativa preserva a causalidade do código-fonte, que, fora isso, o undefined behavior "
+      },
+      {
+       "text": "pode violar",
+       "link": {
+        "workId": "linguagem-c-basicos",
+        "sectionId": "c-language-as_if"
+       }
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "id": "c-language-analyzability.Notes.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "A extensão de analisabilidade permite, como uma forma de implementation-defined behavior, que o "
+      },
+      {
+       "text": "runtime constraint handler",
+       "link": {
+        "url": "https://en.cppreference.com/w/c/error/set_constraint_handler_s"
+       }
+      },
+      {
+       "text": " seja chamado quando ocorre um trap."
+      }
+     ]
+    },
+    {
+     "id": "c-language-analyzability.References.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Referências"
+      }
+     ],
+     "collapsed": true
+    },
+    {
+     "id": "c-language-analyzability.References.1",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Norma C11 (ISO/IEC 9899:2011):"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "c-language-analyzability.References.2",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "6.10.8.3/1 Conditional feature macros (p: 177)"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "c-language-analyzability.References.3",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Annex L Analyzability (p: 652-653)"
+       }
+      ]
+     ],
+     "indent": 1
+    }
+   ],
+   "sourceUrl": "https://en.cppreference.com/w/c/language/analyzability"
+  },
+  {
+   "id": "exercicios-diversos",
+   "order": 6,
+   "title": "Exercícios",
+   "estimatedMin": 1,
+   "blocks": [
+    {
+     "id": "exercicios-diversos.intro.0",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Escolha uma alternativa para ver a resposta e a explicação. Nada é guardado: dá para refazer quando quiser."
+      }
+     ]
+    },
+    {
+     "id": "exercicios-diversos.perguntas.0",
+     "type": "quiz",
+     "quiz": {
+      "prompt": [
+       {
+        "text": "Qual versão de C trouxe os comentários "
+       },
+       {
+        "text": "//",
+        "code": true
+       },
+       {
+        "text": ", o tipo "
+       },
+       {
+        "text": "long long",
+        "code": true
+       },
+       {
+        "text": " e os VLAs?"
+       }
+      ],
+      "options": [
+       [
+        {
+         "text": "C89"
+        }
+       ],
+       [
+        {
+         "text": "C99"
+        }
+       ],
+       [
+        {
+         "text": "C11"
+        }
+       ],
+       [
+        {
+         "text": "C23"
+        }
+       ]
+      ],
+      "answer": 1,
+      "explanation": [
+       {
+        "text": "Os três chegaram no C99, junto com "
+       },
+       {
+        "text": "_Bool",
+        "code": true
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "inline",
+        "code": true
+       },
+       {
+        "text": " e os designated initializers."
+       }
+      ],
+      "review": {
+       "label": "Rever o assunto",
+       "link": {
+        "workId": "linguagem-c-diversos",
+        "sectionId": "c-language-history"
+       }
+      }
+     }
+    },
+    {
+     "id": "exercicios-diversos.perguntas.1",
+     "type": "quiz",
+     "quiz": {
+      "prompt": [
+       {
+        "text": "O que é um ambiente independente (freestanding)?"
+       }
+      ],
+      "options": [
+       [
+        {
+         "text": "Um compilador sem otimizações"
+        }
+       ],
+       [
+        {
+         "text": "Um ambiente sem sistema operacional, em que só parte da biblioteca padrão é exigida e o início do programa pode não ser "
+        },
+        {
+         "text": "main",
+         "code": true
+        }
+       ],
+       [
+        {
+         "text": "Um programa que não usa ponteiros"
+        }
+       ],
+       [
+        {
+         "text": "Um ambiente que só aceita C89"
+        }
+       ]
+      ],
+      "answer": 1,
+      "explanation": [
+       {
+        "text": "Em sistemas embarcados e em núcleos de sistema operacional, a norma exige só alguns headers (como "
+       },
+       {
+        "text": "<stddef.h>",
+        "code": true
+       },
+       {
+        "text": " e "
+       },
+       {
+        "text": "<stdint.h>",
+        "code": true
+       },
+       {
+        "text": "), e o ponto de entrada do programa é implementation-defined."
+       }
+      ],
+      "review": {
+       "label": "Rever o assunto",
+       "link": {
+        "workId": "linguagem-c-diversos",
+        "sectionId": "c-language-conformance"
+       }
+      }
+     }
+    },
+    {
+     "id": "exercicios-diversos.perguntas.2",
+     "type": "quiz",
+     "quiz": {
+      "prompt": [
+       {
+        "text": "Qual versão tornou "
+       },
+       {
+        "text": "bool",
+        "code": true
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "true",
+        "code": true
+       },
+       {
+        "text": " e "
+       },
+       {
+        "text": "false",
+        "code": true
+       },
+       {
+        "text": " palavras-chave, sem precisar de "
+       },
+       {
+        "text": "<stdbool.h>",
+        "code": true
+       },
+       {
+        "text": "?"
+       }
+      ],
+      "options": [
+       [
+        {
+         "text": "C99"
+        }
+       ],
+       [
+        {
+         "text": "C11"
+        }
+       ],
+       [
+        {
+         "text": "C17"
+        }
+       ],
+       [
+        {
+         "text": "C23"
+        }
+       ]
+      ],
+      "answer": 3,
+      "explanation": [
+       {
+        "text": "No C99 o tipo se chamava "
+       },
+       {
+        "text": "_Bool",
+        "code": true
+       },
+       {
+        "text": ", e "
+       },
+       {
+        "text": "bool",
+        "code": true
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "true",
+        "code": true
+       },
+       {
+        "text": " e "
+       },
+       {
+        "text": "false",
+        "code": true
+       },
+       {
+        "text": " eram macros de "
+       },
+       {
+        "text": "<stdbool.h>",
+        "code": true
+       },
+       {
+        "text": ". O C23 os tornou palavras-chave."
+       }
+      ],
+      "review": {
+       "label": "Rever o assunto",
+       "link": {
+        "workId": "linguagem-c-expressoes",
+        "sectionId": "c-language-bool_constant"
+       }
+      }
+     }
+    },
+    {
+     "id": "exercicios-diversos.perguntas.3",
+     "type": "quiz",
+     "quiz": {
+      "prompt": [
+       {
+        "text": "O assembly embutido ("
+       },
+       {
+        "text": "asm",
+        "code": true
+       },
+       {
+        "text": ") faz parte do C padrão?"
+       }
+      ],
+      "options": [
+       [
+        {
+         "text": "Sim, com a mesma sintaxe em todos os compiladores"
+        }
+       ],
+       [
+        {
+         "text": "Não: em C ele é uma extensão, e a forma e o significado dependem do compilador"
+        }
+       ],
+       [
+        {
+         "text": "Não existe em nenhum compilador de C"
+        }
+       ],
+       [
+        {
+         "text": "Sim, a partir do C23"
+        }
+       ]
+      ],
+      "answer": 1,
+      "explanation": [
+       {
+        "text": "A norma só cita "
+       },
+       {
+        "text": "asm",
+        "code": true
+       },
+       {
+        "text": " entre as extensões comuns. Cada compilador define a própria sintaxe: GCC e Clang usam "
+       },
+       {
+        "text": "asm(\"...\" : saídas : entradas)",
+        "code": true
+       },
+       {
+        "text": ", por exemplo."
+       }
+      ],
+      "review": {
+       "label": "Rever o assunto",
+       "link": {
+        "workId": "linguagem-c-diversos",
+        "sectionId": "c-language-asm"
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "editions": [
+  {
+   "language": "pt-BR",
+   "kind": "translation",
+   "file": "cppreference-c/diversos.pt-BR.json"
+  },
+  {
+   "language": "en",
+   "kind": "original",
+   "file": "cppreference-c/diversos.en.json"
+  }
+ ]
+}

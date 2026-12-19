@@ -1,0 +1,24 @@
+[title] 0c0e3182ef
+Statement break
+
+[c-language-break.intro.0] 057c6c690c
+Encerra o loop [for](1), [while](2) ou [do-while](3), ou o [statement switch](4), que o contém.
+
+[c-language-break.intro.1] 1a4baf6d46
+Usado quando encerrar o loop pela expressão de condição e por statements condicionais seria desajeitado.
+
+[c-language-break.Syntax.2] 11b07dbd86
+- `attr-spec-seq` – (C23) lista opcional de [attributes](1), aplicados ao statement `break`
+
+[c-language-break.Syntax.3] 16a5cd8b8d
+Aparece só dentro do `statement` do corpo de um loop ([`while`](1), [`do-while`](2), [`for`](3)) ou dentro do `statement` de um [`switch`](4).
+
+[c-language-break.Explanation.1] 00178f98d8
+Depois desse statement, o controle passa para o statement ou a declaração logo após o loop ou o switch que o contém, como se fosse por [`goto`](1).
+
+[c-language-break.Notes.1] 07f583161c
+Um statement break não serve para sair de vários loops aninhados de uma vez. Para isso, pode-se usar o [`goto`](1) [statement](1).
+
+[c-language-break.See_also.1] 035b0c1226
+- [`[[fallthrough]]`](1) (C23) – indica que a passagem do label case anterior para o seguinte (fall through) é intencional e não deve ser apontada por um compilador que avisa sobre fall-through (attribute specifier)
+- [Documentação de C++](2) sobre o statement `break`

@@ -1,0 +1,50 @@
+[title] 1c38d9542f
+Pré-processador
+
+[c-preprocessor.intro.0] 00b002b3c3
+O pré-processador é executado na [translation phase 4](1), antes da compilação. O resultado do pré-processamento é um único arquivo, que depois é passado ao compilador propriamente dito.
+
+[c-preprocessor.Directives.0] 1ac80100ec
+Diretivas
+
+[c-preprocessor.Directives.1] 14ea2f5ea8
+As diretivas de pré-processamento controlam o comportamento do pré-processador. Cada diretiva ocupa uma linha e tem o seguinte formato:
+
+[c-preprocessor.Directives.2] 15c0ec9511
+- o caractere `#`
+- a instrução de pré-processamento (uma entre `define`, `undef`, `include`, `if`, `ifdef`, `ifndef`, `else`, `elif`, `elifdef`, `elifndef` (desde C23), `endif`, `line`, `embed` (desde C23), `error`, `warning` (desde C23), `pragma`) [[1]](1)
+- os argumentos (dependem da instrução)
+- a quebra de linha.
+
+[c-preprocessor.Directives.3] 0b5669200f
+A diretiva nula (`#` seguido de uma quebra de linha) é permitida e não tem efeito.
+
+[c-preprocessor.Capabilities.0] 052770c26b
+O que ele faz
+
+[c-preprocessor.Capabilities.1] 01062d5d5a
+O pré-processador tem estas capacidades de tradução do arquivo-fonte:
+
+[c-preprocessor.Capabilities.2] 1d3470ffbf
+- compilar [condicionalmente](1) partes do arquivo-fonte (controlado pelas diretivas `#if`, `#ifdef`, `#ifndef`, `#else`, `#elif`, `#elifdef`, `#elifndef` (desde C23) e `#endif`).
+- [substituir](2) macros de texto, podendo concatenar identificadores ou pô-los entre aspas (controlado pelas diretivas `#define` e `#undef` e pelos operadores `#` e `##`)
+- [incluir](3) outros arquivos (controlado pela diretiva `#include` e verificado com `__has_include` (desde C23))
+- provocar um [erro](4) ou um [aviso](4) (desde C23) (controlado pela diretiva `#error` ou `#warning`, respectivamente (desde C23))
+
+[c-preprocessor.Capabilities.3] 1966275581
+Os seguintes aspectos do pré-processador podem ser controlados:
+
+[c-preprocessor.Capabilities.4] 0ddd485b64
+- comportamento [implementation-defined](1) (controlado pela diretiva `#pragma` e pelo operador `_Pragma` (desde C99))
+- [nome de arquivo e informação de linha](2) disponíveis para o pré-processador (controlados pelas diretivas `#line`)
+
+[c-preprocessor.Footnotes.0] 097a97abc0
+Notas de rodapé
+
+[c-preprocessor.Footnotes.1] 16811944d3
+- Estas são as diretivas definidas pela norma. A norma não define o comportamento de outras diretivas: elas podem ser ignoradas, ter algum significado útil ou tornar o programa ill-formed. Mesmo quando ignoradas, elas são removidas do código-fonte quando o pré-processador termina. Uma extensão não padronizada comum é a diretiva [#warning](1), que emite uma mensagem definida pelo usuário durante a compilação. (até C23)
+
+[c-preprocessor.See_also.1] 1548a2b74d
+- [Documentação de C](1) sobre os símbolos de macro predefinidos
+- [Documentação de C](2) sobre o índice de símbolos de macro
+- [Documentação de C++](3) sobre o pré-processador

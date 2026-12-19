@@ -1,6 +1,6 @@
 import { ContentBlock, Section, WorkMeta } from '../models';
 import { buildSeries } from './build-series';
-import { authoredSegments, VolumeGuide, VolumePage } from './guide';
+import { authoredSegments, GuideLanguage, VolumeGuide, VolumePage } from './guide';
 import { SeriesSpec } from './series';
 
 const heading = (sid: string, anchor: string, text: string): ContentBlock => ({
@@ -57,7 +57,7 @@ const guide = (key: string, cards: Record<string, string>): VolumeGuide => ({
 
 const spec: SeriesSpec = {
   id: 'serie',
-  title: 'Série',
+  title: { 'pt-BR': 'Série', en: 'Series' },
   volumes: [
     { key: 'um', categories: [] },
     { key: 'dois', categories: [] },
@@ -68,14 +68,17 @@ const spec: SeriesSpec = {
 
 const meta = { id: 'base', title: 'Base', language: 'en' } as WorkMeta;
 
-function build(cardsOfOne: Record<string, string> = { 'c/a.html': 'Sobre A.' }) {
+function build(
+  cardsOfOne: Record<string, string> = { 'c/a.html': 'Sobre A.' },
+  language: GuideLanguage = 'pt-BR',
+) {
   const assigned = new Map([
     ['c/a.html', 'um'],
     ['c/mini.html', 'um'],
     ['c/b.html', 'dois'],
   ]);
   const guides = [guide('um', cardsOfOne), guide('dois', { 'c/b.html': 'Sobre B.' })];
-  const input = { spec, guides, meta, pages: pages(), assigned, codeLanguage: 'c' };
+  const input = { spec, language, guides, meta, pages: pages(), assigned, codeLanguage: 'c' };
   const site = { canonical: (p: string) => p, alias: () => null, siteBase: 'https://site/w/' };
   return buildSeries(input, site);
 }
@@ -125,7 +128,7 @@ describe('série de volumes', () => {
   it('a apresentação tem os cartões e o caminho seguinte; os exercícios, o link para rever', () => {
     const [um] = build().works;
     const intro = um.sections[0];
-    expect(intro.language).toBe('pt-BR');
+    expect(intro.title).toBe('Apresentação');
     const cards = intro.blocks.find((b) => b.type === 'cards')?.cards;
     expect(cards).toEqual([
       { title: 'A', text: [{ text: 'Sobre A.' }], link: { workId: 'serie-um', sectionId: 'c-a' } },
@@ -145,6 +148,16 @@ describe('série de volumes', () => {
       sectionId: 'c-b',
       blockId: 'c-b.Parte.0',
     });
+  });
+
+  it('a edição em inglês tem o texto fixo e a ficha em inglês, com os mesmos ids', () => {
+    const pt = build().works[0];
+    const en = build(undefined, 'en').works[0];
+    expect(en.subtitle).toBe('Series · volume 1 of 2');
+    expect(en.series?.title).toBe('Series');
+    expect(en.sections.map((s) => s.title)).toEqual(['Overview', 'A', 'Exercises']);
+    const ids = (w: typeof pt) => w.sections.flatMap((s) => s.blocks.map((b) => b.id));
+    expect(ids(en)).toEqual(ids(pt));
   });
 
   it('acusa página sem cartão e cartão de página de fora', () => {

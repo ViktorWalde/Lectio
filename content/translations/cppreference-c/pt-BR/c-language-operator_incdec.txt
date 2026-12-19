@@ -1,0 +1,41 @@
+[title] 0ff873efb1
+Operadores de incremento/decremento
+
+[c-language-operator_incdec.intro.0] 04eacfdd8b
+Os operadores de incremento/decremento são operadores unários que aumentam/diminuem em 1 o valor de uma variável.
+
+[c-language-operator_incdec.intro.1] 144d1ce42a
+Eles podem ter a forma pós-fixa:
+
+[c-language-operator_incdec.intro.3] 10b3598555
+E também a forma prefixa:
+
+[c-language-operator_incdec.intro.5] 0f23e02510
+O operando `expr` do incremento ou decremento, prefixo ou pós-fixo, deve ser um [lvalue modificável](1) de [tipo inteiro](2) (incluindo `_Bool` e enums), de tipo real de ponto flutuante ou de tipo ponteiro. Ele pode ter cvr-qualifiers, não ter qualifier ou ser [atômico](3).
+
+[c-language-operator_incdec.intro.6] 1e4943587d
+O resultado dos operadores de incremento e decremento pós-fixos é o valor de `expr`.
+
+[c-language-operator_incdec.intro.7] 0b53aa98dd
+O resultado do operador de incremento prefixo é o resultado de somar o valor `1` ao valor de `expr`: a expressão `++e` equivale a `e += 1`. O resultado do operador de decremento prefixo é o resultado de subtrair o valor `1` do valor de `expr`: a expressão `--e` equivale a `e -= 1`.
+
+[c-language-operator_incdec.intro.8] 13836d2925
+Os operadores de incremento iniciam o side effect de somar ao operando o valor `1` do tipo adequado. Os operadores de decremento iniciam o side effect de subtrair do operando o valor `1` do tipo adequado. Como qualquer outro side effect, essas operações terminam no próximo [sequence point](1) ou antes dele.
+
+[c-language-operator_incdec.intro.10] 162fd42240
+O pós-incremento ou o pós-decremento de qualquer [variável atômica](1) é uma operação atômica de leitura-modificação-escrita com memory order [`memory_order_seq_cst`](2). (desde C11)
+
+[c-language-operator_incdec.intro.11] 0c69142a8c
+Veja os [operadores aritméticos](1) para as limitações da aritmética de ponteiros e para as conversões implícitas aplicadas aos operandos.
+
+[c-language-operator_incdec.Notes.1] 155583eba3
+Por causa dos side effects envolvidos, os operadores de incremento e decremento devem ser usados com cuidado para evitar undefined behavior por violação das [regras de sequenciamento](1).
+
+[c-language-operator_incdec.Notes.2] 047ba60137
+Os operadores de incremento/decremento não são definidos para tipos complexos nem imaginários: a definição usual de somar/subtrair o número real 1 não teria efeito nos tipos imaginários, e fazer com que somassem/subtraíssem `i` nos imaginários, mas `1` nos complexos, faria com que tratassem `0+yi` de modo diferente de `yi`.
+
+[c-language-operator_incdec.Notes.3] 1e08fd4348
+Ao contrário do C++ (e de algumas implementações de C), as expressões de incremento/decremento nunca são lvalues: `&++a` é inválido.
+
+[c-language-operator_incdec.See_also.3] 0dcd1881ad
+- [Documentação de C++](1) sobre os operadores de incremento/decremento

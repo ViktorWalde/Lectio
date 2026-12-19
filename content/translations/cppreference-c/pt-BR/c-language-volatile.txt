@@ -1,0 +1,62 @@
+[title] 117c34e17a
+Type qualifier volatile
+
+[c-language-volatile.intro.0] 198e1e715f
+Cada tipo do [sistema de tipos](1) de C tem várias versões qualificadas, correspondentes a um, dois ou todos os três qualifiers [`const`](2), `volatile` e, para ponteiros para tipos de objeto, [`restrict`](3). Esta página descreve os efeitos do qualifier `volatile`.
+
+[c-language-volatile.intro.1] 1f1f4ac5df
+Todo acesso (leitura e escrita) feito por meio de uma expressão lvalue de tipo volatile-qualified é considerado um side effect observável para fins de otimização e é avaliado estritamente segundo as regras da máquina abstrata (isto é, todas as escritas terminam em algum momento antes do próximo sequence point). Isso quer dizer que, dentro de uma única thread de execução, um acesso volatile não pode ser eliminado pela otimização nem reordenado em relação a outro side effect visível separado do acesso volatile por um [sequence point](1).
+
+[c-language-volatile.intro.2] 125ef01e12
+Um cast de um valor não volatile para um tipo volatile não tem efeito. Para acessar um objeto não volatile com a semântica volatile, o endereço dele deve passar por um cast para ponteiro para volatile, e o acesso deve ser feito por meio desse ponteiro.
+
+[c-language-volatile.intro.3] 1eb8b0fb92
+Qualquer tentativa de ler ou escrever um objeto cujo tipo é volatile-qualified por meio de um lvalue não volatile resulta em undefined behavior:
+
+[c-language-volatile.intro.5] 05db25b4e8
+Um membro de um tipo struct ou union volatile-qualified adquire a qualificação do tipo a que pertence (tanto quando acessado com o operador `.` quanto com o operador `->`):
+
+[c-language-volatile.intro.7] 08f1b6356d
+Se um tipo array é declarado com o type qualifier volatile (por meio de um [`typedef`](1)), o tipo array não fica volatile-qualified, mas o tipo de elemento fica. (até C23)
+
+[c-language-volatile.intro.8] 18544e5d3c
+Um tipo array e o tipo de elemento dele são sempre considerados volatile-qualified da mesma forma. (desde C23)
+
+[c-language-volatile.intro.10] 1ab291eb8c
+Se um tipo função é declarado com o type qualifier volatile (por meio de um [`typedef`](1)), o comportamento é indefinido.
+
+[c-language-volatile.intro.11] 1ee738676c
+Numa declaração de função, a palavra-chave `volatile` pode aparecer dentro dos colchetes usados para declarar um tipo array de um parâmetro da função. Ela qualifica o tipo ponteiro em que o tipo array é transformado. (desde C99)
+
+[c-language-volatile.intro.12] 127de47f7b
+As duas declarações a seguir declaram a mesma função:
+
+[c-language-volatile.intro.14] 0087d36213
+Um ponteiro para um tipo não volatile pode ser convertido implicitamente num ponteiro para a versão volatile-qualified do mesmo tipo ou de um tipo [compatível](1). A conversão inversa exige uma expressão de cast.
+
+[c-language-volatile.intro.16] 0fbe1280d6
+Note que um ponteiro para ponteiro para `T` não pode ser convertido em ponteiro para ponteiro para `volatile T`; para dois tipos serem compatíveis, as qualificações deles precisam ser idênticas:
+
+[c-language-volatile.Uses_of_volatile.0] 0e5b79caf9
+Usos de volatile
+
+[c-language-volatile.Uses_of_volatile.1] 0ab3139364
+1) Objetos [`static`](1) `volatile` modelam portas de E/S mapeadas em memória, e objetos `static` `const` `volatile` modelam portas de entrada mapeadas em memória, como um relógio de tempo real:
+
+[c-language-volatile.Uses_of_volatile.3] 0e0bba3592
+2) Objetos `static` `volatile` de tipo [`sig_atomic_t`](1) são usados na comunicação com os handlers de [`signal`](2).
+
+[c-language-volatile.Uses_of_volatile.4] 1cff7267f5
+3) Variáveis `volatile` locais de uma função que contém uma chamada da macro [`setjmp`](1) são as únicas variáveis locais que com certeza mantêm o valor depois que [`longjmp`](2) retorna.
+
+[c-language-volatile.Uses_of_volatile.5] 1ee332899f
+4) Além disso, variáveis volatile podem ser usadas para desligar certas formas de otimização, por exemplo, a eliminação de escritas mortas ou o constant folding em micro-benchmarks.
+
+[c-language-volatile.Uses_of_volatile.6] 1feeb29068
+Note que variáveis volatile não servem para a comunicação entre threads: elas não oferecem atomicidade, sincronização nem ordenação de memória. Ler uma variável volatile que outra thread modifica sem sincronização, ou que duas threads não sincronizadas modificam ao mesmo tempo, é undefined behavior por causa de uma data race.
+
+[c-language-volatile.Example.1] 0df9e31f12
+mostra o uso de volatile para desligar otimizações
+
+[c-language-volatile.See_also.1] 1a5f4eba49
+- [Documentação de C++](1) sobre os type qualifiers cv (`const` e `volatile`)

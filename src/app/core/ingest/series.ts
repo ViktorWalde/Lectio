@@ -1,19 +1,16 @@
 import { LearningTrack, Section, TrackTier, Work, WorkMeta } from '../models';
-import {
-  exercisesId,
-  exercisesSection,
-  guideProblems,
-  presentationId,
-  presentationSection,
-} from './guide';
-import type { VolumeGuide, VolumePage } from './guide';
+import { exercisesId, exercisesSection, presentationId, presentationSection } from './guide';
+import { guideProblems } from './guide-checks';
+import { GUIDE_TEXT } from './guide-text';
+import type { GuideLanguage, VolumeGuide, VolumePage } from './guide';
 import { PagePlace } from './links';
 import { VolumeRules } from './volumes';
 
 /** Como uma obra vira uma série de volumes por assunto (docs/11, § 10). */
 export interface SeriesSpec extends VolumeRules {
   readonly id: string;
-  readonly title: string;
+  /** Nome da série em cada idioma das edições. */
+  readonly title: Readonly<Record<GuideLanguage, string>>;
   /** Páginas que não entram (o índice da fonte: os volumes e a trilha fazem esse papel). */
   readonly drop?: readonly string[];
   /** Página quase vazia → página onde ela entra, como uma parte no fim. */
@@ -24,8 +21,10 @@ export interface SeriesSpec extends VolumeRules {
 
 export interface SeriesInput {
   readonly spec: SeriesSpec;
+  /** Idioma da edição que se monta: o do guia, da ficha e do texto fixo. */
+  readonly language: GuideLanguage;
   readonly guides: readonly VolumeGuide[];
-  /** A ficha comum aos volumes (autor, licença, crédito…). */
+  /** A ficha comum aos volumes (autor, licença, crédito…), no idioma da edição. */
   readonly meta: WorkMeta;
   /** As páginas convertidas, na ordem de leitura. */
   readonly pages: readonly VolumePage[];
@@ -97,23 +96,22 @@ function volumeWork(
     link: { workId: volumeWorkId(spec, at.next.key), sectionId: presentationId(at.next.key) },
   };
   const workId = volumeWorkId(spec, guide.key);
+  const trail = { exercises: { workId, sectionId: exercisesId(guide.key) }, next: nextLink };
   const sections = [
-    presentationSection(guide, own, {
-      exercises: { workId, sectionId: exercisesId(guide.key) },
-      next: nextLink,
-    }),
+    presentationSection(guide, own, trail, input.language),
     ...own.map((p) => p.section),
-    exercisesSection(guide, input.codeLanguage),
+    exercisesSection(guide, input.codeLanguage, input.language),
   ].map((section, n) => ({ ...section, order: n + 1 }));
   const volumes = spec.volumes.length;
+  const title = spec.title[input.language];
   return {
     ...meta,
     id: workId,
     slug: workId,
     title: guide.title,
-    subtitle: `${spec.title} · volume ${at.index + 1} de ${volumes}`,
+    subtitle: GUIDE_TEXT[input.language].volume(title, at.index + 1, volumes),
     summary: guide.summary,
-    series: { id: spec.id, title: spec.title, volume: at.index + 1, volumes },
+    series: { id: spec.id, title, volume: at.index + 1, volumes },
     sections,
   };
 }
@@ -152,14 +150,14 @@ export function joinPages(
   return pages.flatMap((p) => byPath.get(p.path) ?? []);
 }
 
-/** Partes do fim de uma página do cppreference, que ficam depois do texto juntado. */
-const TAIL_HEADINGS = new Set(['See also', 'References', 'Defect reports', 'External links']);
+/**
+ * Partes do fim de uma página do cppreference, que ficam depois do texto juntado. Achadas pela
+ * âncora do subtítulo (o id do bloco), que é a mesma no original e na tradução.
+ */
+const TAIL_ANCHOR = /\.(See_also|References|Defect_reports|External_links)(_\d+)?\.0$/;
 
 function tailStart(blocks: Section['blocks']): number {
-  const at = blocks.findIndex(
-    (b) =>
-      b.type === 'heading' && TAIL_HEADINGS.has((b.segments ?? []).map((s) => s.text).join('')),
-  );
+  const at = blocks.findIndex((b) => b.type === 'heading' && TAIL_ANCHOR.test(b.id));
   return at < 0 ? blocks.length : at;
 }
 
@@ -169,7 +167,7 @@ export function seriesTrack(spec: SeriesSpec, guides: readonly VolumeGuide[]): L
   const third = Math.ceil(spec.volumes.length / 3);
   return {
     id: `trilha-${spec.id}`,
-    title: spec.title,
+    title: spec.title['pt-BR'],
     subtitle: 'Da base da linguagem ao pré-processador, um assunto por volume',
     level: 'Iniciante → Avançado',
     accent: 'sage',

@@ -1,0 +1,145 @@
+[title] 022e8691e9
+Declaração de arrays
+
+[c-language-array.intro.0] 1d052fdd55
+Array é um tipo formado por uma sequência não vazia, alocada de forma contígua, de objetos de um determinado tipo de elemento. O número desses objetos (o tamanho do array) nunca muda durante o lifetime do array.
+
+[c-language-array.Syntax.1] 08b56c7b9f
+Na [gramática de declaração](1) de uma declaração de array, a sequência de type-specifier designa o tipo de elemento (que deve ser um tipo de objeto completo), e o declarator tem a forma:
+
+[c-language-array.Syntax.3] 032c198863
+1,2) Sintaxe geral do declarator de array
+
+[c-language-array.Syntax.4] 03dbd31236
+3) Declarator de VLA de tamanho não especificado (só pode aparecer em function prototype scope), onde
+
+[c-language-array.Syntax.5] 0d3e4310df
+- `expression` – qualquer expressão que não seja o [operador vírgula](1); designa o número de elementos do array
+- `qualifiers` – qualquer combinação dos qualifiers [`const`](2), [`restrict`](3) ou [`volatile`](4), permitida só em listas de parâmetros de função; qualifica o tipo ponteiro em que esse parâmetro array é transformado
+- `attr-spec-seq` – (C23) lista opcional de [attributes](5), aplicados ao array declarado
+
+[c-language-array.Explanation.1] 0f323c7b28
+Há várias variações de tipos array: arrays de tamanho constante conhecido, variable-length arrays e arrays de tamanho desconhecido.
+
+[c-language-array.Arrays_of_constant_known_size.0] 0b8dcf1e4a
+Arrays de tamanho constante conhecido
+
+[c-language-array.Arrays_of_constant_known_size.1] 09114b15bf
+Se a `expression` num declarator de array é uma [integer constant expression](1) com valor maior que zero e o tipo de elemento é um tipo de tamanho constante conhecido (isto é, os elementos não são VLA) (desde C99), o declarator declara um array de tamanho constante conhecido:
+
+[c-language-array.Arrays_of_constant_known_size.3] 0e15bd76aa
+Arrays de tamanho constante conhecido podem usar [initializers de array](1) para dar os valores iniciais:
+
+[c-language-array.Arrays_of_constant_known_size.5] 07829d14f1
+Nas listas de parâmetros de função, outros elementos de sintaxe são permitidos dentro dos declarators de array: a palavra-chave `static` e os `qualifiers`, que podem aparecer em qualquer ordem antes da expressão do tamanho (podem aparecer até quando a expressão do tamanho é omitida). (desde C99)
+
+[c-language-array.Arrays_of_constant_known_size.6] 04e4da65da
+Em cada [chamada](1) de uma função em que um parâmetro array usa a palavra-chave `static` entre `[` e `]`, o valor do parâmetro real deve ser um ponteiro válido para o primeiro elemento de um array com pelo menos tantos elementos quantos especificados por `expression`:
+
+[c-language-array.Arrays_of_constant_known_size.8] 1df0c99166
+Se há `qualifiers`, eles qualificam o tipo ponteiro em que o tipo do parâmetro array é transformado:
+
+[c-language-array.Arrays_of_constant_known_size.10] 1f6f85c826
+Isso costuma ser usado com o type qualifier [`restrict`](1):
+
+[c-language-array.Variable-length_arrays.0] 14e2a9aab8
+Variable-length arrays
+
+[c-language-array.Variable-length_arrays.1] 04ee43ca78
+Se `expression` não é uma [integer constant expression](1), o declarator é de um array de tamanho variável.
+
+[c-language-array.Variable-length_arrays.2] 0c2a226217
+Cada vez que o fluxo de controle passa pela declaração, `expression` é avaliada (e deve sempre resultar num valor maior que zero), e o array é alocado (do mesmo modo, o [lifetime](1) de um VLA termina quando a declaração sai de scope). O tamanho de cada instância de VLA não muda durante o lifetime dela, mas, numa nova passagem pelo mesmo código, ela pode ser alocada com outro tamanho.
+
+[c-language-array.Variable-length_arrays.4] 07d738e5d2
+Se o tamanho é `*`, a declaração é de um VLA de tamanho não especificado. Uma declaração assim só pode aparecer em function prototype scope, e declara um array de tipo completo. Na verdade, todos os declarators de VLA em function prototype scope são tratados como se `expression` fosse trocada por `*`.
+
+[c-language-array.Variable-length_arrays.6] 1486371e63
+Variable-length arrays e os tipos derivados deles (ponteiros para eles etc.) costumam ser chamados de "variably-modified types" (VM). Objetos de qualquer variably-modified type só podem ser declarados em block scope ou em function prototype scope.
+
+[c-language-array.Variable-length_arrays.8] 18f8268818
+Um VLA deve ter automatic ou allocated storage duration. Ponteiros para VLA, mas não os próprios VLAs, também podem ter static storage duration. Nenhum tipo VM pode ter linkage.
+
+[c-language-array.Variable-length_arrays.10] 1323ba1205
+Variably-modified types não podem ser membros de structs ou unions.
+
+[c-language-array.Variable-length_arrays.12] 120c48d654
+Se o compilador define a macro constante `__STDC_NO_VLA__` como a integer constant `1`, os tipos VLA e VM não são suportados. (desde C11) (até C23)
+
+[c-language-array.Variable-length_arrays.13] 09e1e70829
+Se o compilador define a macro constante `__STDC_NO_VLA__` como a integer constant `1`, os objetos VLA com automatic storage duration não são suportados. (desde C23)
+
+[c-language-array.Variable-length_arrays.14] 05af4db2d5
+O suporte a tipos VM e a VLAs com allocated storage duration é obrigatório.
+
+[c-language-array.Arrays_of_unknown_size.0] 16ebe91798
+Arrays de tamanho desconhecido
+
+[c-language-array.Arrays_of_unknown_size.1] 163e2cbe9b
+Se a `expression` num declarator de array é omitida, ele declara um array de tamanho desconhecido. Exceto nas listas de parâmetros de função (onde esses arrays são transformados em ponteiros) e quando há um [initializer](1), esse tipo é um [incomplete type](2) (note que um VLA de tamanho não especificado, declarado com `*` como tamanho, é um tipo completo) (desde C99):
+
+[c-language-array.Arrays_of_unknown_size.3] 1e1111f950
+Dentro da definição de uma [struct](1), um array de tamanho desconhecido pode aparecer como último membro (desde que haja pelo menos um outro membro com nome); nesse caso, é um caso especial chamado flexible array member. Veja [struct](1) para os detalhes: (desde C99)
+
+[c-language-array.Qualifiers.0] 1219abde5a
+Qualifiers
+
+[c-language-array.Qualifiers.1] 01916469ad
+Se um tipo array é declarado com um qualifier [`const`](1), [`volatile`](2) ou [`restrict`](3) (desde C99) (o que é possível por meio de um [typedef](4)), o tipo array não fica qualificado, mas o tipo de elemento fica: (até C23)
+
+[c-language-array.Qualifiers.2] 147c470988
+Um tipo array e o tipo de elemento dele são sempre considerados qualificados da mesma forma, exceto que um tipo array nunca é considerado qualificado com [`_Atomic`](1). (desde C23)
+
+[c-language-array.Qualifiers.4] 01c15de51d
+Não se pode aplicar [`_Atomic`](1) a um tipo array, embora um array de tipo atômico seja permitido. (desde C11)
+
+[c-language-array.Assignment.0] 1ce516f220
+Atribuição
+
+[c-language-array.Assignment.1] 097601f623
+Objetos de tipo array não são [lvalues modificáveis](1) e, embora se possa tomar o endereço deles, não podem aparecer do lado esquerdo de um operador de atribuição. No entanto, structs com membros array são lvalues modificáveis e podem receber atribuição:
+
+[c-language-array.Array_to_pointer_conversion.0] 1fde0869a5
+Conversão de array para ponteiro
+
+[c-language-array.Array_to_pointer_conversion.1] 142f8bf58c
+Qualquer [expressão lvalue](1) de tipo array, quando usada em qualquer contexto que não seja
+
+[c-language-array.Array_to_pointer_conversion.2] 1b3f8779dc
+- como operando do [operador de endereço](1)
+- como operando de [`sizeof`](2)
+- como operando de [`typeof`](3) e [`typeof_unqual`](3) (desde C23)
+- como a string literal usada na [inicialização de arrays](4)
+
+[c-language-array.Array_to_pointer_conversion.3] 1b993d13ad
+- como operando de [`_Alignof`](1) (desde C11) (até C23) [`alignof`](1) (desde C23) (desde C11)
+
+[c-language-array.Array_to_pointer_conversion.4] 1e0a24e5d8
+passa por uma [conversão implícita](1) para o ponteiro para o primeiro elemento. O resultado não é um lvalue.
+
+[c-language-array.Array_to_pointer_conversion.5] 1878a0433c
+Se o array foi declarado [`register`](1), o comportamento do programa que tenta essa conversão é indefinido.
+
+[c-language-array.Array_to_pointer_conversion.7] 1fcf3216c9
+Quando um tipo array é usado numa lista de parâmetros de função, ele é transformado no tipo ponteiro correspondente: `int f(int a[2])` e `int f(int* a)` declaram a mesma função. Como o tipo real do parâmetro da função é ponteiro, uma chamada de função com um argumento array faz a conversão de array para ponteiro; o tamanho do array do argumento não fica disponível para a função chamada e precisa ser passado explicitamente:
+
+[c-language-array.Multidimensional_arrays.0] 03932762ad
+Arrays multidimensionais
+
+[c-language-array.Multidimensional_arrays.1] 12bdafefbb
+Quando o tipo de elemento de um array é outro array, diz-se que o array é multidimensional:
+
+[c-language-array.Multidimensional_arrays.3] 03ec482ced
+Note que, quando se aplica a conversão de array para ponteiro, um array multidimensional é convertido num ponteiro para o primeiro elemento, isto é, um ponteiro para a primeira linha:
+
+[c-language-array.Multidimensional_arrays.5] 17cad6281f
+Arrays multidimensionais podem ser variably modified em todas as dimensões, se os VLAs forem suportados (desde C11): (desde C99)
+
+[c-language-array.Notes.1] 1f2f6fe191
+Declarações de array de tamanho zero não são permitidas, embora alguns compiladores as ofereçam como extensão (em geral, como uma implementação anterior ao C99 dos [flexible array members](1)).
+
+[c-language-array.Notes.2] 179c7bd650
+Se a `expression` do tamanho de um VLA tem side effects, eles com certeza acontecem, exceto quando ela faz parte de uma expressão sizeof cujo resultado não depende dela:
+
+[c-language-array.See_also.1] 0f1be7a754
+- [Documentação de C++](1) sobre a declaração de arrays

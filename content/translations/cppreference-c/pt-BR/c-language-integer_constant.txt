@@ -1,0 +1,87 @@
+[title] 13cde6ba03
+Integer constant
+
+[c-language-integer_constant.intro.0] 1efe649e42
+Permite usar valores de tipo inteiro diretamente em expressões.
+
+[c-language-integer_constant.Syntax.1] 1928a938bf
+Uma integer constant é uma expressão [que não é lvalue](1) da forma
+
+[c-language-integer_constant.Syntax.4] 1c39f8eace
+- `decimal-constant` é um dígito decimal diferente de zero (`1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`), seguido de zero ou mais dígitos decimais (`0`, `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`)
+- `octal-constant` é o dígito zero (`0`) seguido de zero ou mais dígitos octais (`0`, `1`, `2`, `3`, `4`, `5`, `6`, `7`)
+- `hex-constant` é a sequência de caracteres `0x` ou a sequência de caracteres `0X` seguida de um ou mais dígitos hexadecimais (`0`, `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `a`, `A`, `b`, `B`, `c`, `C`, `d`, `D`, `e`, `E`, `f`, `F`)
+- `binary-constant` é a sequência de caracteres `0b` ou a sequência de caracteres `0B` seguida de um ou mais dígitos binários (`0`, `1`)
+- `integer-suffix`, se houver, pode conter um dos seguintes (exceto que o sufixo unsigned pode ser combinado com um dos outros; se dois sufixos são usados, eles podem aparecer em qualquer ordem):
+
+[c-language-integer_constant.Syntax.5] 0223af14dc
+- `unsigned-suffix` (o caractere `u` ou o caractere `U`)
+- `long-suffix` (o caractere `l` ou o caractere `L`) ou o `long-long-suffix` (a sequência de caracteres `ll` ou a sequência de caracteres `LL`) (desde C99)
+- `bit-precise-int-suffix` (a sequência de caracteres `wb` ou a sequência de caracteres `WB`) (desde C23)
+
+[c-language-integer_constant.Syntax.6] 08bec07e3a
+Apóstrofos opcionais (`'`) podem ser inseridos entre os dígitos como separadores. O compilador os ignora. (desde C23)
+
+[c-language-integer_constant.Explanation.1] 19e3cc3bf9
+1) Integer constant decimal (base 10, o primeiro dígito é o mais significativo).
+
+[c-language-integer_constant.Explanation.2] 108cfb59d5
+2) Integer constant octal (base 8, o primeiro dígito é o mais significativo).
+
+[c-language-integer_constant.Explanation.3] 04ee9a1415
+3) Integer constant hexadecimal (base 16, o primeiro dígito é o mais significativo, e as letras de `a` a `f` representam os valores decimais de 10 a 15).
+
+[c-language-integer_constant.Explanation.4] 035d8b76ec
+4) Integer constant binária (base 2, o primeiro dígito é o mais significativo).
+
+[c-language-integer_constant.Explanation.5] 1fe0e77717
+As seguintes variáveis são inicializadas com o mesmo valor:
+
+[c-language-integer_constant.Explanation.7] 086f44a4c5
+As seguintes variáveis também são inicializadas com o mesmo valor:
+
+[c-language-integer_constant.The_type_of_the_integer_constant.0] 085c49aea9
+O tipo da integer constant
+
+[c-language-integer_constant.The_type_of_the_integer_constant.1] 15641606c7
+O tipo da integer constant é o primeiro tipo em que o valor cabe, numa lista de tipos que depende da base numérica e do `integer-suffix` usados.
+
+[c-language-integer_constant.The_type_of_the_integer_constant.2] 020f8a8b1d
+Types allowed for integer constants => Tipos permitidos para integer constants
+suffix => sufixo
+decimal bases => bases decimais
+other bases => outras bases
+no suffix => sem sufixo
+both l/L and u/U => l/L e u/U juntos
+u or U => u ou U
+l or L => l ou L
+ll or LL => ll ou LL
+both ll/LL and u/U => ll/LL e u/U juntos
+wb or WB => wb ou WB
+_BitInt(N) where the width N is the smallest N greater than 1 which can accommodate the value and the sign bit (since C23) => _BitInt(N), em que a largura N é o menor N maior que 1 que comporta o valor e o bit de sinal (desde C23)
+both wb/WB and u/U => wb/WB e u/U juntos
+unsigned _BitInt(N) where the width N is the smallest N greater than 0 which can accommodate the value (since C23) => unsigned _BitInt(N), em que a largura N é o menor N maior que 0 que comporta o valor (desde C23)
+
+[c-language-integer_constant.The_type_of_the_integer_constant.3] 18179009b0
+Se o valor da integer constant é grande demais para caber em qualquer dos tipos permitidos pela combinação de sufixo e base, não tem os sufixos `wb`, `WB`, `uwb` ou `UWB` (desde C23) e o compilador suporta tipos inteiros estendidos (como `__int128`), a constante pode receber o tipo inteiro estendido; caso contrário, o programa é ill-formed.
+
+[c-language-integer_constant.Notes.1] 102d16d07a
+As letras nas integer constants não diferenciam maiúsculas de minúsculas: `0xDeAdBaBeU` e `0XdeadBABEu` representam o mesmo número (uma exceção é o `long-long-suffix`, que é `ll` ou `LL`, nunca `lL` ou `Ll`) (desde C99).
+
+[c-language-integer_constant.Notes.2] 0d9d4f2244
+Não existem integer constants negativas. Expressões como `-1` aplicam o [operador unário de menos](1) ao valor representado pela constante.
+
+[c-language-integer_constant.Notes.3] 009c662c60
+Quando usadas na expressão de controle de [`#if`](1) ou [`#elif`](1), todas as integer constants com sinal se comportam como se tivessem tipo [`intmax_t`](2), e todas as integer constants sem sinal, como se tivessem tipo [`uintmax_t`](2). (desde C99)
+
+[c-language-integer_constant.Notes.4] 029e32265d
+Integer constants podem ser usadas em [integer constant expressions](1).
+
+[c-language-integer_constant.Notes.5] 0678a503b1
+Por causa do [maximal munch](1), integer constants hexadecimais terminadas em `e` e `E`, quando seguidas dos operadores `+` ou `-`, devem ser separadas do operador no código-fonte por espaço ou parênteses:
+
+[c-language-integer_constant.Notes.7] 01e0e5bff0
+Caso contrário, forma-se um único token de número de pré-processamento inválido, o que faz a análise seguinte falhar.
+
+[c-language-integer_constant.See_also.1] 0cff48b154
+- [Documentação de C++](1) sobre integer literals

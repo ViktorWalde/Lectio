@@ -1,6 +1,8 @@
 import { WorkMeta } from '../models';
 import { C_GUIDES } from './c-guide';
-import type { VolumeGuide } from './guide';
+import { C_EXAMPLES } from './cppreference-c-examples';
+import type { ExampleRule } from './examples';
+import type { BilingualGuide, GuideLanguage } from './guide';
 import type { SeriesSpec } from './series';
 
 /** Arquivo de uma fonte numa versão fixa: o hash garante que a coleta pega sempre o mesmo. */
@@ -26,16 +28,65 @@ export interface CppreferencePlan {
   readonly scope: readonly string[];
   readonly codeLanguage: string;
   readonly siteBase: string;
-  /** Pasta da edição gerada, relativa a public/content/: um arquivo por volume. */
+  /** Pasta das edições geradas, relativa a public/content/: um arquivo por volume e idioma. */
   readonly outputDir: string;
-  /** A ficha comum aos volumes; cada volume troca id, título, resumo e temas. */
-  readonly work: WorkMeta;
+  /**
+   * A ficha comum aos volumes em cada edição: a tradução em português (a padrão) e o original
+   * em inglês. Cada volume troca id, título e resumo.
+   */
+  readonly work: Readonly<Record<GuideLanguage, WorkMeta>>;
+  /** Pasta da tradução (docs/11 §9), relativa à raiz do projeto: um arquivo por seção. */
+  readonly translations: string;
   readonly series: SeriesSpec;
-  /** O guia escrito para o Lectiolume: apresentação, cartões e exercícios de cada volume. */
-  readonly guides: readonly VolumeGuide[];
+  /** O guia escrito para o Lectiolume, nos dois idiomas: apresentação, cartões e exercícios. */
+  readonly guides: readonly BilingualGuide[];
+  /** Exemplos que o botão Executar trata de outro jeito (conferidos com o GCC 16). */
+  readonly examples: readonly ExampleRule[];
 }
 
 const RETRIEVED = '2025-02-09';
+const LICENSE = 'CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/)';
+const ORIGINAL = 'https://en.cppreference.com/w/c/language';
+
+/** O que muda na ficha entre as edições: idioma, autoria, rótulo da versão e crédito. */
+const EDITION_TEXT: Readonly<Record<GuideLanguage, Partial<WorkMeta>>> = {
+  'pt-BR': {
+    language: 'pt-BR',
+    author: 'Colaboradores do cppreference.com',
+    versionLabel: `cppreference, arquivo de ${RETRIEVED}`,
+    topics: ['C', 'Linguagem'],
+    attribution: `"C language", do cppreference.com, pelos colaboradores do site, sob a licença ${LICENSE}. Original: ${ORIGINAL}, arquivo offline de ${RETRIEVED}. Adaptado para o Lectiolume: o texto foi traduzido para o português por tradução automática, ainda sem revisão humana, mantendo os termos técnicos em inglês; foi dividido em volumes por assunto e convertido para os blocos do leitor; a navegação do site e os avisos editoriais foram retirados; os links levam à página no Lectiolume ou no site; o botão de execução dos exemplos abre o Compiler Explorer. A apresentação, os exercícios e as notas do Lectiolume foram escritos para o Lectiolume e seguem a mesma licença.`,
+  },
+  en: {
+    language: 'en',
+    author: 'cppreference.com contributors',
+    versionLabel: `cppreference, archive of ${RETRIEVED}`,
+    topics: ['C', 'Language'],
+    attribution: `"C language", from cppreference.com, by the site's contributors, under the ${LICENSE} license. Original: ${ORIGINAL}, offline archive of ${RETRIEVED}. Adapted for Lectiolume: the text was split into volumes by topic and converted to the reader's blocks; the site navigation and editorial notices were removed; links lead to the page in Lectiolume or on the site; the Run button opens the examples in Compiler Explorer. The overview, the exercises and the Lectiolume notes were written for Lectiolume and are under the same license.`,
+  },
+};
+
+/** A ficha comum aos volumes numa edição; cada volume troca id, título e resumo. */
+function edition(language: GuideLanguage): WorkMeta {
+  return {
+    id: 'linguagem-c',
+    slug: 'linguagem-c',
+    title: 'C language',
+    subtitle: '',
+    author: '',
+    format: 'documentation',
+    versionLabel: '',
+    language,
+    spineColor: '#34495E',
+    spineAccent: '#A9C3D6',
+    topics: [],
+    summary: '',
+    licenseCode: 'CC-BY-SA-3.0',
+    sourceUrl: ORIGINAL,
+    attribution: '',
+    ...EDITION_TEXT[language],
+  };
+}
 
 /**
  * Piloto: a referência da linguagem C (docs/11, § 10), dividida em volumes por assunto.
@@ -64,27 +115,11 @@ export const CPPREFERENCE_C: CppreferencePlan = {
   codeLanguage: 'c',
   siteBase: 'https://en.cppreference.com/w/',
   outputDir: 'cppreference-c/',
-  work: {
-    id: 'linguagem-c',
-    slug: 'linguagem-c',
-    title: 'C language',
-    subtitle: 'Referência da linguagem C · cppreference.com',
-    author: 'Colaboradores do cppreference.com',
-    format: 'documentation',
-    versionLabel: `cppreference, arquivo de ${RETRIEVED}`,
-    language: 'en',
-    spineColor: '#34495E',
-    spineAccent: '#A9C3D6',
-    topics: ['C', 'Linguagem'],
-    summary:
-      'A referência da linguagem C do cppreference.com: conceitos básicos, palavras-chave, pré-processador, comandos, expressões, inicialização, declarações e funções, em inglês.',
-    licenseCode: 'CC-BY-SA-3.0',
-    sourceUrl: 'https://en.cppreference.com/w/c/language',
-    attribution: `"C language", do cppreference.com, pelos colaboradores do site, sob a licença CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Original: https://en.cppreference.com/w/c/language, arquivo offline de ${RETRIEVED}. Adaptado para o Lectiolume: o texto foi dividido em volumes por assunto e convertido para os blocos do leitor; a navegação do site e os avisos editoriais foram retirados; os links levam à página no Lectiolume ou no site; o botão de execução dos exemplos abre o Compiler Explorer. A apresentação e os exercícios de cada volume foram escritos para o Lectiolume e seguem a mesma licença.`,
-  },
+  work: { 'pt-BR': edition('pt-BR'), en: edition('en') },
+  translations: 'content/translations/cppreference-c/pt-BR',
   series: {
     id: 'linguagem-c',
-    title: 'Linguagem C',
+    title: { 'pt-BR': 'Linguagem C', en: 'C language' },
     volumes: [
       { key: 'basicos', categories: ['c/language/basic_concepts.html', 'c/keyword.html'] },
       { key: 'expressoes', categories: ['c/language/expressions.html'] },
@@ -105,4 +140,5 @@ export const CPPREFERENCE_C: CppreferencePlan = {
     aliasDirs: ['c/keyword/'],
   },
   guides: C_GUIDES,
+  examples: C_EXAMPLES,
 };

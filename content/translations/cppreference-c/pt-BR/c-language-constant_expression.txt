@@ -1,0 +1,149 @@
+[title] 04475b8843
+Constant expressions
+
+[c-language-constant_expression.intro.0] 02e4883fc3
+Vários tipos de expressões são chamados de constant expressions
+
+[c-language-constant_expression.Preprocessor_constant_expression.0] 1f5cca1425
+Constant expression do pré-processador
+
+[c-language-constant_expression.Preprocessor_constant_expression.1] 0336df53cb
+A expressão que vem depois de [`#if`](1) [ou](1) [`#elif`](1) deve se expandir para
+
+[c-language-constant_expression.Preprocessor_constant_expression.2] 1dcf1cc73c
+- [operadores](1), exceto [atribuição](2), [incremento, decremento](3), [chamada de função](4) e [vírgula](5), cujos argumentos são constant expressions do pré-processador
+- [integer constants](6)
+- [character constants](7)
+- o operador especial do pré-processador `defined`
+
+[c-language-constant_expression.Preprocessor_constant_expression.3] 08d96fe0b5
+As character constants, quando avaliadas em expressões `#if`, podem ser interpretadas no source character set, no execution character set ou em algum outro character set implementation-defined.
+
+[c-language-constant_expression.Preprocessor_constant_expression.4] 1d49d9be91
+A aritmética de inteiros em expressões `#if` é feita com a semântica de [`intmax_t`](1) para os tipos com sinal e de [`uintmax_t`](1) para os tipos sem sinal. (desde C99)
+
+[c-language-constant_expression.Integer_constant_expression.0] 1b8afc4966
+Integer constant expression
+
+[c-language-constant_expression.Integer_constant_expression.1] 0438ada0b6
+Uma integer constant expression é uma expressão formada só por
+
+[c-language-constant_expression.Integer_constant_expression.2] 0202ec86cd
+- [operadores](1), exceto [atribuição](2), [incremento, decremento](3), [chamada de função](4) e [vírgula](5), sendo que os operadores de [cast](6) só podem converter tipos aritméticos em tipos inteiros, a não ser que façam parte do operando de um operador sizeof, _Alignof (desde C11) (até C23), alignas (desde C23) ou typeof/typeof_unqual (desde C23).
+- [integer constants](7)
+- [enumeration constants](8)
+- [character constants](9)
+- [floating constants](10), mas só se forem usadas diretamente como operandos de casts para tipo inteiro
+- operadores [`sizeof`](11) cujos operandos não são VLA (desde C99)
+
+[c-language-constant_expression.Integer_constant_expression.3] 159dc48ef5
+- operadores _Alignof (até C23) alignas (desde C23) (desde C11)
+
+[c-language-constant_expression.Integer_constant_expression.4] 00ecdc7cc4
+- named constants e compound literal constants que são de tipo inteiro, ou que são de tipo aritmético e operandos diretos de casts (desde C23)
+
+[c-language-constant_expression.Integer_constant_expression.5] 181f1f2e31
+As integer constant expressions são avaliadas na compilação. Os seguintes contextos exigem expressões chamadas integer constant expressions:
+
+[c-language-constant_expression.Integer_constant_expression.6] 168577191c
+- O tamanho de um [bit-field](1).
+- O valor de uma [enumeration constant](2)
+- O label `case` de um [switch statement](3)
+- O tamanho de um array não VLA (desde C99)
+- A [conversão](4) implícita de inteiro para ponteiro.
+
+[c-language-constant_expression.Integer_constant_expression.7] 11c817b027
+- O índice num [designator de array](1) (desde C99)
+
+[c-language-constant_expression.Integer_constant_expression.8] 0cea60f499
+- O primeiro argumento de [`_Static_assert`](1) (desde C11)
+- O argumento inteiro de [`_Alignof`](2) (até C23) [`alignof`](2) (desde C23) (desde C11)
+
+[c-language-constant_expression.Integer_constant_expression.9] 1121e35868
+- O número de bits N de um tipo inteiro bit-precise (`_BitInt(N)`) (desde C23)
+
+[c-language-constant_expression.Static_initializer.0] 17cf4c8764
+Initializer estático
+
+[c-language-constant_expression.Static_initializer.1] 019a408f0e
+As expressões usadas nos [initializers](1) de objetos com [storage duration](2) static e thread_local, ou declarados com o storage-class specifier `constexpr` (desde C23), devem ser string literals ou expressões que sejam uma das seguintes
+
+[c-language-constant_expression.Static_initializer.2] 153a763506
+1) arithmetic constant expression, que é uma expressão de qualquer tipo aritmético formada por
+
+[c-language-constant_expression.Static_initializer.3] 1e1ed235e8
+- [operadores](1), exceto [atribuição](2), [incremento, decremento](3), [chamada de função](4) e [vírgula](5), sendo que os operadores de [cast](6) devem converter tipos aritméticos em outros tipos aritméticos, a não ser que façam parte do operando de um operador sizeof, _Alignof (desde C11) (até C23), alignof (desde C23) ou typeof/typeof_unqual (desde C23)
+- [integer constants](7)
+- [floating constants](8)
+- [enumeration constants](9)
+- [character constants](10)
+- operadores [`sizeof`](11) cujos operandos não são VLA (desde C99)
+
+[c-language-constant_expression.Static_initializer.4] 0fc1fa6b5f
+- operadores [`_Alignof`](1) (até C23) [`alignof`](1) (desde C23) (desde C11)
+
+[c-language-constant_expression.Static_initializer.5] 1fdcdf2c3c
+- named constants ou compound literal constants de tipo aritmético (desde C23)
+
+[c-language-constant_expression.Static_initializer.6] 0ae34263ea
+2) uma null pointer constant (por exemplo, [`NULL`](1))
+
+[c-language-constant_expression.Static_initializer.7] 1024b90d86
+3) address constant expression, que é
+
+[c-language-constant_expression.Static_initializer.8] 0060e5a1b3
+- um null pointer
+- um [lvalue](1) que designa um objeto com static [storage duration](2) ou um function designator, convertido em ponteiro
+
+[c-language-constant_expression.Static_initializer.9] 0a843867a5
+- usando o operador unário de endereço
+- fazendo o cast de uma integer constant para ponteiro
+- pela [conversão](1) implícita de array para ponteiro ou de função para ponteiro
+
+[c-language-constant_expression.Static_initializer.10] 1be7bae6b9
+4) address constant expression de algum tipo de objeto completo, mais ou menos uma integer constant expression
+
+[c-language-constant_expression.Static_initializer.11] 0c8e7b23c0
+5) uma named constant, isto é, um identificador que é (desde C23)
+
+[c-language-constant_expression.Static_initializer.12] 12daeeb37c
+- uma enumeration constant
+- uma constante predefinida (`true`, `false` ou `nullptr`)
+- declarado com o storage-class specifier `constexpr` e de tipo objeto
+
+[c-language-constant_expression.Static_initializer.13] 0af40e6cce
+ou uma expressão pós-fixa que aplica o operador de acesso a membro `.` a uma named constant de tipo struct ou union, mesmo de forma recursiva.
+
+[c-language-constant_expression.Static_initializer.14] 0fd6337279
+6) uma compound literal constant, que é
+
+[c-language-constant_expression.Static_initializer.15] 19bbcad90d
+- um [compound literal](1) com o storage-class specifier `constexpr`
+- uma expressão pós-fixa que aplica o operador de acesso a membro `.` a uma compound literal constant de tipo struct ou union, mesmo de forma recursiva.
+
+[c-language-constant_expression.Static_initializer.16] 1e6c43a2c7
+Uma constante struct ou union é uma named constant ou compound literal constant de tipo struct ou union, respectivamente. Se o operador de acesso a membro `.` acessa um membro de uma constante union, o membro acessado deve ser o mesmo membro inicializado pelo initializer da constante union.
+
+[c-language-constant_expression.Static_initializer.17] 1423e9c9cd
+7) constant expression de uma das outras formas aceitas pela implementação.
+
+[c-language-constant_expression.Static_initializer.18] 0c1b9e5e33
+Ao contrário das integer constant expressions, as expressões de initializers estáticos não precisam ser avaliadas na compilação; o compilador pode transformar esses initializers em código executável, chamado antes do início do programa.
+
+[c-language-constant_expression.Static_initializer.20] 0f9f71b4e5
+O valor de um initializer estático de ponto flutuante nunca é menos exato que o valor da mesma expressão executada em tempo de execução, mas pode ser melhor.
+
+[c-language-constant_expression.Floating-point_constant_expressions.0] 0bc4515dda
+Constant expressions de ponto flutuante
+
+[c-language-constant_expression.Floating-point_constant_expressions.1] 183755214b
+Arithmetic constant expressions de tipos de ponto flutuante que não são usadas em initializers estáticos são sempre avaliadas como se fosse em tempo de execução, são afetadas pelo [arredondamento atual](1) (se [`FENV_ACCESS`](2) está ligado) e relatam erros como especificado em [`math_errhandling`](3).
+
+[c-language-constant_expression.Notes.1] 0db1a7840e
+Se uma expressão resulta num valor que não pode ser representado pelo tipo dela, ela não pode ser usada como constant expression.
+
+[c-language-constant_expression.Notes.2] 055b99b2e3
+As implementações podem aceitar outras formas de constant expressions. No entanto, essas constant expressions não são consideradas integer constant expressions, arithmetic constant expressions nem address constant expressions e, por isso, não podem ser usadas nos contextos que exigem esses tipos de constant expressions. Por exemplo, `int arr[(int)+1.0];` declara um VLA.
+
+[c-language-constant_expression.See_also.1] 15c0e868da
+- [Documentação de C++](1) sobre constant expressions

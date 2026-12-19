@@ -1,0 +1,84 @@
+[title] 00ec181a1c
+Enumerations
+
+[c-language-enum.intro.0] 0c9cbe18cb
+Um enumerated type é um [tipo](1) distinto cujo valor é um valor do underlying type dele (veja abaixo), que inclui os valores de constantes nomeadas explicitamente (enumeration constants).
+
+[c-language-enum.Syntax.1] 159471fc05
+Um enumerated type é declarado usando o seguinte specifier de enumeration como `type-specifier` na [gramática de declaração](1):
+
+[c-language-enum.Syntax.3] 02b9d44bad
+1) Declara uma enumeration sem underlying type fixo.
+
+[c-language-enum.Syntax.4] 0bac4cc341
+2) Declara uma enumeration com underlying type fixo `type`.
+
+[c-language-enum.Syntax.5] 0718eff577
+onde `enumerator-list` é uma lista separada por vírgulas (com vírgula final permitida) (desde C99) de `enumerator`, cada um com a forma:
+
+[c-language-enum.Syntax.8] 00ed0b4c36
+- `identifier`, `enumeration-constant` – identificadores introduzidos por esta declaração
+- `constant-expression` – [integer constant expression](1) cujo valor pode ser representado como valor de tipo `int` (até C23). Se a enumeration tem underlying type fixo, pode ser representado como valor de `type` (desde C23)
+- `attr-spec-seq` – (C23) lista opcional de [attributes](2), aplicados à enumeration inteira se aparece depois de `enum`, e ao `enumerator` se aparece depois de `enumeration-constant`
+
+[c-language-enum.Syntax.9] 1c113077ac
+Como acontece com [struct](1) ou [union](2), uma declaração que introduz um enumerated type e uma ou mais enumeration constants também pode declarar um ou mais objetos desse tipo ou de um tipo derivado dele.
+
+[c-language-enum.Explanation.1] 070f6a68fb
+Cada `enumeration-constant` que aparece no corpo de um specifier de enumeration vira uma [integer constant](1) de tipo `int` (até C23) no scope que a envolve, e pode ser usada sempre que integer constants são exigidas (por exemplo, como label de case ou como tamanho de array que não é VLA).
+
+[c-language-enum.Explanation.2] 0eeded6f5a
+Durante o processamento de cada enumeration constant da lista de enumerators, o tipo da enumeration constant deve ser: (desde C23)
+
+[c-language-enum.Explanation.3] 1a5e994add
+- o tipo declarado antes, se é uma redeclaração da mesma enumeration constant; ou
+- o enumerated type, numa enumeration com underlying type fixo; ou
+- `int`, se não há enumeration constants anteriores na lista de enumerators nem um = explícito com uma integer constant expression que defina o valor; ou
+- `int`, se dado explicitamente com = e o valor da integer constant expression pode ser representado por um int; ou
+- o tipo da integer constant expression, se dado explicitamente com = e o valor da integer constant expression não pode ser representado por `int`; ou
+- o tipo do valor da última enumeration constant somado de 1. Se essa integer constant expression causar overflow ou wraparound do valor da enumeration constant anterior ao somar 1, o tipo passa a ser:
+- – um tipo inteiro com sinal de tamanho adequado (excluindo os tipos inteiros com sinal bit-precise) capaz de representar o valor da enumeration constant anterior mais 1; ou
+- – um tipo inteiro sem sinal de tamanho adequado (excluindo os tipos inteiros sem sinal bit-precise) capaz de representar o valor da enumeration constant anterior mais 1.
+
+[c-language-enum.Explanation.4] 1a364fb101
+Escolhe-se um tipo inteiro com sinal se a enumeration constant anterior que recebe a soma é de tipo inteiro com sinal. Escolhe-se um tipo inteiro sem sinal se a enumeration constant anterior é de tipo inteiro sem sinal. Se não há nenhum tipo inteiro de tamanho adequado, como descrito acima, que possa representar o novo valor, a enumeration não tem nenhum tipo capaz de representar todos os valores dela.
+
+[c-language-enum.Explanation.6] 150e0ae0f5
+Se `enumeration-constant` é seguida de `= constant-expression`, o valor dela é o valor dessa constant expression. Se `enumeration-constant` não é seguida de `= constant-expression`, o valor dela é uma unidade maior que o valor do enumerator anterior na mesma enumeration. O valor do primeiro enumerator (se ele não usa `= constant-expression`) é zero.
+
+[c-language-enum.Explanation.8] 0a98dbaf74
+O próprio `identifier`, se usado, vira o nome do enumerated type no [name space](1) das tags e exige o uso da palavra-chave enum (a não ser que seja levado ao name space comum por um typedef).
+
+[c-language-enum.Explanation.10] 1342e0dfc0
+Cada enumerated type sem underlying type fixo (desde C23) é [compatível](1) com um destes: `char`, um tipo inteiro com sinal ou um tipo inteiro sem sinal (excluindo `bool` e os tipos inteiros bit-precise) (desde C23). Qual tipo é compatível com um dado enumerated type é implementation-defined, mas, seja qual for, ele deve ser capaz de representar todos os valores dos enumerators dessa enumeration. Em todas as enumerations com underlying type fixo, o enumerated type é compatível com o underlying type da enumeration. (desde C23)
+
+[c-language-enum.Explanation.11] 0a75bebf9d
+O tipo dos membros de um enumerated type sem underlying type fixo, quando ele fica completo, é: (desde C23)
+
+[c-language-enum.Explanation.12] 1ba58f589c
+- `int`, se todos os valores da enumeration podem ser representados como `int`; ou
+- o enumerated type.
+
+[c-language-enum.Explanation.13] 16d9b262de
+Todas as enumerations têm um underlying type. O underlying type pode ser especificado explicitamente com um enum-type-specifier e, nesse caso, é o underlying type fixo dela. Se não é especificado explicitamente, o underlying type é o compatible type da enumeration, que é um tipo inteiro com ou sem sinal, ou `char`. (desde C23)
+
+[c-language-enum.Explanation.14] 05da0940d0
+Enumerated types são tipos inteiros e, por isso, podem ser usados em qualquer lugar onde outros tipos inteiros podem, inclusive nas [conversões implícitas](1) e nos [operadores aritméticos](2).
+
+[c-language-enum.Notes.1] 03151d856d
+Ao contrário de [struct](1) ou [union](2), não há enums com declaração antecipada em C:
+
+[c-language-enum.Notes.3] 03bc0fb6d3
+As enumerations permitem declarar constantes nomeadas de um jeito mais prático e estruturado que `#define`: elas aparecem no depurador, obedecem às regras de scope e participam do sistema de tipos.
+
+[c-language-enum.Notes.5] 0e0bbc9cd7
+ou
+
+[c-language-enum.Notes.7] 0f5d0c3bee
+Desde o C23, [constexpr](1) pode ser usado com o mesmo objetivo:
+
+[c-language-enum.Notes.9] 0cd8a71140
+Além disso, como uma [struct](1) ou uma [union](2) não estabelece scope próprio em C, um enumerated type e as enumeration constants dele podem ser introduzidos na especificação de membros da struct ou union, e o scope deles passa a ser o mesmo da struct ou union.
+
+[c-language-enum.See_also.1] 1bfdb590a6
+- [Documentação de C++](1) sobre a declaração de enumerations

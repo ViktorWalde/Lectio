@@ -1,0 +1,73 @@
+[title] 027e9afb00
+Bit-fields
+
+[c-language-bit_field.intro.0] 14dff0ee72
+Declara um membro com largura explícita, em bits. Membros bit-field adjacentes podem ser compactados para dividir os bytes individuais e atravessar a fronteira entre eles.
+
+[c-language-bit_field.intro.1] 11acd70c4d
+Uma declaração de bit-field é uma declaração de membro de [struct](1) ou [union](2) que usa o seguinte [declarator](3):
+
+[c-language-bit_field.intro.3] 09b347cdf0
+- `identifier` – o nome do bit-field que está sendo declarado. O nome é opcional: bit-fields sem nome introduzem o número especificado de bits de padding
+- `width` – uma [constant expression](1) inteira com valor maior ou igual a zero e menor ou igual ao número de bits do underlying type. Quando maior que zero, é o número de bits que esse bit-field vai ocupar. O valor zero só é permitido em bit-fields sem nome e tem significado especial: especifica que o próximo bit-field na definição da classe vai começar numa fronteira de unidade de alocação.
+
+[c-language-bit_field.Explanation.1] 1f09bc8046
+Bit-fields só podem ter um dos seguintes tipos (possivelmente qualificados com [const](1) ou [volatile](2)):
+
+[c-language-bit_field.Explanation.2] 084a1f2ce2
+- `unsigned int`, para bit-fields sem sinal (por exemplo, `unsigned int b : 3;` tem o intervalo `[0,7]`)
+- `signed int`, para bit-fields com sinal (`signed int b : 3;` tem o intervalo `[-4,3]`)
+- `int`, para bit-fields cujo sinal é implementation-defined (note que isso é diferente do significado da palavra-chave `int` em todos os outros lugares, onde ela quer dizer "signed int"). Por exemplo, `int b : 3;` pode ter o intervalo de valores `[0,7]` ou `[-4,3]`.
+
+[c-language-bit_field.Explanation.3] 0b4fd455b0
+- `_Bool`, para bit-fields de um só bit (por exemplo, `bool x : 1;`), tem o intervalo `[0,1]`, e as [conversões implícitas](1) de e para ele seguem as regras de conversão booleana. (desde C99)
+
+[c-language-bit_field.Explanation.4] 1ce397153a
+- tipos inteiros bit-precise (por exemplo, `_BitInt(5) : 4;` tem o intervalo `[-8,7]` e `unsigned _BitInt(5) : 4;` tem o intervalo `[0,15]`). (desde C23)
+
+[c-language-bit_field.Explanation.5] 14f44ac936
+Outros tipos, implementation-defined, podem ser aceitos. Também é implementation-defined se um bit-field pode ter tipo [atômico](1). (desde C11) O número de bits de um bit-field (`width`) limita o intervalo de valores que ele pode guardar:
+
+[c-language-bit_field.Explanation.7] 0b997b8dd6
+Vários bit-fields adjacentes podem ser (e em geral são) compactados juntos:
+
+[c-language-bit_field.Explanation.9] 15ed13812c
+O bit-field especial sem nome de `width` zero interrompe o padding: ele especifica que o próximo bit-field começa no início da próxima unidade de alocação:
+
+[c-language-bit_field.Explanation.11] 0dd918d680
+Como os bit-fields não começam necessariamente no início de um byte, não se pode tomar o endereço de um bit-field. Ponteiros para bit-fields não são possíveis. Bit-fields não podem ser usados com [`sizeof`](1) e [`_Alignas`](2) (desde C11) (até C23) [`alignas`](2) (desde C23) (desde C11).
+
+[c-language-bit_field.Notes.1] 081800d709
+Os seguintes usos de bit-fields causam undefined behavior:
+
+[c-language-bit_field.Notes.2] 0cecdf4b7e
+- Chamar [`offsetof`](1) sobre um bit-field.
+
+[c-language-bit_field.Notes.3] 0c7934856a
+As seguintes propriedades dos bit-fields não são especificadas:
+
+[c-language-bit_field.Notes.4] 112dc7f343
+- O alignment da unidade de alocação que guarda um bit-field.
+
+[c-language-bit_field.Notes.5] 1d02aeb99e
+As seguintes propriedades dos bit-fields são implementation-defined:
+
+[c-language-bit_field.Notes.6] 1a532144c5
+- Se bit-fields de tipo `int` são tratados como com ou sem sinal.
+- Se tipos que não sejam `int`, `signed int`, `unsigned int`, `_Bool` (desde C99) e `_BitInt(N)` (possivelmente `unsigned`) (desde C23) são permitidos.
+
+[c-language-bit_field.Notes.7] 0ec7a4070e
+- Se tipos atômicos são permitidos. (desde C11)
+
+[c-language-bit_field.Notes.8] 0a944453c4
+- Se um bit-field pode atravessar a fronteira de uma unidade de alocação.
+- A ordem dos bit-fields dentro de uma unidade de alocação (em algumas plataformas, os bit-fields são compactados da esquerda para a direita; em outras, da direita para a esquerda).
+
+[c-language-bit_field.Notes.9] 1f87864971
+Embora o número de bits na object representation de `_Bool` seja pelo menos [`CHAR_BIT`](1), a `width` de um bit-field de tipo `_Bool` não pode ser maior que `1`. (desde C99)
+
+[c-language-bit_field.Notes.10] 09bdfaa8ec
+Na linguagem C++, a largura de um bit-field pode passar da largura do underlying type (mas os bits a mais são padding bits), e bit-fields de tipo `int` têm sempre sinal.
+
+[c-language-bit_field.See_also.1] 08539aee53
+- [Documentação de C++](1) sobre bit-field

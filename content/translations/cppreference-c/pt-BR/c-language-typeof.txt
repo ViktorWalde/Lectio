@@ -1,0 +1,20 @@
+[title] 063bd313fa
+Operadores typeof (desde C23)
+
+[c-language-typeof.intro.0] 1a257edb8a
+Determina o tipo de um objeto.
+
+[c-language-typeof.Explanation.1] 1472efa7bb
+1) produz o type-name com qualquer typeof-specifier aninhado já avaliado
+
+[c-language-typeof.Explanation.2] 1af27661a0
+2) produz o type-name que representa o tipo do operando. Nenhuma conversão implícita é aplicada a `expression`.
+
+[c-language-typeof.Explanation.3] 19a9e9d7a3
+3,4) o mesmo que `(1)` e `(2)`, respectivamente, mas removendo os qualifiers
+
+[c-language-typeof.Notes.1] 05c7cce561
+`typeof` e `typeof_unqual` são chamados, em conjunto, de operadores typeof. Os operadores `typeof` não podem ser aplicados a membros bit-field. Se o tipo do operando é um variably modified type, o operando é avaliado; caso contrário, não é. O resultado do operador `typeof_unqual` é o tipo não atômico e sem qualifiers que resultaria do operador `typeof`. O operador `typeof` preserva todos os qualifiers.
+
+[c-language-typeof.See_also.1] 14b89d12bd
+- [Documentação de C++](1) sobre `decltype`

@@ -1,0 +1,27 @@
+[title] 1db4521c08
+Attribute de C: nodiscard (desde C23)
+
+[c-language-attributes-nodiscard.intro.0] 07c16819a0
+Se uma função declarada `nodiscard`, ou uma função que devolve por valor uma struct/union/enum declarada `nodiscard`, é chamada a partir de uma [discarded-value expression](1) que não seja um cast para `void`, recomenda-se que o compilador emita um aviso.
+
+[c-language-attributes-nodiscard.Syntax.2] 1de9dbad41
+- `string-literal` – texto que pode ser usado para explicar por que o resultado não deve ser descartado
+
+[c-language-attributes-nodiscard.Explanation.1] 11913f464c
+Aparece numa declaração de função, de enumeration ou de struct/union.
+
+[c-language-attributes-nodiscard.Explanation.2] 0d49d770a4
+Se, a partir de uma [discarded-value expression](1) que não seja um cast para `void`,
+
+[c-language-attributes-nodiscard.Explanation.3] 0753c1f9cd
+- uma função declarada `nodiscard` é chamada, ou
+- uma função que devolve uma struct/union/enum declarada `nodiscard` é chamada,
+
+[c-language-attributes-nodiscard.Explanation.4] 1d49cf2a95
+recomenda-se que o compilador emita um aviso.
+
+[c-language-attributes-nodiscard.Explanation.5] 11db9c94bc
+A `string-literal`, se especificada, costuma ser incluída nos avisos.
+
+[c-language-attributes-nodiscard.See_also.1] 0880fd258f
+- [Documentação de C++](1) sobre `nodiscard`

@@ -1,0 +1,57 @@
+[title] 11e39d95d6
+Conformidade
+
+[c-language-conformance.intro.0] 179cbeca06
+A conformidade tem uma definição em três partes:
+
+[c-language-conformance.intro.1] 07a81526d3
+- strictly conforming program (programa estritamente conforme) - usa só construções da linguagem bem definidas, isto é, construções com um único comportamento. Exclui unspecified, undefined e implementation-defined behavior, e não ultrapassa nenhum limite mínimo de implementação.
+- conforming program (programa conforme) - aceito por uma implementação conforme.
+- conforming implementation (implementação conforme) -
+- – Uma implementação hospedada (hosted) conforme deve aceitar qualquer strictly conforming program.
+- – Uma implementação independente (freestanding) conforme deve aceitar qualquer strictly conforming program em que o uso dos recursos especificados na cláusula da biblioteca (cláusula 7) se limite ao conteúdo dos headers freestanding da biblioteca padrão (veja abaixo).
+- – Uma implementação conforme pode ter extensões (incluindo funções de biblioteca adicionais), desde que elas não alterem o comportamento de nenhum strictly conforming program.
+
+[c-language-conformance.Explanation.1] 1d029d049d
+A norma não define nenhum limite mínimo de implementação para translation units. Um ambiente hospedado (hosted) tem sistema operacional; um ambiente independente (freestanding), não. Um programa que roda num ambiente hospedado pode usar todos os recursos descritos na cláusula da biblioteca (cláusula 7); um programa que roda num ambiente independente pode usar um subconjunto dos recursos da biblioteca, exigido pela cláusula 4.
+
+[c-language-conformance.Freestanding_standard_library_headers.0] 0e8dd99428
+Headers freestanding da biblioteca padrão
+
+[c-language-conformance.Freestanding_standard_library_headers.1] 1ce3804a3b
+Uma implementação freestanding deve fornecer todos os recursos da biblioteca padrão de todos os headers totalmente freestanding.
+
+[c-language-conformance.Freestanding_standard_library_headers.2] 121656f85d
+Alguns headers da biblioteca padrão são freestanding sob condição. (desde C23)
+
+[c-language-conformance.Freestanding_standard_library_headers.3] 1e6c6343ca
+- Se a implementação predefine a macro `__STDC_IEC_60559_BFP__` ou `__STDC_IEC_60559_DFP__`, então [`<math.h>`](1) e [`<fenv.h>`](2) são headers totalmente freestanding. No entanto, o comportamento das funções desses headers só precisa ser bem definido num ambiente freestanding se o programa não põe o estado do pragma [`FENV_ACCESS`](3) em `ON`.
+
+[c-language-conformance.Freestanding_standard_library_headers.4] 0748977234
+Alguns headers da biblioteca padrão são parcialmente freestanding.
+
+[c-language-conformance.Freestanding_standard_library_headers.5] 1b538f83d7
+- Em [`<stdlib.h>`](1), [`memalignment`](2) é freestanding. Além disso, quando `__STDC_IEC_60559_BFP__` ou `__STDC_IEC_60559_DFP__` estão predefinidas, as funções de conversão numérica (`atoX`, `strtoX` e `strfromX`) também são freestanding, e o comportamento delas só precisa ser bem definido num ambiente freestanding se o programa não põe o estado do pragma [`FENV_ACCESS`](3) em `ON`. Nenhum outro componente de [`<stdlib.h>`](1) precisa ser fornecido por uma implementação freestanding.
+- Em [`<string.h>`](4), [`strdup`](5), [`strndup`](6), [`strcoll`](7), [`strxfrm`](8), [`strtok`](9) e [`strerror`](10) não precisam ser fornecidas por uma implementação freestanding.
+
+[c-language-conformance.Freestanding_standard_library_headers.6] 14be03f812
+- Headers da biblioteca padrão totalmente freestanding
+- [`<float.h>`](1) – [Limites dos tipos de ponto flutuante](1)
+- [`<iso646.h>`](2) (desde C95) – [Grafias alternativas dos operadores](2)
+- [`<limits.h>`](3) – [Faixas dos tipos inteiros](3)
+- [`<stdalign.h>`](4) (desde C11) – macros de conveniência [`alignas`](4) [e](4) [`alignof`](4)
+- [`<stdarg.h>`](5) – [Argumentos variáveis](5)
+- [`<stdbool.h>`](4) (desde C99) – [Macros do tipo booleano](4)
+- [`<stddef.h>`](4) – [Definições de macros comuns](4)
+- [`<stdint.h>`](6) (desde C99) – [Tipos inteiros de largura fixa](6)
+- [`<stdnoreturn.h>`](7) (desde C11) – macro de conveniência [`noreturn`](4)
+- [`<stdbit.h>`](8) (desde C23) – Macros para trabalhar com a representação em bytes e bits dos tipos
+- Headers da biblioteca padrão totalmente freestanding sob condição
+- [`<fenv.h>`](9) (desde C23) – [Ambiente de ponto flutuante](9)
+- [`<math.h>`](10) (desde C23) – [Funções matemáticas comuns](10)
+- Headers da biblioteca padrão parcialmente freestanding
+- [`<stdlib.h>`](11) (desde C23) – Utilitários gerais: [gerenciamento de memória](12), [utilitários de programa](11), [conversões de strings](13), [números aleatórios](14), [algoritmos](15)
+- [`<string.h>`](16) (desde C23) – [Tratamento de strings](16)
+
+[c-language-conformance.See_also.1] 0563591690
+- [Documentação de C++](1) sobre implementações freestanding e hosted

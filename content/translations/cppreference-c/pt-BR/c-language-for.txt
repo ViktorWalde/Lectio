@@ -1,0 +1,54 @@
+[title] 10e2a09d00
+Loop for
+
+[c-language-for.intro.0] 15292c4d89
+Executa um loop.
+
+[c-language-for.intro.1] 13371576fb
+Usado como equivalente mais curto do [loop while](1).
+
+[c-language-for.Explanation.1] 19d47b79d6
+Funciona assim:
+
+[c-language-for.Explanation.2] 0c711d7873
+- `init-clause` pode ser uma expressão ou uma declaração (desde C99).
+
+[c-language-for.Explanation.3] 122901f618
+- Uma `init-clause` que é uma expressão é avaliada uma vez, antes da primeira avaliação de `cond-expression`, e o resultado é descartado.
+
+[c-language-for.Explanation.4] 145700d092
+- Uma `init-clause` que é uma declaração está em scope no corpo inteiro do loop, incluindo o resto de `init-clause`, toda a `cond-expression`, toda a `iteration-expression` e todo o `loop-statement`. Só os [storage-class specifiers](1) `auto` e `register` são permitidos nas variáveis declaradas nessa declaração. (desde C99)
+
+[c-language-for.Explanation.5] 17d440b4b8
+- `cond-expression` é avaliada antes do corpo do loop. Se o resultado da expressão é zero, a execução sai do loop imediatamente.
+- `iteration-expression` é avaliada depois do corpo do loop, e o resultado é descartado. Depois de avaliar `iteration-expression`, o controle passa para `cond-expression`.
+
+[c-language-for.Explanation.6] 1640d9bf59
+`init-clause`, `cond-expression` e `iteration-expression` são todas opcionais. Se `cond-expression` é omitida, ela é substituída por uma integer constant diferente de zero, o que torna o loop infinito:
+
+[c-language-for.Explanation.8] 1a940b4def
+`loop-statement` não é opcional, mas pode ser um null statement:
+
+[c-language-for.Explanation.10] 1443e9cbe6
+Se a execução do loop precisa terminar em algum ponto, um [statement break](1) pode ser usado em qualquer lugar dentro do `loop-statement`.
+
+[c-language-for.Explanation.11] 03027b7548
+O [statement continue](1), usado em qualquer lugar dentro do `loop-statement`, passa o controle para `iteration-expression`.
+
+[c-language-for.Explanation.12] 09403b701a
+Um programa com um loop infinito tem undefined behavior se o loop não tem observable behavior (E/S, acessos volatile, operação atômica ou de sincronização) em nenhuma parte da `cond-expression`, da `iteration-expression` ou do `loop-statement`. Isso permite que os compiladores eliminem todos os loops sem efeito observável sem precisar provar que eles terminam. As únicas exceções são os loops em que `cond-expression` é omitida ou é uma constant expression; `for(;;)` é sempre um loop infinito.
+
+[c-language-for.Explanation.13] 1186509c43
+Como todos os outros selection statements e iteration statements, o statement for estabelece um [block scope](1): qualquer identificador introduzido em `init-clause`, `cond-expression` ou `iteration-expression` sai de scope depois do `loop-statement`. (desde C99)
+
+[c-language-for.Explanation.14] 0eebeb1867
+`attr-spec-seq` é uma lista opcional de [attributes](1), aplicados ao statement `for`. (desde C23)
+
+[c-language-for.Notes.1] 07a1527f49
+O expression statement usado como `loop-statement` estabelece o próprio block scope, distinto do scope de `init-clause`, ao contrário do C++:
+
+[c-language-for.Notes.3] 13e99253cb
+É possível entrar no corpo de um loop com [goto](1). Quando se entra num loop dessa forma, `init-clause` e `cond-expression` não são executadas. (Se o controle chega depois ao fim do corpo do loop, a repetição pode acontecer, incluindo a execução de `cond-expression`.)
+
+[c-language-for.See_also.1] 027b0f9b36
+- [Documentação de C++](1) sobre o loop `for`

@@ -1,5 +1,4 @@
-import { hasClass, isElement } from './dom';
-import { SKIPPED_CLASSES } from './inline';
+import { isElement, isSkipped } from './dom';
 
 /**
  * Quais páginas do arquivo offline entram numa obra e em que ordem. Os caminhos são relativos à
@@ -32,7 +31,7 @@ export function pageLinks(root: Element, from: string): string[] {
 
 function insideSkipped(el: Element, root: Element): boolean {
   for (let n: Element | null = el; n && n !== root; n = n.parentElement) {
-    if (isElement(n) && hasClass(n, ...SKIPPED_CLASSES)) return true;
+    if (isElement(n) && isSkipped(n)) return true;
   }
   return false;
 }

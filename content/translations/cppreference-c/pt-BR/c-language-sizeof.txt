@@ -1,0 +1,47 @@
+[title] 016b18a1a4
+Operador sizeof
+
+[c-language-sizeof.intro.0] 1d65057c7f
+Consulta o tamanho do objeto ou do tipo.
+
+[c-language-sizeof.intro.1] 0de951f31b
+Usado quando é preciso saber o tamanho real do objeto.
+
+[c-language-sizeof.Syntax.2] 1bf574cf99
+As duas versões devolvem um valor de tipo [`size_t`](1).
+
+[c-language-sizeof.Explanation.1] 12fc56a515
+1) Devolve o tamanho, em bytes, da [object representation](1) de `type`
+
+[c-language-sizeof.Explanation.2] 1820200b06
+2) Devolve o tamanho, em bytes, da object representation do tipo de `expression`. Nenhuma conversão implícita é aplicada a `expression`.
+
+[c-language-sizeof.Notes.1] 1ea8f49569
+Conforme a arquitetura do computador, um [byte](1) pode ter 8 bits ou mais; o número exato está disponível como [`CHAR_BIT`](2).
+
+[c-language-sizeof.Notes.2] 1b8ce5424c
+`sizeof(char)`, `sizeof(signed char)` e `sizeof(unsigned char)` sempre devolvem `1`.
+
+[c-language-sizeof.Notes.3] 16883e393d
+sizeof não pode ser usado com tipos função, incomplete types (incluindo `void`) nem lvalues [bit-field](1).
+
+[c-language-sizeof.Notes.4] 1632a8531b
+Quando aplicado a um operando de tipo [struct](1) ou [union](2), o resultado é o número total de bytes desse objeto, incluindo o padding interno e o do fim. O padding do fim é tal que, se o objeto fosse elemento de um array, o alignment requirement do próximo elemento desse array seria satisfeito; em outras palavras, `sizeof(T)` devolve o tamanho de um elemento de um array `T[]`.
+
+[c-language-sizeof.Notes.5] 08ec4a3878
+Se `type` é um tipo [VLA](1) e mudar o valor da expressão de tamanho dele não afetaria o resultado de `sizeof`, não é especificado se a expressão de tamanho é avaliada. (desde C99)
+
+[c-language-sizeof.Notes.6] 1164d1987a
+Exceto se o tipo de `expression` é um [VLA](1) (desde C99), `expression` não é avaliada, e o operador `sizeof` pode ser usado numa [constant expression](2) inteira.
+
+[c-language-sizeof.Notes.7] 1a1f0c33a1
+Se o tipo de `expression` é um tipo [variable-length array](1), `expression` é avaliada, e o tamanho do array resultante é calculado em tempo de execução. (desde C99)
+
+[c-language-sizeof.Notes.8] 0169e0e7c5
+O número de elementos de qualquer [array](1) `a`, incluindo VLA (desde C99), pode ser determinado com a expressão `sizeof a / sizeof a[0]`. Note que, se `a` tem tipo ponteiro (por exemplo, depois da conversão de array para ponteiro ou do ajuste de tipo dos parâmetros de função), essa expressão simplesmente divide o número de bytes de um tipo ponteiro pelo número de bytes do tipo apontado.
+
+[c-language-sizeof.Example.1] 0f3c831311
+A saída de exemplo corresponde a uma plataforma com ponteiros de 64 bits e int de 32 bits
+
+[c-language-sizeof.See_also.1] 0599075f04
+- [Documentação de C++](1) sobre o operador `sizeof`

@@ -1,0 +1,29 @@
+[title] 1469c08014
+Lifetime
+
+[c-language-lifetime.intro.0] 12d1750f05
+Todo [objeto](1) em C existe, tem um endereço constante, mantém o último valor guardado (exceto quando o valor é indeterminado) e, no caso de um VLA, mantém o tamanho (desde C99) durante uma parte da execução do programa chamada lifetime desse objeto.
+
+[c-language-lifetime.intro.1] 184e696539
+Para os objetos declarados com storage duration automatic, static e thread, o lifetime é igual à [storage duration](1) deles (note a diferença entre a automatic storage duration de um não VLA e a de um VLA).
+
+[c-language-lifetime.intro.2] 1ffd5dc0c5
+Para os objetos com allocated storage duration, o lifetime começa quando a função de alocação retorna (inclusive no retorno de [`realloc`](1)) e termina quando [`realloc`](1) ou a função de liberação é chamada. Note que, como os objetos alocados não têm [tipo declarado](2), o tipo da expressão lvalue usada primeiro para acessar esse objeto passa a ser o [effective type](2) dele.
+
+[c-language-lifetime.intro.3] 015de8a9f9
+Acessar um objeto fora do lifetime dele é undefined behavior.
+
+[c-language-lifetime.intro.5] 0530fbc778
+Um ponteiro para um objeto (ou uma posição depois do objeto) cujo lifetime terminou tem valor indeterminado.
+
+[c-language-lifetime.Temporary_lifetime.0] 17ae341cde
+Temporary lifetime
+
+[c-language-lifetime.Temporary_lifetime.1] 015c74b577
+Objetos struct e union com membros array (diretos ou membros de struct/union aninhadas) que são designados por [expressões que não são lvalue](1) têm temporary lifetime. O temporary lifetime começa quando a expressão que se refere a esse objeto é avaliada e termina no próximo [sequence point](2) (até C11) quando a full expression ou o full declarator que a contém termina (desde C11).
+
+[c-language-lifetime.Temporary_lifetime.2] 1968336a79
+Qualquer tentativa de modificar um objeto com temporary lifetime resulta em undefined behavior.
+
+[c-language-lifetime.See_also.1] 1720ff361f
+- [Documentação de C++](1) sobre o lifetime de objetos

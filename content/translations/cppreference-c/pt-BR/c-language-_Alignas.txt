@@ -1,0 +1,45 @@
+[c-language-_Alignas.intro.0] 19595c5cda
+Aparece na sintaxe de [declaração](1) como um dos type specifiers, para modificar o [alignment requirement](2) do objeto declarado.
+
+[c-language-_Alignas.Syntax.2] 16197b0e35
+- `expression` – qualquer [integer constant expression](1) cujo valor seja um [alignment](2) válido ou zero
+- `type` – qualquer [nome de tipo](3)
+
+[c-language-_Alignas.Syntax.3] 1a12b1f2b3
+A palavra-chave `_Alignas` também está disponível como macro de conveniência [`alignas`](1), no header [`<stdalign.h>`](1). (até C23)
+
+[c-language-_Alignas.Explanation.1] 06ca7ea42b
+O specifier `_Alignas` (até C23) `alignas` (desde C23) só pode ser usado ao declarar objetos que não são [bit-fields](1) e que não têm a storage class [register](2). Não pode ser usado em declarações de parâmetros de função nem num typedef.
+
+[c-language-_Alignas.Explanation.2] 1f3b7b46d7
+Quando usado numa declaração, o objeto declarado tem o [alignment requirement](1) definido como
+
+[c-language-_Alignas.Explanation.3] 035b254126
+1,2) o resultado da `expression`, a não ser que seja zero
+
+[c-language-_Alignas.Explanation.4] 1aa4038535
+3,4) o alignment requirement de `type`, isto é, `_Alignof(type)` (até C23) `alignof(type)` (desde C23)
+
+[c-language-_Alignas.Explanation.5] 0a7edb4f99
+exceto quando isso enfraqueceria o alignment que o tipo teria naturalmente.
+
+[c-language-_Alignas.Explanation.6] 124714e1d6
+Se `expression` resulta em zero, esse specifier não tem efeito.
+
+[c-language-_Alignas.Explanation.7] 00aa4338ff
+Quando vários specifiers `_Alignas` (até C23) `alignas` (desde C23) aparecem na mesma declaração, usa-se o mais estrito.
+
+[c-language-_Alignas.Explanation.8] 1077e91961
+O specifier `_Alignas` (até C23) `alignas` (desde C23) só precisa aparecer na [definição](1) de um objeto, mas, se alguma declaração usa `_Alignas` (até C23) `alignas` (desde C23), ela deve especificar o mesmo alignment do `_Alignas` (até C23) `alignas` (desde C23) da definição. O comportamento é indefinido se translation units diferentes especificam alignments diferentes para o mesmo objeto.
+
+[c-language-_Alignas.Notes.1] 1f093eece2
+Em C++, o specifier `alignas` também pode ser aplicado às declarações de tipos class/struct/union e de enumerations. Isso não é suportado em C, mas o alignment de um tipo struct pode ser controlado usando `_Alignas` (até C23) `alignas` (desde C23) na declaração de um membro.
+
+[c-language-_Alignas.Defect_reports.2] 09d5c31296
+_Alignas was not allowed in struct and union members => _Alignas não era permitido em membros de struct e union
+allowed => permitido
+
+[c-language-_Alignas.See_also.1] 1be37be64e
+- [`max_align_t`](1) (C11) – um tipo com alignment requirement tão grande quanto o de qualquer outro tipo escalar (typedef)
+- [`_Alignof`](2) (até C23) [`alignof`](2) (desde C23) – consulta o alignment requirement de um objeto (operador)
+- [Documentação de C++](3) sobre o specifier `alignas`

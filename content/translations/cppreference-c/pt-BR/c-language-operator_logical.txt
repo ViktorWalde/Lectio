@@ -1,0 +1,60 @@
+[title] 1b343f0e49
+Operadores lógicos
+
+[c-language-operator_logical.intro.0] 1452be2012
+Os operadores lógicos aplicam aos operandos as operações padrão da álgebra booleana.
+
+[c-language-operator_logical.intro.1] 192c2c1fea
+logical NOT => NOT lógico
+the logical negation of a => a negação lógica de a
+logical AND => AND lógico
+the logical AND of a and b => o AND lógico de a e b
+logical OR => OR lógico
+the logical OR of a and b => o OR lógico de a e b
+
+[c-language-operator_logical.Logical_NOT.0] 1efacb1033
+NOT lógico
+
+[c-language-operator_logical.Logical_NOT.1] 016a3936d0
+A expressão NOT lógico tem a forma
+
+[c-language-operator_logical.Logical_NOT.4] 10659e061c
+- `expression` – uma expressão de qualquer [tipo escalar](1)
+
+[c-language-operator_logical.Logical_NOT.5] 0f2e17b6d8
+O operador NOT lógico tem tipo `int`. O valor dele é `0` se `expression` resulta num valor diferente de zero na comparação. O valor dele é `1` se `expression` resulta num valor igual a zero na comparação. (por isso, `!E` é o mesmo que `(0==E)`)
+
+[c-language-operator_logical.Logical_AND.0] 1432feb5ad
+AND lógico
+
+[c-language-operator_logical.Logical_AND.1] 0e06f9ff17
+A expressão AND lógico tem a forma
+
+[c-language-operator_logical.Logical_AND.4] 1b9feaaf41
+- `lhs` – uma expressão de qualquer tipo escalar
+- `rhs` – uma expressão de qualquer tipo escalar, que só é avaliada se `lhs` é diferente de `0` na comparação
+
+[c-language-operator_logical.Logical_AND.5] 075d3739e8
+O operador AND lógico tem tipo `int` e valor `1` se `lhs` e `rhs` são ambos diferentes de zero na comparação. Caso contrário (se `lhs`, `rhs` ou os dois são iguais a zero na comparação), o valor é `0`.
+
+[c-language-operator_logical.Logical_AND.6] 055810c35d
+Há um [sequence point](1) depois da avaliação de `lhs`. Se o resultado de `lhs` é igual a zero na comparação, `rhs` nem é avaliado (a chamada avaliação em curto-circuito)
+
+[c-language-operator_logical.Logical_OR.0] 0e5747aa1d
+OR lógico
+
+[c-language-operator_logical.Logical_OR.1] 0456d120ea
+A expressão OR lógico tem a forma
+
+[c-language-operator_logical.Logical_OR.4] 0fcded61db
+- `lhs` – uma expressão de qualquer tipo escalar
+- `rhs` – uma expressão de qualquer tipo escalar, que só é avaliada se `lhs` é igual a `0` na comparação
+
+[c-language-operator_logical.Logical_OR.5] 153a335842
+O operador OR lógico tem tipo `int` e valor `1` se `lhs` ou `rhs` é diferente de zero na comparação. Caso contrário (se `lhs` e `rhs` são ambos iguais a zero na comparação), o valor é `0`.
+
+[c-language-operator_logical.Logical_OR.6] 0a5e349d34
+Há um [sequence point](1) depois da avaliação de `lhs`. Se o resultado de `lhs` é diferente de zero na comparação, `rhs` nem é avaliado (a chamada avaliação em curto-circuito)
+
+[c-language-operator_logical.See_also_2.1] 1acf5f681b
+- [Documentação de C++](1) sobre os operadores lógicos

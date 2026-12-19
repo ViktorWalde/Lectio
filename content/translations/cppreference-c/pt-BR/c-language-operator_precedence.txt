@@ -1,0 +1,75 @@
+[title] 04fc843a95
+Precedência dos operadores de C
+
+[c-language-operator_precedence.intro.0] 1c2e4a959a
+A tabela a seguir lista a precedência e a associatividade dos operadores de C. Os operadores aparecem de cima para baixo, em precedência decrescente.
+
+[c-language-operator_precedence.intro.1] 09f35aaf8b
+Precedence => Precedência
+Associativity => Associatividade
+Suffix/postfix increment and decrement => Incremento e decremento sufixos/pós-fixos
+Left-to-right => Da esquerda para a direita
+Function call => Chamada de função
+Array subscripting => Subscript de array
+Structure and union member access => Acesso a membro de struct e union
+Structure and union member access through pointer => Acesso a membro de struct e union por ponteiro
+(type){list} => (type){list}
+Compound literal (C99) => Compound literal (C99)
+Prefix increment and decrement[note 1] => Incremento e decremento prefixos[nota 1]
+Right-to-left => Da direita para a esquerda
+Unary plus and minus => Mais e menos unários
+Logical NOT and bitwise NOT => NOT lógico e NOT bitwise
+Cast => Cast
+Indirection (dereference) => Indireção (desreferência)
+Address-of => Endereço
+Size-of[note 2] => Tamanho[nota 2]
+Alignment requirement (C11) => Alignment requirement (C11)
+Multiplication, division, and remainder => Multiplicação, divisão e resto
+Addition and subtraction => Adição e subtração
+Bitwise left shift and right shift => Deslocamento bitwise à esquerda e à direita
+For relational operators < and ≤ respectively => Operadores relacionais < e ≤, respectivamente
+For relational operators > and ≥ respectively => Operadores relacionais > e ≥, respectivamente
+For relational = and ≠ respectively => Relacionais = e ≠, respectivamente
+Bitwise AND => AND bitwise
+Bitwise XOR (exclusive or) => XOR bitwise (ou exclusivo)
+Bitwise OR (inclusive or) => OR bitwise (ou inclusivo)
+Logical AND => AND lógico
+Logical OR => OR lógico
+Ternary conditional[note 3] => Condicional ternário[nota 3]
+14[note 4] => 14[nota 4]
+Simple assignment => Atribuição simples
+Assignment by sum and difference => Atribuição por soma e diferença
+Assignment by product, quotient, and remainder => Atribuição por produto, quociente e resto
+Assignment by bitwise left shift and right shift => Atribuição por deslocamento bitwise à esquerda e à direita
+Assignment by bitwise AND, XOR, and OR => Atribuição por AND, XOR e OR bitwise
+Comma => Vírgula
+
+[c-language-operator_precedence.intro.2] 02fc4ec745
+- O operando de `++` e `--` prefixos não pode ser um cast de tipo. Essa regra proíbe, na gramática, algumas expressões que de qualquer forma seriam semanticamente inválidas. Alguns compiladores ignoram essa regra e detectam a invalidez na análise semântica.
+- O operando de `sizeof` não pode ser um cast de tipo: a expressão `sizeof (int) * p` é interpretada sem ambiguidade como `(sizeof(int)) * p`, e não como `sizeof((int)*p)`.
+- A expressão do meio do operador condicional (entre `?` e `:`) é analisada como se estivesse entre parênteses: a precedência dela em relação a `?:` é ignorada.
+- Os operandos da esquerda dos operadores de atribuição devem ser expressões unárias (de nível 2, sem cast). Essa regra proíbe, na gramática, algumas expressões que de qualquer forma seriam semanticamente inválidas. Muitos compiladores ignoram essa regra e detectam a invalidez na análise semântica. Por exemplo, `e = a < d ? a++ : a = d` é uma expressão que não pode ser analisada por causa dessa regra. Mas muitos compiladores ignoram essa regra, analisam a expressão como `e = ( ((a < d) ? (a++) : a) = d )` e depois dão um erro, porque ela é semanticamente inválida.
+
+[c-language-operator_precedence.intro.3] 1ff15dc5cd
+Ao analisar uma expressão, um operador listado numa linha se liga aos argumentos com mais força (como se houvesse parênteses) que qualquer operador listado numa linha mais abaixo. Por exemplo, a expressão `*p++` é analisada como `*(p++)`, e não como `(*p)++`.
+
+[c-language-operator_precedence.intro.4] 059ec44080
+Os operadores que estão na mesma célula (pode haver várias linhas de operadores numa célula) são avaliados com a mesma precedência, no sentido indicado. Por exemplo, a expressão `a=b=c` é analisada como `a=(b=c)`, e não como `(a=b)=c`, por causa da associatividade da direita para a esquerda.
+
+[c-language-operator_precedence.Notes.1] 04af346dcb
+Precedência e associatividade são independentes da [ordem de avaliação](1).
+
+[c-language-operator_precedence.Notes.2] 1ae7daa672
+A própria norma não especifica níveis de precedência. Eles são derivados da gramática.
+
+[c-language-operator_precedence.Notes.3] 16d4415f9c
+Em C++, o operador condicional tem a mesma precedência que os operadores de atribuição, e `++` e `--` prefixos e os operadores de atribuição não têm as restrições sobre os operandos.
+
+[c-language-operator_precedence.Notes.4] 0fbe7770c3
+Especificar a associatividade é redundante nos operadores unários e só aparece para completar a tabela: os operadores unários prefixos sempre se associam da direita para a esquerda (`sizeof ++*p` é `sizeof(++(*p))`), e os operadores unários pós-fixos sempre se associam da esquerda para a direita (`a[1][2]++` é `((a[1])[2])++`). Note que a associatividade faz diferença nos operadores de acesso a membro, embora eles estejam agrupados com os operadores unários pós-fixos: `a.b++` é analisada como `(a.b)++`, e não como `a.(b++)`.
+
+[c-language-operator_precedence.See_also.1] 066a350f79
+[Ordem de avaliação](1) dos argumentos dos operadores em tempo de execução.
+
+[c-language-operator_precedence.See_also.3] 171aea082f
+- [Documentação de C++](1) sobre a precedência dos operadores de C++

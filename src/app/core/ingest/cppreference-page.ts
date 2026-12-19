@@ -54,13 +54,15 @@ const FOLDED_HEADINGS = new Set(['References', 'Defect reports', 'External links
 
 /**
  * O que o leitor faz com o bloco: a parte de referências começa recolhida; o exemplo que é um
- * programa inteiro (tem `main`) pode ser executado no Compiler Explorer.
+ * programa inteiro (tem `main`) pode ser executado no Compiler Explorer. Quadro de sintaxe
+ * chega com `runnable: false` e fica sem o botão.
  */
 export function markForReader(block: ContentBlock, codeLanguage: string): void {
   const text = extractBlockText(block);
   if (block.type === 'heading' && FOLDED_HEADINGS.has(text)) block.collapsed = true;
   const program = block.language === codeLanguage && /\bmain\s*\(/.test(block.codeContent ?? '');
-  if (block.type === 'code' && program) block.runnable = true;
+  if (block.runnable === false) delete block.runnable;
+  else if (block.type === 'code' && program) block.runnable = true;
 }
 
 /**

@@ -1,0 +1,245 @@
+[title] 0f9824475d
+Outros operadores
+
+[c-language-operator_other.intro.0] 07db635d73
+Um conjunto de operadores que não se encaixam em nenhuma das outras categorias principais.
+
+[c-language-operator_other.intro.1] 1b37521bd4
+function call => chamada de função
+call the function f(), with zero or more arguments => chama a função f(), com zero ou mais argumentos
+comma operator => operador vírgula
+evaluate expression a, disregard its return value and complete any side-effects, then evaluate expression b, returning the type and the result of this evaluation => avalia a expressão a, descarta o valor de retorno dela e conclui os side effects, depois avalia a expressão b, devolvendo o tipo e o resultado dessa avaliação
+type cast => cast de tipo
+(type)a => (type)a
+cast the type of a to type => converte o tipo de a para type
+conditional operator => operador condicional
+if a is logically true (does not evaluate to zero) then evaluate expression b, otherwise evaluate expression c => se a é logicamente verdadeiro (não resulta em zero), avalia a expressão b; caso contrário, avalia a expressão c
+sizeof operator => operador sizeof
+the size in bytes of a => o tamanho em bytes de a
+_Alignof operator => operador _Alignof
+_Alignof(type) => _Alignof(type)
+the alignment required of type => o alignment exigido de type
+typeof operators => operadores typeof
+the type of a => o tipo de a
+
+[c-language-operator_other.Function_call.0] 17c5281265
+Chamada de função
+
+[c-language-operator_other.Function_call.1] 116ced2010
+A expressão de chamada de função tem a forma
+
+[c-language-operator_other.Function_call.4] 0746a08e18
+- `expression` – qualquer expressão de tipo ponteiro para função (depois das [lvalue conversions](1))
+- `argument-list` – lista de expressões separadas por vírgula (que não podem ser operadores vírgula) de qualquer tipo de objeto completo. Pode ser omitida ao chamar funções que não recebem argumentos.
+
+[c-language-operator_other.Function_call.5] 157ffa619e
+O comportamento da expressão de chamada de função depende de o prototype da função chamada estar [em scope](1) no ponto da chamada.
+
+[c-language-operator_other.Call_to_a_function_with_a_prototype.0] 004bdc9ee8
+Chamada de função com prototype
+
+[c-language-operator_other.Call_to_a_function_with_a_prototype.1] 1927176f86
+1) O número de parâmetros deve ser igual ao número de argumentos (a não ser que se use o parâmetro de reticências).
+
+[c-language-operator_other.Call_to_a_function_with_a_prototype.2] 1e325f06fc
+2) O tipo de cada parâmetro deve ser tal que exista uma [conversão implícita como se por atribuição](1) que converta o tipo sem qualifiers do argumento correspondente para o tipo do parâmetro.
+
+[c-language-operator_other.Call_to_a_function_with_a_prototype.3] 01b60d6464
+Além disso, para cada parâmetro de [tipo array](1) que usa a palavra-chave `static` entre `[` e `]`, a expressão do argumento deve designar um ponteiro para o elemento de um array com pelo menos tantos elementos quanto especificado na expressão de tamanho do parâmetro. (desde C99)
+
+[c-language-operator_other.Call_to_a_function_with_a_prototype.4] 1ab611f2f3
+3) Os argumentos são avaliados [em ordem não especificada e sem sequenciamento](1).
+
+[c-language-operator_other.Call_to_a_function_with_a_prototype.5] 1d6ac2a898
+4) É feita uma [atribuição](1) para copiar o valor de cada argumento para o parâmetro correspondente da função, ignorando os type qualifiers do tipo do parâmetro e dos elementos ou membros dele, possivelmente de forma recursiva, se houver (observação: a função pode modificar os parâmetros, e essas mudanças não afetam os argumentos; as chamadas de função em C são só por valor).
+
+[c-language-operator_other.Call_to_a_function_with_a_prototype.6] 10fda43341
+- se há um parâmetro de [reticências no fim](1), as default argument promotions são feitas nos argumentos restantes, que ficam disponíveis para `va_list`.
+
+[c-language-operator_other.Call_to_a_function_with_a_prototype.7] 0f1b5adb8c
+5) A função é executada, e o valor que ela devolve se torna o valor da expressão de chamada de função (se a função devolve void, a expressão de chamada de função é uma expressão void)
+
+[c-language-operator_other.Call_to_a_function_without_a_prototype.0] 17144c7cbe
+Chamada de função sem prototype
+
+[c-language-operator_other.Call_to_a_function_without_a_prototype.1] 175e8d981e
+1) Os argumentos são avaliados [em ordem não especificada e sem sequenciamento](1).
+
+[c-language-operator_other.Call_to_a_function_without_a_prototype.2] 0f1b9c5306
+2) As [default argument promotions](1) são feitas em cada expressão de argumento.
+
+[c-language-operator_other.Call_to_a_function_without_a_prototype.3] 00fd3508e8
+3) É feita uma [atribuição](1) para copiar o valor de cada argumento para o parâmetro correspondente da função, ignorando os type qualifiers do tipo do parâmetro e dos elementos ou membros dele, possivelmente de forma recursiva, se houver.
+
+[c-language-operator_other.Call_to_a_function_without_a_prototype.4] 0cb465a643
+4) A função é executada, e o valor que ela devolve se torna o valor da expressão de chamada de função (se a função devolve void, a expressão de chamada de função é uma expressão void)
+
+[c-language-operator_other.Call_to_a_function_without_a_prototype.6] 17099d4b4a
+O comportamento de uma chamada de função sem prototype é indefinido se
+
+[c-language-operator_other.Call_to_a_function_without_a_prototype.7] 018eb7ab50
+- o número de argumentos não corresponde ao número de parâmetros.
+- os tipos promovidos dos argumentos não são [compatíveis](1) com os tipos promovidos dos parâmetros, exceto que
+
+[c-language-operator_other.Call_to_a_function_without_a_prototype.8] 1bd5524b30
+- as versões com e sem sinal do mesmo tipo inteiro são consideradas compatíveis se o valor do argumento pode ser representado nos dois tipos.
+- ponteiros para void e ponteiros para tipos de caractere (possivelmente com cvr-qualifiers) são considerados compatíveis
+
+[c-language-operator_other.Notes.1] 06ec2efc1e
+As avaliações de `expression`, que designa a função a ser chamada, e de todos os argumentos são [unsequenced](1) umas em relação às outras (mas há um sequence point antes de o corpo da função começar a ser executado)
+
+[c-language-operator_other.Notes.3] 18f1ed376e
+Embora a chamada de função só seja definida para ponteiros para funções, ela funciona com function designators por causa da [conversão implícita de função para ponteiro](1).
+
+[c-language-operator_other.Notes.5] 0dafedd3ae
+As funções que ignoram argumentos não usados, como [`printf`](1), devem ser chamadas com um prototype em scope (o prototype dessas funções necessariamente usa o parâmetro de [reticências no fim](2)) para evitar undefined behavior.
+
+[c-language-operator_other.Notes.6] 02a8e84e2b
+O texto atual da norma sobre a semântica de preparar os parâmetros da função tem um defeito, porque especifica que os parâmetros recebem os argumentos por atribuição na chamada, o que rejeita indevidamente parâmetros ou membros qualificados com const e aplica de forma inadequada a semântica de volatile, que em muitas plataformas não pode ser implementada para parâmetros de função. Um defect report posterior ao C11, o [DR427](1), propôs mudar essa semântica de atribuição para inicialização, mas foi encerrado como "não é defeito".
+
+[c-language-operator_other.Notes.7] 02bce3c3c7
+Uma expressão de chamada de função em que `expression` é só um identificador, e esse identificador não foi declarado, age como se o identificador fosse declarado como (até C99)
+
+[c-language-operator_other.Notes.9] 0b6eb2ac68
+Por isso, o programa completo a seguir é C89 válido:
+
+[c-language-operator_other.Comma_operator.0] 15d54b8e4c
+Operador vírgula
+
+[c-language-operator_other.Comma_operator.1] 05f39f00ed
+A expressão com o operador vírgula tem a forma
+
+[c-language-operator_other.Comma_operator.4] 19db02de06
+- `lhs` – qualquer expressão
+- `rhs` – qualquer expressão que não seja outro operador vírgula (em outras palavras, a [associatividade](1) do operador vírgula é da esquerda para a direita)
+
+[c-language-operator_other.Comma_operator.5] 10111d7919
+Primeiro, o operando da esquerda, `lhs`, é avaliado, e o valor do resultado é descartado.
+
+[c-language-operator_other.Comma_operator.6] 095f7db39d
+Depois, há um [sequence point](1), de modo que todos os side effects de `lhs` terminam.
+
+[c-language-operator_other.Comma_operator.7] 1e85aba251
+Depois, o operando da direita, `rhs`, é avaliado, e o resultado dele é devolvido pelo operador vírgula como [não lvalue](1).
+
+[c-language-operator_other.Notes_2.1] 1679928d54
+O tipo de `lhs` pode ser `void` (isto é, pode ser uma chamada de função que devolve `void`, ou uma expressão com [cast](1) para `void`)
+
+[c-language-operator_other.Notes_2.2] 1290efbf38
+O operador vírgula pode ser lvalue em C++, mas nunca em C
+
+[c-language-operator_other.Notes_2.3] 0960e431c5
+O operador vírgula pode devolver uma struct (as únicas outras expressões que devolvem structs são os compound literals, as chamadas de função, as atribuições e o operador condicional)
+
+[c-language-operator_other.Notes_2.4] 1e8831ee95
+Nos contextos a seguir, o operador vírgula não pode aparecer no nível mais alto de uma expressão, porque a vírgula tem outro significado:
+
+[c-language-operator_other.Notes_2.5] 100a8c3401
+- lista de argumentos de uma chamada de função
+- expressão de inicialização ou [lista de inicialização](1)
+- [generic selection](2)
+
+[c-language-operator_other.Notes_2.6] 0ad04c09fe
+Se for preciso usar o operador vírgula num desses contextos, ele deve ficar entre parênteses:
+
+[c-language-operator_other.Notes_2.8] 1fec6a6882
+O operador vírgula de nível mais alto também não é permitido nos limites de arrays
+
+[c-language-operator_other.Notes_2.10] 0d7c5b254a
+O operador vírgula não é permitido em [constant expressions](1), esteja ele no nível mais alto ou não
+
+[c-language-operator_other.Cast_operator.0] 0a82ba1680
+Operador de cast
+
+[c-language-operator_other.Cast_operator.1] 0e773977bf
+Veja o [operador de cast](1)
+
+[c-language-operator_other.Conditional_operator.0] 1033a61723
+Operador condicional
+
+[c-language-operator_other.Conditional_operator.1] 137d5ef9ac
+A expressão com o operador condicional tem a forma
+
+[c-language-operator_other.Conditional_operator.4] 0ed7d68b25
+- `condition` – uma expressão de tipo escalar
+- `expression-true` – a expressão que será avaliada se a condição é diferente de zero na comparação
+- `expression-false` – a expressão que será avaliada se a condição é igual a zero na comparação
+
+[c-language-operator_other.Conditional_operator.5] 1dd0a56e43
+Só as seguintes expressões são permitidas como `expression-true` e `expression-false`
+
+[c-language-operator_other.Conditional_operator.6] 06c597ba08
+- duas expressões de qualquer [tipo aritmético](1)
+- duas expressões do mesmo tipo [struct](2) ou [union](3)
+- duas expressões de tipo void
+- duas expressões de tipo ponteiro, que apontam para tipos [compatíveis](4), ignorando os cvr-qualifiers
+
+[c-language-operator_other.Conditional_operator.7] 0d8ebb74e1
+- duas expressões de tipo [`nullptr_t`](1) (desde C23)
+
+[c-language-operator_other.Conditional_operator.8] 106b25bddc
+- uma expressão é um ponteiro e a outra é a null pointer constant (como [`NULL`](1)) ou um valor [`nullptr_t`](2) (desde C23)
+- uma expressão é um ponteiro para objeto e a outra é um ponteiro para void (possivelmente qualificado)
+
+[c-language-operator_other.Conditional_operator.9] 1608da6c1a
+1) Primeiro, avalia `condition`. Há um [sequence point](1) depois dessa avaliação.
+
+[c-language-operator_other.Conditional_operator.10] 02faf8af74
+2) Se o resultado de `condition` é diferente de zero na comparação, executa `expression-true`; caso contrário, executa `expression-false`
+
+[c-language-operator_other.Conditional_operator.11] 16dbb58b16
+3) Faz uma [conversão](1) do resultado da avaliação para o tipo comum, definido assim:
+
+[c-language-operator_other.Conditional_operator.12] 0614b7ae0b
+1) se as expressões têm tipo aritmético, o tipo comum é o tipo depois das [usual arithmetic conversions](1)
+
+[c-language-operator_other.Conditional_operator.13] 0ef06959d7
+2) se as expressões têm tipo struct/union, o tipo comum é esse tipo struct/union
+
+[c-language-operator_other.Conditional_operator.14] 16ef444258
+3) se as duas expressões são void, toda a expressão com o operador condicional é uma expressão void
+
+[c-language-operator_other.Conditional_operator.15] 086080bf46
+4) se uma é ponteiro e a outra é uma null pointer constant ou um valor [`nullptr_t`](1) (desde C23), o tipo é o tipo desse ponteiro
+
+[c-language-operator_other.Conditional_operator.16] 0910b8286a
+5) se as duas são ponteiros, o resultado é o ponteiro para o tipo que combina os cvr-qualifiers dos dois tipos apontados (isto é, se um é `const int*` e o outro é `volatile int*`, o resultado é `const volatile int*`) e, se os tipos eram diferentes, o tipo apontado é o [composite type](1).
+
+[c-language-operator_other.Conditional_operator.17] 0015110230
+6) se uma é ponteiro para void, o resultado é um ponteiro para void com os cvr-qualifiers combinados
+
+[c-language-operator_other.Conditional_operator.18] 167286d4bb
+7) se as duas têm tipo [`nullptr_t`](1), o tipo comum também é [`nullptr_t`](1) (desde C23)
+
+[c-language-operator_other.Notes_3.1] 0ff2326eec
+O operador condicional nunca é uma [expressão lvalue](1), embora possa devolver objetos de tipo struct/union. As únicas outras expressões que podem devolver structs são [atribuição](2), [vírgula](3), [chamada de função](4) e [compound literal](5).
+
+[c-language-operator_other.Notes_3.2] 1e57fb788a
+Note que, em C++, ele pode ser uma expressão lvalue.
+
+[c-language-operator_other.Notes_3.3] 013df48de7
+Veja a [precedência dos operadores](1) para os detalhes da precedência relativa deste operador e da atribuição.
+
+[c-language-operator_other.Notes_3.4] 09babaa522
+O operador condicional tem associatividade da direita para a esquerda, o que permite encadeá-lo
+
+[c-language-operator_other.sizeof_operator.0] 1ad008f226
+Operador `sizeof`
+
+[c-language-operator_other.sizeof_operator.1] 1a371eefc3
+Veja o [operador sizeof](1)
+
+[c-language-operator_other.Alignof_operator.0] 0ee7107f58
+Operador `_Alignof`
+
+[c-language-operator_other.Alignof_operator.1] 057c9effcc
+Veja o [operador _Alignof](1)
+
+[c-language-operator_other.typeof_operators.0] 1798d61dfc
+Operadores `typeof`
+
+[c-language-operator_other.typeof_operators.1] 07546feb23
+Veja os [operadores typeof](1)
+
+[c-language-operator_other.See_also.3] 122385378c
+- [Documentação de C++](1) sobre outros operadores

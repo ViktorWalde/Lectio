@@ -1,0 +1,50 @@
+[title] 1c3ad9cb65
+Generic selection (desde C11)
+
+[c-language-generic.intro.0] 0acdfd4e7a
+Permite escolher uma de várias expressões na compilação, com base no tipo de uma expressão de controle
+
+[c-language-generic.Syntax.2] 1d6cd5a37e
+em que `association-list` é uma lista de associações separadas por vírgula, cada uma com a sintaxe
+
+[c-language-generic.Syntax.5] 04175da3ca
+- `type-name` – qualquer [tipo de objeto](1) completo que não seja variably-modified (isto é, nem VLA nem ponteiro para VLA).
+- `controlling-expression` – qualquer expressão (exceto o [operador vírgula](2)) cujo tipo deve ser compatível com um dos `type-name`s, se a associação `default` não for usada
+- `expression` – qualquer expressão (exceto o [operador vírgula](2)) de qualquer tipo e value category
+
+[c-language-generic.Syntax.6] 08d6014e5b
+Dois `type-name`s da `association-list` não podem especificar [compatible types](1). Só pode haver uma associação que use a palavra-chave `default`. Se `default` não é usada e nenhum dos `type-name`s é compatível com o tipo da expressão de controle, o programa não compila.
+
+[c-language-generic.Explanation.1] 07c477674c
+Primeiro, o tipo de `controlling-expression` passa pelas [lvalue conversions](1). A conversão é feita só no domínio dos tipos: ela descarta os cvr-qualifiers de nível mais alto e a atomicidade e aplica as transformações de array para ponteiro e de função para ponteiro ao tipo da expressão de controle, sem disparar side effects nem calcular valores.
+
+[c-language-generic.Explanation.2] 0133534344
+O tipo depois da conversão é comparado com os `type-name`s da lista de associações.
+
+[c-language-generic.Explanation.3] 0de86bfd65
+Se o tipo é [compatível](1) com o `type-name` de uma das associações, o tipo, o valor e a [value category](2) da generic selection são o tipo, o valor e a value category da `expression` que aparece depois dos dois-pontos desse `type-name`.
+
+[c-language-generic.Explanation.4] 0f0f34dd46
+Se nenhum dos `type-name`s é compatível com o tipo de `controlling-expression` e a associação `default` foi fornecida, o tipo, o valor e a value category da generic selection são o tipo, o valor e a value category da expressão depois do label `default :`.
+
+[c-language-generic.Notes.1] 147f5ca535
+A `controlling-expression` e as `expression`s das seleções que não são escolhidas nunca são avaliadas.
+
+[c-language-generic.Notes.2] 1cb8b37148
+Por causa das lvalue conversions, `"abc"` corresponde a `char*`, e não a `char[4]`, e `(int const){0}` corresponde a `int`, e não a `const int`.
+
+[c-language-generic.Notes.3] 1024fca40f
+Todas as [value categories](1), incluindo function designators e expressões void, são permitidas como `expression`s numa generic selection e, se selecionadas, a própria generic selection tem a mesma value category.
+
+[c-language-generic.Notes.4] 13746ccbe2
+As [macros matemáticas genéricas por tipo](1) de [`<tgmath.h>`](1), introduzidas no C99, eram implementadas de um modo específico de cada compilador. As generic selections, introduzidas no C11, deram a quem programa a possibilidade de escrever código parecido, dependente de tipo.
+
+[c-language-generic.Notes.5] 00c0b65507
+A generic selection é parecida com a sobrecarga do C++ (em que uma de várias funções é escolhida na compilação com base nos tipos dos argumentos), exceto que ela escolhe entre expressões arbitrárias.
+
+[c-language-generic.Defect_reports.2] 043b926d7d
+it was underspecified if the controlling expression undergoes lvalue conversions => não estava bem especificado se a expressão de controle passa pelas lvalue conversions
+it undergoes => ela passa
+
+[c-language-generic.See_also.1] 00445a8ec4
+- [Documentação de C++](1) sobre templates

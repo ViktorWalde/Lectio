@@ -1,0 +1,24 @@
+[title] 192c0315ec
+Specifier constexpr (desde C23)
+
+[c-language-constexpr.intro.0] 1beac7d5f6
+Um objeto escalar declarado com o storage-class specifier `constexpr` é uma [constante](1). Ele precisa ser inicializado de forma completa e explícita, segundo as regras da inicialização estática. Ele continua tendo o linkage adequado à declaração e existe na execução, para que se possa tomar o endereço dele; só não pode ser modificado de forma alguma na execução, isto é, o compilador pode usar o que sabe do valor fixo do objeto em qualquer outra [constant expression](1).
+
+[c-language-constexpr.intro.1] 129fb20597
+Além disso, a constant expression usada como initializer dessa constante é verificada na compilação.
+
+[c-language-constexpr.intro.2] 00af23bb98
+Um initializer de tipo de ponto flutuante deve ser avaliado com o ambiente de ponto flutuante do momento da tradução.
+
+[c-language-constexpr.intro.3] 14ca47c97e
+Há algumas restrições ao tipo de um objeto que pode ser declarado com `constexpr`. Em particular, estas construções não podem ser `constexpr`:
+
+[c-language-constexpr.intro.4] 14a1477f58
+- [Ponteiros](1) (exceto que null pointers podem ser `constexpr`),
+- Variably modified types,
+- [Tipos atômicos](2),
+- Tipos [`volatile`](3),
+- Ponteiros [`restrict`](4).
+
+[c-language-constexpr.See_also.1] 06669e2d85
+- [Documentação de C++](1) sobre o type specifier `constexpr`

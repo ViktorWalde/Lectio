@@ -1,0 +1,96 @@
+[title] 180a4d84df
+Expressões
+
+[c-language-expressions.intro.0] 115cede905
+Uma expressão é uma sequência de operadores e seus operandos que especifica um cálculo.
+
+[c-language-expressions.intro.1] 14ee9db957
+A avaliação de uma expressão pode produzir um resultado (por exemplo, a avaliação de `2 + 2` produz o resultado `4`), pode gerar side effects (por exemplo, a avaliação de [`printf("%d", 4)`](1) envia o caractere `'4'` para o stream de saída padrão) e pode designar objetos ou funções.
+
+[c-language-expressions.General.0] 1086584d9a
+Geral
+
+[c-language-expressions.General.1] 14a6aafd4d
+- as [value categories](1) (lvalue, objeto que não é lvalue, function designator) classificam as expressões pelos valores delas
+- a [ordem de avaliação](2) dos argumentos e subexpressões especifica a ordem em que os resultados intermediários são obtidos
+
+[c-language-expressions.Operators.0] 0c7305c6cc
+Operadores
+
+[c-language-expressions.Operators.2] 106a7d99ab
+- a [precedência dos operadores](1) define a ordem em que os operadores se ligam aos argumentos
+- as [representações alternativas](2) são grafias alternativas de alguns operadores
+
+[c-language-expressions.Conversions.0] 11159999ff
+Conversões
+
+[c-language-expressions.Conversions.1] 0cc458e853
+- [Conversões implícitas](1) acontecem quando os tipos dos operandos não correspondem ao que os operadores esperam
+- [Casts](2) podem ser usados para converter valores de um tipo para outro explicitamente.
+
+[c-language-expressions.Other.0] 1d31e5ac3a
+Outros
+
+[c-language-expressions.Other.1] 166b970aad
+- as [constant expressions](1) podem ser avaliadas na compilação e usadas em contextos de compilação (tamanhos de array não VLA (desde C99), initializers estáticos etc.)
+
+[c-language-expressions.Other.2] 1d651895aa
+- as [generic selections](1) podem executar expressões diferentes conforme os tipos dos argumentos (desde C11)
+
+[c-language-expressions.Other.3] 0cdfac606f
+- A aritmética de ponto flutuante pode levantar exceções e relatar erros como especificado em [`math_errhandling`](1) (desde C99)
+- Os [#pragmas](2) padrão `FENV_ACCESS`, `FP_CONTRACT` e `CX_LIMITED_RANGE`, assim como a [precisão de avaliação de ponto flutuante](3) e o [sentido de arredondamento](4), controlam o modo como a aritmética de ponto flutuante é executada. (desde C99)
+
+[c-language-expressions.Primary_expressions.0] 1027781d7d
+Expressões primárias
+
+[c-language-expressions.Primary_expressions.1] 18f916090c
+Os operandos de qualquer operador podem ser outras expressões ou expressões primárias (por exemplo, em `1 + 2 * 3`, os operandos do operador+ são a subexpressão `2 * 3` e a expressão primária `1`).
+
+[c-language-expressions.Primary_expressions.2] 11113e5668
+As expressões primárias são as seguintes:
+
+[c-language-expressions.Primary_expressions.3] 1f32bfd913
+1) Constantes e literais (por exemplo, `2` ou `"Hello, world"`)
+
+[c-language-expressions.Primary_expressions.4] 0c7c7fe464
+2) [Identificadores](1) declarados de forma adequada (por exemplo, `n` ou [`printf`](2))
+
+[c-language-expressions.Primary_expressions.5] 063d2a8983
+3) [Generic selections](1) (desde C11)
+
+[c-language-expressions.Primary_expressions.6] 0565a172c2
+Qualquer expressão entre parênteses também é classificada como expressão primária: isso garante que os parênteses tenham precedência maior que qualquer operador.
+
+[c-language-expressions.Constants_and_literals.0] 0c53c1ab08
+Constantes e literais
+
+[c-language-expressions.Constants_and_literals.1] 1518b3daa2
+Valores constantes de certos tipos podem ser embutidos no código-fonte de um programa C com expressões especializadas chamadas literais (para expressões lvalue) e constantes (para expressões que não são lvalue)
+
+[c-language-expressions.Constants_and_literals.2] 0fcd781bc9
+- as [integer constants](1) são números decimais, octais ou hexadecimais de tipo inteiro.
+- as [character constants](2) são caracteres avulsos de tipo `int`, adequados para conversão para um tipo caractere, ou de tipo `char8_t`, (desde C23) `char16_t`, `char32_t` ou (desde C11) `wchar_t`
+- as [floating constants](3) são valores de tipo `float`, `double` ou `long double`
+
+[c-language-expressions.Constants_and_literals.3] 1bd5cfa77e
+- as constantes predefinidas [`true`/`false`](1) são valores de tipo `bool` (desde C23)
+- a constante predefinida [`nullptr`](2) é um valor de tipo [`nullptr_t`](3) (desde C23)
+
+[c-language-expressions.Constants_and_literals.4] 18b7dad14d
+- as [string literals](1) são sequências de caracteres de tipo `char[]`, `char8_t[]` (desde C23), `char16_t[]`, `char32_t[]` (desde C11) ou `wchar_t[]` que representam strings terminadas em nulo
+
+[c-language-expressions.Constants_and_literals.5] 1702dcc83a
+- os [compound literals](1) são valores de tipo struct, union ou array embutidos diretamente no código do programa (desde C99)
+
+[c-language-expressions.Unevaluated_expressions.0] 00a595bee0
+Expressões não avaliadas
+
+[c-language-expressions.Unevaluated_expressions.1] 0c7d156c30
+Os operandos do [operador](1) [`sizeof`](1) são expressões que não são avaliadas (a não ser que sejam VLAs) (desde C99). Por isso, [`size_t n = sizeof(printf("%d", 4));`](2) não escreve nada no console.
+
+[c-language-expressions.Unevaluated_expressions.2] 013af47ed5
+Os operandos do operador [`_Alignof`](1) (até C23) [`alignof`](1) (desde C23), a expressão de controle de uma [generic selection](2) e as expressões de tamanho de VLAs que são operandos de `_Alignof` (até C23) `alignof` (desde C23) também são expressões que não são avaliadas. (desde C11)
+
+[c-language-expressions.See_also.1] 0d536251e3
+- [Documentação de C++](1) sobre expressões

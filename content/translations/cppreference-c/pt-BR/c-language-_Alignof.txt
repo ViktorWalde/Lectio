@@ -1,0 +1,32 @@
+[title] 100d26bf95
+Operador _Alignof (desde C11) (obsoleto no C23), alignof (desde C23)
+
+[c-language-_Alignof.intro.0] 1d686e3f3e
+Consulta o alignment requirement do tipo do operando.
+
+[c-language-_Alignof.Syntax.2] 01b48caeca
+Esse operador costuma ser usado por meio da macro de conveniência [`alignof`](1), oferecida no header [`<stdalign.h>`](1) (até C23)
+
+[c-language-_Alignof.Explanation.1] 027914b0f0
+Devolve o [alignment requirement](1) do tipo [nomeado](2) por `type-name`. Se `type-name` é um tipo array, o resultado é o alignment requirement do tipo de elemento do array. O `type-name` não pode ser tipo função nem incomplete type.
+
+[c-language-_Alignof.Explanation.2] 028dc11699
+O resultado é uma integer constant de tipo [`size_t`](1).
+
+[c-language-_Alignof.Explanation.3] 07c12929c2
+O operando não é avaliado (por isso, os identificadores externos usados no operando não precisam estar definidos).
+
+[c-language-_Alignof.Explanation.4] 114bbb5496
+Se `type-name` é um tipo [VLA](1), a expressão de tamanho dele não é avaliada.
+
+[c-language-_Alignof.Notes.1] 0721a2dd93
+Alguns compiladores C permitem, como extensão fora da norma, o uso de `_Alignof` (até C23) `alignof` (desde C23) com expressões.
+
+[c-language-_Alignof.Defect_reports.2] 0c01f88af2
+whether the size expression in a VLA is evaluated in _Alignof was unspecified => não era especificado se a expressão de tamanho de um VLA é avaliada em _Alignof
+it is unevaluated => ela não é avaliada
+
+[c-language-_Alignof.See_also.1] 177540da16
+- [`max_align_t`](1) (C11) – um tipo com alignment requirement tão grande quanto o de qualquer outro tipo escalar (typedef)
+- [`_Alignas`](2) (até C23) [`alignas`](2) (desde C23) – define o alignment requirement de um objeto (specifier)
+- [Documentação de C++](3) sobre o operador `alignof`

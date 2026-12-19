@@ -1,0 +1,100 @@
+[title] 074b91efb1
+Ordem de avaliação
+
+[c-language-eval_order.intro.0] 048b9aacec
+A ordem de avaliação dos operandos de qualquer operador C, incluindo a ordem de avaliação dos argumentos numa expressão de chamada de função e a ordem de avaliação das subexpressões dentro de qualquer expressão, não é especificada (exceto onde indicado abaixo). O compilador as avalia em qualquer ordem e pode escolher outra ordem quando a mesma expressão é avaliada de novo.
+
+[c-language-eval_order.intro.1] 0bf55ab71b
+Não existe em C o conceito de avaliação da esquerda para a direita ou da direita para a esquerda, que não deve ser confundido com a associatividade dos operadores da esquerda para a direita ou da direita para a esquerda: a expressão `f1() + f2() + f3()` é analisada como `(f1() + f2()) + f3()`, por causa da associatividade da esquerda para a direita do operador+, mas, na execução, a chamada da função `f3` pode ser avaliada primeiro, por último ou entre `f1()` e `f2()`.
+
+[c-language-eval_order.Evaluations.0] 154a804ee4
+Avaliações
+
+[c-language-eval_order.Evaluations.1] 0f225e1f1b
+Há dois tipos de avaliação feitos pelo compilador para cada expressão ou subexpressão (os dois são opcionais):
+
+[c-language-eval_order.Evaluations.2] 146a60ba1d
+- value computation: cálculo do valor devolvido pela expressão. Isso pode envolver determinar a identidade do objeto ([avaliação de lvalue](1)) ou ler o valor atribuído antes a um objeto (avaliação de rvalue)
+- side effect: acesso (leitura ou escrita) a um objeto designado por um lvalue [volatile](2), modificação (escrita) de um objeto, sincronização atômica (desde C11), modificação de um arquivo, modificação do ambiente de ponto flutuante (se suportado) ou chamada de uma função que faça alguma dessas operações.
+
+[c-language-eval_order.Evaluations.3] 1350c781df
+Se uma expressão não produz side effects e o compilador consegue determinar que o valor não é usado, a expressão [pode não ser avaliada](1).
+
+[c-language-eval_order.Ordering.0] 1067b1f030
+Ordenação
+
+[c-language-eval_order.Ordering.1] 0cb855e4b9
+"sequenced-before" é uma relação assimétrica, transitiva e entre pares de avaliações dentro da mesma thread (ela pode se estender entre threads se houver tipos atômicos e memory barriers envolvidos).
+
+[c-language-eval_order.Ordering.2] 0e744c02dd
+- Se há um [sequence point](1) entre as subexpressões E1 e E2, tanto a value computation quanto os side effects de E1 são sequenced-before toda value computation e todo side effect de E2
+
+[c-language-eval_order.Ordering.3] 03911d11e7
+- Se a avaliação A é sequenced before a avaliação B, a avaliação de A termina antes de a avaliação de B começar. (desde C11)
+- Se A não é sequenced before B e B é sequenced before A, a avaliação de B termina antes de a avaliação de A começar. (desde C11)
+- Se A não é sequenced before B e B não é sequenced before A, há duas possibilidades: (desde C11)
+- – as avaliações de A e B são unsequenced: podem ser feitas em qualquer ordem e podem se sobrepor (dentro de uma única thread de execução, o compilador pode intercalar as instruções da CPU que compõem A e B) (desde C11)
+- – as avaliações de A e B são indeterminably-sequenced: podem ser feitas em qualquer ordem, mas não podem se sobrepor: ou A termina antes de B, ou B termina antes de A. A ordem pode ser a oposta na próxima vez que a mesma expressão for avaliada. (desde C11)
+
+[c-language-eval_order.Rules.0] 1456f8e5e2
+Regras
+
+[c-language-eval_order.Rules.1] 037f90748d
+1) Há um sequence point depois da avaliação de todos os argumentos da função e do function designator, e antes da chamada propriamente dita.
+
+[c-language-eval_order.Rules.2] 1b913321fc
+2) Há um sequence point depois da avaliação do primeiro operando (o da esquerda) e antes da avaliação do segundo operando (o da direita) dos seguintes operadores binários: `&&` (AND lógico), `||` (OR lógico) e `,` (vírgula).
+
+[c-language-eval_order.Rules.3] 165719fcef
+3) Há um sequence point depois da avaliação do primeiro operando (o da esquerda) e antes da avaliação do segundo ou do terceiro operando (o que for avaliado) do operador condicional `?:`
+
+[c-language-eval_order.Rules.4] 1edc70d81c
+4) Há um sequence point depois da avaliação de uma full expression (uma expressão que não é subexpressão: em geral, algo que termina com ponto e vírgula ou o [statement de controle](1) de `if`/`switch`/`while`/`do`) e antes da próxima full expression.
+
+[c-language-eval_order.Rules.5] 15eac44e92
+5) Há um sequence point no fim de um full declarator. (desde C99)
+
+[c-language-eval_order.Rules.6] 1d5a1b9535
+6) Há um sequence point logo antes do retorno de uma função da biblioteca.
+
+[c-language-eval_order.Rules.7] 006ba91d60
+7) Há um sequence point depois da ação associada a cada especificador de conversão na E/S formatada (em particular, é bem formado que [`scanf`](1) escreva campos diferentes na mesma variável e que [`printf`](2) leia e modifique, ou modifique mais de uma vez, a mesma variável usando `%n`)
+
+[c-language-eval_order.Rules.8] 103a8cce70
+8) Há sequence points antes e logo depois de cada chamada de uma função de comparação feita pelas funções da biblioteca [`qsort`](1) e [`bsearch`](2), e também entre qualquer chamada da função de comparação e a movimentação dos objetos associados feita por [`qsort`](1)
+
+[c-language-eval_order.Rules.9] 0295888e20
+9) As value computations (mas não os side effects) dos operandos de qualquer operador são sequenced before a value computation do resultado do operador (mas não os side effects dele). (desde C11)
+
+[c-language-eval_order.Rules.10] 1df5be73b1
+10) O side effect (a modificação do argumento da esquerda) do operador de atribuição direta e de todos os operadores de atribuição composta é sequenced after a value computation (mas não os side effects) dos argumentos da esquerda e da direita.
+
+[c-language-eval_order.Rules.11] 02469a411f
+11) A value computation dos operadores de pós-incremento e pós-decremento é sequenced before o side effect deles.
+
+[c-language-eval_order.Rules.12] 0527332ccd
+12) Uma chamada de função que não é sequenced before nem sequenced after outra chamada de função é indeterminately sequenced (as instruções da CPU que formam chamadas de função diferentes não podem ser intercaladas, mesmo que as funções sejam inline)
+
+[c-language-eval_order.Rules.13] 04832f2bdb
+13) Nas expressões de listas de [inicialização](1), todas as avaliações são indeterminately sequenced
+
+[c-language-eval_order.Rules.14] 0c91dd8d13
+14) Em relação a uma chamada de função indeterminately-sequenced, a operação dos operadores de atribuição composta e as formas prefixa e pós-fixa dos operadores de incremento e decremento são avaliações únicas.
+
+[c-language-eval_order.Undefined_behavior.0] 0f30614328
+Undefined behavior
+
+[c-language-eval_order.Undefined_behavior.1] 08ba691ba0
+1) Se um side effect sobre um objeto escalar é unsequenced em relação a outro side effect sobre o mesmo objeto escalar, o [comportamento é indefinido](1).
+
+[c-language-eval_order.Undefined_behavior.3] 0ee23347f8
+2) Se um side effect sobre um objeto escalar é unsequenced em relação a uma value computation que usa o valor do mesmo objeto escalar, o comportamento é indefinido.
+
+[c-language-eval_order.Undefined_behavior.5] 108424cb57
+3) As regras acima valem desde que pelo menos uma ordenação permitida das subexpressões permita esse side effect unsequenced.
+
+[c-language-eval_order.See_also.1] 00d3a12aff
+[Precedência dos operadores](1), que define como as expressões são montadas a partir da representação delas no código-fonte.
+
+[c-language-eval_order.See_also.2] 0ec472a112
+- [Documentação de C++](1) sobre a ordem de avaliação

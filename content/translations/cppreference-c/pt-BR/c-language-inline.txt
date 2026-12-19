@@ -1,0 +1,53 @@
+[title] 02bd1cbbb6
+Specifier de função inline
+
+[c-language-inline.intro.0] 146f8c7bf9
+Declara uma [função inline](1).
+
+[c-language-inline.Explanation.1] 04671fe1dc
+A intenção do specifier `inline` é servir de sugestão para o compilador fazer otimizações, como o [inlining de funções](1), que em geral exigem que a definição da função esteja visível no ponto da chamada. Os compiladores podem ignorar (e em geral ignoram) a presença ou a ausência do specifier `inline` para fins de otimização.
+
+[c-language-inline.Explanation.2] 0a2333c07c
+Se o compilador faz o inlining da função, ele troca a chamada dessa função pelo corpo dela, evitando o custo de uma chamada de função (pôr os dados na pilha e recuperar o resultado), o que pode resultar num executável maior, já que o código da função precisa ser repetido várias vezes. O resultado é parecido com o das [function-like macros](1), exceto que os identificadores e as macros usados na função se referem às definições visíveis no ponto da definição, não no ponto da chamada.
+
+[c-language-inline.Explanation.3] 08d25750bc
+Haja ou não inlining, a seguinte semântica das funções inline é garantida:
+
+[c-language-inline.Explanation.4] 16b67d2615
+Qualquer função com internal linkage pode ser declarada `static inline`, sem outras restrições.
+
+[c-language-inline.Explanation.5] 0fca4d82b2
+Uma função inline não static não pode definir uma variável static local à função que não seja const, nem pode se referir a uma variável static de file scope.
+
+[c-language-inline.Explanation.7] 1bc34e3a30
+Se uma função não static é declarada `inline`, ela deve ser definida na mesma translation unit. A definição inline que não usa `extern` não fica visível externamente e não impede que outras translation units definam a mesma função. Isso faz da palavra-chave `inline` uma alternativa a `static` para definir funções dentro de headers, que podem ser incluídos em várias translation units do mesmo programa.
+
+[c-language-inline.Explanation.8] 0f117012da
+Se uma função é declarada `inline` em algumas translation units, ela não precisa ser declarada `inline` em todas: no máximo uma translation unit pode também fornecer uma função comum, não inline e não static, ou uma função declarada `extern inline`. Diz-se que essa translation unit fornece a definição externa. Para evitar undefined behavior, deve existir uma definição externa no programa se o nome da função com external linkage for usado numa expressão; veja a [one definition rule](1).
+
+[c-language-inline.Explanation.9] 038979b84b
+O endereço de uma função inline com external linkage é sempre o endereço da definição externa, mas, quando esse endereço é usado para fazer uma chamada de função, não é especificado se é chamada a definição inline (se houver uma na translation unit) ou a definição externa. Os objetos static definidos dentro de uma definição inline são distintos dos objetos static definidos dentro da definição externa:
+
+[c-language-inline.Explanation.11] 07ba1157fd
+Um programa em C não deve depender de qual versão de uma função é chamada, a inline ou a externa; caso contrário, o comportamento não é especificado.
+
+[c-language-inline.Notes.1] 17f9cda317
+A palavra-chave `inline` veio do C++, mas, em C++, se uma função é declarada `inline`, ela precisa ser declarada `inline` em todas as translation units, e todas as definições de uma função inline precisam ser exatamente iguais (em C, as definições podem ser diferentes, e conforme as diferenças o resultado é só unspecified behavior). Por outro lado, o C++ permite variáveis static locais à função que não são const, e todas as variáveis static locais das diferentes definições de uma função inline são as mesmas em C++, mas distintas em C.
+
+[c-language-inline.Example.1] 02a8db2812
+Header "test.h"
+
+[c-language-inline.Example.3] 1908259456
+Arquivo-fonte "sum.c"
+
+[c-language-inline.Example.5] 0918f0d8c1
+Arquivo-fonte "test1.c"
+
+[c-language-inline.Example.7] 19c15d1d41
+Arquivo-fonte "test2.c"
+
+[c-language-inline.Example.9] 196fa3ffbb
+Saída
+
+[c-language-inline.See_also.1] 1b34826d4d
+- [Documentação de C++](1) sobre o specifier `inline`

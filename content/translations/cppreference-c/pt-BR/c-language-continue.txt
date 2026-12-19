@@ -1,0 +1,26 @@
+[title] 13f30aad8e
+Statement continue
+
+[c-language-continue.intro.0] 1e628b6b89
+Faz pular o resto do corpo do loop [for](1), [while](2) ou [do-while](3) que o contém.
+
+[c-language-continue.intro.1] 1b903547cf
+Usado quando ignorar o resto do loop com statements condicionais seria desajeitado.
+
+[c-language-continue.Syntax.2] 1e543b81b1
+- `attr-spec-seq` – (C23) lista opcional de [attributes](1), aplicados ao statement `continue`
+
+[c-language-continue.Explanation.1] 076cc4a516
+O statement `continue` causa um salto, como se fosse por [goto](1), para o fim do corpo do loop (ele só pode aparecer dentro do corpo de loops [for](2), [while](3) e [do-while](4)).
+
+[c-language-continue.Explanation.2] 01b7c81ccb
+No loop [while](1), ele equivale a
+
+[c-language-continue.Explanation.4] 16684e8727
+No loop [do-while](1), ele equivale a:
+
+[c-language-continue.Explanation.6] 1faf0081ef
+No loop [for](1), ele equivale a:
+
+[c-language-continue.See_also.1] 0882daf549
+- [Documentação de C++](1) sobre o statement `continue`
