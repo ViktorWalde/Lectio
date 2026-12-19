@@ -1,4 +1,5 @@
-<!-- O espaço entre segmentos vem do próprio texto do conteúdo: nada de quebra de linha em volta
+<!-- Código fica fora do tradutor da página (translate="no"): o do navegador e o do Lectiolume.
+     O espaço entre segmentos vem do próprio texto do conteúdo: nada de quebra de linha em volta
      das interpolações, senão o Angular a colapsa num espaço extra (ex.: "(WCET) ."). Por isso os
      botões e links escapam do Prettier, que quebraria a linha. -->
 @for (seg of segments() || []; track $index) {
@@ -9,12 +10,12 @@
     <mark class="inline-mark">{{ seg.text }}</mark>
   } @else if (seg.link?.workId) {
     <!-- prettier-ignore -->
-    <a class="inline-link" [class.inline-code]="seg.code" [routerLink]="route(seg.link)" [fragment]="seg.link?.blockId">{{ seg.text }}</a>
+    <a class="inline-link" [class.inline-code]="seg.code" [attr.translate]="seg.code ? 'no' : null" [routerLink]="route(seg.link)" [fragment]="seg.link?.blockId">{{ seg.text }}</a>
   } @else if (seg.link?.url) {
     <!-- prettier-ignore -->
-    <a class="inline-link external" [class.inline-code]="seg.code" [href]="seg.link?.url" target="_blank" rel="noopener" title="Abre em outra aba">{{ seg.text }}</a>
+    <a class="inline-link external" [class.inline-code]="seg.code" [attr.translate]="seg.code ? 'no' : null" [href]="seg.link?.url" target="_blank" rel="noopener" title="Abre em outra aba">{{ seg.text }}</a>
   } @else if (seg.code) {
-    <code class="inline-code">{{ seg.text }}</code>
+    <code class="inline-code" translate="no">{{ seg.text }}</code>
   } @else {
     <ng-container>{{ seg.text }}</ng-container>
   }

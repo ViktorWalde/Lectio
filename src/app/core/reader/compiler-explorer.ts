@@ -6,8 +6,15 @@
 
 const SITE = 'https://godbolt.org/clientstate/';
 
-/** Compiladores de C conferidos em godbolt.org/api/compilers/c: x86-64 gcc 16.2. */
-const COMPILERS: Readonly<Record<string, string>> = { c: 'cg162' };
+import { RunSettings } from '../models';
+
+/**
+ * Compiladores de C conferidos em godbolt.org/api/compilers/c: x86-64 gcc 16.2, o de sempre,
+ * e x86-64 clang 23.1.0, para o exemplo em que o GCC foge da norma.
+ */
+const COMPILERS: Readonly<Record<string, Readonly<Record<'gcc' | 'clang', string>>>> = {
+  c: { gcc: 'cg162', clang: 'cclang2310' },
+};
 
 const OPTIONS = '-O2 -Wall';
 
@@ -15,8 +22,9 @@ const OPTIONS = '-O2 -Wall';
 export const canRun = (language: string | undefined): boolean =>
   !!language && language in COMPILERS;
 
-export function compilerExplorerUrl(source: string, language: string): string {
-  const compiler = { id: COMPILERS[language], options: OPTIONS, libs: [] };
+export function compilerExplorerUrl(source: string, language: string, run?: RunSettings): string {
+  const options = run?.options ? `${OPTIONS} ${run.options}` : OPTIONS;
+  const compiler = { id: COMPILERS[language][run?.compiler ?? 'gcc'], options, libs: [] };
   const state = {
     sessions: [
       {

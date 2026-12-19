@@ -1,6 +1,7 @@
 <pre
   #pre
   class="code-pre"
+  translate="no"
   [class.wrap]="wrap()"
   [class.book-pre]="compact()"
 ><code>@for (line of lines(); track $index) {<span class="code-line"><span class="line-no tabular">{{ $index + 1 }}</span><span class="line-txt">@for (token of line; track $index) {<span [class]="'tk-' + token.kind">{{ token.text }}</span>}</span></span>}</code></pre>

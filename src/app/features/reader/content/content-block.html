@@ -9,6 +9,8 @@
   [attr.data-block-id]="docs() ? b.id : null"
   [attr.data-section-id]="docs() ? sectionId() : null"
   [attr.data-highlight]="annotation()?.tone || null"
+  [attr.data-indent]="b.indent || null"
+  [style.--block-indent]="b.indent || null"
   [class.resume-pulse]="pulse()"
   [class.touch-active]="selection.active() === b.id"
   (click)="onTap($event)"
@@ -16,7 +18,7 @@
   @if (highlightable()) {
     <!-- Só impede que o clique nos botões alterne o bloco (não é um controle). -->
     <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
-    <div class="inline-hl-bar" (click)="$event.stopPropagation()">
+    <div class="inline-hl-bar" lang="pt-BR" (click)="$event.stopPropagation()">
       @for (tone of tones; track tone.id) {
         <button
           type="button"
@@ -89,6 +91,13 @@
     @case ('table') {
       <div class="table-scroll">
         <table class="doc-table" [class.book-table]="!docs()">
+          @if (b.tableCaption) {
+            <caption>
+              {{
+                b.tableCaption
+              }}
+            </caption>
+          }
           @if (b.tableHeaders?.length) {
             <thead>
               <tr>

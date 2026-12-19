@@ -25,11 +25,14 @@ export class BrowserTranslator {
   private readonly engine = inject(NATIVE_TRANSLATOR);
   private readonly nav = inject(NavigationStore);
 
-  /** Par de idiomas da obra aberta; null sem obra ou num idioma sem tradução. */
+  /**
+   * Par de idiomas da obra aberta; null sem obra, num idioma sem tradução ou numa obra com
+   * edições, que já traz a tradução publicada (o ícone troca de edição).
+   */
   readonly pair = computed(
     () => {
       const work = this.nav.currentWork();
-      return work ? translationPair(work.language) : null;
+      return work && (work.editions?.length ?? 0) < 2 ? translationPair(work.language) : null;
     },
     { equal: samePair },
   );

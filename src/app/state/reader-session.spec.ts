@@ -1,11 +1,14 @@
 import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 
-import { TrackStep } from '../core/models';
+import { ContentSource } from '../core/content/content-source';
+import { summarizeWork } from '../core/content/static-source';
+import { TrackStep, Work, WorkEdition } from '../core/models';
 import { buildWork, provideContent, settle } from '../testing/content-fixtures';
 import { provideMemoryStorage, resizeWindow } from '../testing/platform-fixtures';
 import { provideTestRouting, visit } from '../testing/routing-fixtures';
 import { BookStore } from './book-store';
+import { CONTENT_SOURCE } from './library-store';
 import { NavigationStore } from './navigation-store';
 import { PreferencesStore } from './preferences-store';
 import { ReaderSession } from './reader-session';
@@ -93,6 +96,36 @@ describe('ReaderSession', () => {
     await settle();
     expect(url()).toBe('/ler/a/a-s4#a-s4-b9');
     expect(nav().scrollRequest()).toEqual({ kind: 'block', blockId: 'a-s4-b9', smooth: true });
+  });
+});
+
+describe('ReaderSession: troca de edição', () => {
+  it('a outra edição da obra aberta chega e o leitor volta ao trecho salvo', async () => {
+    const editions: WorkEdition[] = [
+      { language: 'pt-BR', kind: 'translation' },
+      { language: 'en', kind: 'original' },
+    ];
+    const pt: Work = { ...docA, editions };
+    const en: Work = { ...pt, language: 'en' };
+    const source: ContentSource = {
+      loadCatalog: async () => ({ works: [summarizeWork(pt)], glossary: {}, tracks: [] }),
+      loadWork: async (_id, language) => (language === 'en' ? en : pt),
+    };
+    TestBed.configureTestingModule({
+      providers: [
+        { provide: CONTENT_SOURCE, useValue: source },
+        provideTestRouting(),
+        provideMemoryStorage(),
+      ],
+    });
+    resizeWindow(1280, 900);
+    await visit('/ler/a');
+    nav().clearScrollRequest();
+
+    nav().chooseEdition('en');
+    await settle();
+    expect(nav().currentWork()).toBe(en);
+    expect(nav().scrollRequest()).toEqual({ kind: 'restore' });
   });
 });
 

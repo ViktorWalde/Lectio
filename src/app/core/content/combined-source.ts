@@ -15,10 +15,10 @@ export function combineSources(sources: readonly ContentSource[]): ContentSource
         tracks: parts.flatMap((p) => p.tracks),
       };
     },
-    async loadWork(workId) {
+    async loadWork(workId, language) {
       for (const source of sources) {
         try {
-          return await source.loadWork(workId);
+          return await source.loadWork(workId, language);
         } catch (err) {
           if (!(err instanceof WorkNotFoundError)) throw err;
         }

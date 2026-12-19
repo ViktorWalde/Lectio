@@ -7,6 +7,7 @@
   @if (page(); as p) {
     <div
       class="book-page-inner"
+      [attr.lang]="translation.displayedLanguage()"
       [style.font-family]="prefs.fontStack()"
       [style.font-size.px]="pagination.fontSizePx()"
       [style.line-height]="prefs.prefs().lineHeight"

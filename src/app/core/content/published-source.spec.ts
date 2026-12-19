@@ -97,6 +97,34 @@ describe('publishedSource', () => {
     await expect(source.loadWork('cppreference-c')).rejects.toThrow('inválido');
   });
 
+  it('obra com edições: baixa o arquivo do idioma pedido; sem pedido ou sem a edição, o padrão', async () => {
+    const editions = [
+      { language: 'pt-BR', kind: 'translation' as const, file: 'c/um.pt-BR.json' },
+      { language: 'en', kind: 'original' as const, file: 'c/um.en.json' },
+    ];
+    const pt = { ...buildWork({ id: 'um' }), editions };
+    const en = { ...pt, language: 'en' };
+    const withEditions = updateManifest(undefined, {
+      works: [{ work: pt, file: 'c/um.pt-BR.json' }],
+    });
+    expect(withEditions.works[0].editions).toEqual(editions);
+    const { calls, fetchJson } = server({
+      'content/manifest.json': withEditions,
+      'content/c/um.pt-BR.json': pt,
+      'content/c/um.en.json': en,
+    });
+    const source = publishedSource(fetchJson);
+    expect(await source.loadWork('um')).toEqual(pt);
+    expect(await source.loadWork('um', 'en')).toEqual(en);
+    expect(await source.loadWork('um', 'pt-BR')).toEqual(pt);
+    expect(await source.loadWork('um', 'fr')).toEqual(pt);
+    expect(calls).toEqual([
+      'content/manifest.json',
+      'content/c/um.pt-BR.json',
+      'content/c/um.en.json',
+    ]);
+  });
+
   it('tenta de novo depois de uma falha de rede', async () => {
     let online = false;
     const { fetchJson } = server(files);
