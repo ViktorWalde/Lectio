@@ -9,10 +9,10 @@ Toda mudança passa pelos mesmos portões, localmente e na CI. Cada job da CI ro
 | Formato | `npm run format:check` | estilo divergente do Prettier | ~2 s |
 | Lint | `npm run lint` | fronteira de camada violada, complexidade, função longa, componente sem OnPush, template inacessível | ~5 s |
 | Orçamento de arquivos | `npm run lint:budgets` | arquivo crescendo além do seu papel (god file) | <1 s |
-| Unidade | `npm test` | regra pura ou store quebrado (96 testes) | ~6 s |
+| Unidade | `npm test` | regra pura, store ou componente quebrado (360 testes em 58 arquivos) | ~3 s |
 | Build | `npm run build` | erro de template/tipo, bundle ou CSS acima do orçamento | ~4 s |
-| E2E funcional | `npm run e2e` | fluxo quebrado em desktop e celular (16 cenários × 2, Chromium) | ~20 s |
-| Regressão visual | `npm run e2e:visual` | qualquer pixel diferente em 37 screenshots (19 estados no desktop, 18 no celular) | ~20 s |
+| E2E funcional | `npm run e2e` | fluxo quebrado em desktop e celular (44 cenários × 2, Chromium; 3 pulam no viewport em que não se aplicam) | ~55 s |
+| Regressão visual | `npm run e2e:visual` | qualquer pixel diferente em 51 screenshots de 21 cenários (26 no desktop, 25 no celular) | ~30 s |
 | Banco | `npm run db:check` | schema/seed não idempotente, consulta errada | ~10 s |
 
 `npm run check` roda os cinco primeiros de uma vez. É o mínimo antes de abrir um PR.
@@ -66,7 +66,7 @@ Screenshots só são comparáveis se fonte, antialiasing e Chromium forem idênt
 - Animações desligadas no screenshot; o estado "virada no meio" congela a animação numa fração exata do tempo (`e2e/support/book.ts`).
 - Cada screenshot rola ao topo e tira o mouse de cima antes da captura.
 
-Estados cobertos: estante (prateleira e grade, e o resumo do backup antes de importar), acesso rápido (estante, busca vazia e caderno de todas as obras, com fixados, recentes e grifos gravados antes de o app abrir), trilhas (linear e exponencial), leitor em documentação (obra inteira, Modo Foco, Sépia Noturno, glossário, grifo + toast + caderno), as bolhas (busca, ergonomia, sumário, atalhos, timer), livro aberto (duas aberturas) e a virada congelada a 40% (avançando) e 60% (voltando).
+Estados cobertos: estante (prateleira e grade, e o resumo do backup antes de importar), acesso rápido (estante, busca vazia e caderno de todas as obras, com fixados, recentes e grifos gravados antes de o app abrir), guia da linguagem C (apresentação com cartões; exercício respondido e exemplo com o botão Executar), trilhas (linear e exponencial), leitor em documentação (obra inteira, Modo Foco, Sépia Noturno, glossário, grifo + toast + caderno), as bolhas (busca, ergonomia, sumário, atalhos, timer), livro aberto (duas aberturas) e a virada congelada a 40% (avançando) e 60% (voltando).
 
 ### Mudança visual intencional
 

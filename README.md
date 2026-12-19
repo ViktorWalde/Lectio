@@ -4,7 +4,7 @@
 
 Biblioteca digital para **leitura técnica longa com conforto visual**: paletas em tons âmbar sem branco ou preto puros, alternância entre leitura contínua (**Documentação**) e paginação editorial (**Livro Aberto**), grifos e notas (com um caderno de todas as obras), acesso rápido a obras e seções fixadas (teclas `1` a `9`) e recentes, glossário interativo, código colorido por tipo de token, tradução da obra aberta pelo tradutor nativo do navegador (onde ele existe), trilhas de estudo guiadas e backup dos seus dados num arquivo.
 
-> **Estado:** frontend funcional (v0.1). O foco agora é indexar **documentação técnica oficial**, traduzida para o português com o original em inglês como opção ([pipeline](docs/09-pipeline-de-conteudo.md), [política de conteúdo](docs/11-politica-de-conteudo.md)); a referência da linguagem C do cppreference já está na estante, em inglês, dividida em 8 volumes por assunto, com apresentação, links entre as páginas, exemplos executáveis e exercícios em português; o resto do acervo é de demonstração. O site no ar é uma prévia. O banco PostgreSQL está modelado e validado, ainda sem API ligando os dois. Ver [roadmap](docs/05-roadmap.md).
+> **Estado:** frontend funcional (v0.1). O foco agora é indexar **documentação técnica oficial**, traduzida para o português com o original em inglês como opção ([pipeline](docs/09-pipeline-de-conteudo.md), [política de conteúdo](docs/11-politica-de-conteudo.md)); a referência da linguagem C do cppreference já está na estante, dividida em 8 volumes por assunto, em duas edições: a tradução para o português, que abre por padrão (automática, ainda sem revisão humana), e o original em inglês, a um toque. Cada volume tem apresentação, links entre as páginas, exemplos executáveis e exercícios; o resto do acervo é de demonstração. O site no ar é uma prévia. O banco PostgreSQL está modelado e validado, ainda sem API ligando os dois. Ver [roadmap](docs/05-roadmap.md).
 
 ## Stack
 
@@ -43,7 +43,7 @@ Mudança visual intencional: `npm run e2e:visual:update` e revise as imagens no 
 npm run ingest -- cppreference-c   # linguagem C do cppreference → 8 volumes em public/content/cppreference-c/ e manifest.json
 ```
 
-Baixa a versão fixada da fonte (e confere o hash), converte nos blocos do leitor, divide em volumes por assunto, resolve os links, junta o guia em português (`core/ingest/c-guide/`), valida licença, crédito, ids e links, e grava a edição. Detalhes em [09 — Pipeline de conteúdo](docs/09-pipeline-de-conteudo.md).
+Baixa a versão fixada da fonte (e confere o hash), converte nos blocos do leitor, divide em volumes por assunto, resolve os links, aplica a tradução para o português (`content/translations/`) e o guia de cada idioma (`core/ingest/c-guide/`), valida licença, crédito, ids, links e tradução, e grava as duas edições: a tradução, que abre por padrão, e o original em inglês. Detalhes em [09 — Pipeline de conteúdo](docs/09-pipeline-de-conteudo.md).
 
 ### Publicação (GitHub Pages)
 
@@ -77,11 +77,13 @@ src/
 │   └── testing/                # Só para testes: obras sintéticas, roteador simulado, armazenamento em memória
 └── styles/                     # Globais: fontes, tokens de paleta, base, primitivos, movimento
 e2e/                            # Playwright: funcional, visual (+ __screenshots__) e apoio
-scripts/                        # Playwright em Docker, orçamento de arquivos
+scripts/                        # Playwright em Docker, orçamento de arquivos, preparo do GitHub Pages
 tools/ingest/                   # Pipeline de conteúdo: coleta, conversão e validação (npm run ingest)
-public/content/                 # Obras geradas pelo pipeline e o manifesto que a estante lê
+content/                        # Entrada do pipeline escrita à mão: traduções por página e glossário de tradução
+public/content/                 # Saída do pipeline: o manifesto e um arquivo por edição de cada obra
 database/                       # Schema, seed, consultas e testes SQL
 .github/                        # CI, Dependabot, template de PR
+.claude/CLAUDE.md               # Contexto e regras de trabalho para o Claude Code
 docs/                           # Documentação técnica (abaixo)
 ```
 
@@ -89,17 +91,24 @@ Fronteiras: `core ← state ← features`, `shared` sem estado; `core` e `state`
 
 ## Documentação
 
-1. [Visão geral e ergonomia](docs/01-visao-geral-e-ergonomia.md)
-2. [Arquitetura do frontend](docs/02-arquitetura-frontend.md)
-3. [Banco de dados](docs/03-banco-de-dados.md)
-4. [Consultas SQL](docs/04-consultas-sql.md)
-5. [Roadmap](docs/05-roadmap.md)
-6. [Diagnóstico técnico (dez/2026)](docs/06-diagnostico-2026-12.md)
-7. [Regras de engenharia](docs/07-regras-de-engenharia.md)
-8. [Qualidade e CI](docs/08-qualidade-e-ci.md)
-9. [Pipeline de conteúdo (documentação oficial)](docs/09-pipeline-de-conteudo.md)
-10. [Diagnóstico de arquitetura (dez/2026)](docs/10-diagnostico-arquitetura.md)
-11. [Política de conteúdo: fontes, tradução e obras autorais](docs/11-politica-de-conteudo.md)
+Os arquivos são numerados na ordem em que foram escritos; a tabela os agrupa por assunto.
+
+| Assunto | Documento | O que responde |
+| :--- | :--- | :--- |
+| Produto | [01 — Visão geral e ergonomia](docs/01-visao-geral-e-ergonomia.md) | para que serve o app; paletas, tipografia, Índice de Ergonomia, conformidade |
+| Produto | [05 — Roadmap](docs/05-roadmap.md) | o que está feito, o que falta e as decisões pendentes, por fase |
+| Arquitetura | [02 — Arquitetura do frontend](docs/02-arquitetura-frontend.md) | camadas, componentes, stores e orquestradores, rotas, Livro Aberto, persistência, edições e tradutor |
+| Arquitetura | [07 — Regras de engenharia](docs/07-regras-de-engenharia.md) | onde pôr código novo, fronteiras de camada, orçamento de arquivos, testes, commits |
+| Qualidade | [08 — Qualidade e CI](docs/08-qualidade-e-ci.md) | os portões (`npm run check`, e2e, visual, SQL), a CI, a publicação no Pages |
+| Conteúdo | [09 — Pipeline de conteúdo](docs/09-pipeline-de-conteudo.md) | `npm run ingest`: coleta, conversão em blocos, volumes, links, tradução, exemplos |
+| Conteúdo | [11 — Política de conteúdo](docs/11-politica-de-conteudo.md) | fontes e licenças, as duas camadas de tradução, edições, créditos, ordem de lançamento |
+| Conteúdo | [Glossário de tradução](content/glossario-de-traducao.md) | o que fica em inglês e o que vai para o português |
+| Dados | [03 — Banco de dados](docs/03-banco-de-dados.md) | o modelo PostgreSQL (ainda sem API) |
+| Dados | [04 — Consultas SQL](docs/04-consultas-sql.md) | as 6 consultas que a API vai usar |
+| Registro | [06 — Diagnóstico técnico](docs/06-diagnostico-2026-12.md) | o que estava quebrado na entrega original e como foi corrigido (17/dez/2026) |
+| Registro | [10 — Diagnóstico de arquitetura](docs/10-diagnostico-arquitetura.md) | os problemas de arquitetura A-1 a A-13 e a situação de cada um |
+
+Os dois registros descrevem o projeto na data deles; a situação atual de cada item está na tabela do próprio documento e no roadmap.
 
 ## Atalhos de teclado
 
